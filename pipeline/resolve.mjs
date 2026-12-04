@@ -105,7 +105,7 @@ function unionFind(n) {
   return { find, union: (a, b) => { p[find(a)] = find(b); } };
 }
 function surname(name) {
-  const toks = personFold(name).split(" ").filter((t) => t.length > 1 && !/^\d/.test(t));
+  const toks = personFold(name).split(" ").filter((t) => t.length > 1 && !t.startsWith("(") && !/^\d/.test(t));
   return toks.length ? soundFold(toks.at(-1)) : "";
 }
 async function candidates(names) {

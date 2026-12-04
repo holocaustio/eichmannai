@@ -38,6 +38,19 @@ def main(sessions=None):
                     t["text"] = t["text"][seg["startChar"]:]
                 t["session"] = b["session"]
                 side["turns"].append(t)
+    # A witness found in one language only, in a session the other language also has:
+    # not their testimony (session 69: the anonymous in-camera witnesses A and B appear in
+    # the Hebrew volume only, and were read as earlier witnesses). Dropped and listed.
+    judged = {(load(f)["session"], load(f)["lang"]) for f in glob.glob(os.path.join(W, "boundaries/*.json"))}
+    for wid, rec in out.items():
+        for lang, other in (("en", "he"), ("he", "en")):
+            mine = {s["session"] for s in rec[other]["segments"]}
+            lone = {s["session"] for s in rec[lang]["segments"] if s["session"] not in mine and (s["session"], other) in judged}
+            if lone and mine:
+                rec.setdefault("droppedSegments", []).extend({"lang": lang, **s} for s in rec[lang]["segments"] if s["session"] in lone)
+                rec[lang]["segments"] = [s for s in rec[lang]["segments"] if s["session"] not in lone]
+                rec[lang]["turns"] = [t for t in rec[lang]["turns"] if t["session"] not in lone]
+                print(f"{wid}: {lang} segment in session {sorted(lone)} has no {other} counterpart; dropped", file=sys.stderr)
     byid = {w["id"]: w for w in bb["witnesses"]}
     os.makedirs(os.path.join(W, "testimonies"), exist_ok=True)
     for wid, rec in out.items():

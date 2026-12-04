@@ -30,9 +30,79 @@ const pad = (n) => String(n).padStart(3, "0");
 const TOGETHER_MAX = 12;
 const EVIDENCE_MAX = 300;
 
+// ---- grounding: what a cited line must show, checked without a model
+// Name words worth looking for in a line: no titles, no short words.
+const STOP = new Set(["the", "and", "of", "von", "van", "der", "den", "de", "la", "le", "camp", "ghetto", "street", "office", "department", "jewish", "german", "reich", "main", "central", "head", "chief", "council", "committee", "government", "ministry", "police", "affairs"]);
+function nameWords(...names) {
+  const w = new Set();
+  for (const n of names.filter(Boolean)) for (const x of personFold(n).split(/[^a-z0-9\u00c0-\u024f/]+/)) if ((x.length >= 4 && !STOP.has(x)) || /\d/.test(x) || /^[ivx]{2,4}$/.test(x)) w.add(x);
+  return w;
+}
+const lc = (t) => fold(`${t.speaker || ""} ${t.text}`);
+function showsAny(words, ...turns) {
+  const text = turns.filter(Boolean).map(lc).join(" ");
+  for (const x of words) if (text.includes(x)) return true;
+  return false;
+}
+// The turns of a passage, from its id ("w:en:27#408-27#440").
+function passageTurns(t, passageId) {
+  const [a, b] = passageId.split(":en:")[1].split("-").map((x) => x.split("#").map(Number));
+  return t.en.turns.filter((x) => (x.session > a[0] || (x.session === a[0] && x.i >= a[1])) && (x.session < b[0] || (x.session === b[0] && x.i <= b[1])));
+}
+const nrm = (s) => s.replace(/[\s\u00a0]+/g, " ").replace(/[\u201c\u201d]/g, '"').replace(/[\u2018\u2019]/g, "'").trim();
+// A short quote ("Yes.", "That is correct.") can sit in many turns: keep the one whose
+// line, or the question before it, names the claim; none or a tie -> not anchored.
+function reanchor(at, quote, words, turns) {
+  if (!at || !quote) return at;
+  const q = nrm(quote);
+  const hits = turns.map((x, k) => [x, k]).filter(([x]) => nrm(x.text).includes(q));
+  if (hits.length <= 1) return at;
+  const scored = hits.map(([x, k]) => {
+    let n = 0;
+    const text = [turns[k - 1], x].filter(Boolean).map(lc).join(" ");
+    for (const w of words) if (text.includes(w)) n++;
+    return { x, n };
+  }).sort((a, b) => b.n - a.n);
+  if (!scored[0].n || (scored[1] && scored[1].n === scored[0].n)) return null;
+  const x = scored[0].x;
+  const start = x.text.indexOf(quote);
+  return start >= 0 ? { ...at, session: x.session, turn: x.i, start, end: start + quote.length, reanchored: true } : null;
+}
+// Narrow a mention's mark from its quoted sentence to the name inside it. Offsets are
+// kept: each character is lower-cased and stripped of accents one for one.
+const low = (x) => x.split("").map((ch) => (ch.normalize("NFD")[0] || ch).toLowerCase()).join("");
+function nameSpan(text, at, names) {
+  const seg = low(text.slice(at.start, at.end));
+  let best = null;
+  const tryCand = (c) => {
+    c = low(c).trim();
+    if (c.length < 2) return;
+    let k = -1;
+    while ((k = seg.indexOf(c, k + 1)) >= 0) {
+      const pre = seg[k - 1], post = seg[k + c.length];
+      if ((!pre || !/[a-z0-9]/.test(pre)) && (!post || !/[a-z0-9]/.test(post))) {
+        if (!best || c.length > best[1] - best[0]) best = [k, k + c.length];
+        return;
+      }
+    }
+  };
+  for (const n of names.filter(Boolean)) {
+    tryCand(n);
+    tryCand(n.replace(/^the\s+/i, ""));
+    tryCand(n.replace(/\s*\([^)]*\)\s*/g, " "));
+    const words = n.replace(/\([^)]*\)/g, " ").split(/\s+/).filter((x) => x.length >= 4 && !STOP.has(low(x)) && !TITLE_RE.test(low(x)));
+    if (words.length) tryCand(words.at(-1));
+  }
+  return best ? [at.start + best[0], at.start + best[1]] : null;
+}
+const TITLE_RE = /^(dr|mr|mrs|ms|miss|prof|professor|rabbi|judge|colonel|captain|major|general|lieutenant|engineer|exhibit|document|witness)\.?$/;
+
+
 const backbone = read(path.join(WORK, "backbone.json"));
 const witnessById = new Map(backbone.witnesses.map((w) => [w.id, w]));
 const { entities, keyTo } = read(path.join(WORK, "resolve/entities.json"));
+const entNames = new Map(entities.map((e) => [e.id, [e.nameEn, ...(e.aliases || [])]]));
+const ungrounded = [];
 const entityById = new Map(entities.map((e) => [e.id, e]));
 const sessionCache = new Map();
 const sessionTurns = (s, lang) => {
@@ -94,6 +164,9 @@ function main() {
 
     // mention -> entity (named) or a passage-local id (unnamed); by passage and local key
     const local = new Map(); // `${passageId}|${localKey}` -> {id, name, type}
+    const enTurn = new Map(t.en.turns.map((x) => [`${x.session}#${x.i}`, x]));
+    const enIdx = new Map(t.en.turns.map((x, k) => [`${x.session}#${x.i}`, k]));
+    const before = (at, n) => { const k = enIdx.get(`${at.session}#${at.turn}`); return k === undefined ? [] : t.en.turns.slice(Math.max(0, k - n), k); };
     const marksEn = new Map(); // `${s}#${i}` -> [[a,b,id]]
     const perTurn = new Map(); // `${s}#${i}` -> Set(entityId), for "mentioned together"
     const ownCounts = new Map();
@@ -105,7 +178,10 @@ function main() {
         const lid = id || `local:${p.passageId}:${m.localKey}`;
         local.set(`${p.passageId}|${m.localKey}`, { id: lid, named: Boolean(id), name: m.displayNameEn, type: m.entityType });
         const k = `${m.at.session}#${m.at.turn}`;
-        marksEn.set(k, [...(marksEn.get(k) || []), [m.at.start, m.at.end, lid]]);
+        const tx = enTurn.get(k);
+        const span = tx ? nameSpan(tx.text, m.at, [m.displayNameEn, ...(id ? entNames.get(id) || [] : [])]) : null;
+        if (span) marksEn.set(k, [...(marksEn.get(k) || []), [span[0], span[1], lid]]);
+        else stats.mentionsWithoutName = (stats.mentionsWithoutName || 0) + 1;
         if (!id) continue;
         if (m.subtype === "WITNESS") ownCounts.set(id, (ownCounts.get(id) || 0) + 1);
         const n = node(id);
@@ -127,6 +203,16 @@ function main() {
       for (const c of p.claims) {
         const s = L(c.subjectLocalKey), o = c.objectLocalKey ? L(c.objectLocalKey) : null;
         if (!s) continue;
+        // ground the claim: anchored on a line that (with the two before it) names either end,
+        // or is the witness's own answer about themself
+        const words = nameWords(s.name, o?.name, c.objectLiteralEn, ...(entNames.get(s.id) || []).slice(0, 4), ...(o ? entNames.get(o.id) || [] : []).slice(0, 4));
+        const pt = passageTurns(t, p.passageId);
+        c.at = reanchor(c.at, c.evidenceQuote, words, pt);
+        if (!c.at) { stats.factsUnanchored = (stats.factsUnanchored || 0) + 1; continue; }
+        const at0 = enTurn.get(`${c.at.session}#${c.at.turn}`);
+        const selfAnswer = s.id === own && at0 && (at0.kind === "A" || (at0.kind === "SPEAKER" && /^(witness|accused|the witness)\b/i.test(at0.speaker || "")));
+        if (!selfAnswer && !showsAny(words, at0, ...before(c.at, 2))) { stats.factsUngrounded = (stats.factsUngrounded || 0) + 1; ungrounded.push({ w: w.id, claim: `${s.name} ${c.predicate} ${o?.name || c.objectLiteralEn}`, q: c.evidenceQuote }); continue; }
+        if (c.question === undefined || c.at.reanchored) c.question = before(c.at, 1).map((x) => x.text).join("") || null;
         const fact = { subject: s.id, subjectName: s.name, predicate: c.predicate, object: o?.id || null, objectName: o?.name || c.objectLiteralEn,
           confidence: c.confidence, evidence: c.at ? ref(w.id, c.at, c.evidenceQuote) : null, question: c.question || null };
         facts.push(fact);
@@ -138,6 +224,11 @@ function main() {
       for (const e of p.events) {
         const parts = e.participants.map((q) => ({ ...q, ref: L(q.entityLocalKey) })).filter((q) => q.ref);
         const place = e.placeLocalKey ? L(e.placeLocalKey) : null;
+        {
+          const words = nameWords(...parts.map((q) => q.ref.name), place?.name);
+          e.at = reanchor(e.at, e.evidenceQuote, words, passageTurns(t, p.passageId));
+          if (!e.at && e.evidenceQuote) { stats.eventsUnanchored = (stats.eventsUnanchored || 0) + 1; continue; }
+        }
         const ev = { id: `ev-${w.id}-${events.length + 1}`, type: e.eventType, titleEn: e.titleEn, summaryEn: e.summaryEn, dateStart: e.dateStart, dateEnd: e.dateEnd,
           dateText: e.dateTextOriginal, place: place?.id || null, placeName: place?.name || null,
           participants: parts.map((q) => ({ id: q.ref.id, name: q.ref.name, role: q.role })), confidence: e.confidence,
@@ -268,6 +359,7 @@ function main() {
   };
   fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify(index));
   fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null, 1));
+  fs.writeFileSync(path.join(WORK, "graph-set-aside.json"), JSON.stringify(ungrounded, null, 1));
   console.error(JSON.stringify(manifest, null, 1));
 }
 

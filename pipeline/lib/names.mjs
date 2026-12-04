@@ -15,7 +15,10 @@ export function fold(s) {
 }
 // people only: ranks and titles are not part of the name ("SS-Obersturmbannführer Eichmann")
 export function personFold(s) {
-  return fold(s).replace(TITLES, " ").replace(/\s+/g, " ").trim();
+  const f = fold(s);
+  const out = f.replace(TITLES, " ").replace(/\s+/g, " ").trim();
+  // a woman named by surname alone ("Mrs. Brand") is not the man of that surname
+  return /^(mrs|ms|miss|frau)\b/.test(f) && !out.includes(" ") ? `${out} (f)` : out;
 }
 // spelling-variant fold for surnames: the same name in Polish, German, Yiddish, Hebrew transliteration
 export function soundFold(s) {
