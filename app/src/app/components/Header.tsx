@@ -8,6 +8,7 @@ const navItems = [
   { href: '/', label: 'Home' },
   { href: '/opening-statement', label: 'Opening Statement' },
   { href: '/witnesses', label: 'Witnesses' },
+  { href: '/search', label: 'Search' },
   { href: '/verdict', label: 'Verdict' },
   { href: '/explore', label: 'Explore the Trial' },
   { href: '/explore#timeline', label: 'Timeline' },

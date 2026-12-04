@@ -31,13 +31,23 @@ const ASSETS = {
   },
 };
 
+async function handle(request, env, ctx) {
+  if (request.method === 'GET' || request.method === 'HEAD') {
+    const { pathname } = new URL(request.url);
+    const asset = lookup(pathname);
+    if (asset) return serve(pathname, asset, request.method);
+  }
+  return openNext.fetch(request, { ...env, ASSETS }, ctx);
+}
+
 export default {
   async fetch(request, env, ctx) {
-    if (request.method === 'GET' || request.method === 'HEAD') {
-      const { pathname } = new URL(request.url);
-      const asset = lookup(pathname);
-      if (asset) return serve(pathname, asset, request.method);
-    }
-    return openNext.fetch(request, { ...env, ASSETS }, ctx);
+    const res = await handle(request, env, ctx);
+    if (env.STAGING !== '1') return res;
+    // staging: keep it out of search engines
+    if (new URL(request.url).pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain' } });
+    const out = new Response(res.body, res);
+    out.headers.set('x-robots-tag', 'noindex, nofollow');
+    return out;
   },
 };

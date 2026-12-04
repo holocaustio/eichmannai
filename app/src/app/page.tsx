@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import TrialSearch from './components/TrialSearch';
 
 interface Witness {
   id: string;
@@ -54,7 +55,8 @@ export default function Home() {
   return (
     <main className="bg-stone-950 text-stone-100">
       {/* Hero Section */}
-      <section className="min-h-[70vh] flex flex-col justify-center items-center px-6 relative overflow-hidden">
+      <section className="min-h-[70vh] flex flex-col justify-center items-center px-6 relative z-30">
+        <div className="absolute inset-0 overflow-hidden">
         {/* Background Image */}
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
@@ -72,6 +74,7 @@ export default function Home() {
             background: 'radial-gradient(ellipse at center, rgba(12,10,8,0) 0%, rgba(12,10,8,0.3) 50%, rgba(12,10,8,1) 100%)'
           }}
         />
+        </div>
         
         <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
           <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">
@@ -86,6 +89,11 @@ export default function Home() {
             Not through documents. <span className="text-white">Through voices.</span>
           </p>
           
+          <div className="mt-10 mb-10">
+            <TrialSearch />
+            <p className="text-stone-400 text-xs mt-3 tracking-wide">Every word of all 121 sessions, in English and Hebrew · 110 testimonies · the people, places and events they named</p>
+          </div>
+
           <Link 
             href="#voices"
             className="inline-block border border-stone-500 px-8 py-4 text-sm tracking-widest uppercase hover:bg-stone-900/50 hover:border-stone-400 transition-all duration-500"

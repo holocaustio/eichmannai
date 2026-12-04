@@ -258,8 +258,8 @@ function main() {
         facts.push(fact);
         stats.facts++;
         if (!s.named || (o && !o.named)) { stats.factsSkippedUnnamed++; continue; }
-        node(s.id).facts.push({ dir: "out", predicate: c.predicate, other: o?.id || null, literal: o ? null : c.objectLiteralEn, confidence: c.confidence, evidence: fact.evidence, question: fact.question });
-        if (o) node(o.id).facts.push({ dir: "in", predicate: c.predicate, other: s.id, literal: null, confidence: c.confidence, evidence: fact.evidence, question: fact.question });
+        node(s.id).facts.push({ dir: "out", predicate: c.predicate, other: o?.id || null, otherName: o?.name || null, literal: o ? null : c.objectLiteralEn, confidence: c.confidence, evidence: fact.evidence, question: fact.question });
+        if (o) node(o.id).facts.push({ dir: "in", predicate: c.predicate, other: s.id, otherName: s.name, literal: null, confidence: c.confidence, evidence: fact.evidence, question: fact.question });
       }
       for (const e of p.events) {
         const parts = e.participants.map((q) => ({ ...q, ref: L(q.entityLocalKey) })).filter((q) => q.ref);

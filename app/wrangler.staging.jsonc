@@ -1,0 +1,40 @@
+// STAGING ONLY: a separate worker (eichmannai-staging) on workers.dev, never on
+// theeichmanntrial.org, with its own D1 database. Deploy: npm run deploy:staging
+// The production worker (eichmannai) is deployed only with wrangler.embedded.jsonc.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eichmannai-staging",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "STAGING": "1",
+    "NEXT_PUBLIC_SITE_URL": "https://theeichmanntrial.org",
+    "OPENAI_MODEL": "gpt-5-nano-2025-08-07",
+    "OPENAI_MODEL_ASSISTANT": "gpt-5.1"
+  },
+  "main": "cf-worker.mjs",
+  "rules": [
+    {
+      "type": "Data",
+      "globs": [
+        "**/*.bin"
+      ],
+      "fallthrough": false
+    }
+  ],
+  "images": {
+    "binding": "IMAGES"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "eichmann-trial-staging",
+      "database_id": "5d3a959b-09b6-4cf3-9a38-af9afd94c1a2"
+    }
+  ]
+}
