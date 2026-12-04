@@ -101,6 +101,17 @@ const TITLE_RE = /^(dr|mr|mrs|ms|miss|prof|professor|rabbi|judge|colonel|captain
 const backbone = read(path.join(WORK, "backbone.json"));
 const witnessById = new Map(backbone.witnesses.map((w) => [w.id, w]));
 const { entities, keyTo } = read(path.join(WORK, "resolve/entities.json"));
+// named historical events (config/named-events.json): matched by exact phrase, no model
+const NAMED_EVENTS = read(path.join(ROOT, "pipeline/config/named-events.json")).events.map((e) => ({
+  ...e, re: new RegExp(`\\b(${e.en.map((a) => a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).sort((a, b) => b.length - a.length).join("|")})\\b`, "gi") }));
+for (const e of NAMED_EVENTS) entities.push({ id: e.id, group: "EVENT", nameEn: e.nameEn, nameHe: e.nameHe, keys: [], how: "named event list (exact phrase)", aliases: e.en.filter((a) => a !== e.nameEn), dates: e.dates });
+// Hebrew spellings copied from the Hebrew protocol (hebrew-names.mjs), and the events' Hebrew phrases
+const heSpell = new Map(Object.entries(fs.existsSync(path.join(WORK, "hebrew-spellings.json")) ? read(path.join(WORK, "hebrew-spellings.json")) : {}));
+for (const e of NAMED_EVENTS) heSpell.set(e.id, e.he);
+for (const e of entities) if (!e.nameHe && heSpell.get(e.id)?.length) e.nameHe = heSpell.get(e.id)[0];
+// fact check (factcheck.mjs): SUPPORTED kept, REVERSED turned round, the rest set aside
+const factcheck = fs.existsSync(path.join(WORK, "factcheck.json")) ? read(path.join(WORK, "factcheck.json")) : {};
+const factKey = (w, f) => [w, f.evidence?.s, f.evidence?.t, f.evidence?.a, f.subjectName, f.predicate, f.objectName].join("|");
 const entNames = new Map(entities.map((e) => [e.id, [e.nameEn, ...(e.aliases || [])]]));
 const ungrounded = [];
 const entityById = new Map(entities.map((e) => [e.id, e]));
@@ -193,6 +204,28 @@ function main() {
         perTurn.set(k, (perTurn.get(k) || new Set()).add(id));
       }
     }
+    for (const x of t.en.turns) {
+      const k = `${x.session}#${x.i}`;
+      for (const ev of NAMED_EVENTS) {
+        ev.re.lastIndex = 0;
+        let m;
+        while ((m = ev.re.exec(x.text))) {
+          const a = m.index, b = a + m[0].length;
+          const marks = marksEn.get(k) || [];
+          if (marks.some(([p, q]) => a < q && p < b)) continue;
+          marksEn.set(k, [...marks, [a, b, ev.id]]);
+          const n = node(ev.id);
+          const sa = Math.max(0, x.text.lastIndexOf(". ", a) + 1), sb = x.text.indexOf(". ", b);
+          const at = { session: x.session, turn: x.i, start: a, end: b };
+          if (n.evidence.length < EVIDENCE_MAX) n.evidence.push(ref(w.id, at, x.text.slice(sa, sb < 0 ? undefined : sb + 1).trim().slice(0, 400)));
+          n.evidenceTotal = (n.evidenceTotal || 0) + 1;
+          n.types["EVENT/NAMED"] = (n.types["EVENT/NAMED"] || 0) + 1;
+          n.witnesses.set(w.id, (n.witnesses.get(w.id) || 0) + 1);
+          perTurn.set(k, (perTurn.get(k) || new Set()).add(ev.id));
+          stats.namedEventMarks = (stats.namedEventMarks || 0) + 1;
+        }
+      }
+    }
     const own = [...ownCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
     if (own) witnessEntity.set(w.id, own);
 
@@ -201,7 +234,7 @@ function main() {
     for (const p of x.extraction) {
       const L = (k) => local.get(`${p.passageId}|${k}`);
       for (const c of p.claims) {
-        const s = L(c.subjectLocalKey), o = c.objectLocalKey ? L(c.objectLocalKey) : null;
+        let s = L(c.subjectLocalKey), o = c.objectLocalKey ? L(c.objectLocalKey) : null;
         if (!s) continue;
         // ground the claim: anchored on a line that (with the two before it) names either end,
         // or is the witness's own answer about themself
@@ -213,8 +246,15 @@ function main() {
         const selfAnswer = s.id === own && at0 && (at0.kind === "A" || (at0.kind === "SPEAKER" && /^(witness|accused|the witness)\b/i.test(at0.speaker || "")));
         if (!selfAnswer && !showsAny(words, at0, ...before(c.at, 2))) { stats.factsUngrounded = (stats.factsUngrounded || 0) + 1; ungrounded.push({ w: w.id, claim: `${s.name} ${c.predicate} ${o?.name || c.objectLiteralEn}`, q: c.evidenceQuote }); continue; }
         if (c.question === undefined || c.at.reanchored) c.question = before(c.at, 1).map((x) => x.text).join("") || null;
-        const fact = { subject: s.id, subjectName: s.name, predicate: c.predicate, object: o?.id || null, objectName: o?.name || c.objectLiteralEn,
+        let fact = { subject: s.id, subjectName: s.name, predicate: c.predicate, object: o?.id || null, objectName: o?.name || c.objectLiteralEn,
           confidence: c.confidence, evidence: c.at ? ref(w.id, c.at, c.evidenceQuote) : null, question: c.question || null };
+        const fc = factcheck[factKey(w.id, fact)];
+        if (fc) {
+          stats[`factcheck${fc.verdict}`] = (stats[`factcheck${fc.verdict}`] || 0) + 1;
+          if (fc.verdict === "NOT_STATED" || fc.verdict === "CONTRADICTED" || (fc.verdict === "REVERSED" && !o)) { ungrounded.push({ w: w.id, claim: `${s.name} ${c.predicate} ${fact.objectName}`, q: c.evidenceQuote, check: fc }); continue; }
+          if (fc.verdict === "REVERSED") { [s, o] = [o, s]; fact = { ...fact, subject: s.id, subjectName: s.name, object: o.id, objectName: o.name, turnedRound: true }; }
+          fact.checked = true;
+        }
         facts.push(fact);
         stats.facts++;
         if (!s.named || (o && !o.named)) { stats.factsSkippedUnnamed++; continue; }
@@ -275,7 +315,8 @@ function main() {
           const taken = [], mk = [];
           for (const [, , id] of row.en?.marks || []) {
             if (id.startsWith("local:")) continue;
-            const f = heFind(he.text, entityById.get(id)?.nameHe, taken);
+            let f = null;
+            for (const sp of [entityById.get(id)?.nameHe, ...(heSpell.get(id) || [])]) if (!f && sp) f = heFind(he.text, sp, taken);
             if (f) { taken.push([f.a, f.b]); mk.push([f.a, f.b, id, f.how]); stats.heMarks++; } else stats.heMissed++;
           }
           row.he = { s, i: he.i, sp: he.speaker, k: he.kind, text: he.text, page: he.page, ...(he.interruption ? { int: he.interruption } : {}), marks: mk.sort((a, b) => a[0] - b[0]) };
