@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eichmann trial data review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, archival and quiet: the subject is testimony about murder; no decoration
+   IDEA the trial record itself: the protocol volume's two columns, Hebrew right, English left
+   PICTURE the trial as a strip of sessions, each cut into testimonies, English above Hebrew
+   COLOUR white paper, black ink, record blue for testimonies, oxblood for the Accused, highlighter yellow for names
+   TYPE Frank Ruhl Libre (the protocol's face) + IBM Plex Sans
+   LAYOUT finding and figures across the top, strip full width, reader two columns with a node panel; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#121417,#e9ecef);--mute:light-dark(#5b6470,#9aa4ae);--rule:light-dark(#dfe3e8,#2a323b);--panel:light-dark(#f5f7f9,#161c22);--blue:light-dark(#1f4e8c,#7fa7dc);--blue2:light-dark(#8fb0d9,#3c5f8c);--ox:light-dark(#7a1f2b,#d07a86);--mark:light-dark(#fff0a8,#5a4d12);--markOn:light-dark(#ffd84d,#8a7514);--ok:light-dark(#2f6b3a,#7cc08a);--warn:light-dark(#9a5b00,#e0a648)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:700;line-height:1.08;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px);text-wrap:balance;max-width:22ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:12px}
+h3{font-size:20px}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;max-width:68ch;color:var(--ink);margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:4px 20px;margin-top:22px;border-top:1px solid var(--rule);padding-top:14px}
+.figs b{display:block;font:600 clamp(24px,3vw,32px)/1.1 "IBM Plex Sans";font-variant-numeric:tabular-nums}
+.figs span{font-size:13px;color:var(--mute)}
+.fig{position:relative;height:300px;margin-top:20px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 8px;border-radius:4px;max-width:260px;display:none;z-index:3}
+section+section{border-top:1px solid var(--rule)}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.pick button,.btn{font:500 15px "IBM Plex Sans";min-height:44px;padding:8px 14px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.pick button:focus-visible,.btn:focus-visible,mark:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.card{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;margin-bottom:18px}
+.card p{margin:6px 0}
+.meta{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:13px;border:1px solid var(--rule);border-radius:99px;padding:2px 10px}
+.moments{margin:0;padding:0;list-style:none}
+.moments li{padding:8px 0;border-top:1px solid var(--rule)}
+.moments a{color:var(--blue)}
+.reader{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.rows{border-top:2px solid var(--ink);max-height:78vh;overflow:auto}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:10px 4px;border-bottom:1px solid var(--rule)}
+.row.int{background:var(--panel)}
+.row:target{background:color-mix(in srgb,var(--mark) 45%,transparent)}
+.t{font-size:15px}
+.t .sp{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.t.he{direction:rtl;font-family:"Frank Ruhl Libre",serif;font-size:17px;line-height:1.6}
+.t.he .sp{font-family:"IBM Plex Sans";direction:rtl}
+.t .ref{font-size:12px;color:var(--mute);margin-inline-start:6px;font-weight:400}
+.t.empty{color:var(--mute);font-size:13px;font-style:italic}
+mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px;cursor:pointer}
+mark.on{background:var(--markOn);box-shadow:0 0 0 1px var(--ink)}
+mark.loc{background:none;border-bottom:1px dotted var(--mute);cursor:default}
+.rowhead{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:13px;color:var(--mute);padding:6px 4px}
+.rowhead div:last-child{text-align:right}
+.node{position:sticky;top:12px;background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px;max-height:86vh;overflow:auto}
+.node h3 .he{display:block;direction:rtl;font-weight:500;font-size:20px;margin-top:4px}
+.node .q{font-family:"Frank Ruhl Libre",serif;font-size:15px;border-left:2px solid var(--blue);padding-left:10px;margin:8px 0}
+.node .q a{font-family:"IBM Plex Sans";font-size:12px;color:var(--mute);display:block}
+.node h4{font-size:13px;color:var(--mute);margin:14px 0 4px;font-weight:600}
+.node ul{margin:0;padding-left:18px;font-size:14px}
+.node .tg{display:flex;flex-wrap:wrap;gap:6px}
+.node .tg button{font:13px "IBM Plex Sans";border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 10px;min-height:32px;cursor:pointer}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--mute);white-space:nowrap;cursor:pointer}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flag{color:var(--warn);font-weight:600}
+.good{color:var(--ok)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.path{border:1px solid var(--rule);border-radius:8px;padding:14px}
+.path ol{padding-left:20px;margin:8px 0 0;font-size:14px}
+.path li{margin-bottom:6px}
+.path .rq{font-size:13px;color:var(--mute)}
+.decide li{margin-bottom:10px}
+input[type=search]{font:16px "IBM Plex Sans";min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);width:min(100%,320px)}
+@media(max-width:900px){.reader{grid-template-columns:minmax(0,1fr)}.node{position:static;max-height:none}.card,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:6px}.rowhead{display:none}.fig{height:240px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.row:target{transition:background .6s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band"><div class="wrap">
+  <h1 id="title">Every testimony cut at its true start and end, in both languages</h1>
+  <p class="lede" id="lede">Loading the run…</p>
+  <div class="figs" id="figs"></div>
+  <div class="fig" id="stripbox"><svg id="strip" role="img" aria-label="Sessions of the trial, each divided into testimonies"></svg><div class="tip" id="tip"></div></div>
+  <div class="legend"><span><i style="background:var(--blue)"></i><i style="background:var(--blue2)"></i>a witness's testimony (alternating)</span><span><i style="background:var(--ox)"></i>the Accused's testimony</span><span>upper half English, lower half Hebrew, each session as wide as its turns</span><span>click a testimony to read it</span></div>
+</div></section>
+
+<section class="band" id="read"><div class="wrap">
+  <h2>Read a testimony as the archive will serve it</h2>
+  <p class="meta">English and Hebrew turn by turn, paired by the alignment. Names marked in yellow are graph nodes: click one. Dotted names are unnamed people kept inside their testimony. Grey rows are documents read out or legal argument.</p>
+  <div class="pick" id="pick"></div>
+  <div class="card" id="card"></div>
+  <div class="reader">
+    <div><div class="rowhead"><div>English · Nizkor transcript</div><div>עברית · פרוטוקול המשפט</div></div><div class="rows" id="rows"></div></div>
+    <aside class="node" id="node" aria-live="polite"><p class="meta">Click a marked name to see its node: every quote that names it, the facts stated about it, and what is mentioned with it.</p></aside>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 id="qaTitle">All witnesses</h2>
+  <p class="meta">Turns and the Hebrew/English length ratio of the new cut; the old site file's ratio and the other witnesses' labels it contained. Quotes: exact quotes kept of those checked. Click a name to open it in the reader.</p>
+  <p><input type="search" id="q" placeholder="Filter witnesses" aria-label="Filter witnesses"></p>
+  <div class="scroll"><table class="stack" id="qa"><thead><tr><th data-k="name">Witness</th><th data-k="s0">Sessions</th><th data-k="enTurns">Turns en/he</th><th data-k="ratio">He/en new</th><th data-k="oldRatio">He/en old site</th><th>Old file also held</th><th data-k="quotes">Quotes kept</th><th data-k="entities">Names</th><th data-k="facts">Facts</th><th data-k="events">Events</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div><h2>The graph</h2><div id="graph"></div></div>
+  <div><h2>What it cost</h2><div class="scroll"><table id="cost"><thead><tr><th>Step</th><th>Model</th><th>Calls</th><th>US$</th></tr></thead><tbody></tbody></table></div><p class="meta" id="costNote"></p></div>
+</div></section>
+
+<section class="band" id="pathsBand"><div class="wrap">
+  <h2>Reading paths through the trial</h2>
+  <p class="meta">Written by gpt-6-luna over a bounded set of records; every step cites records that link to a line of testimony.</p>
+  <div class="paths" id="paths"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Before anything reaches the website</h2>
+  <ul class="decide" id="decide"></ul>
+</div></section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+let S=null,R={},T={},cur=null,sel=null;
+const get=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()});
+
+function marked(text,marks,lang){
+  let out='',k=0;
+  for(const [a,b,id] of [...marks].sort((x,y)=>x[0]-y[0])){
+    if(a<k)continue;
+    out+=esc(text.slice(k,a));
+    const loc=id.startsWith('local:');
+    out+=`<mark ${loc?'class="loc"':`tabindex="0" data-id="${esc(id)}"`} >${esc(text.slice(a,b))}</mark>`;
+    k=b;
+  }
+  return (out+esc(text.slice(k))).replace(/\n/g,'<br>');
+}
+function side(t,lang){
+  if(!t)return `<div class="t ${lang} empty">${lang==='he'?'אין שורה מקבילה':'no matching turn'}</div>`;
+  const sp=t.k==='Q'||t.k==='A'?t.k+'.':t.sp||'';
+  return `<div class="t ${lang}"><span class="sp">${esc(sp)}<span class="ref">${lang==='he'?'ישיבה '+t.s+(t.page?' · עמ׳ '+t.page:''):'session '+t.s+' · turn '+t.i}</span></span>${marked(t.text,t.marks||[],lang)}</div>`;
+}
+function renderReader(id){
+  const t=T[id];cur=id;
+  document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+  const c=t.card||{};
+  const moments=(c.keyMoments||[]).filter(m=>m.at).map(m=>`<li><a href="#s${m.at.session}-t${m.at.turn}">${esc(m.titleEn)}</a><div class="meta">“${esc(m.evidenceQuote)}”</div></li>`).join('');
+  const places=(c.placesInOrder||[]).map(p=>p.place).filter((p,i,a)=>a.indexOf(p)===i);
+  $('#card').innerHTML=`<div><h3>${esc(t.nameEn)} <span style="font-weight:500">· ${esc(t.nameHe||'')}</span></h3>
+    <p class="meta">${esc((c.roleInTrial||'').toLowerCase().replace(/_/g,' '))} · sessions ${t.sessions[0]}${t.sessions.length>1?'–'+t.sessions.at(-1):''} · ${fmt(t.rows.length)} rows${t.trimmed?' ('+esc(t.trimmed)+')':''}</p>
+    <p>${esc(c.summaryEn||'')}</p>
+    ${c.eichmannConnection?`<p class="meta">Eichmann: ${esc((c.eichmannConnection.kind||'').toLowerCase().replace(/_/g,' '))}. ${esc(c.eichmannConnection.summaryEn||'')}</p>`:''}
+    <div class="chips">${places.map(p=>`<span>${esc(p)}</span>`).join('')}</div></div>
+    <div><p class="meta">Key moments, each linked to its turn</p><ul class="moments">${moments||'<li class="meta">none kept</li>'}</ul></div>`;
+  $('#rows').innerHTML=t.rows.map(r=>{
+    const e=r.en,h=r.he,a=e||h;
+    return `<div class="row${(e&&e.int)||(h&&h.int)?' int':''}" id="s${a.s}-t${e?e.i:'h'+h.i}">${side(e,'en')}${side(h,'he')}</div>`;
+  }).join('');
+  $('#node').innerHTML='<p class="meta">Click a marked name to see its node: every quote that names it, the facts stated about it, and what is mentioned with it.</p>';
+}
+function nodeHtml(id){
+  const r=R[id];
+  if(!r)return `<p class="meta">No record exported for ${esc(id)}.</p>`;
+  const nm=x=>S.names[x]||x;
+  const q=(r.evidence||[]).map(e=>`<div class="q">“${esc(e.q)}”<a>${esc(nm(e.w))} · session ${e.s}, turn ${e.t}</a></div>`).join('');
+  const facts=(r.facts||[]).map(f=>`<li>${f.dir==='out'?'':'← '}${esc(f.predicate.toLowerCase().replace(/_/g,' '))} ${esc(f.other?(R[f.other]?.nameEn||f.other.replace(/^[a-z]+-/,'').replace(/-/g,' ')):f.literal||'')}${f.evidence?` <span class="meta">(${esc(nm(f.evidence.w))})</span>`:''}</li>`).join('');
+  const tg=(r.together||[]).map(x=>`<button data-id="${esc(x.id)}">${esc(x.nameEn)} · ${x.witnesses}</button>`).join('');
+  return `<h3>${esc(r.nameEn)}${r.nameHe?`<span class="he">${esc(r.nameHe)}</span>`:''}</h3>
+   <p class="meta">${esc(r.type.toLowerCase().replace(/_/g,' '))}${r.subtypes?.length?' · '+esc([...new Set(r.subtypes)].slice(0,3).join(', ').toLowerCase()):''} · named ${fmt(r.mentions)} times by ${r.witnesses.length} witness${r.witnesses.length>1?'es':''}${r.witnessId?' · <b>is a witness</b>':''}</p>
+   ${r.aliases?.length?`<p class="meta">Also written: ${esc(r.aliases.slice(0,8).join(', '))}</p>`:''}
+   ${r.summaries?.length?`<p>${esc(r.summaries[0])}</p>`:''}
+   <h4>Quotes (${r.evidenceShown} of ${fmt(r.mentions)})</h4>${q}
+   ${facts?`<h4>Stated facts</h4><ul>${facts}</ul>`:''}
+   ${tg?`<h4>Mentioned together (witnesses)</h4><div class="tg">${tg}</div><p class="meta">${esc(r.togetherNote)}</p>`:''}
+   <p class="meta">Resolved by: ${esc(r.resolvedBy)}</p>`;
+}
+function openNode(id){
+  sel=id;
+  document.querySelectorAll('mark.on').forEach(m=>m.classList.remove('on'));
+  document.querySelectorAll(`mark[data-id="${CSS.escape(id)}"]`).forEach(m=>m.classList.add('on'));
+  $('#node').innerHTML=nodeHtml(id);
+}
+async function load(id){
+  if(!T[id]){
+    if(!S.sample.includes(id)){ $('#card').innerHTML=`<p class="meta">${esc(S.names[id]||id)} is in the full output but not in this review's sample. Its card: ${esc((S.rows.find(r=>r.id===id)||{}).summary||'')}</p>`;$('#rows').innerHTML='';return }
+    $('#rows').innerHTML='<p class="meta">Loading…</p>';
+    T[id]=await get(`data/t/${id}.json`);
+  }
+  renderReader(id);
+}
+
+function drawStrip(){
+  const svg=$('#strip'),W=svg.clientWidth,H=svg.clientHeight;
+  if(!S||!W)return;
+  const by={};for(const x of S.strip)(by[x.s]??={})[x.l]=x;
+  const ss=Object.keys(by).map(Number).sort((a,b)=>a-b);
+  const tot=ss.reduce((a,s)=>a+Math.max(by[s].en?.n||0,by[s].he?.n||0),0);
+  const pad=W<520?2:28,top=18,mid=H/2,gap=W<520?1:2,usable=W-pad*2-gap*ss.length;
+  let x=pad,parts=[],ticks=[],k=0;
+  const color={};
+  for(const s of ss){
+    const w=Math.max(1,usable*Math.max(by[s].en?.n||0,by[s].he?.n||0)/tot);
+    for(const [l,y0,y1] of [['en',top,mid-3],['he',mid+3,H-22]]){
+      const b=by[s][l];if(!b)continue;
+      parts.push(`<rect x="${x}" y="${y0}" width="${w}" height="${y1-y0}" fill="var(--panel)"/>`);
+      for(const [wid,a,e] of b.seg){
+        if(!(wid in color))color[wid]=wid==='adolf-eichmann'?'var(--ox)':(k++%2?'var(--blue2)':'var(--blue)');
+        parts.push(`<rect data-w="${esc(wid)}" data-s="${s}" data-l="${l}" x="${x+a*w}" y="${y0}" width="${Math.max(.8,(e-a)*w)}" height="${y1-y0}" fill="${color[wid]}" style="cursor:pointer"/>`);
+      }
+    }
+    if(s%(W<520?20:10)===0||s===ss[0])ticks.push(`<text x="${x}" y="${H-6}" font-size="12" fill="var(--mute)">${s}</text>`);
+    x+=w+gap;
+  }
+  svg.innerHTML=`<text x="${pad}" y="12" font-size="12" fill="var(--mute)">English</text><text x="${pad}" y="${mid+16}" font-size="12" fill="var(--mute)" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">Hebrew</text>${parts.join('')}${ticks.join('')}<text x="${W-pad}" y="${H-6}" font-size="12" fill="var(--mute)" text-anchor="end">session</text>`;
+}
+
+function figures(){
+  const m=S.manifest,st=m.stats;
+  const qk=S.rows.reduce((a,r)=>a+(r.quotes||0),0),qd=S.rows.reduce((a,r)=>a+(r.dropped||0),0);
+  const cuts=S.strip.length,ok=S.strip.filter(x=>x.ok).length,acc=S.strip.filter(x=>!x.ok&&x.acc).length;
+  const al=S.align.reduce((a,x)=>({p:a.p+x.pairs,c:a.c+x.confident}),{p:0,c:0});
+  $('#lede').textContent=`${m.witnesses} testimonies, Eichmann's own included, were cut from ${cuts/2} sessions in English and Hebrew. ${ok} of ${cuts} session cuts passed every check and ${acc} more were accepted because both languages agree. Every name, fact and event below rests on an exact quote with its session, turn and character range.`;
+  $('#figs').innerHTML=[[m.witnesses,'testimonies'],[`${ok+acc}/${cuts}`,'session cuts accepted'],[(100*al.c/al.p).toFixed(1)+'%','English–Hebrew turns paired with confidence'],[fmt(m.entities),'graph nodes'],[fmt(qk-qd),`exact quotes (${(100*(qk-qd)/qk).toFixed(1)}% of checked)`],['$'+S.spendTotal.toFixed(2),'total spend, cap $20']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+}
+function qa(sortK){
+  const f=($('#q').value||'').toLowerCase();
+  let rows=S.rows.filter(r=>!f||r.name.toLowerCase().includes(f)||(r.he||'').includes(f));
+  if(sortK)rows=[...rows].sort((a,b)=>sortK==='name'?a.name.localeCompare(b.name):sortK==='s0'?a.sessions[0]-b.sessions[0]:(b[sortK]??0)-(a[sortK]??0));
+  $('#qa tbody').innerHTML=rows.map(r=>r.missing?`<tr><td>${esc(r.name)}</td><td colspan="9" class="flag">not assembled</td></tr>`:`<tr>
+   <td><a href="#read" data-open="${esc(r.id)}">${esc(r.name)}</a>${r.source!=='sheet'?`<div class="meta">${esc(r.source)}</div>`:''}</td>
+   <td class="n">${r.sessions.length>3?r.sessions[0]+'–'+r.sessions.at(-1):r.sessions.join(', ')}</td>
+   <td class="n">${r.enTurns}/${r.heTurns}</td><td class="n">${r.ratio??''}</td>
+   <td class="n ${r.oldRatio&&(r.oldRatio<.5||r.oldRatio>.9)?'flag':''}">${r.oldRatio??'—'}</td>
+   <td>${r.oldForeign.length?`<span class="flag">${esc(r.oldForeign.join(', '))}</span>`:''}</td>
+   <td class="n">${r.quotes-r.dropped}/${r.quotes}</td><td class="n">${r.entities}</td><td class="n">${r.facts}</td><td class="n">${r.events}</td></tr>`).join('');
+  $('#qaTitle').textContent=`All ${S.rows.length} witnesses`;
+}
+function rest(){
+  const m=S.manifest;
+  const g=m.byGroup||{};
+  $('#graph').innerHTML=`<p>${fmt(m.entities)} nodes: ${Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${fmt(v)} ${k.toLowerCase()}`).join(', ')}. ${fmt(m.multiWitnessEntities)} are named by more than one witness, which is where a reader crosses from one testimony to another.</p>
+   <p>${fmt(m.stats.facts)} stated facts and ${fmt(m.stats.events)} events, each with its quote; ${fmt(m.stats.enMarks)} names marked in the English text and ${fmt(m.stats.heMarks)} in the Hebrew (${fmt(m.stats.heMissed)} English marks found no Hebrew spelling in the paired turn).</p>
+   <p>Old site ids: ${fmt(m.oldIds.mapped)} of the current graph's nodes map to a new node or witness, so old links can redirect. Not mapped: ${Object.entries(m.oldIds.unmapped).map(([k,v])=>`${v} ${k.toLowerCase()}`).join(', ')||'none'}.</p>
+   <h3 style="margin-top:18px">Named by the most witnesses</h3><ol style="columns:2;font-size:14px;padding-left:20px">${S.top.slice(0,24).map(e=>`<li>${esc(e.nameEn)} <span class="meta">${e.witnesses}</span></li>`).join('')}</ol>`;
+  $('#cost tbody').innerHTML=S.spend.map(x=>`<tr><td>${esc(x.script.replace(/\.m?js$/,''))}</td><td>${esc(x.model)}</td><td class="n">${fmt(x.calls)}</td><td class="n">${x.usd.toFixed(2)}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td></td><td class="n">${fmt(S.spend.reduce((a,x)=>a+x.calls,0))}</td><td class="n"><b>${S.spendTotal.toFixed(2)}</b></td></tr>`;
+  $('#costNote').textContent='Includes the evaluation runs and the re-runs after fixes. Metered per call against a $20 cap.';
+  const P=S.paths;
+  if(!P){$('#pathsBand').hidden=true}else $('#paths').innerHTML=P.paths.map(p=>`<div class="path"><h3>${esc(p.title)}</h3><p class="rq">${esc(p.question)}</p><ol>${p.steps.map(s=>`<li><b>${esc(s.title)}</b> — ${esc(s.summary)}<div class="rq">${s.records.map(r=>esc(r.witness?r.witness+': '+r.title:r.title)).join(' · ')}</div></li>`).join('')}</ol></div>`).join('');
+  $('#decide').innerHTML=DECIDE.map(d=>`<li>${d}</li>`).join('');
+}
+const DECIDE=[];
+window.DECIDE=DECIDE;
+
+document.addEventListener('click',e=>{
+  const m=e.target.closest('mark[data-id]');if(m){openNode(m.dataset.id);return}
+  const b=e.target.closest('.node .tg button');if(b){R[b.dataset.id]?openNode(b.dataset.id):($('#node').insertAdjacentHTML('beforeend',`<p class="meta">${esc(b.textContent)} is not in this review's sample.</p>`));return}
+  const p=e.target.closest('#pick button');if(p){load(p.dataset.id);return}
+  const o=e.target.closest('[data-open]');if(o){load(o.dataset.open)}
+  const r=e.target.closest('#strip rect[data-w]');if(r){load(r.dataset.w);$('#read').scrollIntoView({behavior:'smooth'})}
+  const th=e.target.closest('#qa th[data-k]');if(th)qa(th.dataset.k);
+});
+document.addEventListener('keydown',e=>{const m=e.target.closest?.('mark[data-id]');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openNode(m.dataset.id)}});
+$('#strip').addEventListener('mousemove',e=>{const r=e.target.closest('rect[data-w]'),tip=$('#tip');if(!r){tip.style.display='none';return}
+  const box=$('#stripbox').getBoundingClientRect();tip.style.display='block';tip.textContent=`${S.names[r.dataset.w]||r.dataset.w} · session ${r.dataset.s} · ${r.dataset.l==='he'?'Hebrew':'English'}`;
+  tip.style.left=Math.min(box.width-270,e.clientX-box.left+12)+'px';tip.style.top=(e.clientY-box.top+12)+'px'});
+$('#strip').addEventListener('mouseleave',()=>{$('#tip').style.display='none'});
+$('#q').addEventListener('input',()=>qa());
+const ro=new ResizeObserver(drawStrip);ro.observe($('#strip'));
+
+Promise.all([get('data/summary.json'),get('data/records.json'),get('data/decide.json').catch(()=>[])]).then(([s,r,d])=>{
+  S=s;R=r;DECIDE.push(...d);
+  $('#pick').innerHTML=S.sample.map(id=>`<button data-id="${esc(id)}" aria-pressed="false">${esc(S.names[id]||id)}</button>`).join('');
+  figures();drawStrip();qa();rest();load(S.sample[0]);
+}).catch(err=>{$('#lede').textContent='Could not load the review data: '+err.message});
+}
+</script>
+</body>
+</html>

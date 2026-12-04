@@ -22,6 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { GROUP, fold, personFold, soundFold, resolutionKey } from "./lib/names.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const WORK = path.join(ROOT, "pipeline/work");
@@ -34,48 +35,15 @@ const apiKey = () => process.env.OPENAI_API_KEY || "sk-proxy";
 fs.mkdirSync(path.join(OUT, "cache"), { recursive: true });
 
 // ------------------------------------------------------------------ names
-const GROUP = {
-  PERSON: "PERSON", FAMILY: "FAMILY",
-  PLACE: "PLACE", COMMUNITY: "PLACE",
-  ORGANIZATION: "ORG", MILITARY_UNIT: "ORG", INSTITUTION: "ORG", BUSINESS: "ORG",
-  DOCUMENT: "DOC", EXHIBIT: "DOC", PHOTOGRAPH: "DOC", PUBLICATION: "DOC", WORK: "DOC", OBJECT: "DOC",
-  EVENT: "EVENT"
-};
-const TITLES = /\b(dr|mr|mrs|ms|miss|prof|professor|rabbi|judge|colonel|col|captain|capt|major|general|lieutenant|lt|sergeant|sgt|ss|obersturmbannfuhrer|sturmbannfuhrer|hauptsturmfuhrer|obersturmfuhrer|untersturmfuhrer|standartenfuhrer|oberfuhrer|brigadefuhrer|gruppenfuhrer|obergruppenfuhrer|reichsfuhrer|minister|count|baron|the|herr|frau)\b\.?/g;
-export function fold(s) {
-  return (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
-    .replace(/ß/g, "ss").replace(/ł/g, "l").replace(/[’'`"“”]/g, "").replace(/[^a-z0-9/ ]+/g, " ")
-    .replace(TITLES, " ").replace(/\s+/g, " ").trim();
-}
-// spelling-variant fold for surnames: the same name in Polish, German, Yiddish, Hebrew transliteration
-function soundFold(s) {
-  return fold(s).replace(/sch/g, "sh").replace(/sz/g, "sh").replace(/cz/g, "ch").replace(/tz/g, "z").replace(/w/g, "v")
-    .replace(/ph/g, "f").replace(/ck/g, "k").replace(/c(?=[aou])/g, "k").replace(/y/g, "i").replace(/ie|ei|ee/g, "i")
-    .replace(/oe|ö/g, "o").replace(/ue|ü/g, "u").replace(/ae|ä/g, "e").replace(/h(?![aeiou])/g, "").replace(/(.)\1+/g, "$1")
-    .replace(/(man|mann)$/, "man");
-}
-const UNNAMED = /(\b(unnamed|unknown|anonymous|unidentified)\b|'s\b|’s\b|^(a|an|her|his|my|their|the|one|two|three|several|some|other|another)\b)/i;
-function isUnnamed(m) {
-  if (!["PERSON", "FAMILY"].includes(m.entityType)) return false;
-  const n = (m.displayNameEn || "").trim();
-  return UNNAMED.test(n) || !/^[A-ZÀ-ɏ]/.test(n);
-}
-export function nameKey(m) {
-  const g = GROUP[m.entityType] || "OTHER";
-  const ex = (m.displayNameEn + " " + (m.originalName || "")).match(/\b([TN])\s*\/\s*(\d+)\b/);
-  if (g === "DOC" && ex) return `DOC:exhibit ${ex[1]}/${ex[2]}`;
-  return `${g}:${fold(m.displayNameEn)}`;
-}
-
 function collect() {
   const names = new Map(); // key -> {key, group, types, display: Counter, count, witnesses, samples}
   for (const f of fs.readdirSync(path.join(WORK, "extract"))) {
     const r = JSON.parse(fs.readFileSync(path.join(WORK, "extract", f), "utf8"));
     for (const p of r.extraction) {
       for (const m of p.mentions) {
-        if (!m.at || isUnnamed(m) || m.entityType === "EVENT") continue;
-        const key = nameKey(m);
-        if (key.endsWith(":")) continue;
+        if (!m.at) continue;
+        const key = resolutionKey(m, r.witnessId);
+        if (!key) continue;
         const n = names.get(key) || { key, group: key.split(":")[0], types: {}, display: {}, count: 0, witnesses: new Set(), samples: [] };
         n.types[`${m.entityType}/${m.subtype}`] = (n.types[`${m.entityType}/${m.subtype}`] || 0) + 1;
         n.display[m.displayNameEn] = (n.display[m.displayNameEn] || 0) + 1;
@@ -137,7 +105,7 @@ function unionFind(n) {
   return { find, union: (a, b) => { p[find(a)] = find(b); } };
 }
 function surname(name) {
-  const toks = fold(name).split(" ").filter((t) => t.length > 1 && !/^\d/.test(t));
+  const toks = personFold(name).split(" ").filter((t) => t.length > 1 && !/^\d/.test(t));
   return toks.length ? soundFold(toks.at(-1)) : "";
 }
 async function candidates(names) {
@@ -145,7 +113,7 @@ async function candidates(names) {
   // people and families: by surname spelling
   for (const g of ["PERSON", "FAMILY"]) {
     const by = new Map();
-    for (const n of names.filter((x) => x.group === g)) {
+    for (const n of names.filter((x) => x.group === g && !x.key.includes(":@"))) {
       const s = surname(n.name);
       if (s.length < 3) continue;
       by.set(s, [...(by.get(s) || []), n.key]);
@@ -154,7 +122,7 @@ async function candidates(names) {
   }
   // everything else: embeddings
   for (const g of ["PLACE", "ORG", "DOC"]) {
-    const list = names.filter((x) => x.group === g);
+    const list = names.filter((x) => x.group === g && !x.key.includes(":@") && !/^DOC:(exhibit|document no)/.test(x.key));
     if (list.length < 2) continue;
     const vec = await embed(list.map((n) => `${n.name} (${Object.keys(n.types)[0].split("/").join(", ").toLowerCase()})`));
     const uf = unionFind(list.length);
@@ -226,10 +194,11 @@ async function main() {
   const ents = [];
   const add = (keys, nameEn, nameHe, how) => {
     const group = keys[0].split(":")[0];
-    const id = `${group.toLowerCase()}-${fold(nameEn).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "x"}`;
+    const scope = keys[0].includes(":@") ? `-${keys[0].split(":@")[1].split(":")[0]}` : "";
+    const id = `${group.toLowerCase()}-${fold(nameEn).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "x"}${scope}`;
     let uid = id, n = 2;
     while (ents.some((e) => e.id === uid)) uid = `${id}-${n++}`;
-    const e = { id: uid, group, nameEn, nameHe, keys, how };
+    const e = { id: uid, group, nameEn, nameHe, keys, how, ...(scope ? { scope: scope.slice(1) } : {}) };
     ents.push(e);
     for (const k of keys) keyTo.set(k, uid);
   };
