@@ -1,0 +1,349 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "eichmann-trial-extraction.v1",
+  "title": "Eichmann trial testimony passage extraction",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mentions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "localKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "passageId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "entityType": {
+            "type": "string",
+            "enum": [
+              "PERSON",
+              "FAMILY",
+              "COMMUNITY",
+              "PLACE",
+              "ORGANIZATION",
+              "INSTITUTION",
+              "BUSINESS",
+              "EVENT",
+              "WORK",
+              "DOCUMENT",
+              "PHOTOGRAPH",
+              "PUBLICATION",
+              "OBJECT",
+              "EXHIBIT",
+              "MILITARY_UNIT"
+            ]
+          },
+          "subtype": {
+            "type": "string"
+          },
+          "displayNameEn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summaryEn": {
+            "type": "string"
+          },
+          "originalName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "language": {
+            "type": "string"
+          },
+          "evidenceQuote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "uncertaintyNoteEn": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "localKey",
+          "passageId",
+          "entityType",
+          "subtype",
+          "displayNameEn",
+          "summaryEn",
+          "originalName",
+          "language",
+          "evidenceQuote",
+          "confidence",
+          "uncertaintyNoteEn"
+        ]
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "subjectLocalKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "predicate": {
+            "type": "string",
+            "enum": [
+              "PARENT_OF",
+              "CHILD_OF",
+              "SPOUSE_OF",
+              "SIBLING_OF",
+              "MEMBER_OF_FAMILY",
+              "BORN_IN",
+              "LIVED_AT",
+              "DIED_IN",
+              "MIGRATED_TO",
+              "WORKED_AT",
+              "OWNED",
+              "MEMBER_OF",
+              "ATTENDED",
+              "STUDIED_AT",
+              "TAUGHT_AT",
+              "PARTICIPATED_IN",
+              "DEPORTED_TO",
+              "IMPRISONED_AT",
+              "MURDERED_AT",
+              "SURVIVED",
+              "PART_OF",
+              "LOCATED_IN",
+              "NEAR",
+              "CONTAINS",
+              "FORMERLY_NAMED",
+              "FOUNDED_BY",
+              "LED_BY",
+              "AFFILIATED_WITH",
+              "SUCCEEDED_BY",
+              "MENTIONED_IN",
+              "DEPICTED_IN",
+              "DESCRIBED_BY",
+              "AUTHORED_BY",
+              "PUBLISHED_IN",
+              "SAME_AS",
+              "LIKELY_SAME_AS",
+              "POSSIBLY_SAME_AS",
+              "DISTINCT_FROM",
+              "WITNESSED",
+              "ESCAPED_FROM",
+              "HID_IN",
+              "RESCUED",
+              "COMMANDED",
+              "SERVED_IN",
+              "MET",
+              "ORDERED",
+              "NEGOTIATED_WITH",
+              "IDENTIFIED",
+              "SUBMITTED_AS_EXHIBIT"
+            ]
+          },
+          "objectLocalKey": {
+            "type": "string"
+          },
+          "objectLiteralEn": {
+            "type": "string"
+          },
+          "qualifiersJson": {
+            "type": "string"
+          },
+          "passageId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceQuote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "uncertaintyNoteEn": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subjectLocalKey",
+          "predicate",
+          "objectLocalKey",
+          "objectLiteralEn",
+          "qualifiersJson",
+          "passageId",
+          "evidenceQuote",
+          "confidence",
+          "uncertaintyNoteEn"
+        ]
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "localKey": {
+            "type": "string",
+            "minLength": 1
+          },
+          "eventType": {
+            "type": "string",
+            "enum": [
+              "BIRTH",
+              "MARRIAGE",
+              "MIGRATION",
+              "EMPLOYMENT",
+              "SCHOOL_ATTENDANCE",
+              "BUSINESS_OPENING",
+              "ORGANIZATION_FOUNDING",
+              "ARREST",
+              "DEPORTATION",
+              "AKTION_OR_RAID",
+              "FIRE",
+              "IMPRISONMENT",
+              "MURDER",
+              "LIBERATION",
+              "MILITARY_SERVICE",
+              "DEATH",
+              "GHETTOIZATION",
+              "SELECTION",
+              "FORCED_LABOR",
+              "TRANSPORT",
+              "ESCAPE",
+              "HIDING",
+              "RESISTANCE_OR_UPRISING",
+              "DEATH_MARCH",
+              "MASS_SHOOTING",
+              "GASSING",
+              "DECREE_OR_ORDER",
+              "MEETING",
+              "NEGOTIATION",
+              "EMIGRATION",
+              "RESCUE"
+            ]
+          },
+          "titleEn": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summaryEn": {
+            "type": "string"
+          },
+          "dateStart": {
+            "type": "string"
+          },
+          "dateEnd": {
+            "type": "string"
+          },
+          "dateTextOriginal": {
+            "type": "string"
+          },
+          "placeLocalKey": {
+            "type": "string"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "entityLocalKey": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "SUBJECT",
+                    "PARENT",
+                    "CHILD",
+                    "SPOUSE",
+                    "PARTICIPANT",
+                    "WITNESS",
+                    "VICTIM",
+                    "SURVIVOR",
+                    "PERPETRATOR",
+                    "AUTHOR",
+                    "ORGANIZER",
+                    "EMPLOYER",
+                    "EMPLOYEE",
+                    "STUDENT",
+                    "TEACHER",
+                    "COMMANDER",
+                    "RESCUER",
+                    "NEGOTIATOR",
+                    "TESTIFIER"
+                  ]
+                }
+              },
+              "required": [
+                "entityLocalKey",
+                "role"
+              ]
+            }
+          },
+          "passageId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceQuote": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "HIGH",
+              "MEDIUM",
+              "LOW"
+            ]
+          },
+          "uncertaintyNoteEn": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "localKey",
+          "eventType",
+          "titleEn",
+          "summaryEn",
+          "dateStart",
+          "dateEnd",
+          "dateTextOriginal",
+          "placeLocalKey",
+          "participants",
+          "passageId",
+          "evidenceQuote",
+          "confidence",
+          "uncertaintyNoteEn"
+        ]
+      }
+    },
+    "bundleNoteEn": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "mentions",
+    "claims",
+    "events",
+    "bundleNoteEn"
+  ]
+}
