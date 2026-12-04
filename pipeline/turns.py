@@ -19,9 +19,22 @@ SKIP_EN = re.compile(r"^(<!--|---$|The Trial of Adolf Eichmann Session|\[Previou
 SPK_EN = re.compile(r"^\*\*([^*]{1,80}?):\*\*\s*(.*)$", re.S)
 QA_EN = re.compile(r"^\*\*([QA])\.\*\*\s*(.*)$", re.S)
 
+NIZKOR_FOOTER = re.compile(r"INFOLINKS_OFF.*?(?:in all of its forms and manifestations\.|(?=<!-- Part)|\Z)", re.S)
+DEBRIS = re.compile(r"^.*(PetaboxLoader|load_resource:|RedisCDXSource|exclusion\.robots|esindex:|CDXLines|LoadShardBlock|captures_list|FILE ARCHIVED ON|Wayback Machine).*$", re.M)
+
+def clean_en(text):
+    """Nizkor page footers and web-archive debris out; the '****Q.****' and
+    '****Witness X:** **' variants back to ordinary labels, each on its own paragraph."""
+    text = NIZKOR_FOOTER.sub("", text)
+    text = DEBRIS.sub("", text)
+    text = re.sub(r"\*\*\*\*([QA])\.\*\*\*\*\s*", r"**\1.** ", text)
+    text = re.sub(r"\*\*\*\*([^*\n]{1,80}?):\*\*\s*(\*\*)?", r"**\1:** ", text)
+    text = re.sub(r"\n(?=\*\*(?:[QA]\.|[^*\n>]{1,80}?:)\*\*)", "\n\n", text)
+    return text
+
 def english(path):
-    text = open(path, encoding="utf-8").read()
-    turns, part = [], 0
+    text = clean_en(open(path, encoding="utf-8").read())
+    turns, part, seen_parts, skipping = [], 0, set(), False
     for para in re.split(r"\n\s*\n", text):
         p = para.strip()
         if not p:
@@ -29,6 +42,10 @@ def english(path):
         m = re.match(r"<!-- Part (\d+) -->", p)
         if m:
             part = int(m.group(1))
+            skipping = part in seen_parts  # the scraper sometimes saved a part more than once
+            seen_parts.add(part)
+            continue
+        if skipping:
             continue
         if SKIP_EN.match(p) or "FILE ARCHIVED ON" in p:
             continue
@@ -91,8 +108,13 @@ def hebrew_sessions(lines_files):
     files = sorted(lines_files)
     rows_by_file = {f: [json.loads(r) for r in open(f, encoding="utf-8")] for f in files}
     vocab = speaker_vocabulary([r for rows in rows_by_file.values() for r in rows])
+    ROLE = re.compile(r"^(אב בית הדין|היועץ המשפטי|הנאשם|ד״ר סרבציוס|השופט \S+)( |$)")
     sessions, cur, prev = {}, None, None
     for f in files:
+        role_lines = [r for r in rows_by_file[f] if ROLE.match(r["text"])]
+        # Where nearly every label is set in bold, an unbolded "העד X" opens a
+        # sentence ("העד דינור לא יוכל להמשיך"), not a turn.
+        strict = len(role_lines) > 50 and sum(bool(r.get("label")) for r in role_lines) / len(role_lines) >= 0.9
         for l in rows_by_file[f]:
             if l["top"] < 40:  # running header: page number, "משפט אייכמן"
                 continue
@@ -117,7 +139,8 @@ def hebrew_sessions(lines_files):
             spk = None
             if bold_start and LOOSE_LABEL.match(label.rstrip(":")) and label not in ("ש.", "ת."):
                 spk = label.rstrip(":").strip()
-            spk = spk or next((v for v in vocab if t.startswith(v) and (len(t) == len(v) or t[len(v)] in " :(")), None)
+            spk = spk or next((v for v in vocab if t.startswith(v) and (len(t) == len(v) or t[len(v)] in " :(")
+                               and not (strict and v.startswith("העד"))), None)
             if spk and (starts or bold_start):
                 turns.append({"speaker": spk, "kind": "SPEAKER", "text": t[len(spk):].lstrip(" :"), "page": l["page"]})
             elif STAGE_HE.match(t) and starts:
@@ -134,6 +157,8 @@ def write(session, lang, source, turns):
     os.makedirs(OUT, exist_ok=True)
     for i, t in enumerate(turns):
         t["i"] = i
+        if lang == "en":  # Nizkor bold is only ever label markup; a label inside a read-out document keeps its words
+            t["text"] = t["text"].replace("**", "").strip()
     path = os.path.join(OUT, f"{session:03d}.{lang}.json")
     json.dump({"session": session, "lang": lang, "source": source, "turns": turns},
               open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=0)

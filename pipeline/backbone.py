@@ -38,6 +38,19 @@ def edit(x, y):
 def surname_key(words):
     return words[-1] if words else ""
 
+def stable_id(name, taken):
+    """A witness id that never moves: the English name, folded to a URL slug
+    (titles dropped). Sort order and sheet corrections cannot change it."""
+    n = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    n = re.sub(r"\(.*?\)", " ", n)
+    n = re.sub(r"\b(Dr|Prof|Judge|Mr|Mrs|Ms)\.?\s+", " ", n)
+    slug = re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
+    k, i = slug, 2
+    while k in taken:
+        k, i = f"{slug}-{i}", i + 1
+    taken.add(k)
+    return k
+
 def main():
     index = json.load(open(INDEX, encoding="utf-8"))["witnesses"]
     rows = list(csv.reader(open(SHEET, encoding="utf-8")))
@@ -119,13 +132,40 @@ def main():
         entries.append({"pw": None, "sheetName": None, "sessions": sess, "english": w["english"], "hebrew": w.get("hebrew", ""),
                         "variants": w.get("variants", []), "siteKey": re.sub(r"[^\w\-]", "", w["english"].replace(" ", "_").replace("'", "")),
                         "backboneSource": "site-graph (not in sheet)"})
+    # Sessions the sheet has wrong, found by the boundary judge and checked by
+    # hand against the speaker labels of the transcript.
+    SESSION_FIXES = {"Henryk Zvi Zimerman": [62], "Lesley Gordon": [62], "Yacov Friedman": [64], "Dov Freiberg": [64]}
+    for e in entries:
+        if e["english"] in SESSION_FIXES:
+            e["sheetSessions"], e["sessions"] = e["sessions"], SESSION_FIXES[e["english"]]
     entries.sort(key=lambda e: (min(e["sessions"]) if e["sessions"] else 999, e.get("pw") is None))
     sessions = {}
+    # Display names with typos in the site index, spelled as the transcript labels
+    # spell them. The site's spelling stays as a variant and as siteName.
+    NAME_FIXES = {"Jospeh Zalman Kleinman": "Joseph Zalman Kleinman", "Dr. Martin Poeldy": "Dr. Martin Földi",
+                  "Shimon Servernik": "Shimon Srebrnik", "Mordeichai Eliezer Greenspan": "Mordechai Eliezer Grynszpan",
+                  "Hansie Brand": "Hansi Brand", "Mordeichai Zurawski": "Mordechai Zurawski",
+                  "Zivia Lubetkin Zukermann": "Zivia Lubetkin-Zuckerman", "Yitzhak Zukermann": "Yitzhak Zuckerman",
+                  "Kalman Teigmann": "Kalman Teigman", "Yhiel De-Nur (Ka-Tzetnik)": "Yehiel De-Nur (Ka-Tzetnik)"}
+    for e in entries:
+        if e["english"] in NAME_FIXES:
+            e["siteName"] = e["english"]
+            e["variants"] = sorted(set(e.get("variants", []) + [e["english"]]))
+            e["english"] = NAME_FIXES[e["english"]]
+    taken = set()
     for order, e in enumerate(entries, 1):
         e["order"] = order
-        e["id"] = f"w{order:03d}"
+        e["id"] = stable_id(e["english"], taken)
         for s in e["sessions"]:
             sessions.setdefault(s, []).append(e["id"])
+    # The Accused testified on oath for the defence, sessions 75-107. He is in
+    # neither the sheet nor the witness index; added last so no other id moves.
+    acc = {"pw": None, "sheetName": None, "sessions": list(range(75, 108)), "english": "Adolf Eichmann", "hebrew": "אדולף אייכמן",
+           "variants": ["Accused", "The Accused", "הנאשם", "Eichmann", "אייכמן"], "siteKey": None, "siteNodeId": "person_775",
+           "backboneSource": "accused (defence case, on oath)", "role": "ACCUSED", "order": len(entries) + 1, "id": stable_id("Adolf Eichmann", taken)}
+    entries.append(acc)
+    for s in acc["sessions"]:
+        sessions.setdefault(s, []).append(acc["id"])
     out = {"source": os.path.relpath(SHEET, ROOT), "witnesses": entries, "sessions": sessions,
            "unmatchedSiteIndex": [w["english"] for i, w in enumerate(index) if i not in used]}
     os.makedirs(os.path.join(ROOT, "pipeline/work"), exist_ok=True)

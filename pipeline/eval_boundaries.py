@@ -34,8 +34,10 @@ def main():
         old_ratio = (len(old_he) / len(old_en)) if old_en and old_he else None
         # positional agreement: relative start/end inside each session
         agree = []
-        for se in en["segments"]:
-            sh = next((x for x in he["segments"] if x["session"] == se["session"]), None)
+        for k, se in enumerate(en["segments"]):
+            same = [x for x in en["segments"] if x["session"] == se["session"]]
+            hs = [x for x in he["segments"] if x["session"] == se["session"]]
+            sh = hs[same.index(se)] if same.index(se) < len(hs) else None
             if not sh:
                 agree.append("missing-he")
                 continue

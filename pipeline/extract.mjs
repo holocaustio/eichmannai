@@ -23,7 +23,8 @@ import crypto from "node:crypto";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const WORK = path.join(ROOT, "pipeline/work");
 const OUT = path.join(WORK, "extract");
-const PROMPT_VERSION = "eichmann-extract-v1";
+const PROMPT_VERSION = "eichmann-extract-v2";
+const LONG = 250_000; // characters: above this the card is written session by session, then combined
 const CFG = { model: process.env.BULK_MODEL || "gpt-6-luna", tier: "default", effort: "none" };
 const PASSAGE_CHARS = 6000;
 
@@ -49,13 +50,76 @@ function passages(t) {
   return out;
 }
 
-// where a quote sits: the turn whose text contains it
+// where a quote sits: the turn whose text contains it, and the character range
+// inside that turn's text (as stored, so the reader can mark it)
+function normMap(text) {
+  let out = "", map = [], space = false;
+  for (let k = 0; k < text.length; k++) {
+    let ch = text[k];
+    if (/[\s ]/.test(ch)) { if (space || !out.length) continue; ch = " "; space = true; } else space = false;
+    ch = ch.replace(/[“”]/, '"').replace(/[‘’]/, "'");
+    out += ch; map.push(k);
+  }
+  return { s: out, map };
+}
 function locate(quote, turns) {
   const q = norm(quote);
   if (q.length < 3) return null;
-  for (const t of turns) if (norm(t.text).includes(q)) return { session: t.session, turn: t.i };
-  for (const t of turns) if (norm(line(t)).includes(q)) return { session: t.session, turn: t.i };
+  for (const t of turns) {
+    const raw = t.text.indexOf(quote);
+    if (raw >= 0) return { session: t.session, turn: t.i, start: raw, end: raw + quote.length, match: "EXACT" };
+    const { s: n, map } = normMap(t.text);
+    const k = n.indexOf(q);
+    if (k >= 0) return { session: t.session, turn: t.i, start: map[k], end: map[k + q.length - 1] + 1, match: "NORMALIZED" };
+  }
   return null;
+}
+
+// What a predicate may connect. A claim whose object (or subject) is of the
+// wrong kind is set aside with the reason, not published.
+const PLACEISH = ["PLACE", "COMMUNITY", "INSTITUTION", "BUSINESS"];
+const GROUPISH = ["ORGANIZATION", "MILITARY_UNIT", "INSTITUTION", "COMMUNITY", "FAMILY", "BUSINESS"];
+const RANGE = {
+  BORN_IN: PLACEISH, LIVED_AT: PLACEISH, DIED_IN: PLACEISH, MIGRATED_TO: PLACEISH, DEPORTED_TO: PLACEISH, IMPRISONED_AT: PLACEISH,
+  MURDERED_AT: PLACEISH, ESCAPED_FROM: PLACEISH, HID_IN: PLACEISH, LOCATED_IN: PLACEISH, NEAR: PLACEISH,
+  STUDIED_AT: ["INSTITUTION", "ORGANIZATION"], TAUGHT_AT: ["INSTITUTION", "ORGANIZATION"], WORKED_AT: [...GROUPISH, "PLACE"],
+  MEMBER_OF: GROUPISH, SERVED_IN: GROUPISH, AFFILIATED_WITH: GROUPISH,
+  PARENT_OF: ["PERSON"], CHILD_OF: ["PERSON"], SPOUSE_OF: ["PERSON"], SIBLING_OF: ["PERSON"],
+  PARTICIPATED_IN: ["EVENT", "ORGANIZATION", "MILITARY_UNIT"], WITNESSED: ["EVENT", "PERSON", "PLACE"],
+  MET: ["PERSON"], NEGOTIATED_WITH: ["PERSON", "ORGANIZATION", "MILITARY_UNIT", "INSTITUTION"], RESCUED: ["PERSON", "FAMILY", "COMMUNITY"],
+  COMMANDED: ["MILITARY_UNIT", "ORGANIZATION", "PLACE", "INSTITUTION", "PERSON"]
+};
+const DOMAIN = {
+  PARENT_OF: ["PERSON"], CHILD_OF: ["PERSON"], SPOUSE_OF: ["PERSON"], SIBLING_OF: ["PERSON"], BORN_IN: ["PERSON"], STUDIED_AT: ["PERSON"],
+  WITNESSED: ["PERSON"], MET: ["PERSON"], SUBMITTED_AS_EXHIBIT: ["DOCUMENT", "PHOTOGRAPH", "OBJECT", "EXHIBIT", "PUBLICATION"]
+};
+function typeCheck(claims, mentions) {
+  const type = new Map(mentions.map((m) => [m.localKey, m.entityType]));
+  const kept = [], setAside = [];
+  for (const c of claims) {
+    const st = type.get(c.subjectLocalKey), ot = c.objectLocalKey ? type.get(c.objectLocalKey) : null;
+    let why = null;
+    if (!st) why = "subject is not a mention in this passage";
+    else if (c.objectLocalKey && !ot) why = "object is not a mention in this passage";
+    else if (DOMAIN[c.predicate] && !DOMAIN[c.predicate].includes(st)) why = `${c.predicate} cannot have a ${st} subject`;
+    else if (ot && RANGE[c.predicate] && !RANGE[c.predicate].includes(ot)) why = `${c.predicate} cannot point to a ${ot}`;
+    if (why) setAside.push({ ...c, setAside: why }); else kept.push(c);
+  }
+  return { kept, setAside };
+}
+
+// A bare "Yes." proves nothing alone: attach the question it answers.
+function withQuestion(items, turns) {
+  const byKey = new Map(turns.map((t, k) => [`${t.session}#${t.i}`, k]));
+  for (const it of items) {
+    if (!it.at) continue;
+    const k = byKey.get(`${it.at.session}#${it.at.turn}`);
+    const t = turns[k];
+    if (t && t.text.trim().length < 40 && k > 0 && turns[k - 1].kind === "Q") {
+      it.question = { session: turns[k - 1].session, turn: turns[k - 1].i, text: turns[k - 1].text.slice(0, 400) };
+    }
+  }
+  return items;
 }
 
 // ------------------------------------------------------------------ prompts
@@ -79,7 +143,7 @@ const CARD_SCHEMA = {
   required: ["summaryEn", "roleInTrial", "witnessBackgroundEn", "bornYear", "bornPlace", "placesInOrder", "topics", "eichmannConnection", "keyMoments"],
   properties: {
     summaryEn: { type: "string" },
-    roleInTrial: { type: "string", enum: ["SURVIVOR", "RESISTANCE_FIGHTER", "RESCUER", "JEWISH_LEADER_OR_OFFICIAL", "HISTORIAN_OR_EXPERT", "INVESTIGATOR_OR_POLICE", "DIPLOMAT_OR_OFFICIAL", "FORMER_NAZI_OR_PERPETRATOR_SIDE", "OTHER"] },
+    roleInTrial: { type: "string", enum: ["ACCUSED", "SURVIVOR", "RESISTANCE_FIGHTER", "RESCUER", "JEWISH_LEADER_OR_OFFICIAL", "HISTORIAN_OR_EXPERT", "INVESTIGATOR_OR_POLICE", "DIPLOMAT_OR_OFFICIAL", "FORMER_NAZI_OR_PERPETRATOR_SIDE", "OTHER"] },
     witnessBackgroundEn: { type: "string" },
     bornYear: { type: "string" },
     bornPlace: { type: "string" },
@@ -153,24 +217,46 @@ async function one(id) {
   const head = `Witness: ${t.english} (${t.hebrew}). Sessions ${[...new Set(t.en.turns.map((x) => x.session))].join(", ")}.`;
   const stats = { quotes: 0, dropped: 0, droppedExamples: [] };
   const usage = [];
-  const card = await call({ name: "testimony_card", instructions: CARD_INSTRUCTIONS, maxOut: 6000, schema: CARD_SCHEMA,
-    input: `${head}\n\n${t.en.turns.map(line).join("\n")}` });
-  usage.push(card.usage);
-  const c = card.output;
+  let c;
+  if (t.en.chars <= LONG) {
+    const card = await call({ name: "testimony_card", instructions: CARD_INSTRUCTIONS, maxOut: 6000, schema: CARD_SCHEMA,
+      input: `${head}\n\n${t.en.turns.map(line).join("\n")}` });
+    usage.push(card.usage);
+    c = card.output;
+  } else {
+    // too long for one reading: a card per session, then one card from those
+    const bySession = [...new Set(t.en.turns.map((x) => x.session))];
+    const parts = await mapConcurrent(bySession, 6, async (sn) => {
+      const r = await call({ name: "testimony_card", instructions: CARD_INSTRUCTIONS + "\nThis is one session of a longer testimony: summarise this session only.", maxOut: 6000, schema: CARD_SCHEMA,
+        input: `${head} This part: session ${sn}.\n\n${t.en.turns.filter((x) => x.session === sn).map(line).join("\n")}` });
+      usage.push(r.usage);
+      return { session: sn, ...r.output };
+    });
+    const combined = await call({ name: "testimony_card", maxOut: 8000, schema: CARD_SCHEMA,
+      instructions: CARD_INSTRUCTIONS + "\nYou receive one card per session of a long testimony instead of the transcript. Write the card for the whole testimony. Copy every evidenceQuote unchanged from the session cards.",
+      input: `${head}\n\n${JSON.stringify(parts)}` });
+    usage.push(combined.usage);
+    c = combined.output;
+    c.sessionCards = parts.map((p) => ({ session: p.session, summaryEn: p.summaryEn, topics: p.topics, keyMoments: verify(p.keyMoments, t.en.turns, stats) }));
+  }
   c.placesInOrder = verify(c.placesInOrder, t.en.turns, stats);
-  c.keyMoments = verify(c.keyMoments, t.en.turns, stats);
+  c.keyMoments = withQuestion(verify(c.keyMoments, t.en.turns, stats), t.en.turns);
   c.eichmannConnection = verify([c.eichmannConnection], t.en.turns, stats)[0] || { ...c.eichmannConnection, evidenceQuote: "", at: null, quoteDropped: true };
 
-  const results = await mapConcurrent(ps, 4, async (p) => {
+  const results = await mapConcurrent(ps, ps.length > 50 ? 16 : 6, async (p) => {
     const r = await call({ name: "trial_extraction", instructions: EXTRACT_INSTRUCTIONS, maxOut: 16000, schema,
       input: JSON.stringify({ witness: head, passage: { id: p.id, text: p.text } }) });
     usage.push(r.usage);
     const o = r.output;
+    const mentions = verify(o.mentions, p.turns, stats);
+    const { kept, setAside } = typeCheck(verify(o.claims, p.turns, stats), mentions);
+    stats.setAside = (stats.setAside || 0) + setAside.length;
     return {
       passageId: p.id,
-      mentions: verify(o.mentions, p.turns, stats),
-      claims: verify(o.claims, p.turns, stats),
-      events: verify(o.events, p.turns, stats),
+      mentions,
+      claims: withQuestion(kept, t.en.turns),
+      events: withQuestion(verify(o.events, p.turns, stats), t.en.turns),
+      setAside,
       note: o.bundleNoteEn
     };
   });

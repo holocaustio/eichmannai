@@ -22,7 +22,7 @@ import crypto from "node:crypto";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const WORK = path.join(ROOT, "pipeline/work");
 const OUT = path.join(WORK, "boundaries");
-const PROMPT_VERSION = "eichmann-boundaries-v1";
+const PROMPT_VERSION = "eichmann-boundaries-v2";  // refine/gates may change without a new judge run: cached outputs are re-checked
 const BULK = { model: process.env.BULK_MODEL || "gpt-6-luna", tier: "default", effort: "low" };
 const ESCALATE = { model: "gpt-5.6-terra", tier: "flex", effort: "medium" };
 
@@ -36,16 +36,16 @@ const concurrency = Number(args.concurrency || 6);
 // ------------------------------------------------------------------ markers
 const MARK = {
   en: [
-    ["CALL", (t) => t.kind === "SPEAKER" && /\b(call|calling|next witness|witness is|we shall now hear|summon)\b/i.test(t.text) && /witness|call/i.test(t.text)],
-    ["SWORN", (t) => /\[(the )?witness (is sworn|makes an affirmation|affirms|takes the oath)/i.test(t.text) || (t.kind === "STAGE" && /sworn|affirm/i.test(t.text))],
+    ["CALL", (t) => (t.kind === "SPEAKER" && /\b(call|calling|next witness|witness is|we shall now hear|summon)\b/i.test(t.text) && /witness|call/i.test(t.text)) || /Tell the Accused to stand up|case for the Defen[cs]e will begin/i.test(t.text)],
+    ["SWORN", (t) => (/Accused/i.test(t.speaker) && /\bI swear by God\b|wish to be sworn|statement on oath/i.test(t.text)) || /\[(the )?witness (is sworn|makes an affirmation|affirms|takes the oath)/i.test(t.text) || (t.kind === "STAGE" && /sworn|affirm/i.test(t.text))],
     ["NAME_Q", (t) => t.kind === "SPEAKER" && /^Presiding Judge/i.test(t.speaker) && /your (full )?names?\b/i.test(t.text)],
     ["OATH_REMINDER", (t) => /still (under|bound by) (the |your )?(oath|affirmation)|remind(ed)? .{0,30}(oath|affirmation)/i.test(t.text)],
     ["END", (t) => /(concluded|completed|finished|ended) (your|his|her) (testimony|evidence)|you may (now )?(step down|go)|thank you,? (mr\.?|mrs\.?|dr\.?|ms\.?|professor|judge)? ?[A-Z][a-z]+[,.]? (you have|that is all)/i.test(t.text)],
     ["WITNESS_LABEL", (t) => t.kind === "SPEAKER" && /^Witness\b/i.test(t.speaker)]
   ],
   he: [
-    ["CALL", (t) => /העד(ה)? הבא(ה)?|מזמין|אזמין|נזמין|עולה על דוכן העדים|אקרא ל|קורא ל|קורא את|לקרוא ל|נשמע (עכשיו )?את/.test(t.text)],
-    ["SWORN", (t) => /(העד|העדה) (מושבע|הושבע|מצהיר|מצהירה|נשבע|נשבעת)/.test(t.text) || (t.kind === "STAGE" && /מושבע|הושבע|מצהיר/.test(t.text))],
+    ["CALL", (t) => /(קורא|אקרא|נקרא|מזמין|אזמין)\s+(עכשיו|עתה|כעת)\s+(כ?עד|ל|את)|להשמיע (עכשיו |עתה )?את עדות|הגד לנאשם לקום|מתחילה פרשת ההגנה|העד(ה)? הבא(ה)?|מזמין|אזמין|נזמין|עולה על דוכן העדים|אקרא ל|קורא ל|קורא את|לקרוא ל|נשמע (עכשיו )?את/.test(t.text)],
+    ["SWORN", (t) => (t.speaker === "הנאשם" && /נשבע|בשבועה/.test(t.text)) || /(העד|העדה) (מושבע|הושבע|מצהיר|מצהירה|נשבע|נשבעת)/.test(t.text) || (t.kind === "STAGE" && /מושבע|הושבע|מצהיר/.test(t.text))],
     ["NAME_Q", (t) => t.kind === "SPEAKER" && /^אב בית הדין/.test(t.speaker) && /(שמך|שמו המלא|מה שמך)/.test(t.text)],
     ["OATH_REMINDER", (t) => /עדיין (מוזהר|מושבע|בשבועה|כפוף)|אתה מוזהר|את מוזהרת/.test(t.text)],
     ["END", (t) => /(סיימת|סיים|סיימה|גמרת) את עדות|תודה לך.{0,40}(סיימת|גמרת)|אתה משוחרר|את משוחררת/.test(t.text)],
@@ -114,14 +114,15 @@ Rules:
 - A witness whose sessions list includes earlier sessions may continue from the start of this session (part CONTINUES_FROM_EARLIER, startTurn = first turn of the continued examination). One whose list includes later sessions may run to the end of this session (BEGINS_HERE_CONTINUES_LATER). A witness called back after leaving the stand is RECALLED.
 - If a listed witness does not testify in this session, omit them. If someone else testifies who is not listed, report them in unexpectedWitnesses.
 - startEvidence and endEvidence: a short exact quote from the start and end turns.
-- Q and A lines inside a segment belong to that witness; a turn labelled with another witness's name is strong evidence of a boundary.`;
+- Q and A lines inside a segment belong to that witness; a turn labelled with another witness's name is strong evidence of a boundary.
+- An expected witness with role ACCUSED is Adolf Eichmann testifying on oath in his own defence (sessions 75-107). His turns are labelled Accused / הנאשם, besides Q and A. His testimony starts when the court tells him to rise and he elects to testify on oath (session 75), and ends after the last question put to him (session 107). Examination by his counsel Dr. Servatius, cross-examination by the Attorney General and the judges' questions are all part of it; documents submitted and legal argument during it are interruptions. A session that opens with him still on the stand is CONTINUES_FROM_EARLIER (or _AND_LATER).`;
 
 function apiKey() { return process.env.OPENAI_API_KEY || "sk-proxy"; }
 
 async function judge({ session, lang, turns, marks, expected, cfg }) {
   const input = JSON.stringify({
     session, language: lang === "he" ? "Hebrew" : "English",
-    expectedWitnesses: expected.map((w) => ({ id: w.id, english: w.english, hebrew: w.hebrew, variants: w.variants, sessions: w.sessions, fromHandIndex: !w.backboneSource })),
+    expectedWitnesses: expected.map((w) => ({ id: w.id, english: w.english, hebrew: w.hebrew, variants: w.variants, sessions: w.sessions, fromHandIndex: !w.backboneSource, role: w.role })),
     turns: turns.map((t, k) => compact(t, marks[k], lang)).join("\n")
   });
   const body = {
@@ -158,18 +159,40 @@ function surnameTokens(w, lang) {
   return [...new Set(names.filter(Boolean).map((n) => n.replace(/[()'"״׳.-]/g, " ").trim().split(/\s+/).pop()).filter((s) => s && s.length > 2))];
 }
 
+const foldName = (x) => (x || "").toLowerCase().replace(/^(witness|the witness|העדה?)\s+/, "").replace(/[()'"״׳.,-]/g, " ").replace(/\s+/g, " ").trim();
+
+// Which expected witness a "Witness X" label names. Two witnesses can share a
+// surname (father and son, husband and wife), so every label token counts:
+// "Witness M. Grynszpan" belongs to Mordechai, not Zyndel. A tie is ambiguous,
+// neither own nor foreign.
 function labelOwner(turn, expected, lang) {
   if (turn.kind !== "SPEAKER") return null;
+  if (/^(The )?Accused$/i.test(turn.speaker) || turn.speaker === "הנאשם") return expected.find((w) => w.role === "ACCUSED")?.id || null;
   const m = lang === "en" ? turn.speaker.match(/^Witness\s+(.+)$/i) : turn.speaker.match(/^העדה?\s+(.+)$/);
   if (!m) return null;
-  const label = m[1].toLowerCase();
+  const label = foldName(m[1]);
+  const toks = label.split(" ").filter(Boolean);
+  const scored = [];
+  // Hebrew marks gender on the label itself: העד (m.) / העדה (f.).
+  const labelFemale = lang === "he" ? /^העדה\s/.test(turn.speaker) : null;
+  const female = (w) => w.variants.some((v) => /^(העדה|גברת|גב׳|הגב׳)\s/.test(v)) ? true : w.variants.some((v) => /^(העד|מר)\s/.test(v)) ? false : null;
   for (const w of expected) {
-    for (const s of surnameTokens(w, lang)) {
-      const a = s.toLowerCase();
-      if (label.includes(a) || a.includes(label) || (a.length > 4 && label.slice(0, 4) === a.slice(0, 4))) return w.id;
-    }
+    if (labelFemale !== null && female(w) !== null && female(w) !== labelFemale) continue;
+    const surnameHit = surnameTokens(w, lang).some((sn) => {
+      const a = foldName(sn);
+      return label.includes(a) || a.includes(label) || (a.length > 4 && label.slice(0, 4) === a.slice(0, 4));
+    });
+    if (!surnameHit) continue;
+    const names = (lang === "he" ? [w.hebrew, ...w.variants.filter((v) => /[֐-׿]/.test(v))] : [w.english, w.sheetName, ...w.variants.filter((v) => /[A-Za-z]/.test(v))]).filter(Boolean).map(foldName);
+    const nameToks = new Set(names.flatMap((n) => n.split(" ")));
+    let score = 1 + toks.filter((t) => [...nameToks].some((n) => n === t || (t.length === 1 && n.startsWith(t)))).length;
+    if (names.includes(label)) score += 10;
+    scored.push([score, w.id]);
   }
-  return "?";
+  if (!scored.length) return "?";
+  scored.sort((a, b) => b[0] - a[0]);
+  if (scored.length > 1 && scored[0][0] === scored[1][0]) return "?";
+  return scored[0][1];
 }
 
 function gates({ result, turns, marks, expected, lang }) {
@@ -228,6 +251,14 @@ function refine(result, turns, marks, lang) {
   result.segments = merged;
   for (const s of result.segments) {
     s.startChar = 0;
+    // A segment that opens with a long interruption (legal argument about
+    // whether the witness may testify) starts after it.
+    s.interruptions.sort((a, b) => a.startTurn - b.startTurn);
+    const first = s.interruptions[0];
+    if (first && first.startTurn <= s.startTurn + 1 && first.endTurn - first.startTurn >= 4 && first.endTurn < s.endTurn) {
+      s.startTurn = first.endTurn + 1;
+      s.interruptions.shift();
+    }
     if (s.part === "COMPLETE" || s.part === "BEGINS_HERE_CONTINUES_LATER" || s.part === "RECALLED") {
       for (let i = s.startTurn; i >= Math.max(0, s.startTurn - 5); i--) {
         if (marks[i]?.includes("CALL")) {
@@ -260,7 +291,7 @@ async function runOne(session, lang) {
   const outFile = path.join(OUT, `${String(session).padStart(3, "0")}.${lang}.json`);
   if (fs.existsSync(outFile)) {
     const prev = JSON.parse(fs.readFileSync(outFile, "utf8"));
-    if (prev.checksum === checksum && !args.force) return prev;
+    if (prev.checksum === checksum && !args.force) return regate(prev, turns, marks, expected, lang, outFile);
   }
   const runs = [];
   let cfg = BULK;
@@ -270,7 +301,7 @@ async function runOne(session, lang) {
     const r = await judge({ session, lang, turns, marks, expected, cfg });
     result = refine(r.output, turns, marks, lang);
     problems = gates({ result, turns, marks, expected, lang });
-    runs.push({ model: r.model, tier: r.tier, effort: c.effort, usage: r.usage, problems });
+    runs.push({ model: r.model, tier: r.tier, effort: c.effort, usage: r.usage, problems, output: r.output });
     if (!problems.length) break;
   }
   const record = {
@@ -282,6 +313,60 @@ async function runOne(session, lang) {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(outFile, JSON.stringify(record, null, 1));
   return record;
+}
+
+// Gates change; judged outputs do not. Re-apply refine and gates to what is
+// stored (raw outputs where kept, else the final segments), at no cost.
+function regate(rec, turns, marks, expected, lang, outFile) {
+  let chosen = null;
+  for (const r of rec.runs) {
+    if (!r.output) continue;
+    const result = refine(structuredClone(r.output), turns, marks, lang);
+    r.problems = gates({ result, turns, marks, expected, lang });
+    if (!r.problems.length && !chosen) chosen = { result, model: r.model };
+  }
+  if (chosen) Object.assign(rec, chosen.result, { decidedBy: chosen.model, gatesPassed: true, problems: [] });
+  else {
+    const problems = gates({ result: rec, turns, marks, expected, lang });
+    Object.assign(rec, { gatesPassed: !problems.length, problems });
+  }
+  fs.writeFileSync(outFile, JSON.stringify(rec, null, 1));
+  return rec;
+}
+
+// A language whose every run fails the gates takes the run that tells the same
+// story as the other language: the same witnesses in the same order, starting
+// and ending at the same relative places (within 3% of the session).
+function agrees(a, aTurns, b, bTurns) {
+  if (a.length !== b.length) return false;
+  return a.every((s, k) => s.witnessId === b[k].witnessId
+    && Math.abs(s.startTurn / aTurns - b[k].startTurn / bTurns) < 0.03
+    && Math.abs(s.endTurn / aTurns - b[k].endTurn / bTurns) < 0.03);
+}
+
+function reconcile(records) {
+  const by = new Map(records.filter((r) => r && r.segments).map((r) => [`${r.session}:${r.lang}`, r]));
+  for (const r of by.values()) {
+    if (r.gatesPassed) continue;
+    const other = by.get(`${r.session}:${r.lang === "en" ? "he" : "en"}`);
+    if (!other || !other.gatesPassed) continue;
+    const file = (l) => path.join(WORK, "sessions", `${String(r.session).padStart(3, "0")}.${l}.json`);
+    const turns = JSON.parse(fs.readFileSync(file(r.lang), "utf8")).turns;
+    const otherN = JSON.parse(fs.readFileSync(file(other.lang), "utf8")).turns.length;
+    const marks = markTurns(turns, r.lang);
+    const candidates = r.runs.filter((x) => x.output).flatMap((x) => {
+      const result = refine(structuredClone(x.output), turns, marks, r.lang);
+      // also try the run without segments that hold no answer at all: no one testified there
+      const empty = new Set(x.problems.filter((p) => /no answers or own label/.test(p)).map((p) => p.split(":")[0]));
+      const trimmed = { ...result, segments: result.segments.filter((sg) => !empty.has(sg.witnessId)) };
+      return [{ model: x.model, problems: x.problems, result }, ...(empty.size ? [{ model: `${x.model} (segments without answers dropped)`, problems: x.problems, result: trimmed }] : [])];
+    });
+    const pick = candidates.find((c) => agrees(c.result.segments, turns.length, other.segments, otherN));
+    if (!pick) continue;
+    Object.assign(r, pick.result, { decidedBy: pick.model, acceptedBy: `agrees with ${other.lang}`, problems: pick.problems });
+    fs.writeFileSync(path.join(OUT, `${String(r.session).padStart(3, "0")}.${r.lang}.json`), JSON.stringify(r, null, 1));
+    console.error(`${r.session} ${r.lang}: accepted ${pick.model} run, agrees with ${other.lang} (gate notes: ${pick.problems.join("; ")})`);
+  }
 }
 
 async function main() {
@@ -301,6 +386,7 @@ async function main() {
       }
     }
   }));
+  reconcile(results);
 }
 
 main();
