@@ -1,5 +1,23 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import WitnessDetailClient from './WitnessDetailClient';
+import { trialDb } from '@/lib/trial-db';
+import { foldQuery } from "@/lib/fold";
+
+/** Where the trial database is bound, the old witness page hands over to the new reader. */
+async function newReaderId(name: string): Promise<string | null> {
+  const db = trialDb();
+  if (!db) return null;
+  try {
+    const hit = await db
+      .prepare("SELECT target FROM names WHERE kind = 'witness' AND norm = ?1 ORDER BY weight DESC LIMIT 1")
+      .bind(foldQuery(name))
+      .first<{ target: string }>();
+    return hit?.target?.startsWith('t:') ? hit.target.slice(2) : null;
+  } catch {
+    return null;
+  }
+}
 
 interface PageProps {
   params: Promise<{ name: string }>;
@@ -20,6 +38,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function WitnessDetailPage() {
+export default async function WitnessDetailPage({ params }: PageProps) {
+  const { name } = await params;
+  const id = await newReaderId(decodeURIComponent(name));
+  if (id) redirect(`/t/${id}`);
   return <WitnessDetailClient />;
 }
