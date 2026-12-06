@@ -1,17 +1,45 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import EntityDetailClient from './EntityDetailClient';
+import EntityView from '../../components/EntityView';
+import { trialDb, getDoc, type WitnessInfo } from '@/lib/trial-db';
+import OLD_IDS from '@/lib/old-id-map.json';
 
 interface PageProps {
   params: Promise<{ entityId: string }>;
 }
 
+/** Where the trial database is bound: the record's id in the new graph (old archive ids are
+ *  mapped), or a redirect for witnesses and sessions. Null keeps the archive's own page. */
+async function resolve(raw: string): Promise<{ id?: string; to?: string } | null> {
+  const db = trialDb();
+  if (!db) return null;
+  const mapped = (OLD_IDS as Record<string, string>)[raw];
+  const [kind, id] = mapped ? [mapped.split(':')[0], mapped.slice(mapped.indexOf(':') + 1)] : ['entity', raw];
+  if (kind === 'session') return { to: `/s/${id}` };
+  const witnesses = (await getDoc<WitnessInfo[]>(db, 'witnesses', true)) || [];
+  const w = witnesses.find((x) => (kind === 'witness' && x.id === id) || x.entityId === id);
+  if (w) return { to: `/witnesses/${encodeURIComponent(w.nameEn)}` };
+  return mapped || /^[a-z]+-[\w-]+$/.test(raw) ? { id } : null;
+}
+
+async function nameOf(raw: string): Promise<string | null> {
+  const db = trialDb();
+  if (!db) return null;
+  const mapped = (OLD_IDS as Record<string, string>)[raw];
+  const id = mapped ? mapped.slice(mapped.indexOf(':') + 1) : raw;
+  try {
+    const row = await db.prepare("SELECT label FROM names WHERE target = ?1 ORDER BY weight DESC LIMIT 1").bind(`e:${id}`).first<{ label: string }>();
+    return row?.label || null;
+  } catch {
+    return null;
+  }
+}
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { entityId } = await params;
-  const decodedId = decodeURIComponent(entityId);
-  
-  // Extract a readable name from the ID (remove underscores, etc.)
-  const entityName = decodedId.replace(/_/g, ' ').replace(/-/g, ' ');
-  
+  const raw = decodeURIComponent(entityId);
+  const entityName = (await nameOf(raw)) || raw.replace(/^(person|place|org|doc|event|family)-/, '').replace(/_/g, ' ').replace(/-/g, ' ');
   return {
     title: entityName,
     description: `Learn about ${entityName} and its connections in the Eichmann Trial. Explore related witnesses, locations, and events.`,
@@ -22,6 +50,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default function EntityDetailPage() {
+export default async function EntityDetailPage({ params }: PageProps) {
+  const { entityId } = await params;
+  const r = await resolve(decodeURIComponent(entityId));
+  if (r?.to) redirect(r.to);
+  if (r?.id) return <EntityView id={r.id} fallback={<EntityDetailClient />} />;
   return <EntityDetailClient />;
 }

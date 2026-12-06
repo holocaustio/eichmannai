@@ -21,7 +21,7 @@ export default function MarkedText({ text, marks = [], terms = [] }: { text: str
     if (hl.some(([x, y]) => a >= x && b <= y)) piece = <mark className="bg-amber-300/30 text-inherit rounded-sm">{piece}</mark>;
     const m = marks.find(([x, y]) => a >= x && b <= y);
     if (m && !m[2].startsWith('local:')) {
-      piece = <Link href={`/e/${m[2]}`} className="underline decoration-stone-500 decoration-dotted underline-offset-4 hover:decoration-amber-300 hover:text-amber-100">{piece}</Link>;
+      piece = <Link href={`/explore/${m[2]}`} className="underline decoration-stone-500 decoration-dotted underline-offset-4 hover:decoration-amber-300 hover:text-amber-100">{piece}</Link>;
     }
     out.push(<span key={a}>{piece}</span>);
   }

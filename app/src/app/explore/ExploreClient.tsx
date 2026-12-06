@@ -13,6 +13,8 @@ interface Entity {
   mentions: number;
   sessions?: number[];
   isWitness?: boolean;
+  core?: boolean;
+  witnessCount?: number;
   // SESSION entity fields
   number?: number;
   date?: string;
@@ -113,6 +115,8 @@ export default function ExploreClient() {
   const [selectedType, setSelectedType] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPhase, setSelectedPhase] = useState<string | null>(null);
+  const [isV2, setIsV2] = useState(false);
+  const [shown, setShown] = useState(120);
 
   // Handle hash-based navigation for direct linking (e.g., /explore#timeline)
   useEffect(() => {
@@ -126,13 +130,21 @@ export default function ExploreClient() {
     async function loadData() {
       try {
         // Load consolidated entities file
-        const consolidatedRes = await fetch('/data/entities-consolidated.json');
-        const consolidated: GraphData & { metadata: EntitiesData['metadata'] } = await consolidatedRes.json();
+        // the new graph (from the trial database) where it is bound, else the archive's file
+        let consolidated: GraphData & { metadata: EntitiesData['metadata'] };
+        const v2 = await fetch('/api/v2/doc?key=explore').catch(() => null);
+        if (v2 && v2.ok) {
+          consolidated = await v2.json();
+          setIsV2(true);
+        } else {
+          consolidated = await (await fetch('/data/entities-consolidated.json')).json();
+        }
         
         // Transform witnesses to have type 'WITNESS' for proper filtering
         const transformedNodes = consolidated.nodes.map(node => ({
           ...node,
-          type: node.isWitness ? 'WITNESS' : node.type
+          type: node.isWitness ? 'WITNESS' : node.type,
+          variants: node.variants || (node.hebrewName ? [node.hebrewName] : undefined)
         }));
         
         // Filter edges for graph - exclude CO_OCCURRENCE (too many, 35k+)
@@ -148,9 +160,12 @@ export default function ExploreClient() {
           sessions: []
         });
         
+        // the network view draws witnesses and what two or more witnesses name (about 1,000 nodes)
+        const coreIds = new Set(transformedNodes.filter(n => n.core).map(n => n.id));
+        const hasCore = coreIds.size > 0;
         setGraphData({
-          nodes: transformedNodes,
-          edges: graphEdges // Use filtered edges for graph
+          nodes: hasCore ? transformedNodes.filter(n => coreIds.has(n.id)) : transformedNodes,
+          edges: hasCore ? graphEdges.filter(e => coreIds.has(e.source) && coreIds.has(e.target)) : graphEdges
         });
         
         // Build timeline data from SESSION entities
@@ -226,7 +241,10 @@ export default function ExploreClient() {
   }, []);
 
   // Combined entities including witnesses
-  const allEntities = graphData?.nodes || [];
+  const allEntities = useMemo(
+    () => [...(data?.nodes || [])].filter(n => n.type !== 'SESSION' || !isV2).sort((a, b) => (b.type === 'WITNESS' ? 1 : 0) - (a.type === 'WITNESS' ? 1 : 0) || (b.mentions || 0) - (a.mentions || 0)),
+    [data, isV2]
+  );
   
   // Group by type
   const groupedEntities = allEntities.reduce((acc, entity) => {
@@ -244,8 +262,12 @@ export default function ExploreClient() {
   const searchedEntities = filteredEntities.filter(e => 
     !searchQuery || 
     e.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    e.englishName?.toLowerCase().includes(searchQuery.toLowerCase())
+    e.englishName?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (!!e.hebrewName && e.hebrewName.includes(searchQuery))
   );
+  const entityHref = (e: Entity) => e.type === 'WITNESS' || e.isWitness
+    ? `/witnesses/${encodeURIComponent(e.name)}`
+    : `/explore/${encodeURIComponent(e.id)}`;
 
   // Get unique source files
   const sourceFiles = [...new Set(
@@ -270,6 +292,7 @@ export default function ExploreClient() {
     'EVENT': { label: 'Events', icon: '📅', color: 'text-emerald-400' },
     'DATE': { label: 'Dates', icon: '📆', color: 'text-rose-400' },
     'WITNESS': { label: 'Witnesses', icon: '🎤', color: 'text-cyan-400' },
+    'DOCUMENT': { label: 'Documents', icon: '📄', color: 'text-stone-300' },
   };
 
   if (loading) {
@@ -281,7 +304,7 @@ export default function ExploreClient() {
   }
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen overflow-x-hidden">
       {/* Hero */}
       <section className="min-h-[400px] flex flex-col justify-center items-center px-6 relative overflow-hidden">
         {/* Background Image */}
@@ -307,15 +330,20 @@ export default function ExploreClient() {
             Explore the Trial
           </h1>
           <p className="text-stone-300 text-lg max-w-3xl mx-auto leading-relaxed mb-8">
-            {graphData?.nodes.length || 0} entities, {graphData?.edges.length || 0} connections, 
-            {' '}{data?.metadata.typeCounts?.SESSION || 0} court sessions.
+            {isV2 ? (
+              <>{allEntities.length.toLocaleString()} people, places, organizations, documents and events named in testimony,
+              {' '}{(data?.edges.length || 0).toLocaleString()} connections, each backed by a line of testimony.</>
+            ) : (
+              <>{graphData?.nodes.length || 0} entities, {graphData?.edges.length || 0} connections,
+              {' '}{data?.metadata.typeCounts?.SESSION || 0} court sessions.</>
+            )}
           </p>
           <div className="max-w-md mx-auto">
             <input
               type="text"
               placeholder="Search entities..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => { setSearchQuery(e.target.value); setShown(120); }}
               className="w-full bg-stone-900/80 border border-stone-700 px-4 py-3 text-stone-200 placeholder-stone-500 focus:outline-none focus:border-stone-500 text-center backdrop-blur-sm"
             />
           </div>
@@ -378,7 +406,7 @@ export default function ExploreClient() {
             <div className="max-w-7xl mx-auto">
               <div className="flex flex-wrap gap-3 mb-4">
                 <button
-                  onClick={() => setSelectedType(null)}
+                  onClick={() => { setSelectedType(null); setShown(120); }}
                   className={`px-4 py-2 text-sm border transition-colors ${
                     !selectedType 
                       ? 'border-stone-500 text-stone-200 bg-stone-800' 
@@ -392,7 +420,7 @@ export default function ExploreClient() {
                   return (
                     <button
                       key={type}
-                      onClick={() => setSelectedType(type)}
+                      onClick={() => { setSelectedType(type); setShown(120); }}
                       className={`px-4 py-2 text-sm border transition-colors flex items-center gap-2 ${
                         selectedType === type 
                           ? 'border-stone-500 text-stone-200 bg-stone-800' 
@@ -412,12 +440,9 @@ export default function ExploreClient() {
           <section className="py-12 px-6">
             <div className="max-w-7xl mx-auto">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {searchedEntities.map((entity, idx) => {
+                {searchedEntities.slice(0, shown).map((entity, idx) => {
                   const typeInfo = typeLabels[entity.type] || { label: entity.type, icon: '•', color: 'text-stone-400' };
-                  // Witnesses should link to their witness page, not entity page
-                  const href = entity.type === 'WITNESS' || entity.isWitness
-                    ? `/witnesses/${encodeURIComponent(entity.name)}`
-                    : `/explore/${encodeURIComponent(entity.id)}`;
+                  const href = entityHref(entity);
                   return (
                     <Link
                       key={`${entity.id}-${idx}`}
@@ -460,6 +485,14 @@ export default function ExploreClient() {
                 })}
               </div>
               
+              {searchedEntities.length > shown && (
+                <div className="text-center mt-10">
+                  <button onClick={() => setShown(shown + 240)} className="px-6 py-3 border border-stone-700 text-stone-300 hover:border-stone-500 text-sm">
+                    Show more ({(searchedEntities.length - shown).toLocaleString()} left)
+                  </button>
+                </div>
+              )}
+
               {searchedEntities.length === 0 && (
                 <div className="text-center py-16">
                   <p className="text-stone-500">No entities found</p>

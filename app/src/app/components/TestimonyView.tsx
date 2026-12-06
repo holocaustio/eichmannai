@@ -39,7 +39,11 @@ const GROUPS: { key: string; icon: string; color: string; label: string }[] = [
 ];
 
 /** One side of a line, in the archive's transcript style. */
-function Line({ side, he, terms }: { side: Side; he: boolean; terms: string[] }) {
+function Line({ side: raw, he, terms }: { side: Side; he: boolean; terms: string[] }) {
+  // the Hebrew protocol's OCR left a stray mark on some question/answer labels
+  const label = raw.sp?.replace(/[ẅ\u0308]/g, '').trim() || null;
+  const k = label === 'שאלה' ? 'Q' : label === 'תשובה' ? 'A' : raw.k;
+  const side = { ...raw, sp: label, k };
   const text = <MarkedText text={side.text} marks={side.marks} terms={terms} />;
   if (SWORN.test(side.text) && side.text.length < 60) {
     return (
@@ -265,9 +269,9 @@ export default function TestimonyView({ id }: { id: string }) {
                   {meta.facts.map((f, n) => (
                     <li key={n} className="border-l-2 border-stone-700 pl-4">
                       <p className="text-stone-200">
-                        <Link href={`/e/${f.subject}`} className="hover:text-amber-400">{f.subjectName}</Link>
+                        <Link href={`/explore/${f.subject}`} className="hover:text-amber-400">{f.subjectName}</Link>
                         <span className="text-amber-500/80 mx-2 text-sm">{PRED(f.predicate)}</span>
-                        {f.object ? <Link href={`/e/${f.object}`} className="hover:text-amber-400">{f.objectName}</Link> : <span>{f.objectName}</span>}
+                        {f.object ? <Link href={`/explore/${f.object}`} className="hover:text-amber-400">{f.objectName}</Link> : <span>{f.objectName}</span>}
                       </p>
                       {f.evidence && (
                         <button onClick={() => goTo(f.evidence)} className="text-left text-sm text-stone-400 hover:text-stone-200 mt-1">
@@ -319,7 +323,7 @@ export default function TestimonyView({ id }: { id: string }) {
                           <p className={`text-xs ${g.color} mb-1.5 flex items-center gap-1`}><span>{g.icon}</span>{g.label}</p>
                           <div className="flex flex-wrap gap-1">
                             {(open ? of : of.slice(0, 4)).map((e) => (
-                              <Link key={e.id} href={`/e/${e.id}`} title={e.nameHe || e.nameEn}
+                              <Link key={e.id} href={`/explore/${e.id}`} title={e.nameHe || e.nameEn}
                                 className="px-2 py-0.5 bg-stone-800/50 border border-stone-700 text-stone-400 text-xs hover:bg-stone-700 hover:text-stone-200 transition-colors">
                                 {e.nameEn.length > 18 ? e.nameEn.slice(0, 18) + '…' : e.nameEn}
                               </Link>

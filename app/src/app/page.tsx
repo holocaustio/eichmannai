@@ -27,7 +27,6 @@ interface EntitiesData {
 
 export default function Home() {
   const [scrollY, setScrollY] = useState(0);
-  const [graphStats, setGraphStats] = useState<{ entities: number; connections: number } | null>(null);
 
   useEffect(() => {
     const handleScroll = () => setScrollY(window.scrollY);
@@ -35,22 +34,6 @@ export default function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    async function loadStats() {
-      try {
-        const consolidatedRes = await fetch('/data/entities-consolidated.json');
-        const data: EntitiesData & { metadata: { totalNodes: number; totalEdges: number; witnesses: number } } = await consolidatedRes.json();
-        
-        setGraphStats({
-          entities: data.metadata.totalNodes,
-          connections: data.metadata.totalEdges
-        });
-      } catch (error) {
-        console.error('Failed to load stats:', error);
-      }
-    }
-    loadStats();
-  }, []);
 
   return (
     <main className="bg-stone-950 text-stone-100">
@@ -91,7 +74,7 @@ export default function Home() {
           
           <div className="mt-10 mb-10">
             <TrialSearch />
-            <p className="text-stone-400 text-xs mt-3 tracking-wide">Every word of all 121 sessions, in English and Hebrew · 110 testimonies · the people, places and events they named</p>
+            <p className="text-stone-400 text-xs mt-3 tracking-wide">Every word of the court record in English, and the Hebrew protocol · 110 testimonies · the people, places and events they named</p>
           </div>
 
           <Link 

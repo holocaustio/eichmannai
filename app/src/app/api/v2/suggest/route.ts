@@ -50,5 +50,5 @@ function hrefFor(target: string) {
   const [kind, id] = [target.slice(0, 1), target.slice(2)];
   if (kind === 't') return `/t/${id}`;
   if (kind === 's') return `/s/${id}`;
-  return `/e/${id}`;
+  return `/explore/${id}`;
 }

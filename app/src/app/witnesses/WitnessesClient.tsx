@@ -32,13 +32,30 @@ export default function WitnessesClient() {
   const [data, setData] = useState<EntitiesData | null>(null);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
+  const [isV2, setIsV2] = useState(false);
 
   useEffect(() => {
     async function loadData() {
       try {
         const res = await fetch('/data/entities-consolidated.json');
         const json: EntitiesData = await res.json();
-        setData(json);
+        // the new testimony list (from the trial database) where it is bound
+        const v2 = await fetch('/api/v2/doc?key=witnesses').catch(() => null);
+        if (v2 && v2.ok) {
+          const list: { id: string; nameEn: string; nameHe: string; role: string; sessions: number[] }[] = await v2.json();
+          const images: Record<string, string> = await fetch('/data/witness-images.json').then(r => r.json()).catch(() => ({}));
+          const nodes: Witness[] = list.map(w => ({
+            id: w.id, name: w.nameEn, hebrewName: w.nameHe, type: 'PERSON', role: w.role, isWitness: true,
+            sessions: w.sessions, mentions: 0, image: images[w.id],
+          }));
+          // the two witnesses heard behind closed doors (Hebrew record only) keep their archive pages
+          for (const n of json.nodes) if (n.isWitness && /^Anonymous Witness/.test(n.name)) nodes.push(n);
+          nodes.sort((a, b) => (a.sessions[0] ?? 999) - (b.sessions[0] ?? 999));
+          setData({ metadata: {}, nodes });
+          setIsV2(true);
+        } else {
+          setData(json);
+        }
       } catch (error) {
         console.error('Failed to load data:', error);
       } finally {
@@ -96,8 +113,13 @@ export default function WitnessesClient() {
             Witnesses of the Trial
           </h1>
           <p className="text-stone-300 text-lg max-w-3xl mx-auto leading-relaxed mb-8">
-            {allWitnesses.length} witnesses testified at the Eichmann trial.
-            Click on any witness to read their full testimony.
+            {isV2 ? (
+              <>{allWitnesses.filter(w => w.role !== 'ACCUSED').length} witnesses testified at the Eichmann trial, and the accused testified in his own defence.
+              Click on any name to read the full testimony, in English and Hebrew.</>
+            ) : (
+              <>{allWitnesses.length} witnesses testified at the Eichmann trial.
+              Click on any witness to read their full testimony.</>
+            )}
           </p>
           
           {/* Search */}
@@ -148,7 +170,9 @@ export default function WitnessesClient() {
       <footer className="py-12 px-6 border-t border-stone-900">
         <div className="max-w-7xl mx-auto text-center">
           <p className="text-stone-600 text-sm">
-            Witnesses validated against the official Yad Vashem list of 108 trial witnesses.
+            {isV2
+              ? 'Each testimony is cut from the court transcript of all 121 sessions, in English and in the Hebrew protocol.'
+              : 'Witnesses validated against the official Yad Vashem list of 108 trial witnesses.'}
           </p>
         </div>
       </footer>

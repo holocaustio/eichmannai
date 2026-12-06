@@ -24,5 +24,14 @@
   ],
   "images": {
     "binding": "IMAGES"
-  }
+  },
+  // The trial database (search, testimony reader, records, explore graph). Read-only from the
+  // site; the same database staging was checked on. Without it the site serves the old pages.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "eichmann-trial-staging",
+      "database_id": "5d3a959b-09b6-4cf3-9a38-af9afd94c1a2"
+    }
+  ]
 }

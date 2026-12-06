@@ -72,6 +72,20 @@ CREATE TABLE docs (key TEXT NOT NULL, part INTEGER NOT NULL, json TEXT NOT NULL,
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
 
+def doc_sql(key, obj):
+    """INSERTs for one document, cut into exact pieces under the statement limit (no cutting at
+    spaces: the parts are concatenated back as they are)."""
+    s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
+    out, part, cur, size = [], 0, [], 0
+    for ch in s:
+        b = len(ch.encode("utf-8")) * (2 if ch == "'" else 1)
+        if size + b > PART and cur:
+            out.append(f"INSERT INTO docs VALUES ({q(key)},{part},{q(''.join(cur))});"); part += 1; cur, size = [], 0
+        cur.append(ch); size += b
+    out.append(f"INSERT INTO docs VALUES ({q(key)},{part},{q(''.join(cur))});")
+    return "\n".join(out) + "\n"
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bb = load(os.path.join(W, "backbone.json"))
@@ -81,15 +95,7 @@ def main():
     # ---- docs
     docs = []
     def doc(key, obj):
-        s = json.dumps(obj, ensure_ascii=False, separators=(",", ":"))
-        # exact pieces (no cutting at spaces: the parts are concatenated back as they are)
-        part, cur, size = 0, [], 0
-        for ch in s:
-            b = len(ch.encode("utf-8")) * (2 if ch == "'" else 1)
-            if size + b > PART and cur:
-                docs.append(f"INSERT INTO docs VALUES ({q(key)},{part},{q(''.join(cur))});"); part += 1; cur, size = [], 0
-            cur.append(ch); size += b
-        docs.append(f"INSERT INTO docs VALUES ({q(key)},{part},{q(''.join(cur))});")
+        docs.append(doc_sql(key, obj))
     witness_list = []
     for f in sorted(glob.glob(os.path.join(PUB, "testimonies/*.json"))):
         t = load(f)
