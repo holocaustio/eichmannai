@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
+import { Suspense } from 'react';
 import WitnessDetailClient from './WitnessDetailClient';
+import TestimonyView from '../../components/TestimonyView';
 import { trialDb } from '@/lib/trial-db';
 import { foldQuery } from "@/lib/fold";
 
-/** Where the trial database is bound, the old witness page hands over to the new reader. */
+/** Where the trial database is bound, the page reads the new aligned transcript. */
 async function newReaderId(name: string): Promise<string | null> {
   const db = trialDb();
   if (!db) return null;
@@ -41,6 +42,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function WitnessDetailPage({ params }: PageProps) {
   const { name } = await params;
   const id = await newReaderId(decodeURIComponent(name));
-  if (id) redirect(`/t/${id}`);
+  if (id) return <Suspense fallback={<main className="min-h-screen" />}><TestimonyView id={id} /></Suspense>;
   return <WitnessDetailClient />;
 }
