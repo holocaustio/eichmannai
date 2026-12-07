@@ -7,7 +7,8 @@ export async function GET(req: Request) {
   const db = trialDb();
   if (!db) return noDb();
   const p = new URL(req.url).searchParams;
-  if (!p.has('q')) return problem(400, 'missing_query', 'The q parameter is required.', 'Add ?q=<words>, e.g. /api/v2/search?q=Anton%20Schmid');
+  // no query: how to use the endpoint (open, no key), not an error
+  if (!p.has('q')) return json({ endpoint: '/api/v2/search', usage: 'GET /api/v2/search?q=<words>[&lang=en|he][&scope=testimony][&witness=<id>][&page=<n>]', example: '/api/v2/search?q=Anton%20Schmid', authentication: 'none', docs: '/developers', results: [] }, 3600);
   const page = p.get('page');
   if (page && !/^\d{1,2}$/.test(page)) return problem(400, 'bad_page', 'page must be a whole number from 0 to 40.', 'Use the page value from the previous response plus one.');
   if (p.get('lang') && !['en', 'he'].includes(p.get('lang')!)) return problem(400, 'bad_lang', 'lang must be en or he.', 'Omit lang to search both languages.');

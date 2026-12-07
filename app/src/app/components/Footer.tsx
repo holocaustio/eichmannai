@@ -35,6 +35,7 @@ export default function Footer() {
             <Link href="/witnesses" className="hover:text-stone-400 transition-colors">Witnesses</Link>
             <Link href="/developers" className="hover:text-stone-400 transition-colors">Developers &amp; API</Link>
             <Link href="/contact" className="hover:text-stone-400 transition-colors">Contact</Link>
+            <Link href="/pricing" className="hover:text-stone-400 transition-colors">Pricing</Link>
             <Link href="/privacy" className="hover:text-stone-400 transition-colors">Privacy</Link>
           </div>
         </div>

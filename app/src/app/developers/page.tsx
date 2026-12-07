@@ -122,7 +122,7 @@ curl -H "Accept: text/markdown" "${O}/witnesses"`}</Code>
         <H2 id="errors">Errors</H2>
         <p>
           Errors are JSON problem objects (RFC 9457, <code>application/problem+json</code>) with the HTTP status, a stable <code>code</code>, a <code>detail</code> saying what went
-          wrong and a <code>hint</code> saying how to fix the request. Codes: <code>missing_query</code>, <code>bad_page</code>, <code>bad_lang</code>, <code>missing_key</code>,{' '}
+          wrong and a <code>hint</code> saying how to fix the request. Codes: <code>bad_page</code>, <code>bad_lang</code>, <code>missing_key</code>,{' '}
           <code>bad_key</code>, <code>bad_session</code>, <code>not_found</code>, <code>no_such_endpoint</code>, <code>database_unavailable</code>. The MCP server answers an unknown tool
           with JSON-RPC error -32602, and wrong arguments with a tool result that has <code>isError</code> and says what to change.
         </p>

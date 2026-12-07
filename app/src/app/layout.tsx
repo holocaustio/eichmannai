@@ -76,6 +76,8 @@ const siteLd = {
       description: "All 121 sessions of the trial of Adolf Eichmann before the District Court of Jerusalem (1961), in English and in the Hebrew protocol; the testimony of 110 witnesses aligned line by line; and the people, places, organisations, documents and events named in testimony, each tied to the line it comes from.",
       url: siteUrl,
       isAccessibleForFree: true,
+      license: `${siteUrl}/developers#sources`,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: `${siteUrl}/pricing` },
       inLanguage: ["en", "he"],
       temporalCoverage: "1961-04-11/1961-12-15",
       spatialCoverage: { "@type": "Place", name: "Jerusalem" },
@@ -104,6 +106,7 @@ const siteLd = {
       url: siteUrl,
       logo: `${siteUrl}/holocaust-io-logo.png`,
       sameAs: ["https://github.com/holocaustio"],
+      contactPoint: { "@type": "ContactPoint", contactType: "corrections and questions", url: `${siteUrl}/contact`, availableLanguage: ["English", "Hebrew"] },
     },
   ],
 };

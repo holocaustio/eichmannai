@@ -13,9 +13,9 @@ const COPIES = ['/md/', '/*.md$', '/api/', '/mcp'];
 
 /** Agents acting for a person: they fetch a page because someone asked, and cite it. */
 const HUMAN_DRIVEN_AGENTS = [
-  'ChatGPT-User', 'OAI-SearchBot', // ChatGPT browsing, and the index ChatGPT search answers from
-  'Claude-User', 'Claude-SearchBot', // Claude fetches, and Claude's search index
-  'Perplexity-User', 'PerplexityBot', 'DuckAssistBot', 'MistralAI-User', 'Gemini-Deep-Research',
+  'ChatGPT-User', // ChatGPT fetching a page for a person
+  'Claude-User', // Claude fetching a page for a person
+  'Perplexity-User', 'DuckAssistBot', 'MistralAI-User', 'Gemini-Deep-Research',
 ];
 
 export default function robots(): MetadataRoute.Robots {
@@ -23,7 +23,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       { userAgent: '*', allow: '/', disallow: COPIES },
       { userAgent: HUMAN_DRIVEN_AGENTS, allow: ['/', '/llms.txt', '/llms-full.txt', '/agents.md', '/openapi.json', '/mcp', '/md/', '/*.md$', '/api/v2/search', '/api/v2/suggest'] },
-      { userAgent: [...TRAINING_BOTS, ...SEO_BOTS], disallow: '/' },
+      // AI indexing crawlers are refused too (the Cloudflare firewall blocks them, as on yadkehilot.com)
+      { userAgent: [...TRAINING_BOTS, ...SEO_BOTS, 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'], disallow: '/' },
     ],
     sitemap: `${SITE}/sitemap.xml`,
     host: SITE,

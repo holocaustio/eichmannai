@@ -122,6 +122,33 @@ const TOOLS: Tool[] = [
       return get(`/explore/${encodeURIComponent(r)}.md`);
     },
   },
+  {
+    name: 'open_page',
+    title: 'Open a page of the archive',
+    description: 'Navigate this tab to a page of the archive: the home page, the witnesses, a witness, a session, a record, explore, the opening speech, the Judgment, search results or the developer guide.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        page: { type: 'string', enum: ['home', 'witnesses', 'witness', 'session', 'record', 'explore', 'opening-statement', 'verdict', 'search', 'developers', 'about'], description: 'Which page to open.' },
+        value: { type: 'string', description: 'For witness: the name; session: the number; record: the id; search: the words.' },
+      },
+      required: ['page'],
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    execute: async (a) => {
+      const v = str(a.value);
+      const map: Record<string, string> = {
+        home: '/', witnesses: '/witnesses', explore: '/explore', 'opening-statement': '/opening-statement', verdict: '/verdict', developers: '/developers', about: '/about',
+        witness: `/witnesses/${encodeURIComponent(v)}`, session: `/s/${encodeURIComponent(v)}`, record: `/explore/${encodeURIComponent(v)}`, search: `/search?q=${encodeURIComponent(v)}`,
+      };
+      const page = str(a.page);
+      const to = map[page];
+      if (!to) return text(`Unknown page "${page}". Use one of: ${Object.keys(map).join(', ')}.`, true);
+      if (['witness', 'session', 'record', 'search'].includes(page) && !v) return text(`Give value for ${page}.`, true);
+      window.location.assign(to);
+      return text(`Opening ${to}`);
+    },
+  },
 ];
 
 export default function WebMcpTools() {

@@ -21,6 +21,7 @@ export async function GET(req: Request, ctx: { params: Promise<{ path?: string[]
   if (a === '__missing__') return notFound(o, `/${parts.slice(1).join('/')}`);
   if (a === 'developers') return md(await agentsMd(db, o));
   if (a === 'contact') return md(`# Contact the archive\n\nThe Eichmann Trial digital archive is a volunteer project of Holocaust IO. To report a mistake in a transcript, a line match or a record, give the page address and the line address [session:turn]; the email address for corrections is at the foot of every page of ${o}. Code: https://github.com/holocaustio. API and MCP: ${o}/developers.md`);
+  if (a === 'pricing') return md(`# Pricing: free\n\nEverything in this archive is free: the site, the REST API, the MCP server, the WebMCP tools and the markdown pages. No key, no account, no paid tier. Please keep to a few requests a second and cache what you read. Start: ${o}/developers.md`);
   if (a === 'privacy') return md(`# Privacy notice\n\nNo accounts, no advertising, no tracking cookies set by the site. Cloudflare hosts the site and keeps request logs for a limited time. Questions to the AI Guide, with the page text, are sent to OpenAI to write the answer and are not stored by us. Embedded videos load from YouTube. Full notice: ${o}/privacy`);
   if (!a || a === 'index') return md(await indexMd(db, o));
   if (a === 'witnesses' && !b) return md(await witnessesMd(db, o));
