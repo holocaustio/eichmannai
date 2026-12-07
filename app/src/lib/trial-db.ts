@@ -40,4 +40,13 @@ export const json = (body: unknown, maxAge = 0) =>
     headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': maxAge ? `public, max-age=${maxAge}` : 'no-store' },
   });
 
-export const noDb = () => json({ error: 'The trial database is not connected to this site.' }, 0);
+/** An error as RFC 9457 problem details: a stable code, what went wrong, and how to fix it. */
+export function problem(status: number, code: string, detail: string, hint?: string) {
+  const o = process.env.NEXT_PUBLIC_SITE_URL || 'https://theeichmanntrial.org';
+  return new Response(
+    JSON.stringify({ type: `${o}/developers#errors`, title: code, status, code, error: detail, detail, ...(hint ? { hint } : {}), docs: `${o}/developers` }),
+    { status, headers: { 'content-type': 'application/problem+json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*' } },
+  );
+}
+
+export const noDb = () => problem(503, 'database_unavailable', 'The trial database is not connected to this site.', 'Try again later.');

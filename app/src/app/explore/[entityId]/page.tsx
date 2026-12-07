@@ -5,6 +5,8 @@ import EntityView from '../../components/EntityView';
 import { trialDb, getDoc, type WitnessInfo } from '@/lib/trial-db';
 import OLD_IDS from '@/lib/old-id-map.json';
 import JsonLd from '../../components/JsonLd';
+import ServerText from '../../components/ServerText';
+import { recordMd } from '@/lib/agent-md';
 
 interface PageProps {
   params: Promise<{ entityId: string }>;
@@ -43,6 +45,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const entityName = (await nameOf(raw)) || raw.replace(/^(person|place|org|doc|event|family)-/, '').replace(/_/g, ' ').replace(/-/g, ' ');
   return {
     title: entityName,
+    alternates: { canonical: `/explore/${encodeURIComponent(raw)}` },
     description: `Learn about ${entityName} and its connections in the Eichmann Trial. Explore related witnesses, locations, and events.`,
     openGraph: {
       title: `${entityName} | The Eichmann Trial`,
@@ -61,7 +64,9 @@ export default async function EntityDetailPage({ params }: PageProps) {
     const url = `${site}/explore/${encodeURIComponent(r.id)}`;
     const type = r.id.startsWith('person-') ? 'Person' : r.id.startsWith('place-') ? 'Place' : r.id.startsWith('org-') ? 'Organization' : r.id.startsWith('event-') ? 'Event' : r.id.startsWith('doc-') ? 'CreativeWork' : 'Thing';
     const ld = name && { '@context': 'https://schema.org', '@type': type, '@id': `${url}#record`, name, url, subjectOf: { '@id': `${site}/#record` }, mainEntityOfPage: { '@type': 'WebPage', url, encoding: { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: `${url}.md` } } };
-    return <>{ld && <JsonLd data={ld} />}<EntityView id={r.id} fallback={<EntityDetailClient />} /></>;
+    const db = trialDb();
+    const text = db ? await recordMd(db, '', r.id).catch(() => null) : null;
+    return <>{ld && <JsonLd data={ld} />}<ServerText md={text} more={`/explore/${encodeURIComponent(r.id)}.md`} /><EntityView id={r.id} fallback={<EntityDetailClient />} /></>;
   }
   return <EntityDetailClient />;
 }

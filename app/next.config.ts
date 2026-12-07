@@ -3,12 +3,23 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Agent discovery files (see /agents.md); served by routes under /api/well-known.
+  async redirects() {
+    return [
+      { source: "/docs", destination: "/developers", permanent: false },
+      { source: "/api", destination: "/developers", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/.well-known/agents.json", destination: "/api/well-known/agents" },
       { source: "/.well-known/mcp.json", destination: "/api/well-known/mcp" },
       { source: "/.well-known/mcp/server-card.json", destination: "/api/well-known/mcp" },
       { source: "/.well-known/api-catalog", destination: "/api/well-known/api-catalog" },
+      { source: "/.well-known/ard.json", destination: "/api/well-known/ard" },
+      { source: "/.well-known/ai-catalog.json", destination: "/api/well-known/ai-catalog" },
+      { source: "/.well-known/oauth-protected-resource", destination: "/api/well-known/oauth-protected-resource" },
+      { source: "/mcp/server-card", destination: "/api/well-known/mcp" },
+      { source: "/mcp/server-card.json", destination: "/api/well-known/mcp" },
     ];
   },
 };

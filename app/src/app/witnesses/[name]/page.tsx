@@ -4,6 +4,8 @@ import WitnessDetailClient from './WitnessDetailClient';
 import TestimonyView from '../../components/TestimonyView';
 import { trialDb, witnessMap } from '@/lib/trial-db';
 import JsonLd from '../../components/JsonLd';
+import ServerText from '../../components/ServerText';
+import { testimonyMd } from '@/lib/agent-md';
 import { foldQuery } from "@/lib/fold";
 
 /** Where the trial database is bound, the page reads the new aligned transcript. */
@@ -31,6 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   
   return {
     title: witnessName,
+    alternates: { canonical: `/witnesses/${encodeURIComponent(witnessName)}` },
     description: `Read the testimony of ${witnessName} from the Eichmann Trial in Jerusalem, 1961. Full trial transcript and historical context.`,
     openGraph: {
       title: `${witnessName} | The Eichmann Trial`,
@@ -62,7 +65,8 @@ export default async function WitnessDetailPage({ params }: PageProps) {
       author: { '@type': 'Person', name: w.nameEn, alternateName: w.nameHe || undefined },
       keywords: (w as { topics?: string[] }).topics || undefined,
     };
-    return <>{ld && <JsonLd data={ld} />}<Suspense fallback={<main className="min-h-screen" />}><TestimonyView id={id} /></Suspense></>;
+    const text = await testimonyMd(trialDb()!, '', id, 'en', 9000).catch(() => null);
+    return <>{ld && <JsonLd data={ld} />}<ServerText md={text} more={`/witnesses/${encodeURIComponent(w?.nameEn || decodeURIComponent(name))}.md`} /><Suspense fallback={<main className="min-h-screen" />}><TestimonyView id={id} /></Suspense></>;
   }
   return <WitnessDetailClient />;
 }

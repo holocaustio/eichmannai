@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { AIAssistantProvider, AIAssistantBubble } from "./components/AIAssistant";
+import WebMcpTools from './components/WebMcpTools';
 import JsonLd from "./components/JsonLd";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://theeichmanntrial.org";
@@ -60,7 +61,11 @@ const siteLd = {
       "@id": `${siteUrl}/#website`,
       url: siteUrl,
       name: "The Eichmann Trial",
+      description: "The digital archive of the 1961 trial of Adolf Eichmann in Jerusalem: every session in English and Hebrew, 110 witness testimonies, and what they named.",
       inLanguage: ["en", "he"],
+      publisher: { "@id": `${siteUrl}/#org` },
+      keywords: "Eichmann trial, Holocaust testimony, court transcript, witnesses, Jerusalem 1961",
+      sameAs: ["https://en.wikipedia.org/wiki/Eichmann_trial", "https://he.wikipedia.org/wiki/משפט_אייכמן"],
       potentialAction: { "@type": "SearchAction", target: `${siteUrl}/search?q={query}`, "query-input": "required name=query" },
     },
     {
@@ -74,13 +79,31 @@ const siteLd = {
       inLanguage: ["en", "he"],
       temporalCoverage: "1961-04-11/1961-12-15",
       spatialCoverage: { "@type": "Place", name: "Jerusalem" },
-      about: [{ "@type": "Event", name: "Trial of Adolf Eichmann", startDate: "1961-04-11", endDate: "1961-12-15", location: { "@type": "Place", name: "Beit Ha'am, Jerusalem" } }, { "@type": "Thing", name: "The Holocaust" }],
+      about: [{ "@type": "Event", name: "Trial of Adolf Eichmann", startDate: "1961-04-11", endDate: "1961-12-15", location: { "@type": "Place", name: "Beit Ha'am, Jerusalem" }, sameAs: ["https://en.wikipedia.org/wiki/Eichmann_trial", "https://he.wikipedia.org/wiki/משפט_אייכמן"] }, { "@type": "Thing", name: "The Holocaust", sameAs: "https://en.wikipedia.org/wiki/The_Holocaust" }],
       isBasedOn: ["The Nizkor Project transcript of the trial", "Israel State Archives, published Hebrew protocol of the trial"],
-      creator: { "@type": "Person", name: "Alon Carmel" },
+      creator: { "@id": `${siteUrl}/#creator` },
+      publisher: { "@id": `${siteUrl}/#org` },
       distribution: [
         { "@type": "DataDownload", encodingFormat: "text/plain", contentUrl: `${siteUrl}/llms.txt` },
         { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${siteUrl}/openapi.json` },
       ],
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#creator`,
+      name: "Alon Carmel",
+      url: `${siteUrl}/about`,
+      description: "Builder of this archive; grandson of Israel Carmel, a witness at the Eichmann trial.",
+      worksFor: { "@id": `${siteUrl}/#org` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#org`,
+      name: "Holocaust IO",
+      description: "A volunteer-driven technology organisation preserving Holocaust history.",
+      url: siteUrl,
+      logo: `${siteUrl}/holocaust-io-logo.png`,
+      sameAs: ["https://github.com/holocaustio"],
     },
   ],
 };
@@ -91,8 +114,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
@@ -104,6 +128,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <AIAssistantBubble />
+          <WebMcpTools />
         </AIAssistantProvider>
       </body>
     </html>

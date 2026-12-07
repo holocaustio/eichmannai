@@ -1,4 +1,4 @@
-import { RESOURCES, SERVER_INFO, TOOLS, callTool, readResource, serverInstructions } from '@/lib/mcp';
+import { RESOURCES, SERVER_INFO, TOOLS, TOOL_NAMES, callTool, readResource, serverInstructions } from '@/lib/mcp';
 import { originOf } from '@/lib/trial';
 
 /**
@@ -40,6 +40,7 @@ async function handle(m: Msg, req: Request) {
       case 'tools/list':
         return ok(m.id, { tools: TOOLS });
       case 'tools/call':
+        if (!TOOL_NAMES.has(String(p.name))) return err(m.id, -32602, `Unknown tool: ${String(p.name)}. The tools are ${[...TOOL_NAMES].join(', ')}.`);
         return ok(m.id, await callTool(String(p.name), (p.arguments as Record<string, unknown>) || {}, req));
       case 'resources/list':
         return ok(m.id, { resources: RESOURCES });

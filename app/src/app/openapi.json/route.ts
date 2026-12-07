@@ -4,16 +4,19 @@ import { originOf, LAST_SESSION } from '@/lib/trial';
 export function GET(req: Request) {
   const o = originOf(req);
   const lang = { name: 'lang', in: 'query', schema: { type: 'string', enum: ['en', 'he'] }, description: 'en: English transcript (Nizkor Project); he: Hebrew protocol (Israel State Archives).' };
+  const problem = { description: 'Error (RFC 9457 problem details)', content: { 'application/problem+json': { schema: { $ref: '#/components/schemas/Problem' } } } };
+  const errs = { '400': problem, '404': problem, '503': problem };
   const spec = {
     openapi: '3.1.0',
     info: {
       title: 'The Eichmann Trial: read API',
       version: '2.0.0',
-      description: `The complete court record of the 1961 trial of Adolf Eichmann: every session in English and Hebrew, 110 testimonies aligned line by line, and the people, places, organisations, documents and events named in testimony. Free, no key. For agents, the MCP server at ${o}/mcp and the markdown pages (${o}/llms.txt) are usually easier. How to cite a line: ${o}/agents.md`,
-      contact: { url: o },
+      description: `The complete court record of the 1961 trial of Adolf Eichmann: every session in English and Hebrew, 110 testimonies aligned line by line, and the people, places, organisations, documents and events named in testimony. Free, no key. Versioning: the version is in the path (/api/v2); a breaking change gets a new path, and an old one stays at least 6 months after its successor, announced with Deprecation and Sunset headers and on ${o}/developers. For agents, the MCP server at ${o}/mcp and the markdown pages (${o}/llms.txt) are usually easier. How to cite a line: ${o}/agents.md`,
+      contact: { url: `${o}/contact` },
+      'x-versioning': 'The version is in the path (/api/v2). A breaking change gets a new path; an old version is kept for at least 6 months after its successor ships, announced with Deprecation and Sunset headers and on /developers.',
     },
     servers: [{ url: o }],
-    externalDocs: { url: `${o}/agents.md`, description: 'Guide for agents' },
+    externalDocs: { url: `${o}/developers`, description: 'Developer guide: API, MCP, markdown pages' },
     paths: {
       '/api/v2/search': {
         get: {
@@ -27,15 +30,16 @@ export function GET(req: Request) {
             { name: 'witness', in: 'query', schema: { type: 'string' }, description: 'A witness id, e.g. abba-kowner.' },
             { name: 'page', in: 'query', schema: { type: 'integer', minimum: 0, maximum: 40 } },
           ],
-          responses: { '200': { description: 'Matching lines', content: { 'application/json': { schema: { $ref: '#/components/schemas/SearchResult' } } } } },
+          responses: { '200': { description: 'Matching lines', content: { 'application/json': { schema: { $ref: '#/components/schemas/SearchResult' } } } }, ...errs },
         },
       },
       '/api/v2/suggest': {
         get: {
           operationId: 'lookupName',
+          description: 'Autocomplete over every name the archive knows. Use it to turn a name into an id for /api/v2/doc (t:<witness id>, r:<record id>) or a page link (href).',
           summary: 'Find a witness, person, place, organisation, document, event or session by name (any spelling, English or Hebrew)',
           parameters: [{ name: 'q', in: 'query', required: true, schema: { type: 'string', minLength: 2 }, example: 'Kovner' }],
-          responses: { '200': { description: 'Up to 10 names', content: { 'application/json': { schema: { type: 'object', properties: { q: { type: 'string' }, items: { type: 'array', items: { type: 'object', properties: { href: { type: 'string' }, kind: { type: 'string' }, label: { type: 'string' }, labelHe: { type: ['string', 'null'] }, sub: { type: ['string', 'null'] }, matched: { type: ['string', 'null'] } } } } } } } } } },
+          responses: { '200': { description: 'Up to 10 names', content: { 'application/json': { schema: { type: 'object', properties: { q: { type: 'string' }, items: { type: 'array', items: { type: 'object', properties: { href: { type: 'string' }, kind: { type: 'string' }, label: { type: 'string' }, labelHe: { type: ['string', 'null'] }, sub: { type: ['string', 'null'] }, matched: { type: ['string', 'null'] } } } } } } } } }, ...errs },
         },
       },
       '/api/v2/doc': {
@@ -48,12 +52,27 @@ export function GET(req: Request) {
             { name: 'session', in: 'query', schema: { type: 'integer', minimum: 1, maximum: LAST_SESSION } },
             lang,
           ],
-          responses: { '200': { description: 'The document', content: { 'application/json': { schema: { type: 'object' } } } }, '404': { description: 'No such document' } },
+          responses: { '200': { description: 'The document', content: { 'application/json': { schema: { type: 'object' } } } }, ...errs },
         },
       },
     },
     components: {
       schemas: {
+        Problem: {
+          type: 'object',
+          description: 'Every error is a JSON problem object (RFC 9457) with a stable code and a hint on how to fix the request.',
+          required: ['status', 'code', 'detail'],
+          properties: {
+            type: { type: 'string', format: 'uri' },
+            title: { type: 'string' },
+            status: { type: 'integer', description: 'The HTTP status' },
+            code: { type: 'string', enum: ['missing_query', 'bad_page', 'bad_lang', 'missing_key', 'bad_key', 'bad_session', 'not_found', 'no_such_endpoint', 'database_unavailable'], description: 'Stable, machine-readable error code' },
+            detail: { type: 'string', description: 'What went wrong' },
+            error: { type: 'string', description: 'Same as detail' },
+            hint: { type: 'string', description: 'How to fix the request' },
+            docs: { type: 'string', format: 'uri' },
+          },
+        },
         SearchResult: {
           type: 'object',
           properties: {

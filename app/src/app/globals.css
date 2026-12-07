@@ -104,3 +104,11 @@ blockquote::before {
 button {
   cursor: pointer;
 }
+/* server-rendered text for readers without JavaScript (components/ServerText.tsx) */
+html.js .ssr-text { display: none; }
+.ssr-text h1 { font-size: 2rem; margin: 0 0 1rem; }
+.ssr-text h2 { font-size: 1.4rem; margin: 1.5rem 0 .5rem; }
+.ssr-text h3, .ssr-text h4 { font-size: 1.1rem; margin: 1rem 0 .5rem; }
+.ssr-text p, .ssr-text ul, .ssr-text blockquote { margin: 0 0 .6rem; }
+.ssr-text ul { list-style: disc; padding-left: 1.5rem; }
+.ssr-text a { text-decoration: underline; }

@@ -24,7 +24,7 @@ export function serverInstructions(o: string) {
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, openWorldHint: false, idempotentHint: true } as const;
 const LANG = { type: 'string', enum: ['en', 'he'], description: 'en: the English transcript (Nizkor Project). he: the Hebrew protocol (Israel State Archives).' } as const;
 
-export const TOOLS = [
+const TOOL_DEFS = [
   {
     name: 'search_trial',
     title: 'Search the trial record',
@@ -98,7 +98,7 @@ export const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        session: { type: 'integer', minimum: 1, maximum: LAST_SESSION },
+        session: { type: 'integer', minimum: 1, maximum: LAST_SESSION, description: `Session number, 1 to ${LAST_SESSION}.` },
         lang: LANG,
         from_turn: { type: 'integer', minimum: 0, description: 'Start at this turn.' },
         max_lines: { type: 'integer', minimum: 1, maximum: 400, description: 'How many lines (default 120).' },
@@ -117,8 +117,8 @@ export const TOOLS = [
     inputSchema: {
       type: 'object',
       properties: {
-        session: { type: 'integer', minimum: 1, maximum: LAST_SESSION },
-        turn: { type: 'integer', minimum: 0 },
+        session: { type: 'integer', minimum: 1, maximum: LAST_SESSION, description: 'The session: the number before the colon in a line address [session:turn].' },
+        turn: { type: 'integer', minimum: 0, description: 'The turn: the number after the colon in a line address [session:turn].' },
         lang: LANG,
         context: { type: 'integer', minimum: 0, maximum: 10, description: 'Lines before and after (default 2).' },
       },
@@ -142,6 +142,23 @@ export const TOOLS = [
     annotations: { ...READ_ONLY, title: 'Read a record' },
   },
 ] as const;
+
+const obj = (properties: Record<string, unknown>, required: string[] = []) => ({ type: 'object', properties, required });
+const S = { type: 'string' }, I = { type: 'integer' };
+const lineItem = obj({ session: I, turn: I, lang: S, text: S, url: S });
+/** What each tool returns in structuredContent (the same data as its text). */
+const OUTPUT: Record<string, Record<string, unknown>> = {
+  search_trial: obj({ query: S, total: I, page: I, results: { type: 'array', items: lineItem } }, ['query', 'total', 'results']),
+  lookup: obj({ name: S, items: { type: 'array', items: obj({ id: S, kind: S, label: S, url: S, use: { type: 'string', description: 'The tool to read it with' } }) } }, ['name', 'items']),
+  list_witnesses: obj({ witnesses: { type: 'array', items: obj({ id: S, nameEn: S, sessions: { type: 'array', items: I }, url: S }) } }, ['witnesses']),
+  get_testimony: obj({ witness: obj({ id: S, nameEn: S, url: S }), lang: S, lines: { type: 'array', items: { type: 'object' } }, nextTurn: { description: 'from_turn for the next page, or null at the end' } }, ['witness', 'lines']),
+  get_session: obj({ session: I, lang: S, lines: { type: 'array', items: obj({ turn: I, text: S }) }, nextTurn: { description: 'from_turn for the next page, or null at the end' } }, ['session', 'lines']),
+  get_line: obj({ session: I, turn: I, lang: S, text: S, url: S }, ['session', 'turn', 'text', 'url']),
+  get_record: obj({ id: S, type: S, nameEn: S, mentions: I, url: S, witnesses: { type: 'array', items: { type: 'object' } } }, ['id', 'nameEn', 'url']),
+};
+
+export const TOOLS = TOOL_DEFS.map((t) => ({ ...t, outputSchema: OUTPUT[t.name] }));
+export const TOOL_NAMES = new Set<string>(TOOL_DEFS.map((t) => t.name));
 
 type ToolResult = { content: { type: 'text'; text: string }[]; structuredContent?: Record<string, unknown>; isError?: boolean };
 const str = (v: unknown, max = 200) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : undefined);

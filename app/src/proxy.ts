@@ -8,7 +8,7 @@ import { BLOCKED_RE } from '@/lib/bots';
  *  - every HTML page tells agents where its markdown version and the guide are (Link header);
  *  - the JSON API, the MCP server and the guides can be read from any origin (CORS).
  */
-const PAGES = /^\/(?:$|index$|about$|search$|witnesses(?:\/[^/]+)?$|t\/[^/]+$|s\/\d+$|explore(?:\/[^/]+)?$|e\/[^/]+$|opening-statement$|verdict$)/;
+const PAGES = /^\/(?:$|index$|about$|search$|witnesses(?:\/[^/]+)?$|t\/[^/]+$|s\/\d+$|explore(?:\/[^/]+)?$|e\/[^/]+$|opening-statement$|verdict$|developers$|contact$|privacy$)/;
 const MACHINE = /^\/(?:api\/|md\/|mcp|sitemap|robots|llms|agents\.md|openapi|\.well-known\/|_next\/)/;
 const OPEN = /^\/(?:api\/v2\/|mcp|llms|agents\.md|openapi\.json|\.well-known\/|md\/)|\.md$/;
 
@@ -26,6 +26,10 @@ function prefersMarkdown(accept: string | null) {
   return html === -1 || accept.indexOf('text/markdown') < html;
 }
 
+/** Agents that fetch a page for a person: given markdown when they accept any format. */
+const HUMAN_AGENT = /ChatGPT-User|Claude-User|Perplexity-User|MistralAI-User|DuckAssistBot/i;
+const anyFormat = (accept: string | null) => !accept || (!accept.includes('text/html') && /\*\/\*/.test(accept));
+
 const mdPath = (page: string) => `/md${page === '/' ? '/index' : page}`;
 
 export function proxy(req: NextRequest) {
@@ -39,7 +43,13 @@ export function proxy(req: NextRequest) {
     const page = pathname.slice(0, -3) || '/';
     if (PAGES.test(page)) return NextResponse.rewrite(new URL(mdPath(page) + search, req.url));
   }
-  if (!MACHINE.test(pathname) && PAGES.test(pathname) && prefersMarkdown(req.headers.get('accept'))) {
+  const accept = req.headers.get('accept');
+  const wantsMd = prefersMarkdown(accept) || (HUMAN_AGENT.test(req.headers.get('user-agent') || '') && anyFormat(accept));
+  // an address that is no page, asked for as markdown: a markdown 404 (src/app/md answers it)
+  if (!MACHINE.test(pathname) && !PAGES.test(pathname) && !pathname.endsWith('.md') && prefersMarkdown(accept) && req.method === 'GET') {
+    return NextResponse.rewrite(new URL(`/md/__missing__${pathname}`, req.url));
+  }
+  if (!MACHINE.test(pathname) && PAGES.test(pathname) && wantsMd) {
     const res = NextResponse.rewrite(new URL(mdPath(pathname) + search, req.url));
     res.headers.set('vary', 'accept');
     return res;

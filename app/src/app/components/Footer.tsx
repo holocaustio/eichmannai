@@ -29,10 +29,13 @@ export default function Footer() {
             </div>
           </div>
           
-          <div className="flex gap-8 text-stone-600 text-sm">
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-stone-600 text-sm">
             <Link href="/about" className="hover:text-stone-400 transition-colors">About</Link>
             <Link href="/explore" className="hover:text-stone-400 transition-colors">Explore</Link>
             <Link href="/witnesses" className="hover:text-stone-400 transition-colors">Witnesses</Link>
+            <Link href="/developers" className="hover:text-stone-400 transition-colors">Developers &amp; API</Link>
+            <Link href="/contact" className="hover:text-stone-400 transition-colors">Contact</Link>
+            <Link href="/privacy" className="hover:text-stone-400 transition-colors">Privacy</Link>
           </div>
         </div>
         

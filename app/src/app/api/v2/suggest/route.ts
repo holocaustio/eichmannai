@@ -1,14 +1,16 @@
 // Autocomplete: witnesses, people, places, organisations, documents, named events and
 // sessions, by any spelling (English or Hebrew), as you type.
 import { foldQuery } from '@/lib/fold';
-import { trialDb, json, noDb } from '@/lib/trial-db';
+import { trialDb, json, noDb, problem } from '@/lib/trial-db';
 
 type Row = { target: string; kind: string; label: string; label_he: string | null; sub: string | null; form: string; norm: string; weight: number };
 
 export async function GET(req: Request) {
   const db = trialDb();
   if (!db) return noDb();
-  const q = new URL(req.url).searchParams.get('q') || '';
+  const sp = new URL(req.url).searchParams;
+  if (!sp.has('q')) return problem(400, 'missing_query', 'The q parameter is required.', 'Add ?q=<name>, e.g. /api/v2/suggest?q=Kovner');
+  const q = sp.get('q') || '';
   const nq = foldQuery(q).slice(0, 80);
   if (nq.length < 2) return json({ q, items: [] });
 

@@ -8,11 +8,20 @@ import {
   witnesses, findWitness, testimony, testimonyRows, findRecord, searchTrial, type Row, type Side,
 } from '@/lib/trial';
 
-export function md(text: string, status = 200) {
-  return new Response(text.trim() + '\n', {
-    status,
-    headers: { 'content-type': 'text/markdown; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=3600' : 'no-store', 'access-control-allow-origin': '*', 'x-robots-tag': 'noindex' },
-  });
+const yaml = (v: string) => JSON.stringify(v.replace(/\s+/g, ' ').trim());
+
+/** A markdown page. With canonical (the HTML page's address), it opens with a frontmatter block. */
+export function md(text: string, status = 200, canonical?: string) {
+  let body = text.trim();
+  const headers: Record<string, string> = { 'content-type': 'text/markdown; charset=utf-8', 'cache-control': status === 200 ? 'public, max-age=3600' : 'no-store', 'access-control-allow-origin': '*', 'x-robots-tag': 'noindex' };
+  if (canonical) {
+    const title = /^# (.+)$/m.exec(body)?.[1] || SITE_NAME;
+    const para = body.split('\n\n').map((b) => b.trim()).find((b) => b && !b.startsWith('#') && !b.startsWith('-') && !b.startsWith('[')) || '';
+    const desc = para.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*/g, '').slice(0, 300);
+    body = `---\ntitle: ${yaml(title.replace(/\\/g, ''))}\n${desc ? `description: ${yaml(desc)}\n` : ''}canonical: ${canonical}\nsite: ${yaml(SITE_NAME)}\nlast-updated: 2026-12-07\n---\n\n${body}`;
+    headers.link = `<${canonical}>; rel="canonical"`;
+  }
+  return new Response(body + '\n', { status, headers });
 }
 
 type Manifest = { witnesses: number; entities: number; byGroup: Record<string, number>; multiWitnessEntities: number; stats: { facts: number; events: number } };
@@ -52,6 +61,19 @@ export async function llmsTxt(db: D1 | null, o: string) {
 > The complete court record of the trial of Adolf Eichmann (Jerusalem, 1961): all ${LAST_SESSION} sessions in English and in the Hebrew protocol, the testimony of ${m?.witnesses ?? 110} witnesses read line by line in both languages, and the people, places, organisations, documents and events they named${m ? ` (${m.entities.toLocaleString('en-US')} records, ${m.stats.facts.toLocaleString('en-US')} facts and ${m.stats.events.toLocaleString('en-US')} events, each tied to the line of testimony it comes from)` : ''}. Free to read; no account.
 
 The English transcript is the Nizkor Project's; the Hebrew is the Israel State Archives' published protocol. Records and connections were extracted by language models with an exact quote for every claim, and checked; the transcript is the source.
+
+## When to use this
+Use this archive when a person asks about the 1961 trial of Adolf Eichmann in Jerusalem, or about the Holocaust as witnesses told it in court:
+- what a particular witness said (by name: Abba Kovner, Rivka Yoselevska, Yehiel De-Nur, Israel Carmel and 106 others), quoted exactly with a link to the line;
+- what was said at the trial about a place, person, organisation or event (Auschwitz, the Warsaw Ghetto, the Judenrat, Anton Schmid, the Kasztner train), and by whom;
+- the Attorney General's opening speech, the accused's own testimony, the Judgment and the sentence;
+- the Hebrew protocol of a session beside the English transcript, line by line.
+Start with search_trial (MCP) or ${o}/search.md?q=<words> to find where something was said, then read around it before you answer. It is not the place for the Holocaust in general beyond what was said in this courtroom, or for later trials.
+
+## Sections
+- [Witnesses](${o}/witnesses/llms.txt): every testimony, with what each witness told the court
+- [Records](${o}/explore/llms.txt): the people, places, organisations, documents and events most witnesses named
+- [Developers](${o}/developers/llms.txt): the API, the MCP server and how to cite a line
 
 ## Agents: start here
 - [agents.md](${o}/agents.md): how to use this archive, how to cite a line, and the rules
@@ -171,7 +193,7 @@ const line = (side: Side | null | undefined, lang: 'en' | 'he') => {
   return `[${side.s}:${side.i}] ${l ? `**${l}** ` : ''}${one(side.text)}`;
 };
 
-export async function testimonyMd(db: D1, o: string, q: string, lang: 'en' | 'he' | 'both' = 'en') {
+export async function testimonyMd(db: D1, o: string, q: string, lang: 'en' | 'he' | 'both' = 'en', maxChars = Infinity) {
   const w = await findWitness(db, q);
   if (!w) return null;
   const t = await testimony(db, w.id);
@@ -203,6 +225,7 @@ export async function testimonyMd(db: D1, o: string, q: string, lang: 'en' | 'he
   }
   out.push(`## Transcript${lang === 'he' ? ' (Hebrew)' : lang === 'both' ? ' (English, then Hebrew)' : ''}`, `Each line starts with its address [session:turn]; link it as ${o}${witnessPath(w)}#s<session>-t<turn>-${lang === 'he' ? 'he' : 'en'}.`, '');
   for (const s of sessions) {
+    if (out.reduce((n, x) => n + x.length + 1, 0) > maxChars) break;
     const rows: Row[] = await testimonyRows(db, w.id, s);
     out.push(`### Session ${s}, ${when(s)}`, '');
     for (const r of rows) {
@@ -221,7 +244,7 @@ export async function testimonyMd(db: D1, o: string, q: string, lang: 'en' | 'he
   return out.join('\n');
 }
 
-export async function sessionMd(db: D1, o: string, n: number, lang: 'en' | 'he') {
+export async function sessionMd(db: D1, o: string, n: number, lang: 'en' | 'he', maxTurns = Infinity) {
   if (!Number.isInteger(n) || n < 1 || n > LAST_SESSION) return null;
   const info = sessionInfo(n);
   const { session, turns } = await sessionTurns(db, n, lang);
@@ -239,7 +262,7 @@ export async function sessionMd(db: D1, o: string, n: number, lang: 'en' | 'he')
     return out.join('\n');
   }
   out.push(`## ${lang === 'he' ? 'פרוטוקול' : 'Transcript'}`, `Each line starts with its address [session:turn]; link it as ${o}/s/${session}?lang=${lang}#s${session}-t<turn>-${lang}.`, '');
-  for (const t of turns) {
+  for (const t of turns.slice(0, maxTurns)) {
     if (t.kind === 'HEADING') { out.push(`### ${one(t.text)}`, ''); continue; }
     const l = label({ s: session, i: t.i, sp: t.speaker || '', text: t.text }, lang);
     out.push(`[${session}:${t.i}] ${l ? `**${l}** ` : ''}${one(t.text)}`, '');
