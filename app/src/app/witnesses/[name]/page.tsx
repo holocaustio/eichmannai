@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import WitnessDetailClient from './WitnessDetailClient';
 import TestimonyView from '../../components/TestimonyView';
-import { trialDb } from '@/lib/trial-db';
+import { trialDb, witnessMap } from '@/lib/trial-db';
+import JsonLd from '../../components/JsonLd';
 import { foldQuery } from "@/lib/fold";
 
 /** Where the trial database is bound, the page reads the new aligned transcript. */
@@ -42,6 +43,26 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function WitnessDetailPage({ params }: PageProps) {
   const { name } = await params;
   const id = await newReaderId(decodeURIComponent(name));
-  if (id) return <Suspense fallback={<main className="min-h-screen" />}><TestimonyView id={id} /></Suspense>;
+  if (id) {
+    const w = (await witnessMap(trialDb()!)).get(id);
+    const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://theeichmanntrial.org';
+    const url = `${site}/witnesses/${encodeURIComponent(w?.nameEn || decodeURIComponent(name))}`;
+    const ld = w && {
+      '@context': 'https://schema.org',
+      '@type': 'CreativeWork',
+      '@id': `${url}#testimony`,
+      name: `Testimony of ${w.nameEn} at the trial of Adolf Eichmann`,
+      url,
+      inLanguage: ['en', 'he'],
+      isAccessibleForFree: true,
+      isPartOf: { '@id': `${site}/#record` },
+      encoding: { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: `${url}.md` },
+      abstract: w.summaryEn || undefined,
+      about: { '@type': 'Event', name: 'Trial of Adolf Eichmann', startDate: '1961-04-11', endDate: '1961-12-15' },
+      author: { '@type': 'Person', name: w.nameEn, alternateName: w.nameHe || undefined },
+      keywords: (w as { topics?: string[] }).topics || undefined,
+    };
+    return <>{ld && <JsonLd data={ld} />}<Suspense fallback={<main className="min-h-screen" />}><TestimonyView id={id} /></Suspense></>;
+  }
   return <WitnessDetailClient />;
 }

@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { AIAssistantProvider, AIAssistantBubble } from "./components/AIAssistant";
+import JsonLd from "./components/JsonLd";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://theeichmanntrial.org";
 
@@ -50,6 +51,40 @@ export const metadata: Metadata = {
   },
 };
 
+
+const siteLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "The Eichmann Trial",
+      inLanguage: ["en", "he"],
+      potentialAction: { "@type": "SearchAction", target: `${siteUrl}/search?q={query}`, "query-input": "required name=query" },
+    },
+    {
+      "@type": "Dataset",
+      "@id": `${siteUrl}/#record`,
+      name: "The trial of Adolf Eichmann: the complete court record",
+      alternateName: "משפט אייכמן",
+      description: "All 121 sessions of the trial of Adolf Eichmann before the District Court of Jerusalem (1961), in English and in the Hebrew protocol; the testimony of 110 witnesses aligned line by line; and the people, places, organisations, documents and events named in testimony, each tied to the line it comes from.",
+      url: siteUrl,
+      isAccessibleForFree: true,
+      inLanguage: ["en", "he"],
+      temporalCoverage: "1961-04-11/1961-12-15",
+      spatialCoverage: { "@type": "Place", name: "Jerusalem" },
+      about: [{ "@type": "Event", name: "Trial of Adolf Eichmann", startDate: "1961-04-11", endDate: "1961-12-15", location: { "@type": "Place", name: "Beit Ha'am, Jerusalem" } }, { "@type": "Thing", name: "The Holocaust" }],
+      isBasedOn: ["The Nizkor Project transcript of the trial", "Israel State Archives, published Hebrew protocol of the trial"],
+      creator: { "@type": "Person", name: "Alon Carmel" },
+      distribution: [
+        { "@type": "DataDownload", encodingFormat: "text/plain", contentUrl: `${siteUrl}/llms.txt` },
+        { "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${siteUrl}/openapi.json` },
+      ],
+    },
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -60,6 +95,8 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+        <JsonLd data={siteLd} />
       </head>
       <body className="antialiased bg-stone-950 text-stone-100">
         <AIAssistantProvider>

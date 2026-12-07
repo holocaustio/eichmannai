@@ -4,6 +4,7 @@ import EntityDetailClient from './EntityDetailClient';
 import EntityView from '../../components/EntityView';
 import { trialDb, getDoc, type WitnessInfo } from '@/lib/trial-db';
 import OLD_IDS from '@/lib/old-id-map.json';
+import JsonLd from '../../components/JsonLd';
 
 interface PageProps {
   params: Promise<{ entityId: string }>;
@@ -54,6 +55,13 @@ export default async function EntityDetailPage({ params }: PageProps) {
   const { entityId } = await params;
   const r = await resolve(decodeURIComponent(entityId));
   if (r?.to) redirect(r.to);
-  if (r?.id) return <EntityView id={r.id} fallback={<EntityDetailClient />} />;
+  if (r?.id) {
+    const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://theeichmanntrial.org';
+    const name = await nameOf(r.id);
+    const url = `${site}/explore/${encodeURIComponent(r.id)}`;
+    const type = r.id.startsWith('person-') ? 'Person' : r.id.startsWith('place-') ? 'Place' : r.id.startsWith('org-') ? 'Organization' : r.id.startsWith('event-') ? 'Event' : r.id.startsWith('doc-') ? 'CreativeWork' : 'Thing';
+    const ld = name && { '@context': 'https://schema.org', '@type': type, '@id': `${url}#record`, name, url, subjectOf: { '@id': `${site}/#record` }, mainEntityOfPage: { '@type': 'WebPage', url, encoding: { '@type': 'MediaObject', encodingFormat: 'text/markdown', contentUrl: `${url}.md` } } };
+    return <>{ld && <JsonLd data={ld} />}<EntityView id={r.id} fallback={<EntityDetailClient />} /></>;
+  }
   return <EntityDetailClient />;
 }

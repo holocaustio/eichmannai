@@ -1,0 +1,19 @@
+import { originOf } from '@/lib/trial';
+import { TOOLS } from '@/lib/mcp';
+
+/** /.well-known/agents.json: every way an agent can read the archive, in one place. */
+export function GET(req: Request) {
+  const o = originOf(req);
+  return Response.json({
+    name: 'The Eichmann Trial',
+    description: 'The complete court record of the 1961 trial of Adolf Eichmann in Jerusalem, English and Hebrew, free to read.',
+    url: o,
+    guides: { 'llms.txt': `${o}/llms.txt`, 'llms-full.txt': `${o}/llms-full.txt`, 'agents.md': `${o}/agents.md` },
+    authentication: { required: false },
+    mcp: { url: `${o}/mcp`, transport: 'streamable-http', card: `${o}/.well-known/mcp.json`, tools: TOOLS.map((t) => t.name) },
+    api: { openapi: `${o}/openapi.json`, catalog: `${o}/.well-known/api-catalog` },
+    markdown: { pattern: `${o}/<page>.md`, negotiation: 'Accept: text/markdown', examples: [`${o}/witnesses/Abba%20Kowner.md`, `${o}/s/27.md`, `${o}/explore/place-vilna.md`, `${o}/search.md?q=Kovner`] },
+    sitemap: `${o}/sitemap.xml`,
+    citation: { line: `${o}/witnesses/<name>#s<session>-t<turn>-<en|he>`, session: `${o}/s/<session>?lang=<en|he>#s<session>-t<turn>-<en|he>` },
+  }, { headers: { 'cache-control': 'public, max-age=3600', 'access-control-allow-origin': '*' } });
+}
