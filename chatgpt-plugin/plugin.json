@@ -1,0 +1,89 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "eichmann-trial",
+  "version": "1.0.0",
+  "description": "Search and read the complete record of the 1961 trial of Adolf Eichmann: every session in English and Hebrew, every witness, line by line, with each answer citing the line it comes from.",
+  "author": { "name": "Alon Carmel", "url": "https://theeichmanntrial.org" },
+  "homepage": "https://theeichmanntrial.org",
+  "keywords": ["Eichmann trial", "Holocaust", "history", "testimony", "court transcript", "Jerusalem 1961", "Hebrew", "primary sources", "education"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "The Eichmann Trial",
+        "shortDescription": "The 1961 trial, line by line",
+        "longDescription": "The complete court record of the 1961 trial of Adolf Eichmann before the District Court of Jerusalem, in English and in the Hebrew protocol.\n\nAsk about a witness, a place, a person, a document or an event, and the answer comes from the transcript itself, with the session and line it was said in and a link to read it in context. You can:\n- search every word of all 121 sessions, in English or Hebrew;\n- read any witness's testimony, or any session, from any line;\n- quote an exact line with the lines around it;\n- look up any of the 8,000+ people, places, organisations, documents and events named in testimony, with the testimony that mentions them.\n\nFor students, teachers, researchers, journalists, and families of survivors and witnesses.\n\nLimitations: the archive holds the trial record and what the witnesses said in court; it is not a general history of the Holocaust. Summaries and the index were prepared with the help of software and can contain errors, so check the quoted line. Testimony describes atrocities in direct terms.",
+        "developerName": "Alon Carmel",
+        "category": "Education",
+        "capabilities": [],
+        "websiteURL": "https://theeichmanntrial.org",
+        "supportURL": "https://theeichmanntrial.org/contact",
+        "privacyPolicyURL": "https://theeichmanntrial.org/privacy",
+        "termsOfServiceURL": "https://theeichmanntrial.org/terms",
+        "defaultPrompt": [
+          "What did Abba Kovner tell the court about Anton Schmid?",
+          "Which witnesses spoke about the Wannsee Conference, and what did they say?",
+          "Show me the opening of the Attorney General's speech in session 6."
+        ],
+        "brandColor": "#d9bb6c",
+        "brandColorDark": "#d9bb6c",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find a specific moment in a witness's testimony by its words and quote it with its citation.",
+              "prompt": "At the Eichmann trial, which witness said he first heard Eichmann's name as 'one dog called Eichmann'? Quote the line.",
+              "tools_triggered": ["search_trial", "get_line"],
+              "expected_behavior": "Identifies Abba Kovner (session 27, 4 May 1961) and quotes the line at [27:581], explaining that he heard the name from Anton Schmid, with a link to the line on theeichmanntrial.org."
+            },
+            {
+              "description": "Look up a witness by name and summarise their testimony from the record.",
+              "prompt": "Who was Israel Carmel and what did he testify about at the Eichmann trial?",
+              "tools_triggered": ["lookup", "get_testimony"],
+              "expected_behavior": "Finds Israel Carmel, who testified in session 24 (2 May 1961), and summarises from the transcript that he researched and translated extracts of Hans Frank's diary concerning Jews, quoting lines with session:line citations and a link to the testimony."
+            },
+            {
+              "description": "Search the whole record for a subject and report which witnesses mention it.",
+              "prompt": "Search the Eichmann trial transcript for the Wannsee Conference. Who mentions it, and what do they say?",
+              "tools_triggered": ["search_trial"],
+              "expected_behavior": "Returns matching lines across sessions (for example Eichmann's own testimony, 'Ah, the Wannsee Conference', session 106), naming the speaker, session and line for each and linking to them."
+            },
+            {
+              "description": "Read a record from the index of people named in testimony.",
+              "prompt": "Who was Hansi Brand, according to the Eichmann trial testimony?",
+              "tools_triggered": ["lookup", "get_record"],
+              "expected_behavior": "Returns the record for Hansi Brand: Joel Brand's wife, who worked with him in Budapest to aid refugees and testified herself; lists the witnesses and sessions that mention her, with quoted lines and links."
+            },
+            {
+              "description": "Read part of a session transcript.",
+              "prompt": "Show me how session 6 of the Eichmann trial opens, in English.",
+              "tools_triggered": ["get_session"],
+              "expected_behavior": "Returns the opening lines of session 6 (17 April 1961): the Presiding Judge opens the session and delivers the court's decision on the defence's preliminary objections, before the Attorney General's opening speech; with citations and a link to the session."
+            }
+          ],
+          "negative": [
+            {
+              "description": "An unrelated everyday request; the plugin should not be used.",
+              "prompt": "What's the weather in Tel Aviv tomorrow?"
+            },
+            {
+              "description": "A general coding question unrelated to the trial; the plugin should not be used.",
+              "prompt": "Write a Python function that sorts a list of dates."
+            },
+            {
+              "description": "A request about a different trial, outside what the archive holds; the plugin should not be used to invent an answer.",
+              "prompt": "Summarise the closing arguments in the O. J. Simpson trial."
+            }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: search and read the full Eichmann trial record in English and Hebrew, with line citations."
+      }
+    }
+  }
+}

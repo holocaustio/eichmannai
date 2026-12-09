@@ -8,7 +8,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://theeichmanntrial.org';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const u = (p: string) => `${SITE}${p}`;
-  const out: MetadataRoute.Sitemap = ['/', '/witnesses', '/sessions', '/explore', '/search', '/opening-statement', '/verdict', '/about'].map((p) => ({ url: u(p), changeFrequency: 'monthly', priority: p === '/' ? 1 : 0.8 }));
+  const out: MetadataRoute.Sitemap = ['/', '/witnesses', '/sessions', '/explore', '/search', '/opening-statement', '/verdict', '/about', '/developers', '/contact', '/privacy', '/terms'].map((p) => ({ url: u(p), changeFrequency: 'monthly', priority: p === '/' ? 1 : 0.8 }));
   for (let n = 1; n <= LAST_SESSION; n++) {
     if (SESSION_ALIAS[n]) continue;
     out.push({ url: u(`/s/${n}`), changeFrequency: 'yearly', priority: 0.6, alternates: { languages: { en: u(`/s/${n}`), he: u(`/s/${n}?lang=he`) } } });
