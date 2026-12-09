@@ -85,7 +85,7 @@ export default function FilesPage() {
           <div className="flex gap-3">
             <button
               onClick={() => setFilter('all')}
-              className={`px-4 py-2 text-sm border transition-colors ${
+              className={`rounded-lg px-4 py-2 text-sm border transition-colors ${
                 filter === 'all' 
                   ? 'border-stone-500 text-stone-200 bg-stone-800' 
                   : 'border-stone-800 text-stone-500 hover:border-stone-700'
@@ -95,7 +95,7 @@ export default function FilesPage() {
             </button>
             <button
               onClick={() => setFilter('testimonies')}
-              className={`px-4 py-2 text-sm border transition-colors ${
+              className={`rounded-lg px-4 py-2 text-sm border transition-colors ${
                 filter === 'testimonies' 
                   ? 'border-stone-500 text-stone-200 bg-stone-800' 
                   : 'border-stone-800 text-stone-500 hover:border-stone-700'
@@ -105,7 +105,7 @@ export default function FilesPage() {
             </button>
             <button
               onClick={() => setFilter('other')}
-              className={`px-4 py-2 text-sm border transition-colors ${
+              className={`rounded-lg px-4 py-2 text-sm border transition-colors ${
                 filter === 'other' 
                   ? 'border-stone-500 text-stone-200 bg-stone-800' 
                   : 'border-stone-800 text-stone-500 hover:border-stone-700'
@@ -131,7 +131,7 @@ export default function FilesPage() {
                 <Link
                   key={file.name}
                   href={`/explore/files/${encodeURIComponent(file.name)}`}
-                  className="block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-6"
+                  className="rounded-2xl block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-6"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <span className="text-lg">📄</span>
@@ -185,7 +185,7 @@ export default function FilesPage() {
                 <Link
                   key={file.name}
                   href={`/explore/files/${encodeURIComponent(file.name)}`}
-                  className="block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4"
+                  className="rounded-2xl block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4"
                 >
                   <div className="flex items-start justify-between mb-2">
                     <span>📄</span>

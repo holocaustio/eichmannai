@@ -78,7 +78,7 @@ function SearchInner() {
     <main className="min-h-screen pb-24">
       <PageHero eyebrow={ask ? 'Ask the record' : 'Search the record'} title={q ? <>“{q}”</> : 'Search every word of the trial'} image="/herobg.jpg">
         <div className="max-w-2xl">
-          <TrialSearch key={q} initial={q} size="small" withAsk align="left" initialMode={ask ? 'ask' : 'search'} />
+          <TrialSearch key={q} initial={q} size="small" withAsk align="center" initialMode={ask ? 'ask' : 'search'} />
           {ask && askNote && <p className="mt-3 text-sm text-stone-300 border border-stone-700 rounded-xl px-4 py-3 bg-stone-950/70 backdrop-blur-sm">{askNote}</p>}
         </div>
       </PageHero>

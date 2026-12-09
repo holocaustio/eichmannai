@@ -291,7 +291,7 @@ export default function AboutPage() {
           <div className="grid md:grid-cols-2 gap-6 max-w-2xl">
             <Link 
               href="/witnesses" 
-              className="p-6 border border-stone-700 hover:border-stone-500 hover:bg-stone-900/50 transition-all group"
+              className="rounded-2xl p-6 border border-stone-700 hover:border-stone-500 hover:bg-stone-900/50 transition-all group"
             >
               <p className="text-stone-200 font-medium mb-2 group-hover:text-white">Meet the Witnesses</p>
               <p className="text-stone-500 text-sm">Hear from those who testified</p>
@@ -299,7 +299,7 @@ export default function AboutPage() {
             
             <Link 
               href="/explore" 
-              className="p-6 border border-stone-700 hover:border-stone-500 hover:bg-stone-900/50 transition-all group"
+              className="rounded-2xl p-6 border border-stone-700 hover:border-stone-500 hover:bg-stone-900/50 transition-all group"
             >
               <p className="text-stone-200 font-medium mb-2 group-hover:text-white">Explore Connections</p>
               <p className="text-stone-500 text-sm">Navigate people, places, and events</p>
@@ -422,9 +422,9 @@ export default function AboutPage() {
           <p className="text-stone-400 text-lg leading-relaxed mb-6">
             This project is part of{' '}
             <a 
-              href="https://github.com/holocaustio" 
+              href="https://holocaustio.org" 
               target="_blank" 
-              rel="noopener noreferrer"
+              rel="noopener"
               className="text-stone-300 hover:text-white underline transition-colors"
             >
               Holocaust IO

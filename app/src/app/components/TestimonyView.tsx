@@ -31,7 +31,7 @@ const anchorOf = (s: number, t: number, lang = 'en') => `s${s}-t${t}-${lang}`;
 const SWORN = /is sworn|was sworn|הושבע|הצהיר/;
 
 const GROUPS: { key: string; icon: string; color: string; label: string }[] = [
-  { key: 'PERSON', icon: '👤', color: 'text-amber-400', label: 'People' },
+  { key: 'PERSON', icon: '👤', color: 'text-brass', label: 'People' },
   { key: 'PLACE', icon: '📍', color: 'text-blue-400', label: 'Places' },
   { key: 'ORG', icon: '🏛️', color: 'text-purple-400', label: 'Organizations' },
   { key: 'EVENT', icon: '📅', color: 'text-emerald-400', label: 'Events' },
@@ -87,7 +87,7 @@ export default function TestimonyView({ id }: { id: string }) {
 
   useEffect(() => {
     fetch(`/api/v2/doc?key=t:${id}`).then(async (r) => (r.ok ? setMeta(await r.json()) : setMissing(true)));
-    fetch('/data/witness-images.json').then((r) => r.json()).then((m: Record<string, string>) => setImage(m[id] || null)).catch(() => {});
+    fetch('/data/witness-images.json?v=3').then((r) => r.json()).then((m: Record<string, string>) => setImage(m[id] || null)).catch(() => {});
     fetch('/data/session-videos.json').then((r) => r.json()).then((d) => setVideos(d.sessions || {})).catch(() => {});
   }, [id]);
 
@@ -158,28 +158,28 @@ export default function TestimonyView({ id }: { id: string }) {
     <main className="min-h-screen">
       {/* Title band: who, when, and the two things to do */}
       <section className="relative overflow-hidden border-b border-stone-800 pt-24">
-        <div aria-hidden className="absolute -inset-10 bg-cover blur-xl opacity-90" style={{ backgroundImage: `url(${image && !imageError ? image : '/herobg2.jpg'})`, backgroundPosition: 'center 30%' }} />
-        <div aria-hidden className="absolute inset-0 bg-stone-950/40" />
-        <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(14,13,11,.35) 0%, rgba(14,13,11,.15) 35%, rgba(14,13,11,.85) 85%, #0e0d0b 100%)' }} />
-        <div className="relative wrap pt-12 pb-10 flex flex-wrap sm:flex-nowrap gap-x-5 gap-y-5 items-end">
-          <div className="relative w-20 h-20 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-stone-900 border border-stone-800 shrink-0">
+        <div aria-hidden className="absolute inset-0 bg-cover opacity-90" style={{ backgroundImage: 'url(/herobg.jpg)', backgroundPosition: 'center' }} />
+        <div aria-hidden className="absolute inset-0 bg-stone-950/70" />
+        <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(14,13,11,.35) 0%, rgba(14,13,11,.55) 55%, #0e0d0b 100%)' }} />
+        <div className="relative wrap pt-12 pb-12 md:pb-14 flex flex-col items-center gap-5 text-center">
+          <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-stone-900 border border-stone-800 shrink-0">
             {image && !imageError ? (
               <Image src={image} alt={meta.nameEn} fill className="object-cover object-top" sizes="144px" onError={() => setImageError(true)} priority />
             ) : (
               <div className="absolute inset-0 bg-cover bg-center opacity-60" style={{ backgroundImage: 'url(/herobg2.jpg)' }} />
             )}
           </div>
-          <div className="flex-1 min-w-[12rem]">
+          <div className="w-full">
             <p className="text-brass text-xs tracking-[0.25em] uppercase mb-2">{meta.role === 'ACCUSED' ? 'The accused testifies' : 'Witness testimony'}</p>
             <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-stone-50">{meta.nameEn} <span className="font-hebrew text-2xl md:text-3xl text-stone-400 whitespace-nowrap" lang="he" dir="rtl">{meta.nameHe}</span></h1>
-            <div className="mt-3 flex flex-wrap gap-2 text-xs">
+            <div className="mt-3 flex flex-wrap justify-center gap-2 text-xs">
               {meta.sessions.length <= 3
                 ? meta.sessions.map((s) => <Link key={s} href={`/s/${s}`} className="px-2.5 py-1 rounded-full border border-stone-700 text-stone-300 hover:border-brass">Session {s}</Link>)
                 : <span className="px-2.5 py-1 rounded-full border border-stone-700 text-stone-300">{sessionsLabel}</span>}
               {meta.facts.length > 0 && <span className="px-2.5 py-1 rounded-full bg-stone-800 text-stone-300">{meta.facts.length} facts · {meta.events.length} events</span>}
             </div>
           </div>
-          <div className="flex flex-wrap gap-2 w-full sm:w-auto sm:justify-end">
+          <div className="flex flex-wrap justify-center gap-2">
             {video && <a href={`https://www.youtube.com/watch?v=${video.videoId}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 rounded-xl border border-stone-700 text-sm text-stone-200 hover:border-stone-500">Watch the session</a>}
             <button onClick={openAssistant} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} strokeLinecap="round" aria-hidden><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>

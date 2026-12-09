@@ -45,20 +45,20 @@ export default function Home() {
         <div className="absolute inset-0 bg-stone-950/75" aria-hidden />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(14,13,11,.2) 0%, rgba(14,13,11,.55) 60%, #0e0d0b 100%)' }} aria-hidden />
 
-        <div className="relative wrap pt-32 md:pt-40 pb-16">
+        <div className="relative wrap pt-32 md:pt-40 pb-16 text-center">
           <p className="text-brass text-xs tracking-[0.25em] uppercase mb-5">Jerusalem, 1961</p>
-          <h1 className="font-serif text-4xl md:text-6xl font-normal leading-[1.08] mb-6 text-stone-50 max-w-4xl">
+          <h1 className="font-serif text-4xl md:text-6xl font-normal leading-[1.08] mb-6 text-stone-50 max-w-4xl mx-auto">
             The Holocaust, told in a courtroom, by the people who lived it
           </h1>
-          <p className="text-stone-300 text-lg max-w-2xl leading-relaxed mb-10">
+          <p className="text-stone-300 text-lg max-w-2xl mx-auto leading-relaxed mb-10">
             The complete record of the trial of Adolf Eichmann: every session in English and in the Hebrew protocol, and every witness, line by line.
           </p>
-          <div id="search" className="max-w-2xl">
-            <TrialSearch withAsk align="left" />
+          <div id="search" className="max-w-2xl mx-auto text-left">
+            <TrialSearch withAsk align="center" />
           </div>
           <p className="text-stone-500 text-xs mt-3">Search finds names, places and words. Ask answers in plain words, quoting the record and citing the line.</p>
 
-          <dl className="mt-14 max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-px bg-stone-800 border border-stone-800 rounded-2xl overflow-hidden text-left">
+          <dl className="mt-14 max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-px bg-stone-800 border border-stone-800 rounded-2xl overflow-hidden text-left">
             {STATS.map((s) => (
               <div key={s.label} className="bg-stone-950/90 px-5 py-4">
                 <dt className="sr-only">{s.label}</dt>

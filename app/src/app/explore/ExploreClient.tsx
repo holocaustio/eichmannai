@@ -289,7 +289,7 @@ export default function ExploreClient() {
     'SESSION': { label: 'Sessions', icon: '⚖️', color: 'text-yellow-400' },
     'LOCATION': { label: 'Locations', icon: '📍', color: 'text-blue-400' },
     'ORGANIZATION': { label: 'Organizations', icon: '🏛️', color: 'text-purple-400' },
-    'PERSON': { label: 'People', icon: '👤', color: 'text-amber-400' },
+    'PERSON': { label: 'People', icon: '👤', color: 'text-brass' },
     'EVENT': { label: 'Events', icon: '📅', color: 'text-emerald-400' },
     'DATE': { label: 'Dates', icon: '📆', color: 'text-rose-400' },
     'WITNESS': { label: 'Witnesses', icon: '🎤', color: 'text-cyan-400' },
@@ -823,7 +823,7 @@ function GraphVisualization({ nodes, edges }: { nodes: Entity[]; edges: Edge[] }
       {isLoading && (
         <div className="absolute inset-0 flex items-center justify-center bg-[#0a0a0f]/80 z-20">
           <div className="text-center">
-            <div className="w-10 h-10 border-3 border-stone-700 border-t-indigo-500 rounded-full animate-spin mx-auto mb-4" />
+            <div className="w-10 h-10 border-3 border-stone-700 border-t-brass rounded-full animate-spin mx-auto mb-4" />
             <p className="text-stone-400">Computing layout...</p>
           </div>
         </div>
@@ -914,7 +914,7 @@ function GraphVisualization({ nodes, edges }: { nodes: Entity[]; edges: Edge[] }
                 : `/explore/${encodeURIComponent(selectedNode.id)}`;
               window.location.href = href;
             }}
-            className="mt-4 w-full py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm rounded transition-colors"
+            className="mt-4 w-full py-2 bg-brass hover:bg-brass text-white text-sm rounded transition-colors"
           >
             View Details →
           </button>
@@ -965,7 +965,7 @@ function TimelineView({
   const getPhaseColor = (phaseId: string) => {
     const colors: Record<string, { bg: string; border: string; text: string }> = {
       'opening': { bg: 'bg-blue-900/30', border: 'border-blue-600', text: 'text-blue-400' },
-      'opening-statement': { bg: 'bg-amber-900/30', border: 'border-amber-600', text: 'text-amber-400' },
+      'opening-statement': { bg: 'bg-raised/30', border: 'border-brass', text: 'text-brass' },
       'prosecution-witnesses': { bg: 'bg-emerald-900/30', border: 'border-emerald-600', text: 'text-emerald-400' },
       'defense': { bg: 'bg-purple-900/30', border: 'border-purple-600', text: 'text-purple-400' },
       'closing': { bg: 'bg-orange-900/30', border: 'border-orange-600', text: 'text-orange-400' },
@@ -1045,7 +1045,7 @@ function TimelineView({
           <div className="flex flex-wrap gap-2 justify-center">
             <button
               onClick={() => setSelectedPhase(null)}
-              className={`px-4 py-2 text-sm border transition-colors ${
+              className={`rounded-lg px-4 py-2 text-sm border transition-colors ${
                 !selectedPhase 
                   ? 'border-stone-500 text-stone-200 bg-stone-800' 
                   : 'border-stone-800 text-stone-500 hover:border-stone-700'
@@ -1059,7 +1059,7 @@ function TimelineView({
                 <button
                   key={phase.id}
                   onClick={() => setSelectedPhase(phase.id === selectedPhase ? null : phase.id)}
-                  className={`px-4 py-2 text-sm border transition-colors ${
+                  className={`rounded-lg px-4 py-2 text-sm border transition-colors ${
                     selectedPhase === phase.id 
                       ? `${colors.border} ${colors.text} ${colors.bg}` 
                       : 'border-stone-800 text-stone-500 hover:border-stone-700'
@@ -1073,13 +1073,13 @@ function TimelineView({
         </div>
 
         {/* Milestones Overview */}
-        <div className="mb-12 p-6 bg-stone-900/50 border border-stone-800">
+        <div className="rounded-2xl mb-12 p-6 bg-stone-900/50 border border-stone-800">
           <h3 className="font-serif text-lg mb-4 text-center">Key Milestones</h3>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {timelineData.milestones.map(milestone => (
               <div 
                 key={milestone.id}
-                className="text-center p-3 border border-stone-800 hover:border-stone-700 transition-colors cursor-pointer"
+                className="rounded-lg text-center p-3 border border-stone-800 hover:border-stone-700 transition-colors cursor-pointer"
                 onClick={() => {
                   if (milestone.sessions.length > 0) {
                     setExpandedSession(milestone.sessions[0]);
@@ -1107,7 +1107,7 @@ function TimelineView({
               {/* Month label */}
               <div className="sticky top-0 z-10 py-2 mb-4">
                 <div className="flex items-center justify-center">
-                  <div className="bg-stone-950 border border-stone-800 px-4 py-2">
+                  <div className="rounded-lg bg-stone-950 border border-stone-800 px-4 py-2">
                     <span className="text-stone-300 font-serif">{name}</span>
                   </div>
                 </div>
@@ -1129,7 +1129,7 @@ function TimelineView({
                     {/* Timeline dot */}
                     <div className={`absolute left-8 md:left-1/2 w-4 h-4 rounded-full border-2 transform -translate-x-1/2 z-10 ${
                       isMilestone 
-                        ? 'bg-amber-500 border-amber-400' 
+                        ? 'bg-brass border-brass' 
                         : `bg-stone-900 ${colors.border}`
                     }`} />
 
@@ -1139,7 +1139,7 @@ function TimelineView({
                     >
                       <button
                         onClick={() => setExpandedSession(isExpanded ? null : session.number)}
-                        className={`w-full text-left p-4 border transition-all hover:bg-stone-900/70 ${colors.bg} ${colors.border} ${
+                        className={`rounded-2xl w-full text-left p-4 border transition-all hover:bg-stone-900/70 ${colors.bg} ${colors.border} ${
                           isExpanded ? 'ring-1 ring-stone-600' : ''
                         }`}
                       >
@@ -1149,7 +1149,7 @@ function TimelineView({
                               <span className={`text-lg font-serif ${colors.text}`}>
                                 Session {session.number}
                               </span>
-                              {isMilestone && <span className="text-amber-400">★</span>}
+                              {isMilestone && <span className="text-brass">★</span>}
                             </div>
                             <div className="text-stone-500 text-sm">
                               {getDayOfWeek(session.date)}, {formatDateShort(session.date)}
@@ -1203,7 +1203,7 @@ function TimelineView({
                               </div>
                             )}
                             {session.milestone && (
-                              <div className="text-amber-400 text-sm">
+                              <div className="text-brass text-sm">
                                 ★ {session.milestone}
                               </div>
                             )}
@@ -1227,7 +1227,7 @@ function TimelineView({
             <div className="mb-8">
               <div className="sticky top-0 z-10 py-2 mb-4">
                 <div className="flex items-center justify-center">
-                  <div className="bg-stone-950 border border-red-900 px-4 py-2">
+                  <div className="rounded-lg bg-stone-950 border border-red-900 px-4 py-2">
                     <span className="text-red-400 font-serif">December 1961</span>
                   </div>
                 </div>
@@ -1241,7 +1241,7 @@ function TimelineView({
                 <div className="ml-16 md:ml-0 md:w-[calc(50%-2rem)] md:ml-8">
                   <Link
                     href="/verdict"
-                    className="block p-6 bg-red-900/20 border border-red-800 hover:border-red-600 transition-all"
+                    className="rounded-2xl block p-6 bg-red-900/20 border border-red-800 hover:border-red-600 transition-all"
                   >
                     <div className="text-2xl font-serif text-red-400 mb-2">The Verdict</div>
                     <div className="text-stone-400 mb-2">{formatDate(timelineData.metadata.trialDuration.verdictDate)}</div>
@@ -1259,7 +1259,7 @@ function TimelineView({
                   <span className="text-xs">🔨</span>
                 </div>
                 <div className="ml-16 md:ml-0 md:w-[calc(50%-2rem)] md:mr-8">
-                  <div className="p-6 bg-red-900/20 border border-red-800">
+                  <div className="rounded-2xl p-6 bg-red-900/20 border border-red-800">
                     <div className="text-2xl font-serif text-red-500 mb-2">Death Sentence</div>
                     <div className="text-stone-400 mb-2">{formatDate(timelineData.metadata.trialDuration.sentencingDate)}</div>
                     <div className="text-stone-300">
@@ -1273,7 +1273,7 @@ function TimelineView({
         </div>
 
         {/* Timeline Legend */}
-        <div className="mt-12 p-6 bg-stone-900/30 border border-stone-800">
+        <div className="rounded-2xl mt-12 p-6 bg-stone-900/30 border border-stone-800">
           <h4 className="text-stone-400 text-sm uppercase tracking-wide mb-4 text-center">Timeline Legend</h4>
           <div className="flex flex-wrap justify-center gap-4">
             {timelineData.phases.map(phase => {
@@ -1286,8 +1286,8 @@ function TimelineView({
               );
             })}
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-amber-500" />
-              <span className="text-sm text-amber-400">Key Milestone</span>
+              <div className="w-3 h-3 rounded-full bg-brass" />
+              <span className="text-sm text-brass">Key Milestone</span>
             </div>
           </div>
         </div>

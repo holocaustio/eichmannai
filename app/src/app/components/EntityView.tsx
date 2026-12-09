@@ -18,8 +18,8 @@ type Rec = {
 type W = { id: string; nameEn: string; nameHe: string };
 
 const TYPES: Record<string, { label: string; icon: string; color: string }> = {
-  PERSON: { label: 'Person', icon: '👤', color: 'text-amber-400' },
-  FAMILY: { label: 'Family', icon: '👤', color: 'text-amber-400' },
+  PERSON: { label: 'Person', icon: '👤', color: 'text-brass' },
+  FAMILY: { label: 'Family', icon: '👤', color: 'text-brass' },
   PLACE: { label: 'Location', icon: '📍', color: 'text-blue-400' },
   ORG: { label: 'Organization', icon: '🏛️', color: 'text-purple-400' },
   EVENT: { label: 'Event', icon: '📅', color: 'text-emerald-400' },
@@ -75,7 +75,6 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
         title={<>{r.nameEn}{r.nameHe && <span className="font-hebrew text-2xl md:text-3xl text-stone-400 ml-3 whitespace-nowrap" lang="he" dir="rtl">{r.nameHe}</span>}</>}
         lede={r.summaries[0] ? r.summaries.slice(0, 2).join(' ') : undefined}
         image="/herobg.jpg"
-        blur
       >
         {r.aliases.length > 0 && (
           <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -86,7 +85,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
           </div>
         )}
         <div className="flex flex-wrap gap-2 text-sm">
-          <span className="rounded-full bg-stone-800/80 px-3 py-1 text-stone-200">{r.mentions.toLocaleString()} mentions in testimony</span>
+          <span className="rounded-full bg-stone-800/80 px-3 py-1 text-stone-200">{r.mentions.toLocaleString()} mention{r.mentions === 1 ? "" : "s"} in testimony</span>
           <span className="rounded-full bg-stone-800/80 px-3 py-1 text-stone-200">{r.witnesses.length} witness{r.witnesses.length === 1 ? '' : 'es'}</span>
           {sessions.length > 0 && <span className="rounded-full bg-stone-800/80 px-3 py-1 text-stone-200">{sessions.length} session{sessions.length === 1 ? '' : 's'}</span>}
         </div>
@@ -160,7 +159,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
               {r.witnesses.map((w) => (
                 <Link key={w.id} href={`/witnesses/${encodeURIComponent(w.nameEn)}`} className="block rounded-2xl border border-stone-800 bg-stone-900 hover:border-brass/60 transition-colors p-4">
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-xs text-stone-600 uppercase"><span className="text-amber-400 mr-2">👤</span>Witness</span>
+                    <span className="text-xs text-stone-600 uppercase"><span className="text-brass mr-2">👤</span>Witness</span>
                     <span className="text-xs text-stone-500">{w.n} mention{w.n === 1 ? '' : 's'}</span>
                   </div>
                   <p className="text-stone-200 font-medium">{w.nameEn}</p>
@@ -179,7 +178,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
             <h3 className="font-serif text-2xl mb-6">In the witnesses’ words</h3>
             <ul className="grid md:grid-cols-2 gap-x-10 gap-y-5">
               {ev.map((e, n) => (
-                <li key={n} className="border-l-2 border-stone-800 hover:border-amber-600 pl-4">
+                <li key={n} className="border-l-2 border-stone-800 hover:border-brass pl-4">
                   <Link href={lineHref(e)} className="block">
                     <p className="text-stone-300 leading-relaxed">“{e.q}”</p>
                     <p className="text-xs text-stone-500 mt-1">{wName(e.w)} · session {e.s}</p>
@@ -188,7 +187,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
               ))}
             </ul>
             {r.evidence.length > 20 && !showAll && (
-              <button onClick={() => setShowAll(true)} className="mt-8 border border-stone-700 px-4 py-2 text-sm text-stone-300 hover:border-stone-500">Show all {r.evidence.length}</button>
+              <button onClick={() => setShowAll(true)} className="rounded-lg mt-8 border border-stone-700 px-4 py-2 text-sm text-stone-300 hover:border-stone-500">Show all {r.evidence.length}</button>
             )}
           </div>
         </section>
@@ -198,7 +197,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
       {r.together.length > 0 && (
         <section className="py-12 border-b border-stone-800">
           <div className="wrap">
-            <h3 className="font-serif text-2xl mb-2">Related Entities</h3>
+            <h3 className="font-serif text-2xl mb-2">Related records</h3>
             {r.togetherNote && <p className="text-stone-600 text-sm mb-6">{r.togetherNote}</p>}
             {Object.entries(related).map(([g, list]) => {
               const info = TYPES[g] || { label: g, icon: '•', color: 'text-stone-400' };
@@ -210,7 +209,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
                   </div>
                   <div className="flex flex-wrap gap-3">
                     {list.map((x) => (
-                      <Link key={x.id} href={`/explore/${encodeURIComponent(x.id)}`} className="px-4 py-2 border border-stone-700 bg-stone-800/50 text-stone-300 hover:border-stone-600 hover:bg-stone-800 transition-colors">
+                      <Link key={x.id} href={`/explore/${encodeURIComponent(x.id)}`} className="rounded-full px-4 py-1.5 text-sm border border-stone-700 bg-stone-900/60 text-stone-200 hover:border-brass/60 hover:text-brass-soft transition-colors">
                         {x.nameEn}
                       </Link>
                     ))}
@@ -229,7 +228,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
       </section>
       <footer className="py-8 px-6 border-t border-stone-800">
         <div className="wrap">
-          <Link href="/explore" className="text-stone-500 hover:text-stone-300 text-sm">← Explore more entities</Link>
+          <Link href="/explore" className="inline-flex rounded-full border border-stone-700 px-4 py-2 text-sm text-stone-300 hover:border-brass/60 hover:text-brass-soft">← Back to Explore</Link>
         </div>
       </footer>
     </main>

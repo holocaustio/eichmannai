@@ -129,7 +129,7 @@ export default function FileViewerPage() {
             
             <button
               onClick={handleDownload}
-              className="px-6 py-2 border border-stone-700 text-stone-300 hover:bg-stone-800 hover:border-stone-600 transition-colors text-sm"
+              className="rounded-lg px-6 py-2 border border-stone-700 text-stone-300 hover:bg-stone-800 hover:border-stone-600 transition-colors text-sm"
             >
               Download .txt
             </button>
@@ -146,7 +146,7 @@ export default function FileViewerPage() {
               placeholder="Search in file..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full max-w-md bg-stone-900 border border-stone-800 px-4 py-2 text-stone-200 placeholder-stone-600 focus:outline-none focus:border-stone-600"
+              className="rounded-lg w-full max-w-md bg-stone-900 border border-stone-800 px-4 py-2 text-stone-200 placeholder-stone-600 focus:outline-none focus:border-stone-600"
             />
           </div>
           
@@ -189,7 +189,7 @@ export default function FileViewerPage() {
                         {index + 1}
                       </span>
                     )}
-                    <span className={`flex-1 ${searchQuery && line.toLowerCase().includes(searchQuery.toLowerCase()) ? 'bg-amber-900/30' : ''}`}>
+                    <span className={`flex-1 ${searchQuery && line.toLowerCase().includes(searchQuery.toLowerCase()) ? 'bg-raised/30' : ''}`}>
                       {searchQuery ? (
                         highlightMatches(line, searchQuery)
                       ) : (
@@ -238,7 +238,7 @@ function highlightMatches(text: string, query: string): React.ReactNode[] {
   
   return parts.map((part, i) => {
     if (part.toLowerCase() === query.toLowerCase()) {
-      return <mark key={i} className="bg-amber-500 text-stone-900 px-0.5">{part}</mark>;
+      return <mark key={i} className="bg-brass text-stone-900 px-0.5">{part}</mark>;
     }
     return <span key={i} className="text-stone-300">{part}</span>;
   });

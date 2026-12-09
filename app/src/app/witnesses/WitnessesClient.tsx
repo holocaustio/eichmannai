@@ -28,7 +28,7 @@ export default function WitnessesClient() {
 
   useEffect(() => {
     (async () => {
-      const images: Record<string, string> = await fetch('/data/witness-images.json').then((r) => r.json()).catch(() => ({}));
+      const images: Record<string, string> = await fetch('/data/witness-images.json?v=3').then((r) => r.json()).catch(() => ({}));
       const v2 = await fetch('/api/v2/doc?key=witnesses').then((r) => (r.ok ? r.json() : null)).catch(() => null);
       if (v2) {
         const ws: W[] = (v2 as Omit<W, 'href' | 'image'>[]).map((w) => ({ ...w, href: `/t/${w.id}`, image: images[w.id] }));

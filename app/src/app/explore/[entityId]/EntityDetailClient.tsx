@@ -107,7 +107,7 @@ export default function EntityDetailClient() {
   const typeLabels: Record<string, { label: string; icon: string; color: string }> = {
     'LOCATION': { label: 'Location', icon: '📍', color: 'text-blue-400' },
     'ORGANIZATION': { label: 'Organization', icon: '🏛️', color: 'text-purple-400' },
-    'PERSON': { label: 'Person', icon: '👤', color: 'text-amber-400' },
+    'PERSON': { label: 'Person', icon: '👤', color: 'text-brass' },
     'EVENT': { label: 'Event', icon: '📅', color: 'text-emerald-400' },
     'DATE': { label: 'Date', icon: '📆', color: 'text-rose-400' },
   };
@@ -172,7 +172,7 @@ export default function EntityDetailClient() {
                 {entity.variants.map((variant, i) => (
                   <span 
                     key={i}
-                    className="px-3 py-1 bg-stone-900 border border-stone-800 text-stone-400 text-sm"
+                    className="rounded-full px-3 py-1 bg-stone-900 border border-stone-800 text-stone-400 text-sm"
                     dir={/[\u0590-\u05FF]/.test(variant) ? 'rtl' : 'ltr'}
                   >
                     {variant}
@@ -183,11 +183,11 @@ export default function EntityDetailClient() {
           )}
           
           <div className="flex flex-wrap gap-4 text-sm">
-            <span className="border border-stone-800 px-3 py-1 text-stone-400">
+            <span className="rounded-full border border-stone-800 px-3 py-1 text-stone-400">
               {entity.mentions} mentions in trial
             </span>
             {entity.sessions && entity.sessions.length > 0 && (
-              <span className="border border-stone-800 px-3 py-1 text-stone-400">
+              <span className="rounded-full border border-stone-800 px-3 py-1 text-stone-400">
                 {entity.sessions.length} sessions
               </span>
             )}
@@ -206,7 +206,7 @@ export default function EntityDetailClient() {
               {entity.sessions.map((session) => (
                 <span 
                   key={session}
-                  className="px-3 py-1 border border-stone-700 text-stone-400 text-sm"
+                  className="rounded-full px-3 py-1 border border-stone-700 text-stone-400 text-sm"
                 >
                   Session {session}
                 </span>
@@ -228,10 +228,10 @@ export default function EntityDetailClient() {
                 <Link
                   key={witness.id}
                   href={`/witnesses/${encodeURIComponent(witness.name)}`}
-                  className="block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4"
+                  className="rounded-2xl block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4"
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-amber-400">👤</span>
+                    <span className="text-brass">👤</span>
                     <span className="text-xs text-stone-600 uppercase">Witness</span>
                   </div>
                   <p className="text-stone-200 font-medium">{witness.name}</p>
@@ -268,7 +268,7 @@ export default function EntityDetailClient() {
                       <Link
                         key={e.id}
                         href={`/explore/${encodeURIComponent(e.id)}`}
-                        className="px-4 py-2 border border-stone-700 bg-stone-800/50 text-stone-300 hover:border-stone-600 hover:bg-stone-800 transition-colors"
+                        className="rounded-lg px-4 py-2 border border-stone-700 bg-stone-800/50 text-stone-300 hover:border-stone-600 hover:bg-stone-800 transition-colors"
                       >
                         {e.name}
                       </Link>
@@ -296,7 +296,7 @@ export default function EntityDetailClient() {
       <footer className="py-8 px-6 border-t border-stone-900">
         <div className="wrap text-center">
           <Link href="/explore" className="text-stone-500 hover:text-stone-300 text-sm">
-            ← Explore more entities
+            ← Back to Explore
           </Link>
         </div>
       </footer>
