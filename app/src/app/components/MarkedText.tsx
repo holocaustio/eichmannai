@@ -15,7 +15,8 @@ const KIND: [RegExp, string][] = [
   [/^event-/, 'text-emerald-200 decoration-emerald-400/50'],
 ];
 const tint = (id: string) => KIND.find(([re]) => re.test(id))?.[1] || 'text-stone-100 decoration-stone-400/60';
-const hrefOf = (id: string) => (id.startsWith('t:') ? `/t/${id.slice(2)}` : `/explore/${id}`);
+// A witness named in the text opens the witness's record (which links on to the testimony).
+const hrefOf = (id: string) => `/explore/${encodeURIComponent(id.startsWith('t:') ? id.slice(2) : id)}`;
 
 export default function MarkedText({ text, marks = [], terms = [] }: { text: string; marks?: Mark[]; terms?: string[] }) {
   const hl = terms.length ? findTerms(text, terms) : [];

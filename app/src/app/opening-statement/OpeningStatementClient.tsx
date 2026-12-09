@@ -74,7 +74,7 @@ export default function OpeningStatementClient() {
 
       {/* Quote Section */}
       <section className="pt-10">
-        <div className="wrap"><div className="max-w-3xl">
+        <div className="wrap"><div className="max-w-3xl mx-auto">
           <div className="border border-stone-700 bg-raised rounded-2xl px-8 py-8" dir={language === 'he' ? 'rtl' : 'ltr'}>
             {language === 'he' ? (
               <p className="text-stone-100 text-xl md:text-2xl leading-relaxed font-serif" dir="rtl">
@@ -94,7 +94,7 @@ export default function OpeningStatementClient() {
 
       {/* Content */}
       <section className="py-12">
-        <div className="wrap"><div className="max-w-3xl">
+        <div className="wrap"><div className="max-w-3xl mx-auto">
           <div 
             className="space-y-6"
             dir={language === 'he' ? 'rtl' : 'ltr'}

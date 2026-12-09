@@ -128,7 +128,7 @@ export default function VerdictClient() {
 
       {/* Judges Panel */}
       <section className="pt-10">
-        <div className="wrap"><div className="max-w-3xl rounded-2xl border border-stone-800 bg-stone-900 p-6">
+        <div className="wrap"><div className="max-w-3xl mx-auto rounded-2xl border border-stone-800 bg-stone-900 p-6">
           <p className="text-stone-500 text-xs tracking-[0.2em] uppercase mb-4">The Court</p>
           <div className="flex flex-wrap gap-x-12 gap-y-4 text-sm">
             <div>
@@ -149,7 +149,7 @@ export default function VerdictClient() {
 
       {/* Content */}
       <section className="py-12">
-        <div className="wrap"><div className="max-w-3xl">
+        <div className="wrap"><div className="max-w-3xl mx-auto">
           <div className="space-y-6">
             {sections.map((section, idx) => {
               if (section.type === 'major-heading') {

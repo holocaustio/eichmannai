@@ -9,7 +9,7 @@ import PageHero from './PageHero';
 
 type Ev = { w: string; s: number; t: number; a: number; b: number; q: string };
 type Rec = {
-  id: string; group: string; type: string; subtypes?: string[]; nameEn: string; nameHe: string | null; aliases: string[];
+  id: string; group: string; type: string; subtypes?: string[]; witnessId?: string | null; nameEn: string; nameHe: string | null; aliases: string[];
   summaries: string[]; mentions: number; witnesses: { id: string; nameEn: string; n: number }[];
   evidence: Ev[]; facts: { dir: string; predicate: string; other: string | null; otherName: string | null; literal: string | null; evidence: Ev | null }[];
   events: { event: string; witness: string; titleEn: string; dateStart: string; evidence: Ev | null }[];
@@ -89,6 +89,13 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
           <span className="rounded-full bg-stone-800/80 px-3 py-1 text-stone-200">{r.witnesses.length} witness{r.witnesses.length === 1 ? '' : 'es'}</span>
           {sessions.length > 0 && <span className="rounded-full bg-stone-800/80 px-3 py-1 text-stone-200">{sessions.length} session{sessions.length === 1 ? '' : 's'}</span>}
         </div>
+        {r.witnessId && (
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Link href={`/t/${r.witnessId}`} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft">
+              Read {r.nameEn}&rsquo;s testimony <span aria-hidden>&rarr;</span>
+            </Link>
+          </div>
+        )}
       </PageHero>
 
       {/* Sessions */}
