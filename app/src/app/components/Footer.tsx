@@ -3,7 +3,7 @@ import Link from 'next/link';
 const COLUMNS: { title: string; links: [string, string][] }[] = [
   { title: 'Read', links: [['/witnesses', 'Witnesses'], ['/opening-statement', 'Opening statement'], ['/sessions', 'Sessions'], ['/verdict', 'Verdict']] },
   { title: 'Explore', links: [['/explore', 'People, places and events'], ['/search', 'Search the record'], ['/about', 'About the trial']] },
-  { title: 'Archive', links: [['/developers', 'Developers & API'], ['/contact', 'Contact'], ['/pricing', 'Pricing'], ['/privacy', 'Privacy']] },
+  { title: 'Archive', links: [['/developers', 'Developers & API'], ['/contact', 'Contact']] },
 ];
 
 export default function Footer() {

@@ -60,6 +60,13 @@ summary:focus-visible {
   border-radius: 4px;
 }
 
+/* A text field that sits inside a styled field box: the box's border shows focus, so no
+   second ring around the bare input. */
+:is(label, div):focus-within > input:not([type="checkbox"]):not([type="radio"]):focus-visible,
+:is(label, div):focus-within > textarea:focus-visible {
+  outline: none;
+}
+
 /* Hebrew is set at the same size and weight as English, in its own serif */
 [lang="he"].font-serif, [dir="rtl"].font-serif, .font-serif [dir="rtl"], .font-hebrew { font-family: var(--font-hebrew); }
 

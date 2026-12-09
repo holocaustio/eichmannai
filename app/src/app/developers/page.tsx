@@ -23,7 +23,7 @@ export default function DevelopersPage() {
     <main className="min-h-screen pb-24">
       <PageHero eyebrow="The Eichmann Trial archive" title="The trial record, for developers and AI agents" image="/herobg2.jpg" />
       <div className="wrap pt-10">
-      <article className="max-w-3xl text-stone-300 leading-relaxed space-y-4">
+      <article className="max-w-3xl mx-auto text-stone-300 leading-relaxed space-y-4">
         <p className="text-stone-500 text-xs tracking-[0.3em] uppercase">Developers</p>
         <p>
           The complete court record of the 1961 trial of Adolf Eichmann is open to software: all 121 sessions in English (the Nizkor Project transcript) and in Hebrew

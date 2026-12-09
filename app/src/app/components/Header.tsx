@@ -13,7 +13,7 @@ const navItems = [
   { href: '/sessions', label: 'Sessions', also: ['/s/'] },
   { href: '/verdict', label: 'Verdict', also: ['/s/115', '/s/116', '/s/117', '/s/118'] },
   { href: '/explore', label: 'Explore', also: ['/e/'] },
-  { href: '/about', label: 'About', also: ['/developers', '/contact', '/pricing', '/privacy'] },
+  { href: '/about', label: 'About', also: ['/developers', '/contact'] },
 ];
 
 const owns = (pathname: string, item: (typeof navItems)[number]) =>

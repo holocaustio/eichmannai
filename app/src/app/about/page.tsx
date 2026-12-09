@@ -24,7 +24,7 @@ export default function AboutPage() {
 
       {/* A Personal Note */}
       <section className="py-20 border-b border-stone-800 bg-gradient-to-b from-stone-900/50 to-stone-950">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <p className="text-brass text-xs tracking-[0.3em] uppercase mb-6">Why I Built This</p>
           
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed font-light">
@@ -68,7 +68,7 @@ export default function AboutPage() {
 
       {/* The Significance */}
       <section className="py-16 border-b border-stone-800">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-8">A Turning Point</h2>
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed">
             <p>
@@ -91,7 +91,7 @@ export default function AboutPage() {
 
       {/* The Record */}
       <section className="py-16 border-b border-stone-800 bg-stone-900/30">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-8">The Historical Record</h2>
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed mb-12">
             <p>
@@ -123,7 +123,7 @@ export default function AboutPage() {
 
       {/* This Archive */}
       <section className="py-16 border-b border-stone-800">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-8">This Digital Archive</h2>
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed">
             <p>
@@ -143,7 +143,7 @@ export default function AboutPage() {
 
       {/* What's Included */}
       <section className="py-16 border-b border-stone-800 bg-stone-900/30">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-8">What the Archive Includes</h2>
           
           <div className="grid gap-4">
@@ -177,7 +177,7 @@ export default function AboutPage() {
 
       {/* Exploring */}
       <section className="py-16 border-b border-stone-800">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-8">Exploring the Trial</h2>
           <p className="text-stone-400 text-lg leading-relaxed mb-8">
             Visitors can explore the archive in multiple ways:
@@ -219,7 +219,7 @@ export default function AboutPage() {
 
       {/* AI Assisted Viewing */}
       <section className="py-16 border-b border-stone-800 bg-stone-900/30">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-8">AI Assisted Viewing</h2>
           <p className="text-stone-400 text-lg leading-relaxed mb-8">
             The archive offers an optional AI assisted viewing mode designed to support understanding 
@@ -264,7 +264,7 @@ export default function AboutPage() {
 
       {/* Approach */}
       <section className="py-16 border-b border-stone-800">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-8">Our Approach</h2>
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed">
             <p>
@@ -285,7 +285,7 @@ export default function AboutPage() {
 
       {/* Begin Exploring */}
       <section className="py-16 border-b border-stone-800 bg-stone-900/30">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-12">Begin Exploring</h2>
           
           <div className="grid md:grid-cols-2 gap-6 max-w-2xl">
@@ -310,7 +310,7 @@ export default function AboutPage() {
 
       {/* Acknowledgments */}
       <section className="py-16 border-b border-stone-800">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-8">Acknowledgments</h2>
           
           <div className="space-y-4 text-stone-400">
@@ -332,7 +332,7 @@ export default function AboutPage() {
 
       {/* Credits & Contributors */}
       <section className="py-16 border-b border-stone-800 bg-stone-900/30">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <h2 className="font-serif text-3xl font-light mb-8">Credits & Contributors</h2>
           <p className="text-stone-400 mb-10">
             This project was made possible through the generous contributions of researchers, 
@@ -410,7 +410,7 @@ export default function AboutPage() {
 
       {/* Holocaust IO */}
       <section className="py-16 border-b border-stone-800 bg-stone-900/30">
-        <div className="wrap [&>*]:max-w-3xl">
+        <div className="wrap [&>*]:max-w-3xl [&>*]:mx-auto">
           <div className="flex justify-center mb-6">
             <img 
               src="/holocaust-io-logo.png" 
@@ -440,7 +440,7 @@ export default function AboutPage() {
 
       {/* Dedication */}
       <section className="py-20">
-        <div className="wrap [&>*]:max-w-2xl">
+        <div className="wrap [&>*]:max-w-2xl [&>*]:mx-auto">
           <blockquote className="font-serif text-xl md:text-2xl text-stone-300 font-light italic leading-relaxed">
             &quot;This project is dedicated to the memory of the six million Jews murdered in the 
             Holocaust, and to the survivors whose testimonies ensure we never forget.&quot;
@@ -450,7 +450,7 @@ export default function AboutPage() {
 
       {/* Footer */}
       <footer className="py-12 border-t border-stone-800">
-        <div className="wrap [&>*]:max-w-4xl">
+        <div className="wrap [&>*]:max-w-4xl [&>*]:mx-auto">
           <p className="text-stone-600 text-sm">
             The Eichmann Trial Digital Archive • December 2025
           </p>

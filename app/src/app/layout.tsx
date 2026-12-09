@@ -77,7 +77,7 @@ const siteLd = {
       url: siteUrl,
       isAccessibleForFree: true,
       license: `${siteUrl}/developers#sources`,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", url: `${siteUrl}/pricing` },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       inLanguage: ["en", "he"],
       temporalCoverage: "1961-04-11/1961-12-15",
       spatialCoverage: { "@type": "Place", name: "Jerusalem" },

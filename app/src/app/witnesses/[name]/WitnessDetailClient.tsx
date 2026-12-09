@@ -407,7 +407,7 @@ export default function WitnessDetailClient() {
   return (
     <main className="min-h-screen">
       {/* Hero - matches other pages */}
-      <section className="min-h-[400px] flex flex-col justify-center items-center px-6 relative overflow-hidden">
+      <section className="min-h-[400px] flex flex-col justify-center items-center relative overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           {witness.image && !imageError ? (
@@ -442,7 +442,7 @@ export default function WitnessDetailClient() {
         />
         
         {/* Content */}
-        <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+        <div className="wrap text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
           <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">
             Witness Testimony {witness.sessions && witness.sessions.length > 0 && (
               <>
@@ -492,7 +492,7 @@ export default function WitnessDetailClient() {
       </section>
 
       {/* Two Column Layout */}
-      <section className="max-w-7xl mx-auto px-6 py-8">
+      <section className="wrap py-8">
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Left Column - Testimony */}
@@ -532,7 +532,7 @@ export default function WitnessDetailClient() {
                 
                 <div className="bg-stone-900/30 border border-stone-800">
                   {/* Language Toggle Header */}
-                  <div className="flex items-center justify-between px-6 md:px-8 py-4 border-b border-stone-800">
+                  <div className="flex items-center justify-between md:px-8 py-4 border-b border-stone-800">
                     <h3 className="text-xs text-stone-500 uppercase tracking-wider">
                       Testimony Transcript
                     </h3>
