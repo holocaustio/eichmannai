@@ -26,7 +26,7 @@ export default async function SessionPage({ params, searchParams }: Props) {
   return (
     <>
       <ServerText md={text} h1={false} more={`/s/${n}.md${lang === 'he' ? '?lang=he' : ''}`} />
-      <SessionClient />
+      <SessionClient videos={Number.isInteger(n) ? sessionInfo(n).videos : []} />
     </>
   );
 }

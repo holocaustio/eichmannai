@@ -84,7 +84,6 @@ export default async function SessionsPage() {
                           <span className="mt-1.5 text-xs leading-snug text-stone-300 line-clamp-3">
                             {held ? `Held under session ${info.heldUnder}` : who.length ? who.map((w) => w.nameEn).join(', ') : p.id === 'acc' ? 'Adolf Eichmann' : info.note || ''}
                           </span>
-                          {info.videos.length > 0 && <span className="mt-auto pt-2 text-[11px] text-stone-500">Video</span>}
                         </Link>
                       </li>
                     );
