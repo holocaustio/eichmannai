@@ -109,8 +109,8 @@ export default function FileViewerPage() {
   return (
     <main className="min-h-screen pt-20">
       {/* Header */}
-      <section className="py-8 px-6 border-b border-stone-900">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-8 border-b border-stone-900">
+        <div className="wrap">
           <Link href="/explore/files" className="text-stone-500 hover:text-stone-300 text-sm mb-4 inline-block">
             ← Back to Files
           </Link>
@@ -129,7 +129,7 @@ export default function FileViewerPage() {
             
             <button
               onClick={handleDownload}
-              className="px-6 py-2 border border-stone-700 text-stone-300 hover:bg-stone-800 hover:border-stone-600 transition-colors text-sm"
+              className="rounded-lg px-6 py-2 border border-stone-700 text-stone-300 hover:bg-stone-800 hover:border-stone-600 transition-colors text-sm"
             >
               Download .txt
             </button>
@@ -138,15 +138,15 @@ export default function FileViewerPage() {
       </section>
 
       {/* Controls */}
-      <section className="py-4 px-6 border-b border-stone-900 bg-stone-900/30">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row gap-4">
+      <section className="py-4 border-b border-stone-900 bg-stone-900/30">
+        <div className="wrap flex flex-col md:flex-row gap-4">
           <div className="flex-1">
             <input
               type="text"
               placeholder="Search in file..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full max-w-md bg-stone-900 border border-stone-800 px-4 py-2 text-stone-200 placeholder-stone-600 focus:outline-none focus:border-stone-600"
+              className="rounded-lg w-full max-w-md bg-stone-900 border border-stone-800 px-4 py-2 text-stone-200 placeholder-stone-600 focus:outline-none focus:border-stone-600"
             />
           </div>
           
@@ -164,7 +164,7 @@ export default function FileViewerPage() {
         </div>
         
         {searchQuery && (
-          <div className="max-w-7xl mx-auto mt-3">
+          <div className="wrap mt-3">
             <p className="text-stone-500 text-sm">
               Found {displayContent.length} matches for &quot;{searchQuery}&quot;
             </p>
@@ -173,8 +173,8 @@ export default function FileViewerPage() {
       </section>
 
       {/* File Content */}
-      <section className="py-8 px-6">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-8">
+        <div className="wrap">
           <div className="bg-stone-900/50 border border-stone-800 overflow-hidden">
             <pre className="p-6 overflow-x-auto text-sm leading-relaxed">
               <code>
@@ -189,7 +189,7 @@ export default function FileViewerPage() {
                         {index + 1}
                       </span>
                     )}
-                    <span className={`flex-1 ${searchQuery && line.toLowerCase().includes(searchQuery.toLowerCase()) ? 'bg-amber-900/30' : ''}`}>
+                    <span className={`flex-1 ${searchQuery && line.toLowerCase().includes(searchQuery.toLowerCase()) ? 'bg-raised/30' : ''}`}>
                       {searchQuery ? (
                         highlightMatches(line, searchQuery)
                       ) : (
@@ -216,8 +216,8 @@ export default function FileViewerPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 px-6 border-t border-stone-900">
-        <div className="max-w-7xl mx-auto flex justify-between items-center">
+      <footer className="py-8 border-t border-stone-900">
+        <div className="wrap flex justify-between items-center">
           <Link href="/explore/files" className="text-stone-500 hover:text-stone-300 text-sm">
             ← Back to all files
           </Link>
@@ -238,7 +238,7 @@ function highlightMatches(text: string, query: string): React.ReactNode[] {
   
   return parts.map((part, i) => {
     if (part.toLowerCase() === query.toLowerCase()) {
-      return <mark key={i} className="bg-amber-500 text-stone-900 px-0.5">{part}</mark>;
+      return <mark key={i} className="bg-brass text-stone-900 px-0.5">{part}</mark>;
     }
     return <span key={i} className="text-stone-300">{part}</span>;
   });

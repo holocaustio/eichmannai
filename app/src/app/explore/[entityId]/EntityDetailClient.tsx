@@ -107,7 +107,7 @@ export default function EntityDetailClient() {
   const typeLabels: Record<string, { label: string; icon: string; color: string }> = {
     'LOCATION': { label: 'Location', icon: '📍', color: 'text-blue-400' },
     'ORGANIZATION': { label: 'Organization', icon: '🏛️', color: 'text-purple-400' },
-    'PERSON': { label: 'Person', icon: '👤', color: 'text-amber-400' },
+    'PERSON': { label: 'Person', icon: '👤', color: 'text-brass' },
     'EVENT': { label: 'Event', icon: '📅', color: 'text-emerald-400' },
     'DATE': { label: 'Date', icon: '📆', color: 'text-rose-400' },
   };
@@ -148,10 +148,10 @@ export default function EntityDetailClient() {
   const typeInfo = typeLabels[entity.type] || { label: entity.type, icon: '•', color: 'text-stone-400' };
 
   return (
-    <main className="min-h-screen pt-20">
+    <main className="min-h-screen pt-24">
       {/* Entity Header */}
-      <section className="py-12 px-6 border-b border-stone-900">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-12 border-b border-stone-900">
+        <div className="wrap">
           <Link href="/explore" className="text-stone-500 hover:text-stone-300 text-sm mb-6 inline-block">
             ← Back to Explore
           </Link>
@@ -172,7 +172,7 @@ export default function EntityDetailClient() {
                 {entity.variants.map((variant, i) => (
                   <span 
                     key={i}
-                    className="px-3 py-1 bg-stone-900 border border-stone-800 text-stone-400 text-sm"
+                    className="rounded-full px-3 py-1 bg-stone-900 border border-stone-800 text-stone-400 text-sm"
                     dir={/[\u0590-\u05FF]/.test(variant) ? 'rtl' : 'ltr'}
                   >
                     {variant}
@@ -183,11 +183,11 @@ export default function EntityDetailClient() {
           )}
           
           <div className="flex flex-wrap gap-4 text-sm">
-            <span className="border border-stone-800 px-3 py-1 text-stone-400">
+            <span className="rounded-full border border-stone-800 px-3 py-1 text-stone-400">
               {entity.mentions} mentions in trial
             </span>
             {entity.sessions && entity.sessions.length > 0 && (
-              <span className="border border-stone-800 px-3 py-1 text-stone-400">
+              <span className="rounded-full border border-stone-800 px-3 py-1 text-stone-400">
                 {entity.sessions.length} sessions
               </span>
             )}
@@ -197,8 +197,8 @@ export default function EntityDetailClient() {
 
       {/* Sessions */}
       {entity.sessions && entity.sessions.length > 0 && (
-        <section className="py-8 px-6 border-b border-stone-900 bg-stone-900/30">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-8 border-b border-stone-900 bg-stone-900/30">
+          <div className="wrap">
             <h3 className="text-sm text-stone-500 uppercase tracking-wider mb-4">
               Mentioned in Sessions
             </h3>
@@ -206,7 +206,7 @@ export default function EntityDetailClient() {
               {entity.sessions.map((session) => (
                 <span 
                   key={session}
-                  className="px-3 py-1 border border-stone-700 text-stone-400 text-sm"
+                  className="rounded-full px-3 py-1 border border-stone-700 text-stone-400 text-sm"
                 >
                   Session {session}
                 </span>
@@ -218,8 +218,8 @@ export default function EntityDetailClient() {
 
       {/* Linked Witnesses */}
       {linkedWitnesses.length > 0 && (
-        <section className="py-12 px-6 border-b border-stone-900">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-12 border-b border-stone-900">
+          <div className="wrap">
             <h3 className="font-serif text-2xl mb-6">
               Witnesses who mentioned this {typeInfo.label.toLowerCase()}
             </h3>
@@ -228,10 +228,10 @@ export default function EntityDetailClient() {
                 <Link
                   key={witness.id}
                   href={`/witnesses/${encodeURIComponent(witness.name)}`}
-                  className="block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4"
+                  className="rounded-2xl block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4"
                 >
                   <div className="flex items-center gap-2 mb-2">
-                    <span className="text-amber-400">👤</span>
+                    <span className="text-brass">👤</span>
                     <span className="text-xs text-stone-600 uppercase">Witness</span>
                   </div>
                   <p className="text-stone-200 font-medium">{witness.name}</p>
@@ -247,8 +247,8 @@ export default function EntityDetailClient() {
 
       {/* Linked Entities */}
       {linkedEntities.length > 0 && (
-        <section className="py-12 px-6 border-b border-stone-900 bg-stone-900/20">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-12 border-b border-stone-900 bg-stone-900/20">
+          <div className="wrap">
             <h3 className="font-serif text-2xl mb-6">
               Related Entities
             </h3>
@@ -268,7 +268,7 @@ export default function EntityDetailClient() {
                       <Link
                         key={e.id}
                         href={`/explore/${encodeURIComponent(e.id)}`}
-                        className="px-4 py-2 border border-stone-700 bg-stone-800/50 text-stone-300 hover:border-stone-600 hover:bg-stone-800 transition-colors"
+                        className="rounded-lg px-4 py-2 border border-stone-700 bg-stone-800/50 text-stone-300 hover:border-stone-600 hover:bg-stone-800 transition-colors"
                       >
                         {e.name}
                       </Link>
@@ -283,8 +283,8 @@ export default function EntityDetailClient() {
 
       {/* No connections message */}
       {linkedEntities.length === 0 && linkedWitnesses.length === 0 && (
-        <section className="py-12 px-6">
-          <div className="max-w-7xl mx-auto text-center">
+        <section className="py-12">
+          <div className="wrap text-center">
             <p className="text-stone-500">
               No direct connections found for this entity.
             </p>
@@ -294,9 +294,9 @@ export default function EntityDetailClient() {
 
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-stone-900">
-        <div className="max-w-7xl mx-auto text-center">
+        <div className="wrap text-center">
           <Link href="/explore" className="text-stone-500 hover:text-stone-300 text-sm">
-            ← Explore more entities
+            ← Back to Explore
           </Link>
         </div>
       </footer>

@@ -274,8 +274,8 @@ export default function WitnessDetailClient() {
       
       if (isEnglish && (trimmed.includes('is sworn') || trimmed.includes('was sworn'))) {
         elements.push(
-          <div key={i} className="my-6 py-3 px-4 bg-stone-800/50 border-l-4 border-amber-600 text-center">
-            <span className="text-amber-500 text-base">{trimmed.replace(/\*\*/g, '').replace(/\[|\]/g, '')}</span>
+          <div key={i} className="my-6 py-3 px-4 bg-stone-800/50 border-l-4 border-brass text-center">
+            <span className="text-brass text-base">{trimmed.replace(/\*\*/g, '').replace(/\[|\]/g, '')}</span>
           </div>
         );
         continue;
@@ -283,8 +283,8 @@ export default function WitnessDetailClient() {
       
       if (!isEnglish && (trimmed.includes('הושבע') || trimmed.includes('הצהיר'))) {
         elements.push(
-          <div key={i} className="my-6 py-3 px-4 bg-stone-800/50 border-r-4 border-amber-600 text-center">
-            <span className="text-amber-500 text-base" dir="rtl">{trimmed.replace(/\*\*/g, '')}</span>
+          <div key={i} className="my-6 py-3 px-4 bg-stone-800/50 border-r-4 border-brass text-center">
+            <span className="text-brass text-base" dir="rtl">{trimmed.replace(/\*\*/g, '')}</span>
           </div>
         );
         continue;
@@ -296,7 +296,7 @@ export default function WitnessDetailClient() {
           const [, speaker, rest] = match;
           elements.push(
             <div key={i} className="mt-4 mb-2" dir={dir}>
-              <span className="text-amber-500 font-semibold">{speaker}:</span>
+              <span className="text-brass font-semibold">{speaker}:</span>
               {rest && <span className={`text-stone-300 ${isEnglish ? 'ml-2' : 'mr-2'}`}>{renderTextWithEntities(rest, isEnglish, `spk-${i}`)}</span>}
             </div>
           );
@@ -308,7 +308,7 @@ export default function WitnessDetailClient() {
         const text = trimmed.replace(/^\*\*Q\.\*\*\s*/, '');
         elements.push(
           <div key={i} className="mt-3 mb-1 flex gap-3" dir="ltr">
-            <span className="text-amber-500 font-bold shrink-0">Q.</span>
+            <span className="text-brass font-bold shrink-0">Q.</span>
             <span className="text-stone-300">{renderTextWithEntities(text, isEnglish, `q-${i}`)}</span>
           </div>
         );
@@ -319,7 +319,7 @@ export default function WitnessDetailClient() {
         const text = trimmed.replace(/^\*\*A\.\*\*\s*/, '');
         elements.push(
           <div key={i} className="mt-3 mb-1 flex gap-3" dir="ltr">
-            <span className="text-amber-500 font-bold shrink-0">A.</span>
+            <span className="text-brass font-bold shrink-0">A.</span>
             <span className="text-stone-300">{renderTextWithEntities(text, isEnglish, `a-${i}`)}</span>
           </div>
         );
@@ -330,7 +330,7 @@ export default function WitnessDetailClient() {
         const text = trimmed.replace(/^\*\*שאלה:\*\*\s*/, '').replace(/^ש\.\s*/, '');
         elements.push(
           <div key={i} className="mt-3 mb-1 flex gap-3" dir="rtl">
-            <span className="text-amber-500 font-bold shrink-0">ש.</span>
+            <span className="text-brass font-bold shrink-0">ש.</span>
             <span className="text-stone-300">{text}</span>
           </div>
         );
@@ -341,7 +341,7 @@ export default function WitnessDetailClient() {
         const text = trimmed.replace(/^\*\*תשובה:\*\*\s*/, '').replace(/^ת\.\s*/, '');
         elements.push(
           <div key={i} className="mt-3 mb-1 flex gap-3" dir="rtl">
-            <span className="text-amber-500 font-bold shrink-0">ת.</span>
+            <span className="text-brass font-bold shrink-0">ת.</span>
             <span className="text-stone-300">{text}</span>
           </div>
         );
@@ -407,7 +407,7 @@ export default function WitnessDetailClient() {
   return (
     <main className="min-h-screen">
       {/* Hero - matches other pages */}
-      <section className="min-h-[400px] flex flex-col justify-center items-center px-6 relative overflow-hidden">
+      <section className="min-h-[400px] flex flex-col justify-center items-center relative overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0">
           {witness.image && !imageError ? (
@@ -442,7 +442,7 @@ export default function WitnessDetailClient() {
         />
         
         {/* Content */}
-        <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
+        <div className="wrap text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
           <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">
             Witness Testimony {witness.sessions && witness.sessions.length > 0 && (
               <>
@@ -464,11 +464,11 @@ export default function WitnessDetailClient() {
           {/* AI Guide Button - same style as verdict page */}
           <button
             onClick={openAssistant}
-            className="inline-flex items-center gap-3 bg-amber-600 hover:bg-amber-500 
+            className="inline-flex items-center gap-3 bg-brass hover:bg-brass 
               rounded-full shadow-lg shadow-black/30 pl-4 pr-5 py-3
               transition-all duration-200 hover:scale-105"
           >
-            <div className="w-8 h-8 rounded-full bg-amber-500/30 flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-full bg-brass/30 flex items-center justify-center flex-shrink-0">
               <svg 
                 className="w-5 h-5 text-white" 
                 fill="none" 
@@ -485,22 +485,22 @@ export default function WitnessDetailClient() {
             </div>
             <div className="text-left">
               <p className="text-white font-medium text-sm leading-tight">AI Guide</p>
-              <p className="text-amber-100/80 text-xs leading-tight">Understand this testimony</p>
+              <p className="text-brass-soft/80 text-xs leading-tight">Understand this testimony</p>
             </div>
           </button>
         </div>
       </section>
 
       {/* Two Column Layout */}
-      <section className="max-w-7xl mx-auto px-6 py-8">
+      <section className="wrap py-8">
         <div className="flex flex-col lg:flex-row gap-8">
           
           {/* Left Column - Testimony */}
           <div className="flex-1 min-w-0 order-2 lg:order-1">
             {/* Excerpt */}
             {excerpt && (
-              <div className="bg-stone-900/30 border border-stone-800 p-5 mb-6">
-                <h3 className="text-xs text-amber-500/80 tracking-[0.2em] uppercase mb-3">
+              <div className="rounded-2xl bg-stone-900/30 border border-stone-800 p-5 mb-6">
+                <h3 className="text-xs text-brass/80 tracking-[0.2em] uppercase mb-3">
                   Overview
                 </h3>
                 <p className="text-stone-300 leading-relaxed" dir={language === 'he' ? 'rtl' : 'ltr'}>
@@ -532,7 +532,7 @@ export default function WitnessDetailClient() {
                 
                 <div className="bg-stone-900/30 border border-stone-800">
                   {/* Language Toggle Header */}
-                  <div className="flex items-center justify-between px-6 md:px-8 py-4 border-b border-stone-800">
+                  <div className="flex items-center justify-between md:px-8 py-4 border-b border-stone-800">
                     <h3 className="text-xs text-stone-500 uppercase tracking-wider">
                       Testimony Transcript
                     </h3>
@@ -540,7 +540,7 @@ export default function WitnessDetailClient() {
                       <button
                         onClick={() => setLanguage('en')}
                         disabled={loadingTestimony}
-                        className={`px-4 py-1.5 text-sm border transition-colors ${
+                        className={`rounded-lg px-4 py-1.5 text-sm border transition-colors ${
                           language === 'en'
                             ? 'bg-stone-700 border-stone-600 text-stone-200'
                             : 'bg-transparent border-stone-700 text-stone-500 hover:border-stone-600 hover:text-stone-400'
@@ -551,7 +551,7 @@ export default function WitnessDetailClient() {
                       <button
                         onClick={() => setLanguage('he')}
                         disabled={loadingTestimony}
-                        className={`px-4 py-1.5 text-sm border transition-colors ${
+                        className={`rounded-lg px-4 py-1.5 text-sm border transition-colors ${
                           language === 'he'
                             ? 'bg-stone-700 border-stone-600 text-stone-200'
                             : 'bg-transparent border-stone-700 text-stone-500 hover:border-stone-600 hover:text-stone-400'
@@ -579,7 +579,7 @@ export default function WitnessDetailClient() {
               
               {/* Video */}
               {sessionVideos.length > 0 && (
-                <div className="bg-stone-900/30 border border-stone-800 p-4">
+                <div className="rounded-2xl bg-stone-900/30 border border-stone-800 p-4">
                   <h3 className="text-xs text-stone-500 uppercase tracking-wider mb-3">
                     Video Recording
                   </h3>
@@ -602,7 +602,7 @@ export default function WitnessDetailClient() {
               
               {/* Related Entities */}
               {linkedEntities.length > 0 && (
-                <div className="bg-stone-900/30 border border-stone-800 p-4">
+                <div className="rounded-2xl bg-stone-900/30 border border-stone-800 p-4">
                   <h3 className="text-xs text-stone-500 uppercase tracking-wider mb-3">
                     Mentioned
                   </h3>
@@ -612,7 +612,7 @@ export default function WitnessDetailClient() {
                       if (ofType.length === 0) return null;
                       
                       const config: Record<string, { icon: string; color: string; label: string }> = {
-                        'PERSON': { icon: '👤', color: 'text-amber-400', label: 'People' },
+                        'PERSON': { icon: '👤', color: 'text-brass', label: 'People' },
                         'LOCATION': { icon: '📍', color: 'text-blue-400', label: 'Places' },
                         'ORGANIZATION': { icon: '🏛️', color: 'text-purple-400', label: 'Organizations' },
                         'EVENT': { icon: '📅', color: 'text-emerald-400', label: 'Events' },
@@ -630,7 +630,7 @@ export default function WitnessDetailClient() {
                               <Link
                                 key={entity.id}
                                 href={`/explore/${encodeURIComponent(entity.id)}`}
-                                className="px-2 py-0.5 bg-stone-800/50 border border-stone-700 text-stone-400 text-xs 
+                                className="rounded-full px-2 py-0.5 bg-stone-800/50 border border-stone-700 text-stone-400 text-xs 
                                   hover:bg-stone-700 hover:text-stone-200 transition-colors"
                               >
                                 {entity.name.length > 15 ? entity.name.slice(0, 15) + '…' : entity.name}
@@ -658,7 +658,7 @@ export default function WitnessDetailClient() {
               {/* Back Link */}
               <Link 
                 href="/witnesses"
-                className="block text-center py-3 border border-stone-800 text-stone-500 hover:text-stone-300 hover:border-stone-700 text-sm transition-colors"
+                className="rounded-2xl block text-center py-3 border border-stone-800 text-stone-500 hover:text-stone-300 hover:border-stone-700 text-sm transition-colors"
               >
                 ← All Witnesses
               </Link>

@@ -1,9 +1,11 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import { useAIAssistant } from '../components/AIAssistant';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import TrialSearch from '../components/TrialSearch';
+import PageHero from '../components/PageHero';
 
 type Result = { lang: string; session: number; i: number; speaker: string | null; witness: string | null; witnessName: string | null; witnessNameHe: string | null; text: string; marks: [number, number][]; href: string };
 type Data = { q: string; mode: string; alsoAs?: string[]; total: number; page: number; pageSize: number; byLang: Record<string, number>; outsideTestimony: number; witnesses: { id: string; n: number; nameEn: string; nameHe: string }[]; results: Result[]; note?: string; error?: string };
@@ -14,7 +16,7 @@ function Snippet({ text, marks }: { text: string; marks: [number, number][] }) {
   let at = 0;
   marks.forEach(([a, b], k) => {
     if (a > at) out.push(text.slice(at, a));
-    out.push(<mark key={k} className="bg-amber-300/30 text-stone-50 rounded-sm">{text.slice(a, b)}</mark>);
+    out.push(<mark key={k} className="bg-brass/25 text-stone-50 rounded-sm">{text.slice(a, b)}</mark>);
     at = b;
   });
   out.push(text.slice(at));
@@ -32,6 +34,29 @@ function SearchInner() {
   const [data, setData] = useState<Data | null>(null);
   const [things, setThings] = useState<Item[]>([]);
   const [loading, setLoading] = useState(false);
+  const ask = sp.get('ask') === '1';
+  const { setContext, contextType, contextContent, openAssistant, sendMessage } = useAIAssistant();
+  const asked = useRef('');
+  const [askNote, setAskNote] = useState('');
+
+  // Ask: gather the passages that may answer the question, hand them to the assistant, ask it.
+  useEffect(() => {
+    if (!q || !ask || asked.current === q) return;
+    asked.current = q;
+    setAskNote('Finding the passages that answer your question…');
+    fetch(`/api/v2/ask-context?q=${encodeURIComponent(q)}`).then((r) => r.json()).then((d) => {
+      if (!d.count) { setAskNote('Nothing in the record matched the question. Try other words, or a name.'); return; }
+      setAskNote(`Answering from ${d.count} passage${d.count === 1 ? '' : 's'}${d.witness ? ` in ${d.witness}’s testimony` : ''}. The answer opens beside the results.`);
+      setContext('trial', d.context, `Your question: ${q}`);
+    }).catch(() => setAskNote('Ask is not available right now. The search results below still work.'));
+  }, [q, ask, setContext]);
+  const sent = useRef('');
+  useEffect(() => {
+    if (!ask || contextType !== 'trial' || !contextContent || sent.current === q) return;
+    sent.current = q;
+    openAssistant();
+    sendMessage(q);
+  }, [ask, q, contextType, contextContent, openAssistant, sendMessage]);
 
   useEffect(() => {
     if (!q) return;
@@ -47,19 +72,24 @@ function SearchInner() {
     if (!('page' in patch)) next.delete('page');
     router.push(`/search?${next}`);
   };
-  const pill = (on: boolean) => `px-3 py-1 text-xs tracking-wide border ${on ? 'border-stone-300 text-stone-100' : 'border-stone-700 text-stone-400 hover:border-stone-500'}`;
+  const pill = (on: boolean) => `px-3 py-1 text-xs rounded-full border ${on ? 'border-brass bg-raised text-stone-100' : 'border-stone-700 text-stone-400 hover:border-stone-500'}`;
 
   return (
-    <main className="min-h-screen pt-28 pb-24 px-6">
-      <div className="max-w-6xl mx-auto">
-        <TrialSearch key={q} initial={q} size="small" />
+    <main className="min-h-screen pb-24">
+      <PageHero eyebrow={ask ? 'Ask the record' : 'Search the record'} title={q ? <>“{q}”</> : 'Search every word of the trial'} image="/herobg.jpg">
+        <div className="max-w-2xl">
+          <TrialSearch key={q} initial={q} size="small" withAsk align="center" initialMode={ask ? 'ask' : 'search'} />
+          {ask && askNote && <p className="mt-3 text-sm text-stone-300 border border-stone-700 rounded-xl px-4 py-3 bg-stone-950/70 backdrop-blur-sm">{askNote}</p>}
+        </div>
+      </PageHero>
+      <div className="wrap">
         {q && (
           <div className="mt-10 grid md:grid-cols-[1fr_260px] gap-10">
             <section>
               {things.length > 0 && (
                 <div className="mb-8 flex flex-wrap gap-2">
                   {things.map((t) => (
-                    <Link key={t.href} href={t.href} className="border border-stone-700 hover:border-stone-400 px-3 py-2 text-sm">
+                    <Link key={t.href} href={t.href} className="rounded-xl border border-stone-700 hover:border-brass px-3 py-2 text-sm">
                       <span className="text-[10px] uppercase tracking-widest text-stone-500 mr-2">{t.kind}</span>{t.label}
                       {t.labelHe && <span className="text-stone-500 ml-2" dir="rtl">{t.labelHe}</span>}
                     </Link>
@@ -88,7 +118,7 @@ function SearchInner() {
                   </p>
                   <ol className="space-y-6">
                     {data.results.map((r) => (
-                      <li key={`${r.lang}-${r.session}-${r.i}`} className="border-l border-stone-800 pl-5 hover:border-stone-500">
+                      <li key={`${r.lang}-${r.session}-${r.i}`} className="border-l-2 border-stone-800 pl-5 hover:border-brass">
                         <Link href={r.href} className="block group">
                           <p className="text-xs text-stone-500 mb-1 tracking-wide">
                             <span className="text-stone-300">{r.witnessName || 'Court record'}</span>
@@ -120,7 +150,7 @@ function SearchInner() {
                   <ul className="space-y-1">
                     {data.witnesses.map((w) => (
                       <li key={w.id}>
-                        <button onClick={() => set({ witness: witness === w.id ? '' : w.id })} className={`w-full text-left flex justify-between gap-2 text-sm py-1 ${witness === w.id ? 'text-amber-200' : 'text-stone-300 hover:text-stone-100'}`}>
+                        <button onClick={() => set({ witness: witness === w.id ? '' : w.id })} className={`w-full text-left flex justify-between gap-2 text-sm py-1 ${witness === w.id ? 'text-brass-soft' : 'text-stone-300 hover:text-stone-100'}`}>
                           <span className="truncate">{w.nameEn}</span><span className="text-stone-500">{w.n}</span>
                         </button>
                       </li>
@@ -138,7 +168,7 @@ function SearchInner() {
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<main className="min-h-screen pt-28 px-6" />}>
+    <Suspense fallback={<main className="min-h-screen pt-28" />}>
       <SearchInner />
     </Suspense>
   );

@@ -63,8 +63,8 @@ export default function FilesPage() {
   return (
     <main className="min-h-screen pt-20">
       {/* Hero */}
-      <section className="py-16 px-6 border-b border-stone-900">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-16 border-b border-stone-900">
+        <div className="wrap">
           <Link href="/explore" className="text-stone-500 hover:text-stone-300 text-sm mb-6 inline-block">
             ← Back to Explore
           </Link>
@@ -80,12 +80,12 @@ export default function FilesPage() {
       </section>
 
       {/* Filter */}
-      <section className="py-6 px-6 border-b border-stone-900 bg-stone-900/30">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-6 border-b border-stone-900 bg-stone-900/30">
+        <div className="wrap">
           <div className="flex gap-3">
             <button
               onClick={() => setFilter('all')}
-              className={`px-4 py-2 text-sm border transition-colors ${
+              className={`rounded-lg px-4 py-2 text-sm border transition-colors ${
                 filter === 'all' 
                   ? 'border-stone-500 text-stone-200 bg-stone-800' 
                   : 'border-stone-800 text-stone-500 hover:border-stone-700'
@@ -95,7 +95,7 @@ export default function FilesPage() {
             </button>
             <button
               onClick={() => setFilter('testimonies')}
-              className={`px-4 py-2 text-sm border transition-colors ${
+              className={`rounded-lg px-4 py-2 text-sm border transition-colors ${
                 filter === 'testimonies' 
                   ? 'border-stone-500 text-stone-200 bg-stone-800' 
                   : 'border-stone-800 text-stone-500 hover:border-stone-700'
@@ -105,7 +105,7 @@ export default function FilesPage() {
             </button>
             <button
               onClick={() => setFilter('other')}
-              className={`px-4 py-2 text-sm border transition-colors ${
+              className={`rounded-lg px-4 py-2 text-sm border transition-colors ${
                 filter === 'other' 
                   ? 'border-stone-500 text-stone-200 bg-stone-800' 
                   : 'border-stone-800 text-stone-500 hover:border-stone-700'
@@ -119,8 +119,8 @@ export default function FilesPage() {
 
       {/* Main Volumes */}
       {mainVolumes.length > 0 && (filter === 'all' || filter === 'testimonies') && (
-        <section className="py-12 px-6 border-b border-stone-900">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-12 border-b border-stone-900">
+          <div className="wrap">
             <h2 className="font-serif text-2xl mb-6">Trial Transcripts</h2>
             <p className="text-stone-500 text-sm mb-8">
               The main trial transcript volumes containing witness testimonies.
@@ -131,7 +131,7 @@ export default function FilesPage() {
                 <Link
                   key={file.name}
                   href={`/explore/files/${encodeURIComponent(file.name)}`}
-                  className="block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-6"
+                  className="rounded-2xl block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-6"
                 >
                   <div className="flex items-start justify-between mb-3">
                     <span className="text-lg">📄</span>
@@ -173,8 +173,8 @@ export default function FilesPage() {
 
       {/* Other Documents */}
       {otherDocs.length > 0 && (filter === 'all' || filter === 'other') && (
-        <section className="py-12 px-6">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-12">
+          <div className="wrap">
             <h2 className="font-serif text-2xl mb-6">Other Documents</h2>
             <p className="text-stone-500 text-sm mb-8">
               Summaries, claims, judgements, and other trial-related documents.
@@ -185,7 +185,7 @@ export default function FilesPage() {
                 <Link
                   key={file.name}
                   href={`/explore/files/${encodeURIComponent(file.name)}`}
-                  className="block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4"
+                  className="rounded-2xl block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4"
                 >
                   <div className="flex items-start justify-between mb-2">
                     <span>📄</span>
@@ -207,8 +207,8 @@ export default function FilesPage() {
       )}
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-stone-900">
-        <div className="max-w-7xl mx-auto text-center">
+      <footer className="py-12 border-t border-stone-900">
+        <div className="wrap text-center">
           <p className="text-stone-600 text-sm">
             Files extracted from the official Israel State Archives trial transcripts.
           </p>

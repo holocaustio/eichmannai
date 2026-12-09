@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, useCallback, useRef, useEffect, ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 
-export type AssistantContextType = 'opening-statement' | 'testimony' | 'verdict' | null;
+export type AssistantContextType = 'opening-statement' | 'testimony' | 'verdict' | 'trial' | null;
 
 interface Message {
   id: string;
@@ -186,6 +186,15 @@ When answering follow up questions:
 Format your responses in clear markdown. Keep it concise.${GUARDRAILS}`
 };
 
+// Ask, from the search field: the "document" is the passages search found for the question.
+SYSTEM_PROMPTS['trial'] = `You are a historical guide to the court record of the Eichmann Trial (Jerusalem, 1961).
+
+The reader asked a question. The passages below were found in the transcript by searching for it. They are grouped by whose testimony they come from; each line starts with its address in square brackets, [session:turn], then the speaker. In testimony, Q. is counsel or a judge asking and A. is the witness answering. Read the lines around a quote to know who is speaking and to whom.
+
+Answer only from these passages. Quote the words that answer the question, in quotation marks, and give the address after each quote, like [27:581]. Say who said it; testimony is what a witness told the court, not established fact. If the passages do not answer the question, say so plainly and suggest a better search; do not answer from general knowledge.
+
+Keep it short: a few sentences, or a short list.` + GUARDRAILS;
+
 const INITIAL_PROMPTS: Record<string, string> = {
   'opening-statement': 'Give me a brief summary of this opening statement in a few paragraphs.',
   'testimony': 'Give me a brief summary of this testimony: who is the witness and what are the key points?',
@@ -197,7 +206,7 @@ interface AIAssistantProviderProps {
 }
 
 // Pages where the AI assistant should be available
-const READING_PAGES = ['/opening-statement', '/verdict'];
+const READING_PAGES = ['/opening-statement', '/verdict', '/search'];
 const READING_PAGE_PREFIXES = ['/witnesses/'];
 
 function isReadingPage(pathname: string): boolean {

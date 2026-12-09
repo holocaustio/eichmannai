@@ -15,7 +15,7 @@ export function GET(req: Request) {
     ],
     whenNotToUse: 'The Holocaust in general beyond what was said in this courtroom, or other trials.',
     howToStart: 'Call search_trial on the MCP server (or GET /search.md?q=<words>), then read around the hit with get_testimony or get_session before answering.',
-    pricing: { model: 'free', url: `${o}/pricing` },
+    pricing: { model: 'free' },
     guides: { 'llms.txt': `${o}/llms.txt`, 'llms-full.txt': `${o}/llms-full.txt`, 'agents.md': `${o}/agents.md` },
     authentication: { required: false },
     mcp: { url: `${o}/mcp`, transport: 'streamable-http', card: `${o}/.well-known/mcp.json`, tools: TOOLS.map((t) => t.name) },

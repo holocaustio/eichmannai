@@ -21,8 +21,13 @@ async function resolve(raw: string): Promise<{ id?: string; to?: string } | null
   const [kind, id] = mapped ? [mapped.split(':')[0], mapped.slice(mapped.indexOf(':') + 1)] : ['entity', raw];
   if (kind === 'session') return { to: `/s/${id}` };
   const witnesses = (await getDoc<WitnessInfo[]>(db, 'witnesses', true)) || [];
-  const w = witnesses.find((x) => (kind === 'witness' && x.id === id) || x.entityId === id);
-  if (w) return { to: `/witnesses/${encodeURIComponent(w.nameEn)}` };
+  // A witness is a record like any other: its page is the graph record, with a way into the
+  // testimony. Witness ids (from text marks and old archive links) go to that record.
+  const w = witnesses.find((x) => (kind === 'witness' && x.id === id) || x.entityId === id || (!mapped && x.id === raw));
+  if (w) {
+    if (w.entityId && raw === w.entityId) return { id: raw };
+    return { to: w.entityId ? `/explore/${encodeURIComponent(w.entityId)}` : `/witnesses/${encodeURIComponent(w.nameEn)}` };
+  }
   return mapped || /^[a-z]+-[\w-]+$/.test(raw) ? { id } : null;
 }
 

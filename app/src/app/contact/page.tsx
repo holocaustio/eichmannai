@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PageHero from '../components/PageHero';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -9,10 +10,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen pt-32 pb-24 px-6">
+    <main className="min-h-screen pb-24">
+      <PageHero eyebrow="The Eichmann Trial archive" title="Contact the archive" image="/herobg2.jpg" />
+      <div className="wrap pt-10">
       <article className="max-w-3xl mx-auto text-stone-300 leading-relaxed space-y-5">
         <p className="text-stone-500 text-xs tracking-[0.3em] uppercase">Contact</p>
-        <h1 className="font-serif text-4xl font-light text-stone-100">Contact the archive</h1>
         <p>
           The Eichmann Trial digital archive is a volunteer project, part of Holocaust IO, a volunteer-driven technology organisation. It was built by Alon Carmel,
           the grandson of Israel Carmel, one of the witnesses who testified at the trial in Jerusalem in 1961. There is no company, no advertising and nothing for sale.
@@ -35,9 +37,10 @@ export default function ContactPage() {
           The archive is open to software without a key. The API, the MCP server and the markdown pages are described on the <Link href="/developers" className="underline">developers page</Link>.
         </p>
         <p>
-          Read more <Link href="/about" className="underline">about the archive</Link> and how it was made, and how we handle data in the <Link href="/privacy" className="underline">privacy notice</Link>.
+          Read more <Link href="/about" className="underline">about the archive</Link> and how it was made.
         </p>
       </article>
+      </div>
     </main>
   );
 }

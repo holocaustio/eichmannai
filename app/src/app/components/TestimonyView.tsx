@@ -31,7 +31,7 @@ const anchorOf = (s: number, t: number, lang = 'en') => `s${s}-t${t}-${lang}`;
 const SWORN = /is sworn|was sworn|הושבע|הצהיר/;
 
 const GROUPS: { key: string; icon: string; color: string; label: string }[] = [
-  { key: 'PERSON', icon: '👤', color: 'text-amber-400', label: 'People' },
+  { key: 'PERSON', icon: '👤', color: 'text-brass', label: 'People' },
   { key: 'PLACE', icon: '📍', color: 'text-blue-400', label: 'Places' },
   { key: 'ORG', icon: '🏛️', color: 'text-purple-400', label: 'Organizations' },
   { key: 'EVENT', icon: '📅', color: 'text-emerald-400', label: 'Events' },
@@ -47,8 +47,8 @@ function Line({ side: raw, he, terms }: { side: Side; he: boolean; terms: string
   const text = <MarkedText text={side.text} marks={side.marks} terms={terms} />;
   if (SWORN.test(side.text) && side.text.length < 60) {
     return (
-      <div className={`my-4 py-3 px-4 bg-stone-800/50 ${he ? 'border-r-4' : 'border-l-4'} border-amber-600 text-center`}>
-        <span className="text-amber-500">{side.text.replace(/[[\]]/g, '').trim()}</span>
+      <div className={`my-4 py-3 px-4 bg-stone-800/50 ${he ? 'border-r-4' : 'border-l-4'} border-brass/70 text-center rounded-md`}>
+        <span className="text-brass-soft">{side.text.replace(/[[\]]/g, '').trim()}</span>
       </div>
     );
   }
@@ -56,14 +56,14 @@ function Line({ side: raw, he, terms }: { side: Side; he: boolean; terms: string
     const label = he ? (side.k === 'Q' ? 'ש.' : 'ת.') : `${side.k}.`;
     return (
       <div className="mt-3 mb-1 flex gap-3">
-        <span className="text-amber-500 font-bold shrink-0">{label}</span>
+        <span className="text-brass font-semibold shrink-0 font-sans text-sm pt-1">{label}</span>
         <span className="text-stone-300">{text}</span>
       </div>
     );
   }
   return (
     <div className="mt-4 mb-2">
-      {side.sp && <span className={`text-amber-500 font-semibold ${he ? 'ml-2' : 'mr-2'}`}>{side.sp}:</span>}
+      {side.sp && <span className={`text-brass font-semibold font-sans text-sm ${he ? 'ml-2' : 'mr-2'}`}>{side.sp}:</span>}
       <span className={side.sp ? 'text-stone-300' : 'text-stone-400'}>{text}</span>
     </div>
   );
@@ -87,7 +87,7 @@ export default function TestimonyView({ id }: { id: string }) {
 
   useEffect(() => {
     fetch(`/api/v2/doc?key=t:${id}`).then(async (r) => (r.ok ? setMeta(await r.json()) : setMissing(true)));
-    fetch('/data/witness-images.json').then((r) => r.json()).then((m: Record<string, string>) => setImage(m[id] || null)).catch(() => {});
+    fetch('/data/witness-images.json?v=3').then((r) => r.json()).then((m: Record<string, string>) => setImage(m[id] || null)).catch(() => {});
     fetch('/data/session-videos.json').then((r) => r.json()).then((d) => setVideos(d.sessions || {})).catch(() => {});
   }, [id]);
 
@@ -120,7 +120,7 @@ export default function TestimonyView({ id }: { id: string }) {
   useEffect(() => {
     if (!ready || !window.location.hash) return;
     const el = document.getElementById(window.location.hash.slice(1)) || document.getElementById(window.location.hash.slice(1).replace(/-he$/, '-en'));
-    if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('ring-1', 'ring-amber-500/60', 'bg-amber-500/5'); }
+    if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('line-selected'); }
   }, [ready, lang]);
 
   const goTo = (ev: { s: number; t: number } | null | undefined) => {
@@ -130,7 +130,7 @@ export default function TestimonyView({ id }: { id: string }) {
     window.history.replaceState(null, '', `#${anchorOf(ev.s, ev.t)}`);
     setTimeout(() => {
       const el = document.getElementById(anchorOf(ev.s, ev.t)) || document.getElementById(anchorOf(ev.s, ev.t, 'he'));
-      if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('ring-1', 'ring-amber-500/60', 'bg-amber-500/5'); }
+      if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('line-selected'); }
     }, 400);
   };
 
@@ -149,60 +149,80 @@ export default function TestimonyView({ id }: { id: string }) {
   const c = meta.card || {};
   const sessionsLabel = meta.sessions.length === 1 ? `Session ${meta.sessions[0]}` : `Sessions ${meta.sessions[0]}–${meta.sessions.at(-1)}`;
   const video = videos[String(long && session ? session : meta.sessions[0])]?.[0];
-  const btn = (on: boolean) => `px-4 py-1.5 text-sm border transition-colors ${on ? 'bg-stone-700 border-stone-600 text-stone-200' : 'bg-transparent border-stone-700 text-stone-500 hover:border-stone-600 hover:text-stone-400'}`;
+  const btn = (on: boolean) => `px-3.5 py-1.5 text-sm rounded-lg transition-colors ${on ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`;
   const tabBtn = (k: typeof tab, label: string) => (
-    <button onClick={() => setTab(k)} className={`text-xs uppercase tracking-wider pb-1 border-b ${tab === k ? 'text-stone-200 border-amber-600' : 'text-stone-500 border-transparent hover:text-stone-300'}`}>{label}</button>
+    <button onClick={() => setTab(k)} className={`text-xs uppercase tracking-wider pb-1 border-b ${tab === k ? 'text-stone-100 border-brass' : 'text-stone-500 border-transparent hover:text-stone-300'}`}>{label}</button>
   );
 
   return (
     <main className="min-h-screen">
-      {/* Hero */}
-      <section className="min-h-[400px] flex flex-col justify-center items-center px-6 relative overflow-hidden">
-        <div className="absolute inset-0">
-          {image && !imageError ? (
-            <Image src={image} alt={meta.nameEn} fill className="object-cover" sizes="100vw" onError={() => setImageError(true)} priority style={{ animation: 'slowPan 60s ease-out forwards' }} />
-          ) : (
-            <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: 'url(/herobg2.jpg)' }} />
-          )}
-        </div>
-        <div className="absolute inset-0 bg-stone-950/70" />
-        <div className="absolute inset-0 pointer-events-none" style={{ background: 'radial-gradient(ellipse at center, rgba(12,10,8,0) 0%, rgba(12,10,8,0.3) 50%, rgba(12,10,8,1) 100%)' }} />
-        <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-          <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">
-            {meta.role === 'ACCUSED' ? 'The Accused Testifies' : 'Witness Testimony'}<span className="mx-2">•</span>{sessionsLabel}
-          </p>
-          <h1 className="font-serif text-4xl md:text-5xl font-light mb-3">{meta.nameEn}</h1>
-          <p className="text-stone-300 text-2xl font-light mb-8" dir="rtl">{meta.nameHe}</p>
-          <button onClick={openAssistant} className="inline-flex items-center gap-3 bg-amber-600 hover:bg-amber-500 rounded-full shadow-lg shadow-black/30 pl-4 pr-5 py-3 transition-all duration-200 hover:scale-105">
-            <div className="w-8 h-8 rounded-full bg-amber-500/30 flex items-center justify-center flex-shrink-0">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
-              </svg>
+      {/* Title band: who, when, and the two things to do */}
+      <section className="relative overflow-hidden border-b border-stone-800 pt-24">
+        <div aria-hidden className="absolute inset-0 bg-cover opacity-90" style={{ backgroundImage: 'url(/herobg.jpg)', backgroundPosition: 'center' }} />
+        <div aria-hidden className="absolute inset-0 bg-stone-950/70" />
+        <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(14,13,11,.35) 0%, rgba(14,13,11,.55) 55%, #0e0d0b 100%)' }} />
+        <div className="relative wrap pt-12 pb-12 md:pb-14 flex flex-col items-center gap-5 text-center">
+          <div className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-2xl overflow-hidden bg-stone-900 border border-stone-800 shrink-0">
+            {image && !imageError ? (
+              <Image src={image} alt={meta.nameEn} fill className="object-cover object-top" sizes="144px" onError={() => setImageError(true)} priority />
+            ) : (
+              <div className="absolute inset-0 bg-cover bg-center opacity-60" style={{ backgroundImage: 'url(/herobg2.jpg)' }} />
+            )}
+          </div>
+          <div className="w-full">
+            <p className="text-brass text-xs tracking-[0.25em] uppercase mb-2">{meta.role === 'ACCUSED' ? 'The accused testifies' : 'Witness testimony'}</p>
+            <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl leading-tight text-stone-50">{meta.nameEn} <span className="font-hebrew text-2xl md:text-3xl text-stone-400 whitespace-nowrap" lang="he" dir="rtl">{meta.nameHe}</span></h1>
+            <div className="mt-3 flex flex-wrap justify-center gap-2 text-xs">
+              {meta.sessions.length <= 3
+                ? meta.sessions.map((s) => <Link key={s} href={`/s/${s}`} className="px-2.5 py-1 rounded-full border border-stone-700 text-stone-300 hover:border-brass">Session {s}</Link>)
+                : <span className="px-2.5 py-1 rounded-full border border-stone-700 text-stone-300">{sessionsLabel}</span>}
+              {meta.facts.length > 0 && <span className="px-2.5 py-1 rounded-full bg-stone-800 text-stone-300">{meta.facts.length} facts · {meta.events.length} events</span>}
             </div>
-            <div className="text-left">
-              <p className="text-white font-medium text-sm leading-tight">AI Guide</p>
-              <p className="text-amber-100/80 text-xs leading-tight">Understand this testimony</p>
-            </div>
-          </button>
+          </div>
+          <div className="flex flex-wrap justify-center gap-2">
+            {video && <a href={`https://www.youtube.com/watch?v=${video.videoId}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 rounded-xl border border-stone-700 text-sm text-stone-200 hover:border-stone-500">Watch the session</a>}
+            <button onClick={openAssistant} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft">
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} strokeLinecap="round" aria-hidden><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>
+              Ask about this testimony
+            </button>
+          </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-8">
+      <section className="wrap py-8">
         <div className="flex flex-col lg:flex-row gap-8">
-          {/* Left: overview and transcript */}
-          <div className="flex-1 min-w-0 order-2 lg:order-1">
+          {c.keyMoments && c.keyMoments.some((k) => k.at) && (
+            <nav aria-label="Key moments" className="hidden xl:block w-56 shrink-0 order-1">
+              <div className="sticky top-24">
+                <h2 className="text-xs text-stone-500 tracking-[0.2em] uppercase mb-3">Key moments</h2>
+                <ol className="space-y-1 border-l border-stone-800">
+                  {c.keyMoments.filter((k) => k.at).slice(0, 10).map((k, n) => (
+                    <li key={n}>
+                      <button onClick={() => goTo(k.at && { s: k.at.session, t: k.at.turn })} title={k.evidenceQuote}
+                        className="w-full text-left -ml-px pl-3 py-1.5 border-l border-transparent hover:border-brass text-sm text-stone-300 hover:text-stone-100">
+                        <span className="block text-[11px] text-stone-500 tabular-nums">{k.at!.session}:{k.at!.turn}</span>
+                        {k.titleEn}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </nav>
+          )}
+          {/* Centre: overview and transcript */}
+          <div className="flex-1 min-w-0 order-2 lg:order-2">
             {(c.summaryEn || c.witnessBackgroundEn) && (
-              <div className="bg-stone-900/30 border border-stone-800 p-5 mb-6">
-                <h3 className="text-xs text-amber-500/80 tracking-[0.2em] uppercase mb-3">Overview</h3>
+              <div className="bg-stone-900 border border-stone-800 rounded-2xl p-5 mb-6">
+                <h2 className="text-xs text-stone-500 tracking-[0.2em] uppercase mb-3">Summary</h2>
                 {c.summaryEn && <p className="text-stone-300 leading-relaxed">{c.summaryEn}</p>}
                 {c.witnessBackgroundEn && <p className="text-stone-500 leading-relaxed mt-3">{c.witnessBackgroundEn}</p>}
                 {c.keyMoments && c.keyMoments.some((k) => k.at) && (
                   <>
-                    <h3 className="text-xs text-amber-500/80 tracking-[0.2em] uppercase mt-5 mb-2">Key moments</h3>
-                    <div className="flex flex-wrap gap-1.5">
+                    <h3 className="xl:hidden text-xs text-stone-500 tracking-[0.2em] uppercase mt-5 mb-2">Key moments</h3>
+                    <div className="xl:hidden flex flex-wrap gap-1.5">
                       {c.keyMoments.filter((k) => k.at).slice(0, 8).map((k, n) => (
                         <button key={n} onClick={() => goTo(k.at && { s: k.at.session, t: k.at.turn })} title={k.evidenceQuote}
-                          className="px-2.5 py-1 bg-stone-800/50 border border-stone-700 text-stone-300 text-sm hover:bg-stone-700 hover:text-stone-100 transition-colors text-left">
+                          className="px-2.5 py-1 rounded-full border border-stone-700 text-stone-300 text-sm hover:border-brass hover:text-stone-100 transition-colors text-left">
                           {k.titleEn}
                         </button>
                       ))}
@@ -212,18 +232,18 @@ export default function TestimonyView({ id }: { id: string }) {
               </div>
             )}
 
-            <div className="bg-stone-900/30 border border-stone-800">
-              <div className="flex flex-wrap items-center justify-between gap-3 px-6 md:px-8 py-4 border-b border-stone-800 sticky top-[60px] bg-stone-950 z-20">
+            <div className="bg-stone-900/40 border border-stone-800 rounded-2xl">
+              <div className="flex flex-wrap items-center justify-between gap-3 px-6 md:px-8 py-4 border-b border-stone-800 sticky top-16 bg-stone-950 z-20 rounded-t-2xl">
                 <div className="flex gap-5">
                   {tabBtn('read', 'Testimony Transcript')}
                   {meta.facts.length > 0 && tabBtn('facts', `Facts · ${meta.facts.length}`)}
                   {meta.events.length > 0 && tabBtn('events', `Events · ${meta.events.length}`)}
                 </div>
                 {tab === 'read' && (
-                  <div className="flex gap-2">
+                  <div role="group" aria-label="Language" className="flex p-1 rounded-xl bg-stone-900 border border-stone-800">
                     <button onClick={() => setLang('en')} className={btn(lang === 'en')}>English</button>
                     <button onClick={() => setLang('he')} className={btn(lang === 'he')}>עברית</button>
-                    <button onClick={() => setLang('both')} className={btn(lang === 'both')} title="English and Hebrew side by side">EN | עב</button>
+                    <button onClick={() => setLang('both')} className={btn(lang === 'both')} title="English and Hebrew side by side">Side by side</button>
                   </div>
                 )}
               </div>
@@ -233,27 +253,27 @@ export default function TestimonyView({ id }: { id: string }) {
                   {long && (
                     <div className="flex flex-wrap gap-1 mb-6">
                       {meta.rowSessions.map((s) => (
-                        <button key={s} onClick={() => setSession(s)} className={`px-2.5 py-1 text-xs border ${session === s ? 'bg-stone-700 border-stone-600 text-stone-200' : 'border-stone-700 text-stone-500 hover:text-stone-300'}`}>Session {s}</button>
+                        <button key={s} onClick={() => setSession(s)} className={`px-2.5 py-1 text-xs border ${session === s ? 'bg-brass border-brass text-stone-950' : 'border-stone-700 text-stone-400 hover:text-stone-200'} rounded-lg`}>Session {s}</button>
                       ))}
                     </div>
                   )}
                   {long && session !== null && c.sessionCards?.find((x) => x.session === session) && (
-                    <p className="text-stone-400 mb-6 leading-relaxed border-l-2 border-amber-600/60 pl-4">{c.sessionCards.find((x) => x.session === session)!.summaryEn}</p>
+                    <p className="text-stone-400 mb-6 leading-relaxed border-l-2 border-brass/60 pl-4">{c.sessionCards.find((x) => x.session === session)!.summaryEn}</p>
                   )}
                   {!ready && <p className="text-stone-500">Loading the transcript…</p>}
                   {toLoad.map((s) => rows[s] && (
-                    <div key={s} className="text-base leading-loose">
+                    <div key={s} className="font-serif text-[1.15rem] leading-relaxed">
                       {!long && meta.rowSessions.length > 1 && <hr className="border-stone-800 my-6" />}
                       {!long && meta.rowSessions.length > 1 && <p className="text-xs text-stone-500 uppercase tracking-wider mb-2">Session {s}</p>}
                       {rows[s].map((r, n) => (
                         <div key={n} className={`grid ${lang === 'both' ? 'md:grid-cols-2 gap-x-8' : ''} ${r.en?.int || r.he?.int ? 'opacity-60' : ''}`}>
                           {lang !== 'he' && (
-                            <div id={r.en ? anchorOf(r.en.s, r.en.i, 'en') : undefined} dir="ltr" className="rounded px-1 scroll-mt-48">
+                            <div id={r.en ? anchorOf(r.en.s, r.en.i, 'en') : undefined} dir="ltr" className="rounded-md px-2 scroll-mt-48">
                               {r.en && <Line side={r.en} he={false} terms={terms} />}
                             </div>
                           )}
                           {lang !== 'en' && (
-                            <div id={r.he ? anchorOf(r.he.s, r.he.i, 'he') : undefined} dir="rtl" className="rounded px-1 scroll-mt-48">
+                            <div id={r.he ? anchorOf(r.he.s, r.he.i, 'he') : undefined} dir="rtl" className="rounded-md px-2 scroll-mt-48">
                               {r.he && <Line side={r.he} he terms={terms} />}
                             </div>
                           )}
@@ -269,9 +289,9 @@ export default function TestimonyView({ id }: { id: string }) {
                   {meta.facts.map((f, n) => (
                     <li key={n} className="border-l-2 border-stone-700 pl-4">
                       <p className="text-stone-200">
-                        <Link href={`/explore/${f.subject}`} className="hover:text-amber-400">{f.subjectName}</Link>
-                        <span className="text-amber-500/80 mx-2 text-sm">{PRED(f.predicate)}</span>
-                        {f.object ? <Link href={`/explore/${f.object}`} className="hover:text-amber-400">{f.objectName}</Link> : <span>{f.objectName}</span>}
+                        <Link href={`/explore/${f.subject}`} className="hover:text-brass-soft">{f.subjectName}</Link>
+                        <span className="text-brass/80 mx-2 text-sm">{PRED(f.predicate)}</span>
+                        {f.object ? <Link href={`/explore/${f.object}`} className="hover:text-brass-soft">{f.objectName}</Link> : <span>{f.objectName}</span>}
                       </p>
                       {f.evidence && (
                         <button onClick={() => goTo(f.evidence)} className="text-left text-sm text-stone-400 hover:text-stone-200 mt-1">
@@ -287,7 +307,7 @@ export default function TestimonyView({ id }: { id: string }) {
                 <ul className="p-6 md:p-8 space-y-5">
                   {[...meta.events].sort((a, b) => (a.dateStart || '9999').localeCompare(b.dateStart || '9999')).map((e) => (
                     <li key={e.id} className="border-l-2 border-stone-700 pl-4">
-                      <p className="text-xs text-amber-500/80 tracking-wide">{e.dateText || e.dateStart || 'Undated'}{e.placeName ? ` · ${e.placeName}` : ''}</p>
+                      <p className="text-xs text-brass/80 tracking-wide">{e.dateText || e.dateStart || 'Undated'}{e.placeName ? ` · ${e.placeName}` : ''}</p>
                       <p className="text-stone-200">{e.titleEn}</p>
                       <p className="text-stone-400 text-sm">{e.summaryEn}</p>
                       {e.evidence && <button onClick={() => goTo(e.evidence)} className="text-left text-sm text-stone-500 hover:text-stone-200 mt-1">“{e.evidence.q}”</button>}
@@ -299,19 +319,19 @@ export default function TestimonyView({ id }: { id: string }) {
           </div>
 
           {/* Right sidebar */}
-          <div className="lg:w-72 xl:w-80 flex-shrink-0 order-1 lg:order-2">
+          <div className="lg:w-72 xl:w-80 flex-shrink-0 order-3">
             <div className="space-y-5">
               {video && (
-                <div className="bg-stone-900/30 border border-stone-800 p-4">
+                <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4">
                   <h3 className="text-xs text-stone-500 uppercase tracking-wider mb-3">Video Recording</h3>
-                  <div className="aspect-video bg-stone-900 overflow-hidden">
+                  <div className="aspect-video bg-stone-900 overflow-hidden rounded-lg">
                     <iframe src={`https://www.youtube.com/embed/${video.videoId}`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="w-full h-full" />
                   </div>
                 </div>
               )}
 
               {meta.entities.length > 0 && (
-                <div className="bg-stone-900/30 border border-stone-800 p-4">
+                <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4">
                   <h3 className="text-xs text-stone-500 uppercase tracking-wider mb-3">Mentioned</h3>
                   <div className="space-y-3">
                     {GROUPS.map((g) => {
@@ -324,7 +344,7 @@ export default function TestimonyView({ id }: { id: string }) {
                           <div className="flex flex-wrap gap-1">
                             {(open ? of : of.slice(0, 4)).map((e) => (
                               <Link key={e.id} href={`/explore/${e.id}`} title={e.nameHe || e.nameEn}
-                                className="px-2 py-0.5 bg-stone-800/50 border border-stone-700 text-stone-400 text-xs hover:bg-stone-700 hover:text-stone-200 transition-colors">
+                                className="px-2 py-0.5 rounded-full border border-stone-700 text-stone-400 text-xs hover:border-brass hover:text-stone-200 transition-colors">
                                 {e.nameEn.length > 18 ? e.nameEn.slice(0, 18) + '…' : e.nameEn}
                               </Link>
                             ))}
@@ -342,7 +362,7 @@ export default function TestimonyView({ id }: { id: string }) {
                 </div>
               )}
 
-              <Link href="/witnesses" className="block text-center py-3 border border-stone-800 text-stone-500 hover:text-stone-300 hover:border-stone-700 text-sm transition-colors">← All Witnesses</Link>
+              <Link href="/witnesses" className="block text-center py-3 rounded-xl border border-stone-800 text-stone-500 hover:text-stone-300 hover:border-stone-700 text-sm transition-colors">← All Witnesses</Link>
             </div>
           </div>
         </div>

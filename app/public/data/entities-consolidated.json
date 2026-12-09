@@ -1283,7 +1283,7 @@
         60
       ],
       "mentions": 1,
-      "image": "/images/witnesses/rosenberg_moshe.jpg",
+      "image": null,
       "testimony": {
         "he": "/data/testimonies/Moshe_Rosenberg.md",
         "en": "/data/testimonies/en/Moshe_Rosenberg.md"
@@ -1758,7 +1758,7 @@
         59
       ],
       "mentions": 1,
-      "image": "/images/witnesses/brand.jpg",
+      "image": "/images/witnesses/brand_yoel.jpg",
       "testimony": {
         "he": "/data/testimonies/Yoel_Brand.md",
         "en": "/data/testimonies/en/Yoel_Brand.md"
@@ -1938,7 +1938,7 @@
         54
       ],
       "mentions": 1,
-      "image": "/images/witnesses/gordon.jpg",
+      "image": "/images/witnesses/gordon_avraham.jpg",
       "testimony": {
         "he": "/data/testimonies/Avraham_Gordon.md",
         "en": "/data/testimonies/en/Avraham_Gordon.md"

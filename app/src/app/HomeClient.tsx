@@ -1,369 +1,162 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+// The home page: one search field as the front door (Search or Ask), four ways into the record,
+// the shape of the trial as a timeline, and testimonies to begin with.
 import Link from 'next/link';
 import Image from 'next/image';
 import TrialSearch from './components/TrialSearch';
 
-interface Witness {
-  id: string;
-  name: string;
-  hebrewName?: string;
-  image?: string;
-  isWitness: boolean;
-}
+const STATS = [
+  { n: '121', label: 'sessions, in English and Hebrew' },
+  { n: '110', label: 'witnesses, read line by line' },
+  { n: '8,139', label: 'people, places and events named' },
+  { n: '2', label: 'languages, aligned side by side' },
+];
 
-interface EntitiesData {
-  metadata: {
-    totalNodes: number;
-    totalEdges: number;
-    totalSessions: number;
-    witnessesTotal: number;
-    locationsFound: number;
-    organizationsFound: number;
-    keyFiguresFound: number;
-  };
-}
+const DOORS = [
+  { href: '/witnesses', title: 'Hear the witnesses', body: 'The 110 people who testified, in the order they were heard, each with a summary and the moments that matter.' },
+  { href: '/sessions', title: 'Follow the sessions', body: 'All 121 sittings of the court, from the charges on 11 April to the sentence on 15 December 1961.' },
+  { href: '/explore', title: 'Explore what they named', body: 'People, places, organisations, documents and events, each tied to the line of testimony it comes from.' },
+  { href: '/verdict', title: 'Read the Judgment', body: 'What the court found, read over four sessions in December 1961: the court’s own account of the facts.' },
+];
+
+const PHASES = [
+  { id: 'pre', a: 1, b: 5, label: 'Charges and jurisdiction', href: '/sessions#p-pre', tone: 'bg-stone-700' },
+  { id: 'open', a: 6, b: 8, label: 'Opening speech', href: '/opening-statement', tone: 'bg-[#8a6d2c]' },
+  { id: 'pros', a: 9, b: 74, label: 'Prosecution witnesses', href: '/sessions#p-pros', tone: 'bg-[#5b4f3a]' },
+  { id: 'acc', a: 75, b: 107, label: 'The accused testifies', href: '/sessions#p-acc', tone: 'bg-[#7a6544]' },
+  { id: 'close', a: 108, b: 114, label: 'Closing arguments', href: '/sessions#p-close', tone: 'bg-stone-700' },
+  { id: 'judg', a: 115, b: 121, label: 'Judgment and sentence', href: '/verdict', tone: 'bg-brass' },
+];
+
+const START = [
+  { id: 'abba-kowner', name: 'Abba Kovner', he: 'אבא קובנר', img: '/images/witnesses/kowner.jpg', when: 'Session 27 · 4 May 1961', line: 'Commander of the Vilna ghetto underground. First heard Eichmann’s name from Anton Schmid.' },
+  { id: 'rivka-yoselevska', name: 'Rivka Yoselevska', he: 'רבקה יוסלבסקה', img: '/images/witnesses/yoselevska.jpg', when: 'Session 30 · 8 May 1961', line: 'Survived a mass shooting of the Jews of her town, wounded, and told the court how.' },
+  { id: 'yehiel-de-nur', name: 'Yehiel De-Nur', he: 'יחיאל די-נור', img: '/images/witnesses/de-nur.jpg', when: 'Session 68 · 7 June 1961', line: 'The writer Ka-Tzetnik, who spoke of “the planet called Auschwitz” and collapsed on the stand.' },
+  { id: 'israel-carmel', name: 'Israel Carmel', he: 'ישראל כרמל', img: '/images/witnesses/carmel.jpg', when: 'Session 24 · 2 May 1961', line: 'Testified about Poland under German rule, and Hans Frank’s diary.' },
+];
 
 export default function Home() {
-  const [scrollY, setScrollY] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-
   return (
     <main className="bg-stone-950 text-stone-100">
-      {/* Hero Section */}
-      <section className="min-h-[70vh] flex flex-col justify-center items-center px-6 relative z-30">
-        <div className="absolute inset-0 overflow-hidden">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: 'url(/herobg.jpg)',
-            transform: `translateY(${scrollY * 0.3}px)`
-          }}
-        />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-stone-950/70" />
-        {/* Inner Shadow / Vignette */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at center, rgba(12,10,8,0) 0%, rgba(12,10,8,0.3) 50%, rgba(12,10,8,1) 100%)'
-          }}
-        />
-        </div>
-        
-        <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-          <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">
-            Jerusalem, 1961
-          </p>
-          
-          <h1 className="font-serif text-4xl md:text-5xl font-light mb-6 leading-tight">
-            In 1961, the Holocaust was placed at the center of a courtroom.
+      {/* Hero: the photograph, the claim, and the search field */}
+      <section className="relative overflow-hidden border-b border-stone-800">
+        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: 'url(/herobg.jpg)' }} aria-hidden />
+        <div className="absolute inset-0 bg-stone-950/75" aria-hidden />
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(14,13,11,.2) 0%, rgba(14,13,11,.55) 60%, #0e0d0b 100%)' }} aria-hidden />
+
+        <div className="relative wrap pt-32 md:pt-40 pb-16 text-center">
+          <p className="text-brass text-xs tracking-[0.25em] uppercase mb-5">Jerusalem, 1961</p>
+          <h1 className="font-serif text-4xl md:text-6xl font-normal leading-[1.08] mb-6 text-stone-50 max-w-4xl mx-auto">
+            The Holocaust, told in a courtroom, by the people who lived it
           </h1>
-          
-          <p className="text-stone-300 text-lg max-w-3xl mx-auto leading-relaxed mb-6">
-            Not through documents. <span className="text-white">Through voices.</span>
+          <p className="text-stone-300 text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+            The complete record of the trial of Adolf Eichmann: every session in English and in the Hebrew protocol, and every witness, line by line.
           </p>
-          
-          <div className="mt-10 mb-10">
-            <TrialSearch />
-            <p className="text-stone-400 text-xs mt-3 tracking-wide">Every word of the court record in English, and the Hebrew protocol · 110 testimonies · the people, places and events they named</p>
+          <div id="search" className="max-w-2xl mx-auto text-left">
+            <TrialSearch withAsk align="center" />
           </div>
+          <p className="text-stone-500 text-xs mt-3">Search finds names, places and words. Ask answers in plain words, quoting the record and citing the line.</p>
 
-          <Link 
-            href="#voices"
-            className="inline-block border border-stone-500 px-8 py-4 text-sm tracking-widest uppercase hover:bg-stone-900/50 hover:border-stone-400 transition-all duration-500"
-          >
-            Enter the Voices
-          </Link>
+          <dl className="mt-14 max-w-4xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-px bg-stone-800 border border-stone-800 rounded-2xl overflow-hidden text-left">
+            {STATS.map((s) => (
+              <div key={s.label} className="bg-stone-950/90 px-5 py-4">
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="font-serif text-3xl text-stone-50">{s.n}</dd>
+                <dd className="text-stone-400 text-sm">{s.label}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* Before the Trial */}
-      <section className="py-32 px-6 border-b border-stone-900">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-stone-600 text-xs tracking-[0.3em] uppercase mb-6">Before the Trial</p>
-          
-          <h2 className="font-serif text-3xl md:text-5xl font-light mb-16 leading-tight">
-            Silence and Fragments
-          </h2>
-          
-          <div className="space-y-8 text-stone-400 text-lg leading-relaxed font-light">
-            <p>
-              The Holocaust was known, but not yet heard.
-            </p>
-            
-            <p>
-              Knowledge came from Nazi documents. Survivors rarely spoke publicly. Memory was fragmented, local, often private.
-            </p>
-            
-            <p>
-              Courts focused on perpetrators, not lived experience.
-            </p>
-            
-            <p className="text-stone-500 italic">
-              This was the world before Jerusalem.
-            </p>
+      {/* Four ways into the record */}
+      <section className="py-20">
+        <div className="wrap">
+          <p className="text-brass text-xs tracking-[0.25em] uppercase mb-3">Where to begin</p>
+          <h2 className="font-serif text-3xl md:text-4xl mb-10">Four ways into the record</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {DOORS.map((d, k) => (
+              <Link key={d.href} href={d.href} className="group flex flex-col gap-3 p-6 rounded-2xl border border-stone-800 bg-stone-900 hover:border-brass/60 transition-colors">
+                <span className="font-serif text-3xl text-brass">{String(k + 1).padStart(2, '0')}</span>
+                <span className="font-serif text-xl text-stone-100 group-hover:text-white">{d.title}</span>
+                <span className="text-sm text-stone-400 leading-relaxed">{d.body}</span>
+                <span className="mt-auto pt-2 text-sm text-brass-soft">Open →</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* The Trial */}
-      <section className="py-32 px-6 bg-stone-900/50">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-stone-600 text-xs tracking-[0.3em] uppercase mb-6">The Trial</p>
-          
-          <h2 className="font-serif text-3xl md:text-5xl font-light mb-16 leading-tight">
-            A Courtroom Becomes a Stage for Memory
-          </h2>
-          
-          <div className="space-y-8 text-stone-400 text-lg leading-relaxed font-light mb-20">
-            <p>
-              This was not just a legal proceeding. It was an act of collective testimony.
-            </p>
-            
-            <p>
-              More than one hundred witnesses testified before the court. Their testimonies addressed 
-              events across ghettos, deportations, camps, and daily life under Nazi rule.
-            </p>
-            
-            <p>
-              The trial placed survivor testimony at the center of a major criminal proceeding, 
-              presented publicly and recorded in full. The world listened in real time.
-            </p>
+      {/* The shape of the trial */}
+      <section className="pb-20">
+        <div className="wrap">
+          <div className="flex items-baseline justify-between gap-4 flex-wrap mb-6">
+            <h2 className="font-serif text-3xl md:text-4xl">The trial, session by session</h2>
+            <Link href="/sessions" className="text-sm text-brass-soft hover:text-brass">All 121 sessions →</Link>
           </div>
-          
-          {/* Statistics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-stone-800 pt-16">
-            <div className="text-center">
-              <p className="font-serif text-4xl md:text-5xl text-stone-200 mb-2">110+</p>
-              <p className="text-stone-500 text-sm tracking-wide">Witnesses</p>
-            </div>
-            <div className="text-center">
-              <p className="font-serif text-4xl md:text-5xl text-stone-200 mb-2">121</p>
-              <p className="text-stone-500 text-sm tracking-wide">Sessions</p>
-            </div>
-            <div className="text-center">
-              <p className="font-serif text-4xl md:text-5xl text-stone-200 mb-2">275</p>
-              <p className="text-stone-500 text-sm tracking-wide">Hours</p>
-            </div>
-            <div className="text-center">
-              <p className="font-serif text-4xl md:text-5xl text-stone-200 mb-2">75</p>
-              <p className="text-stone-500 text-sm tracking-wide">Volumes</p>
-            </div>
+          <ol className="flex w-full gap-1 h-14 rounded-xl overflow-hidden" aria-label="Phases of the trial">
+            {PHASES.map((p) => (
+              <li key={p.id} style={{ flexGrow: p.b - p.a + 1, flexBasis: 0, minWidth: 14 }}>
+                <Link href={p.href} title={`${p.label}, sessions ${p.a}–${p.b}`} className={`block h-full ${p.tone} opacity-80 hover:opacity-100 transition-opacity`}>
+                  <span className="sr-only">{p.label}, sessions {p.a} to {p.b}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <ul className="mt-4 grid grid-cols-2 md:grid-cols-6 gap-x-4 gap-y-3 text-sm">
+            {PHASES.map((p) => (
+              <li key={p.id}>
+                <Link href={p.href} className="group block">
+                  <span className="flex items-center gap-2 text-stone-200 group-hover:text-white"><span className={`w-2.5 h-2.5 rounded-sm ${p.tone}`} aria-hidden />{p.label}</span>
+                  <span className="text-stone-500 text-xs">Sessions {p.a}–{p.b}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Testimonies to begin with */}
+      <section className="py-20 border-t border-stone-800 bg-stone-900/40">
+        <div className="wrap">
+          <div className="flex items-baseline justify-between gap-4 flex-wrap mb-8">
+            <h2 className="font-serif text-3xl md:text-4xl">Testimonies to begin with</h2>
+            <Link href="/witnesses" className="text-sm text-brass-soft hover:text-brass">All 110 witnesses →</Link>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {START.map((w) => (
+              <Link key={w.id} href={`/t/${w.id}`} className="group rounded-2xl border border-stone-800 bg-stone-950 overflow-hidden hover:border-brass/60 transition-colors">
+                <div className="relative aspect-[4/3] bg-stone-900">
+                  <Image src={w.img} alt={w.name} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500" />
+                </div>
+                <div className="p-5">
+                  <p className="text-xs text-stone-500 mb-1">{w.when}</p>
+                  <p className="font-serif text-xl text-stone-100">{w.name} <span className="font-hebrew text-base text-stone-500" lang="he" dir="rtl">{w.he}</span></p>
+                  <p className="mt-2 text-sm text-stone-400 leading-relaxed">{w.line}</p>
+                </div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* The Voices */}
-      <section id="voices" className="py-32 px-6 border-t border-stone-900">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-stone-600 text-xs tracking-[0.3em] uppercase mb-6">The Voices</p>
-          
-          <h2 className="font-serif text-3xl md:text-5xl font-light mb-16 leading-tight">
-            Witnesses at the Center
-          </h2>
-          
-          <div className="space-y-8 text-stone-400 text-lg leading-relaxed font-light mb-16">
-            <p>
-              History shifted when voices became primary.
-            </p>
-            
-            <p>
-              Witnesses came from different places—camps, ghettos, resistance movements. Many had never spoken publicly before. Their testimonies shaped how the Holocaust would be remembered.
-            </p>
+      {/* Why this trial */}
+      <section className="py-24 border-t border-stone-800">
+        <div className="wrap"><div className="max-w-3xl">
+          <p className="text-brass text-xs tracking-[0.25em] uppercase mb-3">Why this trial</p>
+          <h2 className="font-serif text-3xl md:text-4xl mb-8">When the Holocaust was first heard, not only documented</h2>
+          <div className="space-y-5 text-stone-300 text-lg leading-relaxed">
+            <p>Before 1961 the Holocaust was known mostly from German documents. Survivors rarely spoke in public, and courts focused on perpetrators, not on what people lived through.</p>
+            <p>In Jerusalem more than one hundred witnesses told the court what happened to them, in ghettos, camps and forests, in public and on the record. The world listened, and testimony became how the Holocaust is remembered.</p>
+            <p className="text-stone-400">This archive keeps that record whole and readable. The words are the record; the tools here only help you find them, and every answer points back to the line it comes from.</p>
           </div>
-          
-          {/* Witness Preview Grid */}
-          <WitnessPreviewGrid />
-          
-          <Link 
-            href="/witnesses"
-            className="inline-block border border-stone-700 px-6 py-3 text-sm tracking-widest uppercase hover:bg-stone-900 hover:border-stone-600 transition-all duration-300"
-          >
-            Meet the Witnesses
-          </Link>
-        </div>
-      </section>
-
-      {/* After the Trial */}
-      <section className="py-32 px-6 bg-stone-900/30">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-stone-600 text-xs tracking-[0.3em] uppercase mb-6">After the Trial</p>
-          
-          <h2 className="font-serif text-3xl md:text-5xl font-light mb-16 leading-tight">
-            How Memory Changed
-          </h2>
-          
-          <div className="space-y-8 text-stone-400 text-lg leading-relaxed font-light mb-16">
-            <p>
-              After the trial, testimony became central to education. Survivor voices entered classrooms, museums, archives. Memory shifted from documents to lived experience.
-            </p>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/witnesses" className="px-5 py-3 rounded-xl bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft">Begin with the witnesses</Link>
+            <Link href="/about" className="px-5 py-3 rounded-xl border border-stone-700 text-stone-200 text-sm hover:border-stone-500">About this archive</Link>
           </div>
-          
-          <blockquote className="border-l-2 border-stone-700 pl-8 py-4">
-            <p className="font-serif text-2xl md:text-3xl text-stone-300 font-light leading-relaxed">
-              After 1961, the Holocaust was no longer only documented. It was spoken.
-            </p>
-          </blockquote>
-        </div>
+        </div></div>
       </section>
-
-      {/* The Digital Archive */}
-      <section className="py-32 px-6 border-t border-stone-900">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-stone-600 text-xs tracking-[0.3em] uppercase mb-6">The Digital Archive</p>
-          
-          <h2 className="font-serif text-3xl md:text-5xl font-light mb-16 leading-tight">
-            Preserving What Was Spoken
-          </h2>
-          
-          <div className="space-y-8 text-stone-400 text-lg leading-relaxed font-light mb-12">
-            <p>
-              This archive brings together trial transcripts, witness testimony, and supporting materials 
-              from the 1961 proceedings—making them accessible through modern digital tools.
-            </p>
-            
-            <p>
-              Technology does not replace memory. It protects and connects it. AI here does not speak 
-              for witnesses—it helps understand them.
-            </p>
-          </div>
-          
-          <div className="bg-stone-900/50 border border-stone-800 p-8">
-            <p className="text-stone-300 text-base leading-relaxed">
-              Primary sources remain central. Digital tools support access, navigation, and comprehension—not 
-              interpretation or dramatization.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* How to Explore */}
-      <section className="py-32 px-6 bg-stone-900/50">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-stone-600 text-xs tracking-[0.3em] uppercase mb-6">Explore</p>
-          
-          <h2 className="font-serif text-3xl md:text-4xl font-light mb-12 leading-tight">
-            An Invitation, Not an Instruction
-          </h2>
-          
-          <div className="grid md:grid-cols-3 gap-8 text-left max-w-4xl mx-auto">
-            <Link href="/witnesses" className="p-6 border border-stone-800 hover:border-stone-700 transition-colors group">
-              <p className="text-stone-300 font-medium mb-2 group-hover:text-white">Explore through witnesses</p>
-              <p className="text-stone-500 text-sm">Discover testimonies by those who lived it.</p>
-            </Link>
-            
-            <Link href="/explore" className="p-6 border border-stone-800 hover:border-stone-700 transition-colors group">
-              <p className="text-stone-300 font-medium mb-2 group-hover:text-white">Follow connections</p>
-              <p className="text-stone-500 text-sm">Between people, places, and events.</p>
-            </Link>
-            
-            <Link href="/about" className="p-6 border border-stone-800 hover:border-stone-700 transition-colors group">
-              <p className="text-stone-300 font-medium mb-2 group-hover:text-white">Learn about the project</p>
-              <p className="text-stone-500 text-sm">The process and work behind this archive.</p>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Closing */}
-      <section className="py-32 px-6 border-t border-stone-900">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-4xl font-light mb-12 leading-tight text-stone-300">
-            Why It Still Matters
-          </h2>
-          
-          <p className="text-stone-400 text-lg leading-relaxed font-light mb-12">
-            These voices were recorded so they would not fade. Listening is now the responsibility of those who come after.
-          </p>
-          
-          <blockquote className="mb-16">
-            <p className="font-serif text-xl md:text-2xl text-stone-200 font-light italic">
-              &quot;Remembering through voices is not passive. It is an act.&quot;
-            </p>
-          </blockquote>
-          
-          <Link 
-            href="/witnesses"
-            className="inline-block bg-stone-100 text-stone-900 px-10 py-4 text-sm tracking-widest uppercase hover:bg-white transition-colors duration-300"
-          >
-            Begin
-          </Link>
-        </div>
-      </section>
-
     </main>
-  );
-}
-
-// Witness Preview Grid Component
-function WitnessPreviewGrid() {
-  const [witnesses, setWitnesses] = useState<Witness[]>([]);
-
-  useEffect(() => {
-    async function loadWitnesses() {
-      try {
-        const res = await fetch('/data/entities-consolidated.json');
-        const data = await res.json();
-        // Get 6 random witnesses that have images
-        const allWitnesses = data.nodes.filter((n: Witness) => n.isWitness && n.image);
-        const shuffled = allWitnesses.sort(() => Math.random() - 0.5);
-        setWitnesses(shuffled.slice(0, 6));
-      } catch (error) {
-        console.error('Failed to load witnesses:', error);
-      }
-    }
-    loadWitnesses();
-  }, []);
-
-  if (witnesses.length === 0) {
-    return (
-      <div className="grid grid-cols-3 md:grid-cols-6 gap-4 mb-12">
-        {[...Array(6)].map((_, i) => (
-          <div 
-            key={i}
-            className="aspect-[3/4] bg-stone-800/50 border border-stone-800 flex items-center justify-center"
-          >
-            <span className="text-stone-600 text-2xl font-serif">ע</span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  return (
-    <div className="grid grid-cols-3 md:grid-cols-6 gap-4 mb-12">
-      {witnesses.map((witness) => (
-        <Link
-          key={witness.id}
-          href={`/witnesses/${encodeURIComponent(witness.name)}`}
-          className="group relative aspect-[3/4] bg-stone-900 border border-stone-800 overflow-hidden hover:border-stone-600 transition-all"
-        >
-          {witness.image && (
-            <Image
-              src={witness.image}
-              alt={witness.name}
-              fill
-              className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-              sizes="(max-width: 768px) 33vw, 16vw"
-            />
-          )}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-2">
-            <p className="text-white text-xs truncate group-hover:text-amber-100 transition-colors">
-              {witness.name}
-            </p>
-          </div>
-        </Link>
-      ))}
-    </div>
   );
 }

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useAIAssistant } from '../components/AIAssistant';
 import { parseEntityMarkers } from '../components/EntityLink';
+import PageHero from '../components/PageHero';
 
 interface ParsedSection {
   type: 'heading' | 'paragraph' | 'major-heading';
@@ -115,93 +116,45 @@ export default function VerdictClient() {
 
   return (
     <main className="min-h-screen">
-      {/* Hero */}
-      <section className="min-h-[400px] flex flex-col justify-center items-center px-6 relative overflow-hidden">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: 'url(/herobg2.jpg)',
-          }}
-        />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-stone-950/70" />
-        {/* Inner Shadow / Vignette */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at center, rgba(12,10,8,0) 0%, rgba(12,10,8,0.3) 50%, rgba(12,10,8,1) 100%)'
-          }}
-        />
-        
-        <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-          <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">December 11-12, 1961</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-light mb-6">
-            The Judgment
-          </h1>
-          <p className="text-stone-300 text-lg max-w-3xl mx-auto leading-relaxed mb-8">
-            The verdict rendered by the District Court of Jerusalem in Criminal Case No. 40/61
-          </p>
-          
-          {/* AI Guide Button */}
-          <button
-            onClick={openAssistant}
-            className="inline-flex items-center gap-3 bg-amber-600 hover:bg-amber-500 
-              rounded-full shadow-lg shadow-black/30 pl-4 pr-5 py-3
-              transition-all duration-200 hover:scale-105"
-          >
-            <div className="w-8 h-8 rounded-full bg-amber-500/30 flex items-center justify-center flex-shrink-0">
-              <svg 
-                className="w-5 h-5 text-white" 
-                fill="none" 
-                stroke="currentColor" 
-                viewBox="0 0 24 24"
-              >
-                <path 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
-                  strokeWidth={2} 
-                  d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" 
-                />
-              </svg>
-            </div>
-            <div className="text-left">
-              <p className="text-white font-medium text-sm leading-tight">AI Guide</p>
-              <p className="text-amber-100/80 text-xs leading-tight">Explain the judgment</p>
-            </div>
+      <PageHero eyebrow="11 and 12 December 1961 · Sessions 115 to 118" title="The Judgment" lede="The verdict of the District Court of Jerusalem in Criminal Case No. 40/61." image="/herobg2.jpg">
+        <div className="flex flex-wrap items-center gap-3">
+          <button onClick={openAssistant} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft transition-colors">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} strokeLinecap="round" aria-hidden><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>
+            Ask about the Judgment
           </button>
+          
         </div>
-      </section>
+      </PageHero>
 
       {/* Judges Panel */}
-      <section className="py-10 px-6 border-b border-stone-900 bg-stone-900/50">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-stone-500 text-xs tracking-[0.2em] uppercase text-center mb-6">The Court</p>
-          <div className="flex justify-center gap-12 text-sm">
-            <div className="text-center">
+      <section className="pt-10">
+        <div className="wrap"><div className="max-w-3xl mx-auto rounded-2xl border border-stone-800 bg-stone-900 p-6">
+          <p className="text-stone-500 text-xs tracking-[0.2em] uppercase mb-4">The Court</p>
+          <div className="flex flex-wrap gap-x-12 gap-y-4 text-sm">
+            <div>
               <p className="text-stone-500 text-xs mb-1">Presiding</p>
               <p className="text-stone-200 font-medium">Judge Moshe Landau</p>
             </div>
-            <div className="text-center">
+            <div>
               <p className="text-stone-500 text-xs mb-1">Judge</p>
               <p className="text-stone-200 font-medium">Benjamin Halevi</p>
             </div>
-            <div className="text-center">
+            <div>
               <p className="text-stone-500 text-xs mb-1">Judge</p>
               <p className="text-stone-200 font-medium">Yitzchak Raveh</p>
             </div>
           </div>
-        </div>
+        </div></div>
       </section>
 
       {/* Content */}
-      <section className="py-16 px-6">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-12">
+        <div className="wrap"><div className="max-w-3xl mx-auto">
           <div className="space-y-6">
             {sections.map((section, idx) => {
               if (section.type === 'major-heading') {
                 return (
-                  <h2 key={idx} className="font-serif text-2xl text-stone-100 mt-16 mb-8 text-center">
+                  <h2 key={idx} className="font-serif text-3xl text-stone-100 mt-16 mb-8">
                     {renderTextWithEntities(section.content, `mh-${idx}`)}
                   </h2>
                 );
@@ -211,7 +164,7 @@ export default function VerdictClient() {
                 return (
                   <div key={idx} className="mt-12 mb-6 border-b border-stone-800 pb-3">
                     <h2 className="font-serif text-xl text-stone-200 flex items-center gap-3">
-                      <span className="text-amber-600 font-mono text-lg">{section.number}.</span>
+                      <span className="text-brass font-mono text-lg">{section.number}.</span>
                     </h2>
                   </div>
                 );
@@ -219,18 +172,18 @@ export default function VerdictClient() {
               
               // Paragraph
               return (
-                <p key={idx} className="text-stone-400 leading-relaxed text-lg">
+                <p key={idx} className="font-serif text-stone-300 leading-relaxed text-[1.2rem]">
                   {renderTextWithEntities(section.content, `p-${idx}`)}
                 </p>
               );
             })}
           </div>
-        </div>
+        </div></div>
       </section>
 
       {/* Footer note */}
-      <section className="py-12 px-6 border-t border-stone-900 bg-stone-900/30">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-10 border-t border-stone-800 bg-stone-900/30">
+        <div className="wrap">
           <p className="text-stone-500 text-sm">
             The judgment was delivered on December 11-12, 1961.
           </p>

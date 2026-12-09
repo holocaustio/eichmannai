@@ -8,7 +8,7 @@ import { BLOCKED_RE } from '@/lib/bots';
  *  - every HTML page tells agents where its markdown version and the guide are (Link header);
  *  - the JSON API, the MCP server and the guides can be read from any origin (CORS).
  */
-const PAGES = /^\/(?:$|index$|about$|search$|witnesses(?:\/[^/]+)?$|t\/[^/]+$|s\/\d+$|explore(?:\/[^/]+)?$|e\/[^/]+$|opening-statement$|verdict$|developers$|contact$|privacy$|pricing$)/;
+const PAGES = /^\/(?:$|index$|about$|search$|sessions$|witnesses(?:\/[^/]+)?$|t\/[^/]+$|s\/\d+$|explore(?:\/[^/]+)?$|e\/[^/]+$|opening-statement$|verdict$|developers$|contact$)/;
 const MACHINE = /^\/(?:api\/|md\/|mcp|sitemap|robots|llms|agents\.md|openapi|\.well-known\/|_next\/)/;
 const OPEN = /^\/(?:api\/v2\/|mcp|llms|agents\.md|openapi\.json|\.well-known\/|md\/)|\.md$/;
 
