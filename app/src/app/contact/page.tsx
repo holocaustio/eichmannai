@@ -37,7 +37,7 @@ export default function ContactPage() {
           The archive is open to software without a key. The API, the MCP server and the markdown pages are described on the <Link href="/developers" className="underline">developers page</Link>.
         </p>
         <p>
-          Read more <Link href="/about" className="underline">about the archive</Link> and how it was made.
+          Read more <Link href="/about" className="underline">about the archive</Link> and how it was made, how we handle data in the <Link href="/privacy" className="underline">privacy policy</Link>, and the <Link href="/terms" className="underline">terms of use</Link>.
         </p>
       </article>
       </div>

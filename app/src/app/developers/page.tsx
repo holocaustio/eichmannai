@@ -142,7 +142,7 @@ curl -H "Accept: text/markdown" "${O}/witnesses"`}</Code>
         <p>
           The English text is the Nizkor Project transcript; the Hebrew text is the protocol published by the Israel State Archives. The summaries, key moments and
           the records of people, places and events were extracted from the testimony by language models and checked against it; each points to the line it rests
-          on, so check the line before you rely on it. Read more <Link href="/about" className="underline">about the archive</Link>, or <Link href="/contact" className="underline">contact us</Link> about a mistake.
+          on, so check the line before you rely on it. Read more <Link href="/about" className="underline">about the archive</Link>, or <Link href="/contact" className="underline">contact us</Link> about a mistake. Use of the API and MCP server is covered by the <Link href="/terms" className="underline">terms of use</Link> and the <Link href="/privacy" className="underline">privacy policy</Link>.
         </p>
       </article>
       </div>

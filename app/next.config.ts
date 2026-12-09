@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       { source: "/.well-known/api-catalog", destination: "/api/well-known/api-catalog" },
       { source: "/.well-known/ard.json", destination: "/api/well-known/ard" },
       { source: "/.well-known/ai-catalog.json", destination: "/api/well-known/ai-catalog" },
+      { source: "/.well-known/openai-apps-challenge", destination: "/api/well-known/openai-apps-challenge" },
       { source: "/.well-known/oauth-protected-resource", destination: "/api/well-known/oauth-protected-resource" },
       { source: "/mcp/server-card", destination: "/api/well-known/mcp" },
       { source: "/mcp/server-card.json", destination: "/api/well-known/mcp" },
