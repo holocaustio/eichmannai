@@ -171,23 +171,23 @@ export default function AboutPage() {
           
           <div className="grid gap-4">
             <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
-              <span className="text-amber-500 mt-1">•</span>
+              <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">Full trial transcripts across all 75 volumes</p>
             </div>
             <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
-              <span className="text-amber-500 mt-1">•</span>
+              <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">Testimony from over 110 witnesses</p>
             </div>
             <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
-              <span className="text-amber-500 mt-1">•</span>
+              <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">Structured witness profiles with biographical and contextual information</p>
             </div>
             <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
-              <span className="text-amber-500 mt-1">•</span>
+              <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">Linked entities: people, places, organizations, and events mentioned across testimonies</p>
             </div>
             <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
-              <span className="text-amber-500 mt-1">•</span>
+              <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">A navigable representation of the trial structure and proceedings</p>
             </div>
           </div>
@@ -253,25 +253,25 @@ export default function AboutPage() {
             <p className="text-stone-300 mb-4">When enabled, the guide can:</p>
             <ul className="space-y-3 text-stone-400">
               <li className="flex gap-3">
-                <span className="text-amber-500">→</span>
+                <span className="text-brass">→</span>
                 Summarize sections of testimony
               </li>
               <li className="flex gap-3">
-                <span className="text-amber-500">→</span>
+                <span className="text-brass">→</span>
                 Clarify legal and procedural context
               </li>
               <li className="flex gap-3">
-                <span className="text-amber-500">→</span>
+                <span className="text-brass">→</span>
                 Highlight key themes and references
               </li>
               <li className="flex gap-3">
-                <span className="text-amber-500">→</span>
+                <span className="text-brass">→</span>
                 Connect testimony across witnesses and trial phases
               </li>
             </ul>
           </div>
           
-          <div className="border-l-2 border-amber-700 pl-6 py-2">
+          <div className="border-l-2 border-brass/70 pl-6 py-2">
             <p className="text-stone-400 leading-relaxed">
               The AI does not replace primary sources, does not speak in the voices of witnesses, 
               and does not interpret events beyond the historical record. Its function is to assist 
@@ -384,7 +384,7 @@ export default function AboutPage() {
                 href="https://www.mohrsiebeck.com/en/article/changing-the-lens-on-survivor-testimony-topic-modeling-the-eichmann-trial-101628jsq-2022-0024/" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="inline-block mt-4 text-amber-500 hover:text-amber-400 text-sm transition-colors"
+                className="inline-block mt-4 text-brass hover:text-brass-soft text-sm transition-colors"
               >
                 Read her publication: &quot;Changing the Lens on Survivor Testimony&quot; →
               </a>

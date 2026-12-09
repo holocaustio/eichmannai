@@ -18,7 +18,7 @@ export default function MarkedText({ text, marks = [], terms = [] }: { text: str
     const [a, b] = [pts[k], pts[k + 1]];
     if (a === b) continue;
     let piece: React.ReactNode = text.slice(a, b);
-    if (hl.some(([x, y]) => a >= x && b <= y)) piece = <mark className="bg-amber-300/30 text-inherit rounded-sm">{piece}</mark>;
+    if (hl.some(([x, y]) => a >= x && b <= y)) piece = <mark className="bg-brass/25 text-inherit rounded-sm">{piece}</mark>;
     const m = marks.find(([x, y]) => a >= x && b <= y);
     if (m && !m[2].startsWith('local:')) {
       piece = <Link href={`/explore/${m[2]}`} className="underline decoration-stone-500 decoration-dotted underline-offset-4 hover:decoration-amber-300 hover:text-amber-100">{piece}</Link>;

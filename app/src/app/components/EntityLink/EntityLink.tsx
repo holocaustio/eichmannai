@@ -158,7 +158,7 @@ export default function EntityLink({ entityId, entityType, children }: EntityLin
               )}
 
               {/* Click hint */}
-              <span className="block text-amber-500 text-xs font-medium">
+              <span className="block text-brass text-xs font-medium">
                 Click to explore →
               </span>
             </span>

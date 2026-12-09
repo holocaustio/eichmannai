@@ -1,6 +1,7 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
+import { useAIAssistant } from '../components/AIAssistant';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import TrialSearch from '../components/TrialSearch';
@@ -14,7 +15,7 @@ function Snippet({ text, marks }: { text: string; marks: [number, number][] }) {
   let at = 0;
   marks.forEach(([a, b], k) => {
     if (a > at) out.push(text.slice(at, a));
-    out.push(<mark key={k} className="bg-amber-300/30 text-stone-50 rounded-sm">{text.slice(a, b)}</mark>);
+    out.push(<mark key={k} className="bg-brass/25 text-stone-50 rounded-sm">{text.slice(a, b)}</mark>);
     at = b;
   });
   out.push(text.slice(at));
@@ -32,6 +33,29 @@ function SearchInner() {
   const [data, setData] = useState<Data | null>(null);
   const [things, setThings] = useState<Item[]>([]);
   const [loading, setLoading] = useState(false);
+  const ask = sp.get('ask') === '1';
+  const { setContext, contextType, contextContent, openAssistant, sendMessage } = useAIAssistant();
+  const asked = useRef('');
+  const [askNote, setAskNote] = useState('');
+
+  // Ask: gather the passages that may answer the question, hand them to the assistant, ask it.
+  useEffect(() => {
+    if (!q || !ask || asked.current === q) return;
+    asked.current = q;
+    setAskNote('Finding the passages that answer your question…');
+    fetch(`/api/v2/ask-context?q=${encodeURIComponent(q)}`).then((r) => r.json()).then((d) => {
+      if (!d.count) { setAskNote('Nothing in the record matched the question. Try other words, or a name.'); return; }
+      setAskNote(`Answering from ${d.count} passage${d.count === 1 ? '' : 's'}${d.witness ? ` in ${d.witness}’s testimony` : ''}. The answer opens beside the results.`);
+      setContext('trial', d.context, `Your question: ${q}`);
+    }).catch(() => setAskNote('Ask is not available right now. The search results below still work.'));
+  }, [q, ask, setContext]);
+  const sent = useRef('');
+  useEffect(() => {
+    if (!ask || contextType !== 'trial' || !contextContent || sent.current === q) return;
+    sent.current = q;
+    openAssistant();
+    sendMessage(q);
+  }, [ask, q, contextType, contextContent, openAssistant, sendMessage]);
 
   useEffect(() => {
     if (!q) return;
@@ -52,7 +76,8 @@ function SearchInner() {
   return (
     <main className="min-h-screen pt-28 pb-24 px-6">
       <div className="max-w-6xl mx-auto">
-        <TrialSearch key={q} initial={q} size="small" />
+        <TrialSearch key={q} initial={q} size="small" withAsk initialMode={ask ? 'ask' : 'search'} />
+        {ask && askNote && <p className="mt-4 max-w-xl mx-auto text-sm text-stone-400 border border-stone-800 rounded-xl px-4 py-3 bg-stone-900">{askNote}</p>}
         {q && (
           <div className="mt-10 grid md:grid-cols-[1fr_260px] gap-10">
             <section>
@@ -120,7 +145,7 @@ function SearchInner() {
                   <ul className="space-y-1">
                     {data.witnesses.map((w) => (
                       <li key={w.id}>
-                        <button onClick={() => set({ witness: witness === w.id ? '' : w.id })} className={`w-full text-left flex justify-between gap-2 text-sm py-1 ${witness === w.id ? 'text-amber-200' : 'text-stone-300 hover:text-stone-100'}`}>
+                        <button onClick={() => set({ witness: witness === w.id ? '' : w.id })} className={`w-full text-left flex justify-between gap-2 text-sm py-1 ${witness === w.id ? 'text-brass-soft' : 'text-stone-300 hover:text-stone-100'}`}>
                           <span className="truncate">{w.nameEn}</span><span className="text-stone-500">{w.n}</span>
                         </button>
                       </li>

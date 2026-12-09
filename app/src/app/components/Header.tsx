@@ -1,83 +1,48 @@
 'use client';
 
+// The site header: four places to go, and search. The opening speech and the Judgment live in
+// Sessions; Search is the field itself (Enter searches every word of the record).
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import TrialSearch from './TrialSearch';
 
 const navItems = [
-  { href: '/', label: 'Home' },
-  { href: '/opening-statement', label: 'Opening Statement' },
-  { href: '/witnesses', label: 'Witnesses' },
-  { href: '/search', label: 'Search' },
-  { href: '/verdict', label: 'Verdict' },
-  { href: '/explore', label: 'Explore the Trial' },
-  { href: '/explore#timeline', label: 'Timeline' },
-  { href: '/about', label: 'About' }
+  { href: '/witnesses', label: 'Witnesses', also: ['/t/'] },
+  { href: '/sessions', label: 'Sessions', also: ['/s/', '/opening-statement', '/verdict'] },
+  { href: '/explore', label: 'Explore', also: ['/e/'] },
+  { href: '/about', label: 'About', also: ['/developers', '/contact', '/pricing', '/privacy'] },
 ];
+
+const isActive = (pathname: string, item: (typeof navItems)[number]) =>
+  pathname === item.href || pathname.startsWith(item.href + '/') || item.also.some((p) => pathname.startsWith(p));
 
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const onHome = pathname === '/';
 
-  // Track scroll position
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
-    
-    // Check initial scroll position
-    handleScroll();
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
   return (
-    <header 
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled 
-          ? 'bg-stone-950/95 backdrop-blur-sm border-b border-stone-900' 
-          : 'bg-transparent border-b border-transparent'
-      }`}
-      style={{ textShadow: scrolled ? 'none' : '0 2px 8px rgba(0,0,0,0.6)' }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
-        <Link 
-          href="/" 
-          className={`font-serif text-lg transition-colors ${
-            scrolled 
-              ? 'text-stone-200 hover:text-white' 
-              : 'text-white hover:text-white/80'
-          }`}
-        >
-          The Eichmann Trial Digital Archive
+    <header className="fixed top-0 left-0 right-0 z-50 bg-stone-950/95 backdrop-blur-sm border-b border-stone-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-6">
+        <Link href="/" className="flex items-baseline gap-2.5 shrink-0 text-stone-100 hover:text-white">
+          <span className="font-serif text-xl">The Eichmann Trial</span>
+          <span className="font-hebrew text-base text-stone-500 hidden sm:inline" lang="he">משפט אייכמן</span>
         </Link>
-        
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8">
+
+        <nav aria-label="Main" className="hidden md:flex items-center gap-6">
           {navItems.map((item) => {
-            const isActive = pathname === item.href || 
-              (item.href !== '/' && pathname.startsWith(item.href));
-            
+            const on = isActive(pathname, item);
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-sm tracking-wide transition-colors ${
-                  scrolled
-                    ? isActive 
-                      ? 'text-stone-100' 
-                      : 'text-stone-500 hover:text-stone-300'
-                    : isActive
-                      ? 'text-white'
-                      : 'text-white/70 hover:text-white'
-                }`}
+                aria-current={on ? 'page' : undefined}
+                className={`text-sm py-1 border-b transition-colors ${on ? 'text-stone-100 border-brass' : 'text-stone-400 border-transparent hover:text-stone-100'}`}
               >
                 {item.label}
               </Link>
@@ -85,47 +50,47 @@ export default function Header() {
           })}
         </nav>
 
-        {/* Mobile Menu Button */}
+        <div className="flex-1" />
+
+        {!onHome && (
+          <div className="hidden lg:block w-80">
+            <TrialSearch size="compact" />
+          </div>
+        )}
+
         <button
           type="button"
-          className={`md:hidden p-2 transition-colors ${
-            scrolled 
-              ? 'text-stone-400 hover:text-stone-200' 
-              : 'text-white/80 hover:text-white'
-          }`}
+          className="md:hidden p-2 -mr-2 text-stone-300 hover:text-stone-100"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
+          aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M6 18L18 6M6 6l12 12" />
             </svg>
           ) : (
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M4 7h16M4 12h16M4 17h16" />
             </svg>
           )}
         </button>
       </div>
 
-      {/* Mobile Navigation */}
       {mobileMenuOpen && (
-        <nav className="md:hidden border-t border-stone-900 bg-stone-950/95 backdrop-blur-sm">
-          <div className="px-4 py-2">
+        <nav aria-label="Main" className="md:hidden border-t border-stone-800 bg-stone-950">
+          <div className="px-4 py-3 flex flex-col gap-1">
+            <div className="pb-3">
+              <TrialSearch size="compact" />
+            </div>
             {navItems.map((item) => {
-              const isActive = pathname === item.href || 
-                (item.href !== '/' && pathname.startsWith(item.href));
-              
+              const on = isActive(pathname, item);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`block py-3 text-sm tracking-wide transition-colors border-b border-stone-900 last:border-b-0 ${
-                    isActive 
-                      ? 'text-stone-100' 
-                      : 'text-stone-500 hover:text-stone-300'
-                  }`}
+                  aria-current={on ? 'page' : undefined}
+                  className={`block py-3 text-base border-b border-stone-800 last:border-b-0 ${on ? 'text-stone-100' : 'text-stone-400 hover:text-stone-200'}`}
                 >
                   {item.label}
                 </Link>

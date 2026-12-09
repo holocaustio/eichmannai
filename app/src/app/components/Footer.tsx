@@ -2,11 +2,11 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-stone-900 bg-stone-950">
+    <footer className="border-t border-stone-800 bg-stone-950">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="text-center md:text-left">
-            <p className="text-stone-500 text-sm">The Eichmann Trial Digital Archive</p>
+            <p className="font-serif text-lg text-stone-200">The Eichmann Trial <span className="font-hebrew text-base text-stone-500" lang="he">משפט אייכמן</span></p>
             <p className="text-stone-600 text-xs mt-1">Preserving testimony for future generations</p>
             <div className="flex items-center gap-2 mt-3 justify-center md:justify-start">
               <img 
@@ -30,18 +30,19 @@ export default function Footer() {
           </div>
           
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-stone-600 text-sm">
-            <Link href="/about" className="hover:text-stone-400 transition-colors">About</Link>
-            <Link href="/explore" className="hover:text-stone-400 transition-colors">Explore</Link>
-            <Link href="/witnesses" className="hover:text-stone-400 transition-colors">Witnesses</Link>
-            <Link href="/developers" className="hover:text-stone-400 transition-colors">Developers &amp; API</Link>
-            <Link href="/contact" className="hover:text-stone-400 transition-colors">Contact</Link>
-            <Link href="/pricing" className="hover:text-stone-400 transition-colors">Pricing</Link>
-            <Link href="/privacy" className="hover:text-stone-400 transition-colors">Privacy</Link>
+            <Link href="/witnesses" className="hover:text-stone-300 transition-colors">Witnesses</Link>
+            <Link href="/sessions" className="hover:text-stone-300 transition-colors">Sessions</Link>
+            <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
+            <Link href="/about" className="hover:text-stone-300 transition-colors">About</Link>
+            <Link href="/developers" className="hover:text-stone-300 transition-colors">Developers &amp; API</Link>
+            <Link href="/contact" className="hover:text-stone-300 transition-colors">Contact</Link>
+            <Link href="/pricing" className="hover:text-stone-300 transition-colors">Pricing</Link>
+            <Link href="/privacy" className="hover:text-stone-300 transition-colors">Privacy</Link>
           </div>
         </div>
         
         {/* Feedback message */}
-        <div className="mt-8 pt-8 border-t border-stone-900 text-center">
+        <div className="mt-8 pt-8 border-t border-stone-800 text-center">
           <p className="text-stone-600 text-xs">
             We make mistakes, we try our best, but if you found a mistake, please email me{' '}
             <a 

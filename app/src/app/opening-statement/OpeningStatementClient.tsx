@@ -87,31 +87,9 @@ export default function OpeningStatementClient() {
           </p>
           
           {/* AI Guide Button */}
-          <button
-            onClick={openAssistant}
-            className="inline-flex items-center gap-3 bg-amber-600 hover:bg-amber-500 
-              rounded-full shadow-lg shadow-black/30 pl-4 pr-5 py-3
-              transition-all duration-200 hover:scale-105"
-          >
-            <div className="w-8 h-8 rounded-full bg-amber-500/30 flex items-center justify-center flex-shrink-0">
-              <svg 
-                className="w-5 h-5 text-white" 
-                fill="none" 
-                stroke="currentColor" 
-                viewBox="0 0 24 24"
-              >
-                <path 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
-                  strokeWidth={2} 
-                  d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z" 
-                />
-              </svg>
-            </div>
-            <div className="text-left">
-              <p className="text-white font-medium text-sm leading-tight">AI Guide</p>
-              <p className="text-amber-100/80 text-xs leading-tight">Get a summary of the opening statement</p>
-            </div>
+          <button onClick={openAssistant} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft transition-colors">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} strokeLinecap="round" aria-hidden><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>
+            Ask about the opening speech
           </button>
         </div>
       </section>
@@ -143,19 +121,19 @@ export default function OpeningStatementClient() {
             </button>
           </div>
           
-          <div className="border border-amber-800/50 bg-amber-900/20 px-8 py-8 text-center" dir={language === 'he' ? 'rtl' : 'ltr'}>
+          <div className="border border-stone-700 bg-raised rounded-2xl px-8 py-8 text-center" dir={language === 'he' ? 'rtl' : 'ltr'}>
             {language === 'he' ? (
-              <p className="text-amber-200/90 text-xl md:text-2xl leading-relaxed font-serif" dir="rtl">
+              <p className="text-stone-100 text-xl md:text-2xl leading-relaxed font-serif" dir="rtl">
                 &ldquo;במקום זה, בו אני עומד לפניכם, שופטי ישראל, ללמד קטגוריה על אדולף אייכמן – 
                 אין אני עומד יחידי; עמדי ניצבים כאן בשעה זו שישה מיליון קטגורים.&rdquo;
               </p>
             ) : (
-              <p className="text-amber-200/90 text-xl md:text-2xl leading-relaxed font-serif">
+              <p className="text-stone-100 text-xl md:text-2xl leading-relaxed font-serif">
                 &ldquo;When I stand before you here, Judges of Israel, to lead the Prosecution of Adolf Eichmann, 
                 I am not standing alone. With me are six million accusers.&rdquo;
               </p>
             )}
-            <p className="text-amber-600 text-sm mt-6">— Gideon Hausner, Attorney General</p>
+            <p className="text-brass text-sm mt-6">— Gideon Hausner, Attorney General</p>
           </div>
         </div>
       </section>
@@ -198,7 +176,7 @@ export default function OpeningStatementClient() {
               if (trimmed.startsWith('> ')) {
                 const quoteText = trimmed.replace(/^>\s*/, '').replace(/^\*/, '').replace(/\*$/, '');
                 return (
-                  <blockquote key={idx} className={`border-${language === 'he' ? 'r' : 'l'}-4 border-amber-700 ${language === 'he' ? 'pr-6' : 'pl-6'} py-2 text-stone-300 italic`}>
+                  <blockquote key={idx} className={`border-${language === 'he' ? 'r' : 'l'}-4 border-brass/70 ${language === 'he' ? 'pr-6' : 'pl-6'} py-2 text-stone-300 italic`}>
                     {renderTextWithEntities(quoteText, isEnglish, `q-${idx}`)}
                   </blockquote>
                 );

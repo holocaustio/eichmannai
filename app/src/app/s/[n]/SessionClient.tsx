@@ -38,7 +38,7 @@ function Session() {
   useEffect(() => {
     if (!turns || !window.location.hash) return;
     const el = document.getElementById(window.location.hash.slice(1));
-    if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('ring-1', 'ring-amber-300/60'); }
+    if (el) { el.scrollIntoView({ block: 'center' }); el.classList.add('line-selected'); }
   }, [turns]);
 
   const he = lang === 'he';
@@ -66,7 +66,7 @@ function Session() {
         <div dir={he ? 'rtl' : 'ltr'} className="space-y-2">
           {turns?.map((t) => {
             const head = t.witness !== last && t.witness ? (
-              <Link href={`/t/${t.witness}#s${s}-t${t.i}-${lang}`} className="block mt-10 mb-3 text-xs tracking-[0.2em] uppercase text-amber-200/80 hover:text-amber-100" dir="ltr">
+              <Link href={`/t/${t.witness}#s${s}-t${t.i}-${lang}`} className="block mt-10 mb-3 text-xs tracking-[0.2em] uppercase text-brass-soft/80 hover:text-amber-100" dir="ltr">
                 Testimony of {names[t.witness] || t.witness} →
               </Link>
             ) : null;

@@ -342,3 +342,17 @@ export async function searchMd(db: D1, o: string, p: URLSearchParams) {
 }
 
 export { anchor };
+
+/** /sessions.md: every session, its date and who testified. */
+export async function sessionsMd(db: D1, o: string) {
+  const ws = await witnesses(db);
+  const by = new Map<number, string[]>();
+  for (const w of ws) for (const s of w.sessions || []) by.set(s, [...(by.get(s) || []), `[${w.nameEn}](${o}${witnessPath(w)}.md)`]);
+  const out = [`# The sessions of the trial`, '', `All ${LAST_SESSION} sessions of the trial of Adolf Eichmann before the District Court of Jerusalem, 11 April to 15 December 1961, each in English and in the Hebrew protocol. The opening speech (sessions 6 to 8) is kept under session 6 and the Judgment (sessions 115 to 118) under session 115. The accused testified in sessions 75 to 107.`, ''];
+  for (let n = 1; n <= LAST_SESSION; n++) {
+    const info = sessionInfo(n);
+    const who = n >= 75 && n <= 107 ? '' : (by.get(info.heldUnder ?? n) || []).join(', ');
+    out.push(`- [Session ${n}](${o}/s/${n}.md) · ${when(n) || 'date not recorded'}${info.note ? ` · ${info.note}` : ''}${who ? ` · ${who}` : ''}`);
+  }
+  return out.join('\n');
+}
