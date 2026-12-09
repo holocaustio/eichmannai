@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import PageHero from '../components/PageHero';
 import { trialDb } from '@/lib/trial-db';
 import { LAST_SESSION, sessionInfo, witnesses } from '@/lib/trial';
 
@@ -37,21 +38,23 @@ export default async function SessionsPage() {
   for (const w of ws) for (const s of w.sessions || []) bySession.set(s, [...(bySession.get(s) || []), w]);
 
   return (
-    <main className="min-h-screen pt-28 pb-24 px-4 sm:px-6">
-      <div className="max-w-7xl mx-auto">
-        <p className="text-brass text-xs tracking-[0.25em] uppercase mb-3">The court record</p>
-        <h1 className="font-serif text-4xl md:text-5xl mb-3">{LAST_SESSION} sessions, 11 April to 15 December 1961</h1>
-        <p className="text-stone-400 max-w-3xl mb-8">The District Court of Jerusalem often sat twice a day. Each session is here in English and in the Hebrew protocol. Choose one to read it, or a witness to read their testimony line by line.</p>
-
-        <nav aria-label="Phases" className="flex flex-wrap gap-2 mb-12">
+    <main className="min-h-screen pb-24">
+      <PageHero
+        eyebrow="The court record"
+        title={`${LAST_SESSION} sessions, 11 April to 15 December 1961`}
+        lede="The District Court of Jerusalem often sat twice a day. Each session is here in English and in the Hebrew protocol. Choose one to read it, or a witness to read their testimony line by line."
+        image="/herobg.jpg"
+      >
+        <nav aria-label="Phases" className="flex flex-wrap gap-2">
           {PHASES.map((p) => (
-            <a key={p.id} href={`#p-${p.id}`} className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-stone-700 text-sm text-stone-200 hover:border-brass">
+            <a key={p.id} href={`#p-${p.id}`} className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-stone-700 bg-stone-950/60 backdrop-blur-sm text-sm text-stone-200 hover:border-brass">
               <span className="w-2.5 h-2.5 rounded-sm" style={{ background: p.tone }} aria-hidden />{p.label}
               <span className="text-stone-500">{p.a}–{p.b}</span>
             </a>
           ))}
         </nav>
-
+      </PageHero>
+      <div className="wrap pt-12">
         <div className="space-y-14">
           {PHASES.map((p) => {
             const list = Array.from({ length: p.b - p.a + 1 }, (_, k) => p.a + k);
@@ -70,7 +73,7 @@ export default async function SessionsPage() {
                     return (
                       <li key={n}>
                         <Link
-                          href={`/s/${n}`}
+                          href={n >= 6 && n <= 8 ? '/opening-statement' : n >= 115 && n <= 118 ? '/verdict' : `/s/${n}`}
                           className="group flex flex-col h-full min-h-[104px] rounded-xl border p-3 transition-colors hover:border-brass"
                           style={{ borderColor: `${p.tone}99`, background: `${p.tone}22` }}
                         >

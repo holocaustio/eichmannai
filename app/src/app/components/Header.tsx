@@ -9,13 +9,18 @@ import TrialSearch from './TrialSearch';
 
 const navItems = [
   { href: '/witnesses', label: 'Witnesses', also: ['/t/'] },
-  { href: '/sessions', label: 'Sessions', also: ['/s/', '/opening-statement', '/verdict'] },
+  { href: '/opening-statement', label: 'Opening statement', also: ['/s/6', '/s/7', '/s/8'] },
+  { href: '/sessions', label: 'Sessions', also: ['/s/'] },
+  { href: '/verdict', label: 'Verdict', also: ['/s/115', '/s/116', '/s/117', '/s/118'] },
   { href: '/explore', label: 'Explore', also: ['/e/'] },
   { href: '/about', label: 'About', also: ['/developers', '/contact', '/pricing', '/privacy'] },
 ];
 
+const owns = (pathname: string, item: (typeof navItems)[number]) =>
+  pathname === item.href || pathname.startsWith(item.href + '/') || item.also.some((p) => (p.endsWith('/') ? pathname.startsWith(p) : pathname === p));
+// the most specific item wins: /s/6 is the opening statement, not just a session
 const isActive = (pathname: string, item: (typeof navItems)[number]) =>
-  pathname === item.href || pathname.startsWith(item.href + '/') || item.also.some((p) => pathname.startsWith(p));
+  owns(pathname, item) && !navItems.some((o) => o !== item && o.also.some((p) => !p.endsWith('/') && pathname === p) && !item.also.includes(pathname));
 
 export default function Header() {
   const pathname = usePathname();
@@ -28,13 +33,13 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-stone-950/95 backdrop-blur-sm border-b border-stone-800">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center gap-6">
+      <div className="wrap h-16 flex items-center gap-6">
         <Link href="/" className="flex items-baseline gap-2.5 shrink-0 text-stone-100 hover:text-white">
           <span className="font-serif text-xl">The Eichmann Trial</span>
-          <span className="font-hebrew text-base text-stone-500 hidden sm:inline" lang="he">משפט אייכמן</span>
+          <span className="font-hebrew text-base text-stone-500 hidden sm:inline lg:hidden xl:inline" lang="he">משפט אייכמן</span>
         </Link>
 
-        <nav aria-label="Main" className="hidden md:flex items-center gap-6">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-5">
           {navItems.map((item) => {
             const on = isActive(pathname, item);
             return (
@@ -53,14 +58,14 @@ export default function Header() {
         <div className="flex-1" />
 
         {!onHome && (
-          <div className="hidden lg:block w-80">
+          <div className="hidden xl:block w-72">
             <TrialSearch size="compact" />
           </div>
         )}
 
         <button
           type="button"
-          className="md:hidden p-2 -mr-2 text-stone-300 hover:text-stone-100"
+          className="lg:hidden p-2 -mr-2 text-stone-300 hover:text-stone-100"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileMenuOpen}
@@ -78,7 +83,7 @@ export default function Header() {
       </div>
 
       {mobileMenuOpen && (
-        <nav aria-label="Main" className="md:hidden border-t border-stone-800 bg-stone-950">
+        <nav aria-label="Main" className="lg:hidden border-t border-stone-800 bg-stone-950">
           <div className="px-4 py-3 flex flex-col gap-1">
             <div className="pb-3">
               <TrialSearch size="compact" />

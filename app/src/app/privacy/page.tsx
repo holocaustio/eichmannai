@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PageHero from '../components/PageHero';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -9,10 +10,11 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen pt-32 pb-24 px-6">
-      <article className="max-w-3xl mx-auto text-stone-300 leading-relaxed space-y-5">
+    <main className="min-h-screen pb-24">
+      <PageHero eyebrow="The Eichmann Trial archive" title="Privacy notice" image="/herobg2.jpg" />
+      <div className="wrap pt-10">
+      <article className="max-w-3xl text-stone-300 leading-relaxed space-y-5">
         <p className="text-stone-500 text-xs tracking-[0.3em] uppercase">Privacy</p>
-        <h1 className="font-serif text-4xl font-light text-stone-100">Privacy notice</h1>
         <p>
           The Eichmann Trial digital archive is a free, volunteer-run public archive. You can read everything on it without an account, and we do not ask for your name,
           email or any other personal details. We show no advertising, we do not sell or share data, and the site itself sets no tracking or advertising cookies.
@@ -46,6 +48,7 @@ export default function PrivacyPage() {
         </p>
         <p className="text-stone-500 text-sm">Last updated: December 2026.</p>
       </article>
+      </div>
     </main>
   );
 }

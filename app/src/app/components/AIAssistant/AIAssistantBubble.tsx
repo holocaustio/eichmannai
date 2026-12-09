@@ -27,17 +27,18 @@ export function AIAssistantBubble() {
       {/* Backdrop for mobile */}
       {isOpen && (
         <div 
-          className="fixed inset-0 bg-black/50 z-40 md:hidden"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
           onClick={toggleAssistant}
         />
       )}
 
       {/* Chat Panel - Full height side panel */}
       {isOpen && (
-        <div className="fixed z-50 
-          inset-0 h-full w-full
-          md:inset-y-0 md:right-0 md:left-auto md:w-[480px]
-          shadow-2xl shadow-black/50 border-l border-stone-800
+        <div className="fixed z-50
+          inset-x-0 bottom-0 top-16 rounded-t-2xl
+          md:top-20 md:bottom-3 md:right-3 md:left-auto md:w-[460px] md:rounded-2xl
+          overflow-hidden border border-stone-700/80
+          shadow-2xl shadow-black/60
         ">
           <AIAssistantChat />
         </div>

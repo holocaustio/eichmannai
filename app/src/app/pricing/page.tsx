@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PageHero from '../components/PageHero';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -9,10 +10,11 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <main className="min-h-screen pt-32 pb-24 px-6">
-      <article className="max-w-3xl mx-auto text-stone-300 leading-relaxed space-y-5">
+    <main className="min-h-screen pb-24">
+      <PageHero eyebrow="The Eichmann Trial archive" title="Free, for everyone" image="/herobg2.jpg" />
+      <div className="wrap pt-10">
+      <article className="max-w-3xl text-stone-300 leading-relaxed space-y-5">
         <p className="text-stone-500 text-xs tracking-[0.3em] uppercase">Pricing</p>
-        <h1 className="font-serif text-4xl font-light text-stone-100">Free, for everyone</h1>
         <p>
           Everything in this archive is free, and will stay free: reading the site, searching it, the REST API, the MCP server for AI agents, the in-page WebMCP tools and
           the markdown version of every page. There is no paid tier, no premium plan, no trial period and no usage billing. You need no API key, no account and no
@@ -33,6 +35,7 @@ export default function PricingPage() {
           something for teaching or research and need more than the API offers.
         </p>
       </article>
+      </div>
     </main>
   );
 }

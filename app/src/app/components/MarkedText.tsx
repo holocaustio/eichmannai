@@ -6,6 +6,17 @@ import { findTerms } from '@/lib/fold';
 
 type Mark = [number, number, string, string?];
 
+// names from the knowledge graph, tinted by kind: people brass, places blue, organisations
+// violet, events green, documents plain; dotted underline, solid on hover
+const KIND: [RegExp, string][] = [
+  [/^(t:|witness|person-)/, 'text-[#ecd59a] decoration-[#d9bb6c]/60'],
+  [/^place-/, 'text-sky-200 decoration-sky-400/50'],
+  [/^org-/, 'text-violet-200 decoration-violet-400/50'],
+  [/^event-/, 'text-emerald-200 decoration-emerald-400/50'],
+];
+const tint = (id: string) => KIND.find(([re]) => re.test(id))?.[1] || 'text-stone-100 decoration-stone-400/60';
+const hrefOf = (id: string) => (id.startsWith('t:') ? `/t/${id.slice(2)}` : `/explore/${id}`);
+
 export default function MarkedText({ text, marks = [], terms = [] }: { text: string; marks?: Mark[]; terms?: string[] }) {
   const hl = terms.length ? findTerms(text, terms) : [];
   // cut points from both, then render each piece with its link and highlight
@@ -21,7 +32,7 @@ export default function MarkedText({ text, marks = [], terms = [] }: { text: str
     if (hl.some(([x, y]) => a >= x && b <= y)) piece = <mark className="bg-brass/25 text-inherit rounded-sm">{piece}</mark>;
     const m = marks.find(([x, y]) => a >= x && b <= y);
     if (m && !m[2].startsWith('local:')) {
-      piece = <Link href={`/explore/${m[2]}`} className="underline decoration-stone-500 decoration-dotted underline-offset-4 hover:decoration-amber-300 hover:text-amber-100">{piece}</Link>;
+      piece = <Link href={hrefOf(m[2])} className={`underline decoration-dotted underline-offset-4 hover:decoration-solid ${tint(m[2])}`}>{piece}</Link>;
     }
     out.push(<span key={a}>{piece}</span>);
   }

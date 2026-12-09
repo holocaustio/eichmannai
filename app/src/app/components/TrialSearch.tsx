@@ -12,7 +12,7 @@ const KIND_LABEL: Record<string, string> = {
   event: 'Event', family: 'Family', session: 'Session',
 };
 
-export default function TrialSearch({ initial = '', size = 'large', autoFocus = false, withAsk = false, initialMode = 'search' }: { initialMode?: 'search' | 'ask'; initial?: string; size?: 'large' | 'small' | 'compact'; autoFocus?: boolean; withAsk?: boolean }) {
+export default function TrialSearch({ initial = '', size = 'large', autoFocus = false, withAsk = false, initialMode = 'search', align = 'center' }: { align?: 'left' | 'center'; initialMode?: 'search' | 'ask'; initial?: string; size?: 'large' | 'small' | 'compact'; autoFocus?: boolean; withAsk?: boolean }) {
   const router = useRouter();
   const [q, setQ] = useState(initial);
   const [mode, setMode] = useState<'search' | 'ask'>(initialMode);
@@ -60,9 +60,9 @@ export default function TrialSearch({ initial = '', size = 'large', autoFocus = 
   const showList = open && !asking && q.trim().length >= 2;
 
   return (
-    <div ref={box} className={`relative w-full ${large ? 'max-w-2xl' : compact ? '' : 'max-w-xl'} mx-auto text-left`} style={{ textShadow: 'none' }}>
+    <div ref={box} className={`relative w-full ${large ? 'max-w-2xl' : compact ? '' : 'max-w-2xl'} ${align === 'center' ? 'mx-auto' : ''} text-left`} style={{ textShadow: 'none' }}>
       {withAsk && (
-        <div className="flex justify-center"><div role="group" aria-label="Search or ask" className="inline-flex p-1 mb-3 rounded-xl bg-stone-950/80 border border-stone-800">
+        <div className={`flex ${align === 'center' ? 'justify-center' : ''}`}><div role="group" aria-label="Search or ask" className="inline-flex p-1 mb-3 rounded-xl bg-stone-950/80 border border-stone-800">
           {(['search', 'ask'] as const).map((m) => (
             <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}
               className={`px-4 py-1.5 text-sm rounded-lg transition-colors ${mode === m ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>
@@ -72,10 +72,10 @@ export default function TrialSearch({ initial = '', size = 'large', autoFocus = 
         </div></div>
       )}
       <form onSubmit={(e) => { e.preventDefault(); submit(); }} role="search">
-        <div className={`flex items-center border rounded-xl ${large ? 'border-stone-700 bg-stone-950/85' : 'border-stone-800 bg-stone-900'} focus-within:border-brass transition-colors`}>
+        <div className={`flex items-center border rounded-xl border-stone-700 bg-stone-950/85 backdrop-blur-sm ${compact ? '' : 'shadow-lg shadow-black/30'} focus-within:border-brass transition-colors`}>
           {asking
-            ? <svg aria-hidden className={`${large ? 'ml-5 w-5 h-5' : 'ml-3 w-4 h-4'} text-brass shrink-0`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>
-            : <svg aria-hidden className={`${large ? 'ml-5 w-5 h-5' : 'ml-3 w-4 h-4'} text-stone-400 shrink-0`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="7" strokeWidth="1.5" /><path d="M20 20l-3.5-3.5" strokeWidth="1.5" strokeLinecap="round" /></svg>}
+            ? <svg aria-hidden className={`${compact ? 'ml-3 w-4 h-4' : 'ml-5 w-5 h-5'} text-brass shrink-0`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>
+            : <svg aria-hidden className={`${compact ? 'ml-3 w-4 h-4' : 'ml-5 w-5 h-5'} text-stone-400 shrink-0`} fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="7" strokeWidth="1.5" /><path d="M20 20l-3.5-3.5" strokeWidth="1.5" strokeLinecap="round" /></svg>}
           <input
             value={q}
             onChange={(e) => { setQ(e.target.value); setOpen(true); }}
@@ -87,7 +87,7 @@ export default function TrialSearch({ initial = '', size = 'large', autoFocus = 
             aria-label={asking ? 'Ask a question about the trial' : 'Search the trial'}
             aria-autocomplete="list"
             aria-expanded={showList}
-            className={`w-full bg-transparent outline-none text-stone-100 placeholder:text-stone-500 ${large ? 'px-4 py-4 text-lg' : compact ? 'px-2.5 py-2 text-sm' : 'px-3 py-2.5 text-base'}`}
+            className={`w-full bg-transparent outline-none text-stone-100 placeholder:text-stone-500 ${large ? 'px-4 py-4 text-lg' : compact ? 'px-2.5 py-2 text-sm' : 'px-4 py-3.5 text-base'}`}
           />
           {q && <button type="button" onClick={() => { setQ(''); setItems([]); }} className="px-3 text-stone-500 hover:text-stone-200" aria-label="Clear">×</button>}
           {asking && <button type="submit" className="mr-2 px-4 py-2 rounded-lg bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft">Ask</button>}

@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function Footer() {
   return (
     <footer className="border-t border-stone-800 bg-stone-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
+      <div className="wrap py-16">
         <div className="flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="text-center md:text-left">
             <p className="font-serif text-lg text-stone-200">The Eichmann Trial <span className="font-hebrew text-base text-stone-500" lang="he">משפט אייכמן</span></p>
@@ -31,7 +31,9 @@ export default function Footer() {
           
           <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-stone-600 text-sm">
             <Link href="/witnesses" className="hover:text-stone-300 transition-colors">Witnesses</Link>
+            <Link href="/opening-statement" className="hover:text-stone-300 transition-colors">Opening statement</Link>
             <Link href="/sessions" className="hover:text-stone-300 transition-colors">Sessions</Link>
+            <Link href="/verdict" className="hover:text-stone-300 transition-colors">Verdict</Link>
             <Link href="/explore" className="hover:text-stone-300 transition-colors">Explore</Link>
             <Link href="/about" className="hover:text-stone-300 transition-colors">About</Link>
             <Link href="/developers" className="hover:text-stone-300 transition-colors">Developers &amp; API</Link>

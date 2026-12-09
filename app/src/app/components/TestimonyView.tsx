@@ -157,8 +157,11 @@ export default function TestimonyView({ id }: { id: string }) {
   return (
     <main className="min-h-screen">
       {/* Title band: who, when, and the two things to do */}
-      <section className="border-b border-stone-800 bg-stone-900/40 pt-24">
-        <div className="max-w-7xl mx-auto px-6 pb-8 flex flex-wrap sm:flex-nowrap gap-x-5 gap-y-5 items-end">
+      <section className="relative overflow-hidden border-b border-stone-800 pt-24">
+        <div aria-hidden className="absolute -inset-10 bg-cover blur-xl opacity-90" style={{ backgroundImage: `url(${image && !imageError ? image : '/herobg2.jpg'})`, backgroundPosition: 'center 30%' }} />
+        <div aria-hidden className="absolute inset-0 bg-stone-950/40" />
+        <div aria-hidden className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(14,13,11,.35) 0%, rgba(14,13,11,.15) 35%, rgba(14,13,11,.85) 85%, #0e0d0b 100%)' }} />
+        <div className="relative wrap pt-12 pb-10 flex flex-wrap sm:flex-nowrap gap-x-5 gap-y-5 items-end">
           <div className="relative w-20 h-20 sm:w-36 sm:h-36 rounded-2xl overflow-hidden bg-stone-900 border border-stone-800 shrink-0">
             {image && !imageError ? (
               <Image src={image} alt={meta.nameEn} fill className="object-cover object-top" sizes="144px" onError={() => setImageError(true)} priority />
@@ -186,7 +189,7 @@ export default function TestimonyView({ id }: { id: string }) {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-8">
+      <section className="wrap py-8">
         <div className="flex flex-col lg:flex-row gap-8">
           {c.keyMoments && c.keyMoments.some((k) => k.at) && (
             <nav aria-label="Key moments" className="hidden xl:block w-56 shrink-0 order-1">

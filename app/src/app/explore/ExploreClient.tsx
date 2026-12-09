@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, useMemo } from 'react';
 import Link from 'next/link';
+import PageHero from '../components/PageHero';
 
 interface Entity {
   id: string;
@@ -304,95 +305,70 @@ export default function ExploreClient() {
   }
 
   return (
-    <main className="min-h-screen overflow-x-hidden">
-      {/* Hero */}
-      <section className="min-h-[400px] flex flex-col justify-center items-center px-6 relative overflow-hidden">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: 'url(/herobg2.jpg)',
-          }}
-        />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-stone-950/70" />
-        {/* Inner Shadow / Vignette */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at center, rgba(12,10,8,0) 0%, rgba(12,10,8,0.3) 50%, rgba(12,10,8,1) 100%)'
-          }}
-        />
-        
-        <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-          <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">Explore</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-light mb-6">
-            Explore the Trial
-          </h1>
-          <p className="text-stone-300 text-lg max-w-3xl mx-auto leading-relaxed mb-8">
-            {isV2 ? (
-              <>{allEntities.length.toLocaleString()} people, places, organizations, documents and events named in testimony,
-              {' '}{(data?.edges.length || 0).toLocaleString()} connections, each backed by a line of testimony.</>
-            ) : (
-              <>{graphData?.nodes.length || 0} entities, {graphData?.edges.length || 0} connections,
-              {' '}{data?.metadata.typeCounts?.SESSION || 0} court sessions.</>
-            )}
-          </p>
-          <div className="max-w-md mx-auto">
-            <input
-              type="text"
-              placeholder="Search entities..."
-              value={searchQuery}
-              onChange={(e) => { setSearchQuery(e.target.value); setShown(120); }}
-              className="w-full bg-stone-900/80 border border-stone-700 px-4 py-3 text-stone-200 placeholder-stone-500 focus:outline-none focus:border-stone-500 text-center backdrop-blur-sm"
-            />
-          </div>
+    <main className="min-h-screen overflow-x-clip">
+      <PageHero
+        eyebrow="Explore"
+        title="Explore what the witnesses named"
+        lede={isV2 ? (
+          <>{allEntities.length.toLocaleString()} people, places, organisations, documents and events named in testimony, and {(data?.edges.length || 0).toLocaleString()} connections between them, each backed by a line of testimony.</>
+        ) : (
+          <>{graphData?.nodes.length || 0} entities, {graphData?.edges.length || 0} connections, {data?.metadata.typeCounts?.SESSION || 0} court sessions.</>
+        )}
+        image="/herobg.jpg"
+      >
+        <div className="max-w-2xl">
+          <label className="flex items-center border rounded-xl border-stone-700 bg-stone-950/85 backdrop-blur-sm shadow-lg shadow-black/30 focus-within:border-brass transition-colors">
+            <svg aria-hidden className="ml-5 w-5 h-5 text-stone-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="7" strokeWidth="1.5" /><path d="M20 20l-3.5-3.5" strokeWidth="1.5" strokeLinecap="round" /></svg>
+            <input value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); setShown(120); }} dir="auto"
+              placeholder="Find a person, place, organisation, document or event…" aria-label="Find a record"
+              className="w-full bg-transparent outline-none text-stone-100 placeholder:text-stone-500 px-4 py-3.5 text-base" />
+          </label>
         </div>
-      </section>
+      </PageHero>
 
       {/* View Mode Tabs */}
-      <section className="border-b border-stone-900 bg-stone-900/30">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex gap-0">
+      <section className="border-b border-stone-800 bg-stone-950/90 !sticky top-16 z-30 backdrop-blur-md">
+        <div className="wrap">
+          <div className="flex gap-6 overflow-x-auto">
             <button
               onClick={() => setViewMode('entities')}
-              className={`px-6 py-4 text-sm tracking-wide border-b-2 transition-colors ${
+              className={`py-4 text-sm whitespace-nowrap border-b-2 transition-colors ${
                 viewMode === 'entities' 
-                  ? 'border-stone-300 text-stone-200' 
-                  : 'border-transparent text-stone-500 hover:text-stone-300'
+                  ? 'border-brass text-stone-100' 
+                  : 'border-transparent text-stone-400 hover:text-stone-200'
               }`}
             >
-              Entities
+              Records
             </button>
             <button
               onClick={() => setViewMode('graph')}
-              className={`px-6 py-4 text-sm tracking-wide border-b-2 transition-colors ${
+              className={`py-4 text-sm whitespace-nowrap border-b-2 transition-colors ${
                 viewMode === 'graph' 
-                  ? 'border-stone-300 text-stone-200' 
-                  : 'border-transparent text-stone-500 hover:text-stone-300'
+                  ? 'border-brass text-stone-100' 
+                  : 'border-transparent text-stone-400 hover:text-stone-200'
               }`}
             >
-              Graph View
+              Network
             </button>
             <button
               onClick={() => setViewMode('files')}
-              className={`px-6 py-4 text-sm tracking-wide border-b-2 transition-colors ${
+              className={`py-4 text-sm whitespace-nowrap border-b-2 transition-colors ${
                 viewMode === 'files' 
-                  ? 'border-stone-300 text-stone-200' 
-                  : 'border-transparent text-stone-500 hover:text-stone-300'
+                  ? 'border-brass text-stone-100' 
+                  : 'border-transparent text-stone-400 hover:text-stone-200'
               }`}
             >
-              Source Files
+              Source files
             </button>
             <button
               onClick={() => setViewMode('timeline')}
-              className={`px-6 py-4 text-sm tracking-wide border-b-2 transition-colors ${
+              className={`py-4 text-sm whitespace-nowrap border-b-2 transition-colors ${
                 viewMode === 'timeline' 
-                  ? 'border-stone-300 text-stone-200' 
-                  : 'border-transparent text-stone-500 hover:text-stone-300'
+                  ? 'border-brass text-stone-100' 
+                  : 'border-transparent text-stone-400 hover:text-stone-200'
               }`}
             >
-              📅 Timeline
+              Timeline
             </button>
           </div>
         </div>
@@ -402,15 +378,15 @@ export default function ExploreClient() {
       {viewMode === 'entities' && (
         <>
           {/* Type Filter */}
-          <section className="py-6 px-6 border-b border-stone-900">
-            <div className="max-w-7xl mx-auto">
-              <div className="flex flex-wrap gap-3 mb-4">
+          <section className="pt-8">
+            <div className="wrap">
+              <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => { setSelectedType(null); setShown(120); }}
-                  className={`px-4 py-2 text-sm border transition-colors ${
+                  className={`px-3.5 py-1.5 text-sm rounded-full border transition-colors ${
                     !selectedType 
-                      ? 'border-stone-500 text-stone-200 bg-stone-800' 
-                      : 'border-stone-800 text-stone-500 hover:border-stone-700'
+                      ? 'border-brass bg-raised text-stone-100' 
+                      : 'border-stone-700 text-stone-400 hover:border-stone-500'
                   }`}
                 >
                   All ({allEntities.length})
@@ -421,10 +397,10 @@ export default function ExploreClient() {
                     <button
                       key={type}
                       onClick={() => { setSelectedType(type); setShown(120); }}
-                      className={`px-4 py-2 text-sm border transition-colors flex items-center gap-2 ${
+                      className={`px-3.5 py-1.5 text-sm rounded-full border transition-colors flex items-center gap-2 ${
                         selectedType === type 
-                          ? 'border-stone-500 text-stone-200 bg-stone-800' 
-                          : 'border-stone-800 text-stone-500 hover:border-stone-700'
+                          ? 'border-brass bg-raised text-stone-100' 
+                          : 'border-stone-700 text-stone-400 hover:border-stone-500'
                       }`}
                     >
                       <span>{typeInfo.icon}</span>
@@ -437,8 +413,8 @@ export default function ExploreClient() {
           </section>
 
           {/* Entities Grid */}
-          <section className="py-12 px-6">
-            <div className="max-w-7xl mx-auto">
+          <section className="py-8">
+            <div className="wrap">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 {searchedEntities.slice(0, shown).map((entity, idx) => {
                   const typeInfo = typeLabels[entity.type] || { label: entity.type, icon: '•', color: 'text-stone-400' };
@@ -447,25 +423,25 @@ export default function ExploreClient() {
                     <Link
                       key={`${entity.id}-${idx}`}
                       href={href}
-                      className="group block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all duration-300 p-6"
+                      className="group flex flex-col rounded-2xl border border-stone-800 bg-stone-900 hover:border-brass/60 transition-colors p-5"
                     >
                       <div className="flex items-center gap-2 mb-3">
                         <span className={typeInfo.color}>{typeInfo.icon}</span>
-                        <span className="text-xs text-stone-600 uppercase tracking-wider">{typeInfo.label}</span>
+                        <span className="text-xs text-stone-500 uppercase tracking-wider">{typeInfo.label}</span>
                       </div>
                       
-                      <h3 className="font-serif text-lg text-stone-200 mb-1 group-hover:text-white transition-colors">
+                      <h3 className="font-serif text-xl text-stone-100 mb-1 leading-snug">
                         {entity.name}
                       </h3>
                       
                       {entity.variants && entity.variants.length > 0 && (
-                        <p className="text-stone-500 text-sm mb-3" dir="rtl">
+                        <p className="font-hebrew text-stone-500 text-base mb-3 text-left" dir="rtl">
                           {entity.variants[0]}
                         </p>
                       )}
                       
                       <div className="flex flex-wrap gap-2 text-xs">
-                        <span className="text-stone-600">
+                        <span className="text-stone-500">
                           {entity.mentions} mentions
                         </span>
                         {entity.sessions && entity.sessions.length > 0 && (
@@ -475,9 +451,9 @@ export default function ExploreClient() {
                         )}
                       </div>
                       
-                      <div className="mt-4 pt-4 border-t border-stone-800">
-                        <span className="text-stone-500 text-xs group-hover:text-stone-400">
-                          View details →
+                      <div className="mt-auto pt-4">
+                        <span className="text-brass-soft text-xs">
+                          Open →
                         </span>
                       </div>
                     </Link>
@@ -487,7 +463,7 @@ export default function ExploreClient() {
               
               {searchedEntities.length > shown && (
                 <div className="text-center mt-10">
-                  <button onClick={() => setShown(shown + 240)} className="px-6 py-3 border border-stone-700 text-stone-300 hover:border-stone-500 text-sm">
+                  <button onClick={() => setShown(shown + 240)} className="px-6 py-3 rounded-xl border border-stone-700 text-stone-300 hover:border-brass text-sm">
                     Show more ({(searchedEntities.length - shown).toLocaleString()} left)
                   </button>
                 </div>
@@ -503,11 +479,11 @@ export default function ExploreClient() {
         </>
       )}
 
-      {/* Graph View */}
+      {/* Network */}
       {viewMode === 'graph' && graphData && (
-        <section className="py-12 px-6">
-          <div className="max-w-7xl mx-auto">
-            <div className="bg-stone-900/50 border border-stone-800 rounded-lg overflow-hidden">
+        <section className="py-10">
+          <div className="wrap">
+            <div className="bg-stone-900 border border-stone-800 rounded-2xl overflow-hidden">
               <div className="p-4 border-b border-stone-800">
                 <h3 className="font-serif text-lg">Entity Relationship Graph</h3>
                 <p className="text-stone-500 text-sm mt-1">
@@ -524,11 +500,11 @@ export default function ExploreClient() {
 
       {/* Files View */}
       {viewMode === 'files' && (
-        <section className="py-12 px-6">
-          <div className="max-w-3xl mx-auto text-center">
+        <section className="py-12">
+          <div className="wrap"><div className="max-w-3xl">
             <div className="mb-8">
               <div className="text-6xl mb-6">📂</div>
-              <h3 className="font-serif text-2xl mb-4">Source Files</h3>
+              <h3 className="font-serif text-2xl mb-4">Source files</h3>
               <p className="text-stone-400 mb-8 leading-relaxed">
                 All trial transcripts and source files are available in our open-source GitHub repository.
                 The files include PDF documents from the Israel State Archives and extracted text files.
@@ -537,37 +513,37 @@ export default function ExploreClient() {
                 href="https://github.com/holocaustio/eichmannai/tree/master/downloads"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-stone-800 border border-stone-700 text-stone-200 hover:bg-stone-700 hover:border-stone-600 transition-colors"
+                className="inline-flex items-center gap-3 px-6 py-3 rounded-xl bg-brass text-stone-950 font-medium hover:bg-brass-soft transition-colors"
               >
                 <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                   <path fillRule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clipRule="evenodd" />
                 </svg>
-                View Source Files on GitHub
+                View Source files on GitHub
               </a>
             </div>
             
-            <div className="mt-12 p-6 bg-stone-900/50 border border-stone-800 text-left">
+            <div className="mt-12 p-6 bg-stone-900 border border-stone-800 rounded-2xl">
               <h4 className="text-stone-300 font-medium mb-3">Repository Contents</h4>
               <ul className="text-stone-400 text-sm space-y-2">
                 <li className="flex items-center gap-2">
-                  <span className="text-amber-500">•</span>
+                  <span className="text-brass">•</span>
                   Original PDF transcripts from Israel State Archives
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-amber-500">•</span>
+                  <span className="text-brass">•</span>
                   Extracted text files (121 sessions across 3 volumes)
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-amber-500">•</span>
+                  <span className="text-brass">•</span>
                   Witness testimonies in Hebrew and English
                 </li>
                 <li className="flex items-center gap-2">
-                  <span className="text-amber-500">•</span>
+                  <span className="text-brass">•</span>
                   Entity extraction and relationship data
                 </li>
               </ul>
             </div>
-          </div>
+          </div></div>
         </section>
       )}
 
@@ -581,9 +557,9 @@ export default function ExploreClient() {
       )}
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-stone-900">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-stone-600 text-sm">
+      <footer className="py-10 border-t border-stone-800">
+        <div className="wrap">
+          <p className="text-stone-500 text-sm">
             Data extracted from the official Eichmann trial transcripts.
           </p>
         </div>
@@ -1040,8 +1016,8 @@ function TimelineView({
   const totalDays = Math.ceil((verdictDate.getTime() - trialStart.getTime()) / (1000 * 60 * 60 * 24));
 
   return (
-    <section className="py-12 px-6">
-      <div className="max-w-5xl mx-auto">
+    <section className="py-10">
+      <div className="wrap">
         {/* Timeline Header */}
         <div className="text-center mb-12">
           <h2 className="font-serif text-3xl mb-4">The Eichmann Trial Timeline</h2>

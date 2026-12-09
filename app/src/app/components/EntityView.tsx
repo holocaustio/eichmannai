@@ -5,6 +5,7 @@
 // every line that names it (each linked to where it was said), the witnesses, related names.
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import PageHero from './PageHero';
 
 type Ev = { w: string; s: number; t: number; a: number; b: number; q: string };
 type Rec = {
@@ -68,44 +69,37 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
   const related = r.together.reduce((acc, x) => ((acc[x.group] ||= []).push(x), acc), {} as Record<string, Rec['together']>);
 
   return (
-    <main className="min-h-screen pt-20">
-      {/* Header */}
-      <section className="py-12 px-6 border-b border-stone-900">
-        <div className="max-w-7xl mx-auto">
-          <Link href="/explore" className="text-stone-500 hover:text-stone-300 text-sm mb-6 inline-block">← Back to Explore</Link>
-          <div className="flex items-center gap-3 mb-4">
-            <span className={`text-2xl ${t.color}`}>{t.icon}</span>
-            <span className="text-stone-500 uppercase tracking-wider text-sm">{t.label}{r.subtypes?.length ? ` · ${r.subtypes.slice(0, 3).join(', ').toLowerCase().replace(/_/g, ' ')}` : ''}</span>
+    <main className="min-h-screen">
+      <PageHero
+        eyebrow={<Link href="/explore" className="hover:text-brass-soft">Explore · {t.label}{r.subtypes?.length ? ` · ${r.subtypes.slice(0, 3).join(', ').toLowerCase().replace(/_/g, ' ')}` : ''}</Link>}
+        title={<>{r.nameEn}{r.nameHe && <span className="font-hebrew text-2xl md:text-3xl text-stone-400 ml-3 whitespace-nowrap" lang="he" dir="rtl">{r.nameHe}</span>}</>}
+        lede={r.summaries[0] ? r.summaries.slice(0, 2).join(' ') : undefined}
+        image="/herobg.jpg"
+        blur
+      >
+        {r.aliases.length > 0 && (
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <span className="text-stone-500 text-sm mr-1">Also known as</span>
+            {r.aliases.slice(0, 12).map((a, i) => (
+              <span key={i} className="px-2.5 py-0.5 rounded-full bg-stone-950/60 border border-stone-700 text-stone-300 text-sm" dir={/[֐-׿]/.test(a) ? 'rtl' : 'ltr'}>{a}</span>
+            ))}
           </div>
-          <h1 className="font-serif text-4xl md:text-5xl font-light mb-2">{r.nameEn}</h1>
-          {r.nameHe && <p className="text-stone-400 text-2xl font-light mb-4"><span dir="rtl">{r.nameHe}</span></p>}
-          {r.summaries[0] && <p className="text-stone-300 leading-relaxed max-w-4xl mb-6">{r.summaries.slice(0, 2).join(' ')}</p>}
-          {r.aliases.length > 0 && (
-            <div className="mb-6">
-              <p className="text-stone-500 text-sm mb-2">Also known as:</p>
-              <div className="flex flex-wrap gap-2">
-                {r.aliases.slice(0, 12).map((a, i) => (
-                  <span key={i} className="px-3 py-1 bg-stone-900 border border-stone-800 text-stone-400 text-sm" dir={/[֐-׿]/.test(a) ? 'rtl' : 'ltr'}>{a}</span>
-                ))}
-              </div>
-            </div>
-          )}
-          <div className="flex flex-wrap gap-4 text-sm">
-            <span className="border border-stone-800 px-3 py-1 text-stone-400">{r.mentions.toLocaleString()} mentions in testimony</span>
-            <span className="border border-stone-800 px-3 py-1 text-stone-400">{r.witnesses.length} witness{r.witnesses.length === 1 ? '' : 'es'}</span>
-            {sessions.length > 0 && <span className="border border-stone-800 px-3 py-1 text-stone-400">{sessions.length} session{sessions.length === 1 ? '' : 's'}</span>}
-          </div>
+        )}
+        <div className="flex flex-wrap gap-2 text-sm">
+          <span className="rounded-full bg-stone-800/80 px-3 py-1 text-stone-200">{r.mentions.toLocaleString()} mentions in testimony</span>
+          <span className="rounded-full bg-stone-800/80 px-3 py-1 text-stone-200">{r.witnesses.length} witness{r.witnesses.length === 1 ? '' : 'es'}</span>
+          {sessions.length > 0 && <span className="rounded-full bg-stone-800/80 px-3 py-1 text-stone-200">{sessions.length} session{sessions.length === 1 ? '' : 's'}</span>}
         </div>
-      </section>
+      </PageHero>
 
       {/* Sessions */}
       {sessions.length > 0 && (
-        <section className="py-8 px-6 border-b border-stone-900 bg-stone-900/30">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-8 border-b border-stone-800 bg-stone-900/30">
+          <div className="wrap">
             <h3 className="text-sm text-stone-500 uppercase tracking-wider mb-4">Mentioned in Sessions</h3>
             <div className="flex flex-wrap gap-2">
               {sessions.map((s) => (
-                <Link key={s} href={`/s/${s}`} className="px-3 py-1 border border-stone-700 text-stone-400 text-sm hover:border-stone-500 hover:text-stone-200">Session {s}</Link>
+                <Link key={s} href={`/s/${s}`} className="px-3 py-1 rounded-full border border-stone-700 text-stone-300 text-sm hover:border-brass hover:text-stone-100">Session {s}</Link>
               ))}
             </div>
           </div>
@@ -114,19 +108,19 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
 
       {/* What the testimony says */}
       {(r.facts.length > 0 || r.events.length > 0) && (
-        <section className="py-12 px-6 border-b border-stone-900">
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
+        <section className="py-12 border-b border-stone-800">
+          <div className="wrap grid lg:grid-cols-2 gap-12">
             {r.facts.length > 0 && (
               <div>
                 <h3 className="font-serif text-2xl mb-6">What the testimony says</h3>
                 <ul className="space-y-5">
                   {r.facts.slice(0, 60).map((f, n) => {
-                    const other = f.other ? <Link className="text-stone-200 hover:text-amber-400" href={`/explore/${f.other}`}>{f.otherName || f.other}</Link> : <span className="text-stone-200">{f.literal}</span>;
+                    const other = f.other ? <Link className="text-stone-200 hover:text-brass-soft" href={`/explore/${f.other}`}>{f.otherName || f.other}</Link> : <span className="text-stone-200">{f.literal}</span>;
                     return (
                       <li key={n} className="border-l-2 border-stone-700 pl-4">
                         <p>
                           {f.dir === 'out' ? <span className="text-stone-200">{r.nameEn}</span> : other}
-                          <span className="text-amber-500/80 mx-2 text-sm">{PRED(f.predicate)}</span>
+                          <span className="text-brass/80 mx-2 text-sm">{PRED(f.predicate)}</span>
                           {f.dir === 'out' ? other : <span className="text-stone-200">{r.nameEn}</span>}
                         </p>
                         {f.evidence && (
@@ -146,7 +140,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
                 <ul className="space-y-4">
                   {[...r.events].sort((a, b) => (a.dateStart || '9999').localeCompare(b.dateStart || '9999')).slice(0, 40).map((e, n) => (
                     <li key={n} className="border-l-2 border-stone-700 pl-4">
-                      <Link href={e.evidence ? lineHref(e.evidence) : `/witnesses/${encodeURIComponent(wName(e.witness))}`} className="text-stone-200 hover:text-amber-400">{e.titleEn}</Link>
+                      <Link href={e.evidence ? lineHref(e.evidence) : `/witnesses/${encodeURIComponent(wName(e.witness))}`} className="text-stone-200 hover:text-brass-soft">{e.titleEn}</Link>
                       <p className="text-stone-500 text-sm">{e.dateStart ? `${e.dateStart} · ` : ''}{wName(e.witness)}</p>
                     </li>
                   ))}
@@ -159,12 +153,12 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
 
       {/* Witnesses */}
       {r.witnesses.length > 0 && (
-        <section className="py-12 px-6 border-b border-stone-900">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-12 border-b border-stone-800">
+          <div className="wrap">
             <h3 className="font-serif text-2xl mb-6">Witnesses who mentioned this {t.label.toLowerCase()}</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
               {r.witnesses.map((w) => (
-                <Link key={w.id} href={`/witnesses/${encodeURIComponent(w.nameEn)}`} className="block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4">
+                <Link key={w.id} href={`/witnesses/${encodeURIComponent(w.nameEn)}`} className="block rounded-2xl border border-stone-800 bg-stone-900 hover:border-brass/60 transition-colors p-4">
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="text-xs text-stone-600 uppercase"><span className="text-amber-400 mr-2">👤</span>Witness</span>
                     <span className="text-xs text-stone-500">{w.n} mention{w.n === 1 ? '' : 's'}</span>
@@ -180,8 +174,8 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
 
       {/* Every line that names it */}
       {r.evidence.length > 0 && (
-        <section className="py-12 px-6 border-b border-stone-900 bg-stone-900/20">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-12 border-b border-stone-800 bg-stone-900/20">
+          <div className="wrap">
             <h3 className="font-serif text-2xl mb-6">In the witnesses’ words</h3>
             <ul className="grid md:grid-cols-2 gap-x-10 gap-y-5">
               {ev.map((e, n) => (
@@ -202,8 +196,8 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
 
       {/* Related */}
       {r.together.length > 0 && (
-        <section className="py-12 px-6 border-b border-stone-900">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-12 border-b border-stone-800">
+          <div className="wrap">
             <h3 className="font-serif text-2xl mb-2">Related Entities</h3>
             {r.togetherNote && <p className="text-stone-600 text-sm mb-6">{r.togetherNote}</p>}
             {Object.entries(related).map(([g, list]) => {
@@ -228,13 +222,13 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
         </section>
       )}
 
-      <section className="py-8 px-6">
-        <p className="max-w-7xl mx-auto text-stone-600 text-xs leading-relaxed">
+      <section className="py-8">
+        <p className="wrap text-stone-500 text-xs leading-relaxed">
           Every quote above is from the court transcript and opens where it was said. Names and relations were read by a model and checked against the quoted line.
         </p>
       </section>
-      <footer className="py-8 px-6 border-t border-stone-900">
-        <div className="max-w-7xl mx-auto text-center">
+      <footer className="py-8 px-6 border-t border-stone-800">
+        <div className="wrap">
           <Link href="/explore" className="text-stone-500 hover:text-stone-300 text-sm">← Explore more entities</Link>
         </div>
       </footer>

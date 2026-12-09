@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import PageHero from '../components/PageHero';
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
@@ -14,41 +15,17 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main className="min-h-screen">
-      {/* Hero */}
-      <section className="min-h-[400px] flex flex-col justify-center items-center px-6 relative overflow-hidden">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: 'url(/herobg2.jpg)',
-          }}
-        />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-stone-950/70" />
-        {/* Inner Shadow / Vignette */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at center, rgba(12,10,8,0) 0%, rgba(12,10,8,0.3) 50%, rgba(12,10,8,1) 100%)'
-          }}
-        />
-        
-        <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-          <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">About This Archive</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-light mb-6">
-            When Survivors Became Witnesses
-          </h1>
-          <p className="text-stone-300 text-lg max-w-3xl mx-auto leading-relaxed">
-            The Eichmann Trial placed Holocaust testimony at the center of a public proceeding 
-            for the first time. This archive preserves that moment.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="About this archive"
+        title="When survivors became witnesses"
+        lede="The Eichmann Trial placed Holocaust testimony at the centre of a public proceeding for the first time. This archive keeps that record whole, in English and Hebrew, and readable."
+        image="/herobg2.jpg"
+      />
 
       {/* A Personal Note */}
-      <section className="py-20 px-6 border-b border-stone-900 bg-gradient-to-b from-stone-900/50 to-stone-950">
-        <div className="max-w-3xl mx-auto">
-          <p className="text-stone-600 text-xs tracking-[0.3em] uppercase mb-6 text-center">Why I Built This</p>
+      <section className="py-20 border-b border-stone-800 bg-gradient-to-b from-stone-900/50 to-stone-950">
+        <div className="wrap [&>*]:max-w-3xl">
+          <p className="text-brass text-xs tracking-[0.3em] uppercase mb-6">Why I Built This</p>
           
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed font-light">
             <p>
@@ -90,8 +67,8 @@ export default function AboutPage() {
       </section>
 
       {/* The Significance */}
-      <section className="py-16 px-6 border-b border-stone-900">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-16 border-b border-stone-800">
+        <div className="wrap [&>*]:max-w-3xl">
           <h2 className="font-serif text-3xl font-light mb-8">A Turning Point</h2>
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed">
             <p>
@@ -113,8 +90,8 @@ export default function AboutPage() {
       </section>
 
       {/* The Record */}
-      <section className="py-16 px-6 border-b border-stone-900 bg-stone-900/30">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-16 border-b border-stone-800 bg-stone-900/30">
+        <div className="wrap [&>*]:max-w-3xl">
           <h2 className="font-serif text-3xl font-light mb-8">The Historical Record</h2>
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed mb-12">
             <p>
@@ -124,19 +101,19 @@ export default function AboutPage() {
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="text-center p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900">
               <p className="font-serif text-4xl text-stone-200 mb-2">110+</p>
               <p className="text-stone-500 text-sm">Witnesses</p>
             </div>
-            <div className="text-center p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900">
               <p className="font-serif text-4xl text-stone-200 mb-2">121</p>
               <p className="text-stone-500 text-sm">Sessions</p>
             </div>
-            <div className="text-center p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900">
               <p className="font-serif text-4xl text-stone-200 mb-2">75</p>
               <p className="text-stone-500 text-sm">Volumes</p>
             </div>
-            <div className="text-center p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900">
               <p className="font-serif text-4xl text-stone-200 mb-2">1000s</p>
               <p className="text-stone-500 text-sm">Pages</p>
             </div>
@@ -145,8 +122,8 @@ export default function AboutPage() {
       </section>
 
       {/* This Archive */}
-      <section className="py-16 px-6 border-b border-stone-900">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-16 border-b border-stone-800">
+        <div className="wrap [&>*]:max-w-3xl">
           <h2 className="font-serif text-3xl font-light mb-8">This Digital Archive</h2>
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed">
             <p>
@@ -165,28 +142,28 @@ export default function AboutPage() {
       </section>
 
       {/* What's Included */}
-      <section className="py-16 px-6 border-b border-stone-900 bg-stone-900/30">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-16 border-b border-stone-800 bg-stone-900/30">
+        <div className="wrap [&>*]:max-w-3xl">
           <h2 className="font-serif text-3xl font-light mb-8">What the Archive Includes</h2>
           
           <div className="grid gap-4">
-            <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
+            <div className="flex gap-4 items-start p-4 rounded-2xl border border-stone-800 bg-stone-900/20">
               <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">Full trial transcripts across all 75 volumes</p>
             </div>
-            <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
+            <div className="flex gap-4 items-start p-4 rounded-2xl border border-stone-800 bg-stone-900/20">
               <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">Testimony from over 110 witnesses</p>
             </div>
-            <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
+            <div className="flex gap-4 items-start p-4 rounded-2xl border border-stone-800 bg-stone-900/20">
               <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">Structured witness profiles with biographical and contextual information</p>
             </div>
-            <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
+            <div className="flex gap-4 items-start p-4 rounded-2xl border border-stone-800 bg-stone-900/20">
               <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">Linked entities: people, places, organizations, and events mentioned across testimonies</p>
             </div>
-            <div className="flex gap-4 items-start p-4 border border-stone-800 bg-stone-900/20">
+            <div className="flex gap-4 items-start p-4 rounded-2xl border border-stone-800 bg-stone-900/20">
               <span className="text-brass mt-1">•</span>
               <p className="text-stone-400">A navigable representation of the trial structure and proceedings</p>
             </div>
@@ -199,33 +176,33 @@ export default function AboutPage() {
       </section>
 
       {/* Exploring */}
-      <section className="py-16 px-6 border-b border-stone-900">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-16 border-b border-stone-800">
+        <div className="wrap [&>*]:max-w-3xl">
           <h2 className="font-serif text-3xl font-light mb-8">Exploring the Trial</h2>
           <p className="text-stone-400 text-lg leading-relaxed mb-8">
             Visitors can explore the archive in multiple ways:
           </p>
           
           <div className="grid md:grid-cols-2 gap-6">
-            <div className="p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900/50">
               <h3 className="text-stone-200 font-medium mb-2">Through the Witnesses</h3>
               <p className="text-stone-500 text-sm">
                 Browse individual testimonies and discover who testified and what they experienced
               </p>
             </div>
-            <div className="p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900/50">
               <h3 className="text-stone-200 font-medium mb-2">Through Connections</h3>
               <p className="text-stone-500 text-sm">
                 Navigate links between witnesses, locations, events, and the people they mentioned
               </p>
             </div>
-            <div className="p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900/50">
               <h3 className="text-stone-200 font-medium mb-2">Sequentially</h3>
               <p className="text-stone-500 text-sm">
                 Follow the trial as it unfolded, from opening statement to verdict
               </p>
             </div>
-            <div className="p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900/50">
               <h3 className="text-stone-200 font-medium mb-2">Across Testimonies</h3>
               <p className="text-stone-500 text-sm">
                 View related testimony through linked entities and cross-references
@@ -241,15 +218,15 @@ export default function AboutPage() {
       </section>
 
       {/* AI Assisted Viewing */}
-      <section className="py-16 px-6 border-b border-stone-900 bg-stone-900/30">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-16 border-b border-stone-800 bg-stone-900/30">
+        <div className="wrap [&>*]:max-w-3xl">
           <h2 className="font-serif text-3xl font-light mb-8">AI Assisted Viewing</h2>
           <p className="text-stone-400 text-lg leading-relaxed mb-8">
             The archive offers an optional AI assisted viewing mode designed to support understanding 
             of complex and lengthy testimony.
           </p>
           
-          <div className="bg-stone-900/50 border border-stone-800 p-8 mb-8">
+          <div className="bg-stone-900/50 rounded-2xl border border-stone-800 p-8 mb-8">
             <p className="text-stone-300 mb-4">When enabled, the guide can:</p>
             <ul className="space-y-3 text-stone-400">
               <li className="flex gap-3">
@@ -286,8 +263,8 @@ export default function AboutPage() {
       </section>
 
       {/* Approach */}
-      <section className="py-16 px-6 border-b border-stone-900">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-16 border-b border-stone-800">
+        <div className="wrap [&>*]:max-w-3xl">
           <h2 className="font-serif text-3xl font-light mb-8">Our Approach</h2>
           <div className="space-y-6 text-stone-400 text-lg leading-relaxed">
             <p>
@@ -307,11 +284,11 @@ export default function AboutPage() {
       </section>
 
       {/* Begin Exploring */}
-      <section className="py-16 px-6 border-b border-stone-900 bg-stone-900/30">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-16 border-b border-stone-800 bg-stone-900/30">
+        <div className="wrap [&>*]:max-w-3xl">
           <h2 className="font-serif text-3xl font-light mb-12">Begin Exploring</h2>
           
-          <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+          <div className="grid md:grid-cols-2 gap-6 max-w-2xl">
             <Link 
               href="/witnesses" 
               className="p-6 border border-stone-700 hover:border-stone-500 hover:bg-stone-900/50 transition-all group"
@@ -332,8 +309,8 @@ export default function AboutPage() {
       </section>
 
       {/* Acknowledgments */}
-      <section className="py-16 px-6 border-b border-stone-900">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-16 border-b border-stone-800">
+        <div className="wrap [&>*]:max-w-3xl">
           <h2 className="font-serif text-3xl font-light mb-8">Acknowledgments</h2>
           
           <div className="space-y-4 text-stone-400">
@@ -354,17 +331,17 @@ export default function AboutPage() {
       </section>
 
       {/* Credits & Contributors */}
-      <section className="py-16 px-6 border-b border-stone-900 bg-stone-900/30">
-        <div className="max-w-3xl mx-auto">
-          <h2 className="font-serif text-3xl font-light mb-8 text-center">Credits & Contributors</h2>
-          <p className="text-stone-400 text-center mb-10">
+      <section className="py-16 border-b border-stone-800 bg-stone-900/30">
+        <div className="wrap [&>*]:max-w-3xl">
+          <h2 className="font-serif text-3xl font-light mb-8">Credits & Contributors</h2>
+          <p className="text-stone-400 mb-10">
             This project was made possible through the generous contributions of researchers, 
             scholars, and technologists who shared their expertise and knowledge.
           </p>
           
           <div className="space-y-8">
             {/* Prof. Renana Keydar */}
-            <div className="p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900/50">
               <h3 className="text-stone-200 font-medium text-lg mb-2">
                 <a 
                   href="https://renanakeydar.huji.ac.il/" 
@@ -391,7 +368,7 @@ export default function AboutPage() {
             </div>
 
             {/* Tamar Shafran */}
-            <div className="p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900/50">
               <h3 className="text-stone-200 font-medium text-lg mb-2">
                 <a 
                   href="https://en-digitalhumanities.huji.ac.il/people/tamar-shafran" 
@@ -410,7 +387,7 @@ export default function AboutPage() {
             </div>
 
             {/* Shem Magnezi */}
-            <div className="p-6 border border-stone-800 bg-stone-900/50">
+            <div className="p-6 rounded-2xl border border-stone-800 bg-stone-900/50">
               <h3 className="text-stone-200 font-medium text-lg mb-2">
                 <a 
                   href="https://x.com/shemag8" 
@@ -432,8 +409,8 @@ export default function AboutPage() {
       </section>
 
       {/* Holocaust IO */}
-      <section className="py-16 px-6 border-b border-stone-900 bg-stone-900/30">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-16 border-b border-stone-800 bg-stone-900/30">
+        <div className="wrap [&>*]:max-w-3xl">
           <div className="flex justify-center mb-6">
             <img 
               src="/holocaust-io-logo.png" 
@@ -462,8 +439,8 @@ export default function AboutPage() {
       </section>
 
       {/* Dedication */}
-      <section className="py-20 px-6">
-        <div className="max-w-2xl mx-auto text-center">
+      <section className="py-20">
+        <div className="wrap [&>*]:max-w-2xl">
           <blockquote className="font-serif text-xl md:text-2xl text-stone-300 font-light italic leading-relaxed">
             &quot;This project is dedicated to the memory of the six million Jews murdered in the 
             Holocaust, and to the survivors whose testimonies ensure we never forget.&quot;
@@ -472,8 +449,8 @@ export default function AboutPage() {
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 border-t border-stone-900">
-        <div className="max-w-4xl mx-auto text-center">
+      <footer className="py-12 border-t border-stone-800">
+        <div className="wrap [&>*]:max-w-4xl">
           <p className="text-stone-600 text-sm">
             The Eichmann Trial Digital Archive • December 2025
           </p>

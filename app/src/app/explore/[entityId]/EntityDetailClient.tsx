@@ -148,10 +148,10 @@ export default function EntityDetailClient() {
   const typeInfo = typeLabels[entity.type] || { label: entity.type, icon: '•', color: 'text-stone-400' };
 
   return (
-    <main className="min-h-screen pt-20">
+    <main className="min-h-screen pt-24">
       {/* Entity Header */}
-      <section className="py-12 px-6 border-b border-stone-900">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-12 border-b border-stone-900">
+        <div className="wrap">
           <Link href="/explore" className="text-stone-500 hover:text-stone-300 text-sm mb-6 inline-block">
             ← Back to Explore
           </Link>
@@ -197,8 +197,8 @@ export default function EntityDetailClient() {
 
       {/* Sessions */}
       {entity.sessions && entity.sessions.length > 0 && (
-        <section className="py-8 px-6 border-b border-stone-900 bg-stone-900/30">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-8 border-b border-stone-900 bg-stone-900/30">
+          <div className="wrap">
             <h3 className="text-sm text-stone-500 uppercase tracking-wider mb-4">
               Mentioned in Sessions
             </h3>
@@ -218,8 +218,8 @@ export default function EntityDetailClient() {
 
       {/* Linked Witnesses */}
       {linkedWitnesses.length > 0 && (
-        <section className="py-12 px-6 border-b border-stone-900">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-12 border-b border-stone-900">
+          <div className="wrap">
             <h3 className="font-serif text-2xl mb-6">
               Witnesses who mentioned this {typeInfo.label.toLowerCase()}
             </h3>
@@ -247,8 +247,8 @@ export default function EntityDetailClient() {
 
       {/* Linked Entities */}
       {linkedEntities.length > 0 && (
-        <section className="py-12 px-6 border-b border-stone-900 bg-stone-900/20">
-          <div className="max-w-7xl mx-auto">
+        <section className="py-12 border-b border-stone-900 bg-stone-900/20">
+          <div className="wrap">
             <h3 className="font-serif text-2xl mb-6">
               Related Entities
             </h3>
@@ -283,8 +283,8 @@ export default function EntityDetailClient() {
 
       {/* No connections message */}
       {linkedEntities.length === 0 && linkedWitnesses.length === 0 && (
-        <section className="py-12 px-6">
-          <div className="max-w-7xl mx-auto text-center">
+        <section className="py-12">
+          <div className="wrap text-center">
             <p className="text-stone-500">
               No direct connections found for this entity.
             </p>
@@ -294,7 +294,7 @@ export default function EntityDetailClient() {
 
       {/* Footer */}
       <footer className="py-8 px-6 border-t border-stone-900">
-        <div className="max-w-7xl mx-auto text-center">
+        <div className="wrap text-center">
           <Link href="/explore" className="text-stone-500 hover:text-stone-300 text-sm">
             ← Explore more entities
           </Link>

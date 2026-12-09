@@ -1,243 +1,102 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+// All witnesses, in the order they were heard: the same cards as the home page, with a filter.
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import PageHero from '../components/PageHero';
+import DATES from '@/lib/session-dates.json';
 
-interface Witness {
-  id: string;
-  name: string;
-  hebrewName?: string;
-  englishName?: string;
-  type: string;
-  role?: string;
-  isWitness: boolean;
-  category?: string;
-  sessions: number[];
-  mentions: number;
-  hasTestimony?: boolean;
-  testimonyFile?: string;
-  testimonyChars?: number;
-  image?: string;
-}
+type W = { id: string; nameEn: string; nameHe: string; role: string; sessions: number[]; summaryEn?: string; href: string; image?: string };
 
-interface EntitiesData {
-  metadata: {
-    witnessesTotal?: number;
-  };
-  nodes: Witness[];
-}
+const ROLE: Record<string, string> = {
+  SURVIVOR: 'Survivor', RESISTANCE_FIGHTER: 'Resistance fighter', HISTORIAN_OR_EXPERT: 'Historian or expert', JEWISH_LEADER_OR_OFFICIAL: 'Jewish leader or official',
+  INVESTIGATOR_OR_POLICE: 'Police investigator', RESCUER: 'Rescuer', ACCUSED: 'The accused', DEFENDANT: 'The accused',
+};
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const when = (s: number[]) => {
+  const d = (DATES as Record<string, string>)[String(s[0])];
+  const date = d && !d.includes('/') ? `${Number(d.slice(8, 10))} ${MONTHS[Number(d.slice(5, 7)) - 1]} 1961` : '';
+  const label = s.length === 1 ? `Session ${s[0]}` : s.length > 3 ? `Sessions ${s[0]}–${s[s.length - 1]}` : `Sessions ${s.join(', ')}`;
+  return date ? `${label} · ${date}` : label;
+};
+const one = (t?: string) => (t || '').replace(/\s+/g, ' ').split(/(?<=\.)\s/)[0];
 
 export default function WitnessesClient() {
-  const [data, setData] = useState<EntitiesData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [isV2, setIsV2] = useState(false);
+  const [list, setList] = useState<W[] | null>(null);
+  const [q, setQ] = useState('');
 
   useEffect(() => {
-    async function loadData() {
-      try {
-        const res = await fetch('/data/entities-consolidated.json');
-        const json: EntitiesData = await res.json();
-        // the new testimony list (from the trial database) where it is bound
-        const v2 = await fetch('/api/v2/doc?key=witnesses').catch(() => null);
-        if (v2 && v2.ok) {
-          const list: { id: string; nameEn: string; nameHe: string; role: string; sessions: number[] }[] = await v2.json();
-          const images: Record<string, string> = await fetch('/data/witness-images.json').then(r => r.json()).catch(() => ({}));
-          const nodes: Witness[] = list.map(w => ({
-            id: w.id, name: w.nameEn, hebrewName: w.nameHe, type: 'PERSON', role: w.role, isWitness: true,
-            sessions: w.sessions, mentions: 0, image: images[w.id],
-          }));
-          // the two witnesses heard behind closed doors (Hebrew record only) keep their archive pages
-          for (const n of json.nodes) if (n.isWitness && /^Anonymous Witness/.test(n.name)) nodes.push(n);
-          nodes.sort((a, b) => (a.sessions[0] ?? 999) - (b.sessions[0] ?? 999));
-          setData({ metadata: {}, nodes });
-          setIsV2(true);
-        } else {
-          setData(json);
-        }
-      } catch (error) {
-        console.error('Failed to load data:', error);
-      } finally {
-        setLoading(false);
+    (async () => {
+      const images: Record<string, string> = await fetch('/data/witness-images.json').then((r) => r.json()).catch(() => ({}));
+      const v2 = await fetch('/api/v2/doc?key=witnesses').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (v2) {
+        const ws: W[] = (v2 as Omit<W, 'href' | 'image'>[]).map((w) => ({ ...w, href: `/t/${w.id}`, image: images[w.id] }));
+        ws.sort((a, b) => (a.sessions[0] ?? 999) - (b.sessions[0] ?? 999));
+        setList(ws);
+        return;
       }
-    }
-    
-    loadData();
+      // without the trial database: the archive's earlier list
+      const old = await fetch('/data/entities-consolidated.json').then((r) => r.json());
+      setList(old.nodes.filter((n: { isWitness: boolean }) => n.isWitness).map((n: { id: string; name: string; hebrewName?: string; sessions?: number[]; image?: string }) => ({
+        id: n.id, nameEn: n.name, nameHe: n.hebrewName || '', role: 'WITNESS', sessions: n.sessions || [], href: `/witnesses/${encodeURIComponent(n.name)}`, image: n.image,
+      })));
+    })();
   }, []);
 
-  // Get witnesses from nodes (isWitness = true)
-  const allWitnesses = data?.nodes.filter(n => n.isWitness) || [];
-
-  // Filter witnesses
-  const filteredWitnesses = allWitnesses.filter(w => {
-    const matchesSearch = !searchQuery || 
-      w.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (w.hebrewName && w.hebrewName.includes(searchQuery));
-    
-    return matchesSearch;
-  }) || [];
-
-  if (loading) {
-    return (
-      <main className="min-h-screen flex items-center justify-center">
-        <div className="text-stone-500">Loading witnesses...</div>
-      </main>
-    );
-  }
+  const shown = useMemo(() => {
+    const t = q.trim().toLowerCase();
+    if (!list || !t) return list || [];
+    return list.filter((w) => w.nameEn.toLowerCase().includes(t) || w.nameHe.includes(q.trim()) || (w.summaryEn || '').toLowerCase().includes(t));
+  }, [list, q]);
+  const witnesses = list ? list.filter((w) => w.role !== 'ACCUSED' && w.role !== 'DEFENDANT').length : 110;
 
   return (
-    <main className="min-h-screen">
-      {/* Hero */}
-      <section className="min-h-[400px] flex flex-col justify-center items-center px-6 relative overflow-hidden">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: 'url(/herobg2.jpg)',
-          }}
-        />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-stone-950/70" />
-        {/* Inner Shadow / Vignette */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at center, rgba(12,10,8,0) 0%, rgba(12,10,8,0.3) 50%, rgba(12,10,8,1) 100%)'
-          }}
-        />
-        
-        <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-          <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">The Voices</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-light mb-6">
-            Witnesses of the Trial
-          </h1>
-          <p className="text-stone-300 text-lg max-w-3xl mx-auto leading-relaxed mb-8">
-            {isV2 ? (
-              <>{allWitnesses.filter(w => w.role !== 'ACCUSED').length} witnesses testified at the Eichmann trial, and the accused testified in his own defence.
-              Click on any name to read the full testimony, in English and Hebrew.</>
-            ) : (
-              <>{allWitnesses.length} witnesses testified at the Eichmann trial.
-              Click on any witness to read their full testimony.</>
-            )}
-          </p>
-          
-          {/* Search */}
-          <div className="max-w-md mx-auto">
-            <input
-              type="text"
-              placeholder="Search witnesses by name..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-stone-900/80 border border-stone-700 px-4 py-3 text-stone-200 placeholder-stone-500 focus:outline-none focus:border-stone-500 text-center backdrop-blur-sm"
-            />
-            
-            {searchQuery && (
-              <div className="mt-3 flex items-center justify-center gap-4">
-                <p className="text-stone-400 text-sm">
-                  Showing {filteredWitnesses.length} of {allWitnesses.length}
-                </p>
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="text-stone-300 text-sm hover:text-white"
-                >
-                  Clear
-                </button>
+    <main className="min-h-screen pb-24">
+      <PageHero
+        eyebrow="The voices"
+        title="The witnesses of the trial"
+        lede={<>{witnesses} people testified at the trial, in the order they were heard, and the accused testified in his own defence. Each testimony is here in English and Hebrew, line by line.</>}
+        image="/herobg2.jpg"
+      >
+        <div className="max-w-2xl">
+          <label className="flex items-center border rounded-xl border-stone-700 bg-stone-950/85 backdrop-blur-sm shadow-lg shadow-black/30 focus-within:border-brass transition-colors">
+            <svg aria-hidden className="ml-5 w-5 h-5 text-stone-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="7" strokeWidth="1.5" /><path d="M20 20l-3.5-3.5" strokeWidth="1.5" strokeLinecap="round" /></svg>
+            <input value={q} onChange={(e) => setQ(e.target.value)} dir="auto" placeholder="Find a witness by name, place or subject…" aria-label="Find a witness"
+              className="w-full bg-transparent outline-none text-stone-100 placeholder:text-stone-500 px-4 py-3.5 text-base" />
+            {q && <button type="button" onClick={() => setQ('')} className="px-4 text-stone-500 hover:text-stone-200" aria-label="Clear">×</button>}
+          </label>
+          {q && list && <p className="mt-2 text-sm text-stone-400">{shown.length} of {list.length}</p>}
+        </div>
+      </PageHero>
+
+      <div className="wrap pt-10">
+        {!list && <p className="text-stone-500">Loading the witnesses…</p>}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {shown.map((w) => (
+            <Link key={w.id} href={w.href} className="group flex flex-col rounded-2xl border border-stone-800 bg-stone-900 overflow-hidden hover:border-brass/60 transition-colors">
+              <div className="relative aspect-[4/3] bg-stone-900">
+                {w.image ? (
+                  <Image src={w.image} alt={w.nameEn} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover object-top grayscale group-hover:grayscale-0 transition-all duration-500" />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center"><span className="font-hebrew text-6xl text-stone-700">{(w.nameHe || w.nameEn).charAt(0)}</span></div>
+                )}
               </div>
-            )}
-          </div>
+              <div className="p-5 flex flex-col gap-1 flex-1">
+                <p className="text-xs text-stone-500">{when(w.sessions)}</p>
+                <p className="font-serif text-xl text-stone-100 leading-snug">{w.nameEn}</p>
+                {w.nameHe && <p className="font-hebrew text-base text-stone-500 text-left" lang="he" dir="rtl">{w.nameHe}</p>}
+                {w.summaryEn && <p className="mt-2 text-sm text-stone-400 leading-relaxed line-clamp-3">{one(w.summaryEn)}</p>}
+                <p className="mt-auto pt-3 flex items-center justify-between text-xs">
+                  <span className="text-stone-500">{ROLE[w.role] || 'Witness'}</span>
+                  <span className="text-brass-soft">Read →</span>
+                </p>
+              </div>
+            </Link>
+          ))}
         </div>
-      </section>
-
-      {/* Witnesses Grid */}
-      <section className="py-12 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {filteredWitnesses.map((witness, index) => (
-              <WitnessCard key={`${witness.name}-${index}`} witness={witness} />
-            ))}
-          </div>
-
-          {filteredWitnesses.length === 0 && (
-            <div className="text-center py-16">
-              <p className="text-stone-500">No witnesses found</p>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-12 px-6 border-t border-stone-900">
-        <div className="max-w-7xl mx-auto text-center">
-          <p className="text-stone-600 text-sm">
-            {isV2
-              ? 'Each testimony is cut from the court transcript of all 121 sessions, in English and in the Hebrew protocol.'
-              : 'Witnesses validated against the official Yad Vashem list of 108 trial witnesses.'}
-          </p>
-        </div>
-      </footer>
+        {list && shown.length === 0 && <p className="text-stone-500 py-16">No witness matches “{q}”.</p>}
+      </div>
     </main>
-  );
-}
-
-// Witness Card Component
-function WitnessCard({ witness }: { witness: Witness }) {
-  const hebrewInitial = witness.hebrewName?.charAt(0) || witness.name.charAt(0);
-  const [imageError, setImageError] = useState(false);
-  
-  return (
-    <Link 
-      href={`/witnesses/${encodeURIComponent(witness.name)}`}
-      className="group block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all duration-300 relative overflow-hidden"
-    >
-      {/* Witness Photo or Initial */}
-      <div className="relative w-full aspect-[3/4] bg-stone-900 overflow-hidden">
-        {witness.image && !imageError ? (
-          <Image
-            src={witness.image}
-            alt={witness.name}
-            fill
-            className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            onError={() => setImageError(true)}
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-stone-900">
-            <span className="text-stone-600 group-hover:text-stone-500 text-6xl font-serif">
-              {hebrewInitial}
-            </span>
-          </div>
-        )}
-        
-        {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-        
-        {/* Name overlay */}
-        <div className="absolute bottom-0 left-0 right-0 p-4">
-          <h3 className="font-serif text-lg text-white mb-0.5 group-hover:text-amber-100 transition-colors">
-            {witness.name}
-          </h3>
-          <p className="text-stone-400 text-sm" dir="rtl">
-            {witness.hebrewName}
-          </p>
-        </div>
-      </div>
-
-      {/* Metadata Footer */}
-      <div className="p-4 border-t border-stone-800">
-        <div className="flex items-center justify-between">
-          <div className="flex flex-wrap gap-2 text-xs">
-            {witness.sessions && witness.sessions.length > 0 && (
-              <span className="border border-stone-800 px-2 py-1 text-stone-500">
-                Session{witness.sessions.length > 1 ? 's' : ''} {witness.sessions.slice(0, 2).join(', ')}{witness.sessions.length > 2 ? '...' : ''}
-              </span>
-            )}
-          </div>
-          <span className="text-stone-500 text-xs group-hover:text-stone-400">
-            {witness.hasTestimony ? 'Read →' : 'View →'}
-          </span>
-        </div>
-      </div>
-    </Link>
   );
 }

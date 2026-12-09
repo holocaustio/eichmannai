@@ -17,16 +17,16 @@ const DOORS = [
   { href: '/witnesses', title: 'Hear the witnesses', body: 'The 110 people who testified, in the order they were heard, each with a summary and the moments that matter.' },
   { href: '/sessions', title: 'Follow the sessions', body: 'All 121 sittings of the court, from the charges on 11 April to the sentence on 15 December 1961.' },
   { href: '/explore', title: 'Explore what they named', body: 'People, places, organisations, documents and events, each tied to the line of testimony it comes from.' },
-  { href: '/s/115', title: 'Read the Judgment', body: 'What the court found, read over four sessions in December 1961: the court’s own account of the facts.' },
+  { href: '/verdict', title: 'Read the Judgment', body: 'What the court found, read over four sessions in December 1961: the court’s own account of the facts.' },
 ];
 
 const PHASES = [
   { id: 'pre', a: 1, b: 5, label: 'Charges and jurisdiction', href: '/sessions#p-pre', tone: 'bg-stone-700' },
-  { id: 'open', a: 6, b: 8, label: 'Opening speech', href: '/s/6', tone: 'bg-[#8a6d2c]' },
+  { id: 'open', a: 6, b: 8, label: 'Opening speech', href: '/opening-statement', tone: 'bg-[#8a6d2c]' },
   { id: 'pros', a: 9, b: 74, label: 'Prosecution witnesses', href: '/sessions#p-pros', tone: 'bg-[#5b4f3a]' },
   { id: 'acc', a: 75, b: 107, label: 'The accused testifies', href: '/sessions#p-acc', tone: 'bg-[#7a6544]' },
   { id: 'close', a: 108, b: 114, label: 'Closing arguments', href: '/sessions#p-close', tone: 'bg-stone-700' },
-  { id: 'judg', a: 115, b: 121, label: 'Judgment and sentence', href: '/s/115', tone: 'bg-brass' },
+  { id: 'judg', a: 115, b: 121, label: 'Judgment and sentence', href: '/verdict', tone: 'bg-brass' },
 ];
 
 const START = [
@@ -45,20 +45,20 @@ export default function Home() {
         <div className="absolute inset-0 bg-stone-950/75" aria-hidden />
         <div className="absolute inset-0" style={{ background: 'linear-gradient(to bottom, rgba(14,13,11,.2) 0%, rgba(14,13,11,.55) 60%, #0e0d0b 100%)' }} aria-hidden />
 
-        <div className="relative max-w-5xl mx-auto px-6 pt-36 pb-16 text-center">
+        <div className="relative wrap pt-32 md:pt-40 pb-16">
           <p className="text-brass text-xs tracking-[0.25em] uppercase mb-5">Jerusalem, 1961</p>
-          <h1 className="font-serif text-4xl md:text-6xl font-normal leading-[1.08] mb-6 text-stone-50">
+          <h1 className="font-serif text-4xl md:text-6xl font-normal leading-[1.08] mb-6 text-stone-50 max-w-4xl">
             The Holocaust, told in a courtroom, by the people who lived it
           </h1>
-          <p className="text-stone-300 text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+          <p className="text-stone-300 text-lg max-w-2xl leading-relaxed mb-10">
             The complete record of the trial of Adolf Eichmann: every session in English and in the Hebrew protocol, and every witness, line by line.
           </p>
-          <div id="search">
-            <TrialSearch withAsk />
+          <div id="search" className="max-w-2xl">
+            <TrialSearch withAsk align="left" />
           </div>
           <p className="text-stone-500 text-xs mt-3">Search finds names, places and words. Ask answers in plain words, quoting the record and citing the line.</p>
 
-          <dl className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-px bg-stone-800 border border-stone-800 rounded-2xl overflow-hidden text-left">
+          <dl className="mt-14 max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-px bg-stone-800 border border-stone-800 rounded-2xl overflow-hidden text-left">
             {STATS.map((s) => (
               <div key={s.label} className="bg-stone-950/90 px-5 py-4">
                 <dt className="sr-only">{s.label}</dt>
@@ -71,8 +71,8 @@ export default function Home() {
       </section>
 
       {/* Four ways into the record */}
-      <section className="px-6 py-20">
-        <div className="max-w-6xl mx-auto">
+      <section className="py-20">
+        <div className="wrap">
           <p className="text-brass text-xs tracking-[0.25em] uppercase mb-3">Where to begin</p>
           <h2 className="font-serif text-3xl md:text-4xl mb-10">Four ways into the record</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -89,8 +89,8 @@ export default function Home() {
       </section>
 
       {/* The shape of the trial */}
-      <section className="px-6 pb-20">
-        <div className="max-w-6xl mx-auto">
+      <section className="pb-20">
+        <div className="wrap">
           <div className="flex items-baseline justify-between gap-4 flex-wrap mb-6">
             <h2 className="font-serif text-3xl md:text-4xl">The trial, session by session</h2>
             <Link href="/sessions" className="text-sm text-brass-soft hover:text-brass">All 121 sessions →</Link>
@@ -118,8 +118,8 @@ export default function Home() {
       </section>
 
       {/* Testimonies to begin with */}
-      <section className="px-6 py-20 border-t border-stone-800 bg-stone-900/40">
-        <div className="max-w-6xl mx-auto">
+      <section className="py-20 border-t border-stone-800 bg-stone-900/40">
+        <div className="wrap">
           <div className="flex items-baseline justify-between gap-4 flex-wrap mb-8">
             <h2 className="font-serif text-3xl md:text-4xl">Testimonies to begin with</h2>
             <Link href="/witnesses" className="text-sm text-brass-soft hover:text-brass">All 110 witnesses →</Link>
@@ -142,8 +142,8 @@ export default function Home() {
       </section>
 
       {/* Why this trial */}
-      <section className="px-6 py-24 border-t border-stone-800">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-24 border-t border-stone-800">
+        <div className="wrap"><div className="max-w-3xl">
           <p className="text-brass text-xs tracking-[0.25em] uppercase mb-3">Why this trial</p>
           <h2 className="font-serif text-3xl md:text-4xl mb-8">When the Holocaust was first heard, not only documented</h2>
           <div className="space-y-5 text-stone-300 text-lg leading-relaxed">
@@ -155,7 +155,7 @@ export default function Home() {
             <Link href="/witnesses" className="px-5 py-3 rounded-xl bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft">Begin with the witnesses</Link>
             <Link href="/about" className="px-5 py-3 rounded-xl border border-stone-700 text-stone-200 text-sm hover:border-stone-500">About this archive</Link>
           </div>
-        </div>
+        </div></div>
       </section>
     </main>
   );

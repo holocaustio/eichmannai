@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import PageHero from '../components/PageHero';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -19,10 +20,11 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 
 export default function DevelopersPage() {
   return (
-    <main className="min-h-screen pt-32 pb-24 px-6">
-      <article className="max-w-3xl mx-auto text-stone-300 leading-relaxed space-y-4">
+    <main className="min-h-screen pb-24">
+      <PageHero eyebrow="The Eichmann Trial archive" title="The trial record, for developers and AI agents" image="/herobg2.jpg" />
+      <div className="wrap pt-10">
+      <article className="max-w-3xl text-stone-300 leading-relaxed space-y-4">
         <p className="text-stone-500 text-xs tracking-[0.3em] uppercase">Developers</p>
-        <h1 className="font-serif text-4xl font-light text-stone-100">The trial record, for developers and AI agents</h1>
         <p>
           The complete court record of the 1961 trial of Adolf Eichmann is open to software: all 121 sessions in English (the Nizkor Project transcript) and in Hebrew
           (the protocol published by the Israel State Archives), the testimony of 110 witnesses aligned line by line across both languages, and about 8,000 people,
@@ -143,6 +145,7 @@ curl -H "Accept: text/markdown" "${O}/witnesses"`}</Code>
           on, so check the line before you rely on it. Read more <Link href="/about" className="underline">about the archive</Link>, or <Link href="/contact" className="underline">contact us</Link> about a mistake.
         </p>
       </article>
+      </div>
     </main>
   );
 }

@@ -5,9 +5,35 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useParams, useSearchParams, useRouter } from 'next/navigation';
 import MarkedText from '../../components/MarkedText';
+import PageHero from '../../components/PageHero';
 import { foldQuery } from '@/lib/fold';
 
-type Turn = { i: number; speaker: string | null; kind: string | null; witness: string | null; text: string };
+type Turn = { i: number; speaker: string | null; kind: string | null; witness: string | null; text: string; marks?: [number, number, string][] };
+
+// a long turn (the opening speech, the Judgment) is read as paragraphs: at its line breaks,
+// or, where it has none, every few sentences
+function paragraphs(text: string): [number, number][] {
+  const out: [number, number][] = [];
+  const breaks = [...text.matchAll(/\n+/g)];
+  if (breaks.length) {
+    let a = 0;
+    for (const b of breaks) { if (b.index! > a) out.push([a, b.index!]); a = b.index! + b[0].length; }
+    if (a < text.length) out.push([a, text.length]);
+  } else out.push([0, text.length]);
+  return out.flatMap(([a, b]) => {
+    if (b - a < 900) return [[a, b] as [number, number]];
+    const parts: [number, number][] = [];
+    const re = /[.!?]["”’)]?\s+(?=[A-Z\u0590-\u05FF"“])/g;
+    re.lastIndex = a;
+    let start = a, m: RegExpExecArray | null;
+    while ((m = re.exec(text)) && m.index < b) {
+      const end = m.index + m[0].length;
+      if (end - start >= 550) { parts.push([start, end]); start = end; }
+    }
+    if (start < b) parts.push([start, b]);
+    return parts;
+  });
+}
 
 function Session() {
   const { n } = useParams<{ n: string }>();
@@ -31,7 +57,7 @@ function Session() {
 
   useEffect(() => {
     setTurns(null);
-    fetch(`/api/v2/doc?session=${s}&lang=${lang}`).then((r) => r.json()).then((d) => setTurns(d.turns || []));
+    fetch(`/api/v2/doc?session=${s}&lang=${lang}&marks=1`).then((r) => r.json()).then((d) => setTurns(d.turns || []));
     fetch('/api/v2/doc?key=witnesses').then((r) => r.json()).then((ws: { id: string; nameEn: string }[]) => setNames(Object.fromEntries(ws.map((w) => [w.id, w.nameEn]))));
   }, [s, lang]);
 
@@ -44,18 +70,26 @@ function Session() {
   const he = lang === 'he';
   let last: string | null = null;
   return (
-    <main className="min-h-screen pt-28 pb-24 px-6">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-stone-500 text-xs tracking-[0.3em] uppercase mb-3">The court transcript</p>
-        <h1 className="font-serif text-4xl font-light mb-6">{s === 115 ? 'The Judgment' : `Session ${s}`}</h1>
-        {NOTE[s] && <p className="text-stone-400 mb-6 max-w-3xl leading-relaxed">{NOTE[s]}</p>}
-        <div className="flex gap-2 mb-10 text-sm">
-          {s > 1 && <Link href={`/s/${s === 9 ? 6 : s === 119 ? 115 : s - 1}?lang=${lang}`} className="border border-stone-800 px-3 py-1 text-stone-400 hover:border-stone-500">← {s === 9 ? 6 : s === 119 ? 115 : s - 1}</Link>}
-          {s < 121 && <Link href={`/s/${s === 6 ? 9 : s === 115 ? 119 : s + 1}?lang=${lang}`} className="border border-stone-800 px-3 py-1 text-stone-400 hover:border-stone-500">{s === 6 ? 9 : s === 115 ? 119 : s + 1} →</Link>}
-          <span className="w-4" />
-          <button onClick={() => router.push(`/s/${s}?lang=en`)} className={`px-3 py-1 border ${!he ? 'border-stone-300 text-stone-100' : 'border-stone-800 text-stone-500'}`}>English</button>
-          <button onClick={() => router.push(`/s/${s}?lang=he`)} className={`px-3 py-1 border ${he ? 'border-stone-300 text-stone-100' : 'border-stone-800 text-stone-500'}`}>עברית</button>
+    <main className="min-h-screen pb-24">
+      <PageHero
+        eyebrow="The court transcript"
+        title={s === 115 ? 'The Judgment' : s === 6 ? 'Session 6: the opening speech' : `Session ${s}`}
+        lede={NOTE[s]}
+        image={s === 115 ? '/herobg2.jpg' : '/herobg.jpg'}
+      >
+        <div className="flex flex-wrap gap-2 text-sm">
+          {s > 1 && <Link href={`/s/${s === 9 ? 6 : s === 119 ? 115 : s - 1}?lang=${lang}`} className="rounded-lg border border-stone-700 bg-stone-950/60 px-3 py-1.5 text-stone-300 hover:border-brass">← Session {s === 9 ? 6 : s === 119 ? 115 : s - 1}</Link>}
+          {s < 121 && <Link href={`/s/${s === 6 ? 9 : s === 115 ? 119 : s + 1}?lang=${lang}`} className="rounded-lg border border-stone-700 bg-stone-950/60 px-3 py-1.5 text-stone-300 hover:border-brass">Session {s === 6 ? 9 : s === 115 ? 119 : s + 1} →</Link>}
+          <Link href="/sessions" className="rounded-lg border border-stone-700 bg-stone-950/60 px-3 py-1.5 text-stone-300 hover:border-brass">All sessions</Link>
+          <span className="w-2" />
+          <div role="group" aria-label="Language" className="flex p-1 rounded-xl bg-stone-950/70 border border-stone-800">
+            <button onClick={() => router.push(`/s/${s}?lang=en`)} className={`px-3 py-1 rounded-lg ${!he ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>English</button>
+            <button onClick={() => router.push(`/s/${s}?lang=he`)} className={`px-3 py-1 rounded-lg ${he ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>עברית</button>
+          </div>
         </div>
+      </PageHero>
+      <div className="wrap pt-10">
+      <div className="max-w-4xl">
         {!turns && <p className="text-stone-500">Loading…</p>}
         {turns && turns.length === 0 && (
           <p className="text-stone-500">
@@ -66,7 +100,7 @@ function Session() {
         <div dir={he ? 'rtl' : 'ltr'} className="space-y-2">
           {turns?.map((t) => {
             const head = t.witness !== last && t.witness ? (
-              <Link href={`/t/${t.witness}#s${s}-t${t.i}-${lang}`} className="block mt-10 mb-3 text-xs tracking-[0.2em] uppercase text-brass-soft/80 hover:text-amber-100" dir="ltr">
+              <Link href={`/t/${t.witness}#s${s}-t${t.i}-${lang}`} className="block mt-10 mb-3 text-xs tracking-[0.2em] uppercase text-brass hover:text-brass-soft" dir="ltr">
                 Testimony of {names[t.witness] || t.witness} →
               </Link>
             ) : null;
@@ -75,17 +109,22 @@ function Session() {
               <div key={t.i}>
                 {head}
                 {t.kind === 'HEADING' ? (
-                  <h2 id={`s${s}-t${t.i}-${lang}`} className="font-serif text-2xl text-stone-200 mt-10 mb-3 scroll-mt-32">{t.text}</h2>
+                  <h2 id={`s${s}-t${t.i}-${lang}`} className="font-serif text-2xl md:text-3xl text-stone-100 mt-12 mb-4 scroll-mt-32">{t.text}</h2>
                 ) : (
-                <p id={`s${s}-t${t.i}-${lang}`} className={`leading-relaxed py-1 px-2 rounded scroll-mt-32 ${t.witness ? 'text-stone-200' : 'text-stone-400'} ${he ? 'text-right' : ''}`}>
-                  {t.speaker && <span className="text-xs text-stone-500 mx-2">{t.speaker}:</span>}
-                  <MarkedText text={t.text} terms={terms} />
-                </p>
+                <div id={`s${s}-t${t.i}-${lang}`} className={`font-serif text-[1.15rem] leading-relaxed py-1.5 px-3 -mx-3 rounded-md scroll-mt-32 ${t.witness ? 'text-stone-200' : 'text-stone-300'} ${he ? 'text-right' : ''}`}>
+                  {paragraphs(t.text).map(([a, b], k) => (
+                    <p key={k} className={k ? 'mt-4' : ''}>
+                      {k === 0 && t.speaker && <span className={`font-sans text-sm font-semibold text-brass ${he ? 'ml-2' : 'mr-2'}`}>{t.speaker}:</span>}
+                      <MarkedText text={t.text.slice(a, b)} marks={(t.marks || []).filter(([x, y]) => x >= a && y <= b).map(([x, y, id]) => [x - a, y - a, id] as [number, number, string])} terms={terms} />
+                    </p>
+                  ))}
+                </div>
                 )}
               </div>
             );
           })}
         </div>
+      </div>
       </div>
     </main>
   );

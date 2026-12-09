@@ -1,6 +1,7 @@
 // Reader and record documents: ?key=t:<witness> | t:<witness>:<session> | r:<entity> | witnesses | paths | manifest
 // and a session's transcript: ?session=<n>&lang=en|he
 import { trialDb, json, noDb, problem } from '@/lib/trial-db';
+import { matcher, markText } from '@/lib/marker';
 
 const KEY = /^(t:[a-z0-9-]+(:\d{1,3})?|r:[\w@.\-]+|witnesses|paths|manifest|explore)$/;
 
@@ -17,6 +18,11 @@ export async function GET(req: Request) {
       .prepare('SELECT i, speaker, kind, witness, text FROM turns WHERE session = ? AND lang = ? ORDER BY i')
       .bind(s, lang)
       .all<{ i: number; speaker: string | null; kind: string | null; witness: string | null; text: string }>();
+    // with marks=1, each turn also carries the names it mentions, as links into the graph
+    if (p.get('marks') === '1') {
+      const m = await matcher(db, lang);
+      if (m) return json({ session: s, lang, turns: results.map((t) => ({ ...t, marks: markText(m, t.text) })) }, 3600);
+    }
     return json({ session: s, lang, turns: results }, 3600);
   }
   const key = p.get('key') || '';

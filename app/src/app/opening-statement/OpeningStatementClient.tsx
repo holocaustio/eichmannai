@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useAIAssistant } from '../components/AIAssistant';
 import { parseEntityMarkers } from '../components/EntityLink';
+import PageHero from '../components/PageHero';
 
 type Language = 'en' | 'he';
 
@@ -58,70 +59,23 @@ export default function OpeningStatementClient() {
 
   return (
     <main className="min-h-screen">
-      {/* Hero */}
-      <section className="min-h-[400px] flex flex-col justify-center items-center px-6 relative overflow-hidden">
-        {/* Background Image */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: 'url(/herobg2.jpg)',
-          }}
-        />
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-stone-950/70" />
-        {/* Inner Shadow / Vignette */}
-        <div 
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background: 'radial-gradient(ellipse at center, rgba(12,10,8,0) 0%, rgba(12,10,8,0.3) 50%, rgba(12,10,8,1) 100%)'
-          }}
-        />
-        
-        <div className="max-w-4xl mx-auto text-center relative z-10 pt-32 pb-20" style={{ textShadow: '0 2px 8px rgba(0,0,0,0.5)' }}>
-          <p className="text-stone-300 text-xs tracking-[0.3em] uppercase mb-4">April 17-18, 1961 • Sessions 6-8</p>
-          <h1 className="font-serif text-4xl md:text-5xl font-light mb-6">
-            The Opening Statement
-          </h1>
-          <p className="text-stone-300 text-lg max-w-3xl mx-auto leading-relaxed mb-8">
-            Attorney General Gideon Hausner&apos;s historic address to the court
-          </p>
-          
-          {/* AI Guide Button */}
+      <PageHero eyebrow="17 and 18 April 1961 · Sessions 6 to 8" title="The Opening Statement" lede="Attorney General Gideon Hausner’s address to the court, delivered over three sessions." image="/herobg2.jpg">
+        <div className="flex flex-wrap items-center gap-3">
           <button onClick={openAssistant} className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft transition-colors">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} strokeLinecap="round" aria-hidden><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>
             Ask about the opening speech
           </button>
+          <div role="group" aria-label="Language" className="flex p-1 rounded-xl bg-stone-950/70 border border-stone-800">
+            <button onClick={() => setLanguage('en')} className={`px-3.5 py-1.5 text-sm rounded-lg ${language === 'en' ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>English</button>
+            <button onClick={() => setLanguage('he')} className={`px-3.5 py-1.5 text-sm rounded-lg ${language === 'he' ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>עברית</button>
+          </div>
         </div>
-      </section>
+      </PageHero>
 
       {/* Quote Section */}
-      <section className="py-12 px-6 border-b border-stone-900 bg-stone-900/50">
-        <div className="max-w-3xl mx-auto">
-          {/* Language Toggle */}
-          <div className="flex justify-center gap-2 mb-8">
-            <button
-              onClick={() => setLanguage('en')}
-              className={`px-4 py-2 text-sm border transition-colors ${
-                language === 'en'
-                  ? 'bg-stone-700 border-stone-600 text-stone-200'
-                  : 'bg-transparent border-stone-700 text-stone-500 hover:border-stone-600 hover:text-stone-400'
-              }`}
-            >
-              English
-            </button>
-            <button
-              onClick={() => setLanguage('he')}
-              className={`px-4 py-2 text-sm border transition-colors ${
-                language === 'he'
-                  ? 'bg-stone-700 border-stone-600 text-stone-200'
-                  : 'bg-transparent border-stone-700 text-stone-500 hover:border-stone-600 hover:text-stone-400'
-              }`}
-            >
-              עברית
-            </button>
-          </div>
-          
-          <div className="border border-stone-700 bg-raised rounded-2xl px-8 py-8 text-center" dir={language === 'he' ? 'rtl' : 'ltr'}>
+      <section className="pt-10">
+        <div className="wrap"><div className="max-w-3xl">
+          <div className="border border-stone-700 bg-raised rounded-2xl px-8 py-8" dir={language === 'he' ? 'rtl' : 'ltr'}>
             {language === 'he' ? (
               <p className="text-stone-100 text-xl md:text-2xl leading-relaxed font-serif" dir="rtl">
                 &ldquo;במקום זה, בו אני עומד לפניכם, שופטי ישראל, ללמד קטגוריה על אדולף אייכמן – 
@@ -135,12 +89,12 @@ export default function OpeningStatementClient() {
             )}
             <p className="text-brass text-sm mt-6">— Gideon Hausner, Attorney General</p>
           </div>
-        </div>
+        </div></div>
       </section>
 
       {/* Content */}
-      <section className="py-16 px-6">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-12">
+        <div className="wrap"><div className="max-w-3xl">
           <div 
             className="space-y-6"
             dir={language === 'he' ? 'rtl' : 'ltr'}
@@ -155,7 +109,7 @@ export default function OpeningStatementClient() {
               if (trimmed.startsWith('## ')) {
                 const headerText = trimmed.replace('## ', '');
                 return (
-                  <h2 key={idx} className="text-2xl text-stone-200 mt-16 mb-8 border-b border-stone-800 pb-4 first:mt-0">
+                  <h2 key={idx} className="font-serif text-2xl md:text-3xl text-stone-100 mt-16 mb-6 border-b border-stone-800 pb-4 first:mt-0">
                     {renderTextWithEntities(headerText, isEnglish, `h-${idx}`)}
                   </h2>
                 );
@@ -209,18 +163,18 @@ export default function OpeningStatementClient() {
               
               // Regular paragraphs
               return (
-                <p key={idx} className="text-stone-400 leading-relaxed text-lg">
+                <p key={idx} className="font-serif text-stone-300 leading-relaxed text-[1.2rem]">
                   {renderTextWithEntities(trimmed, isEnglish, `p-${idx}`)}
                 </p>
               );
             })}
           </div>
-        </div>
+        </div></div>
       </section>
 
       {/* Footer note */}
-      <section className="py-12 px-6 border-t border-stone-900 bg-stone-900/30">
-        <div className="max-w-3xl mx-auto text-center">
+      <section className="py-10 border-t border-stone-800 bg-stone-900/30">
+        <div className="wrap">
           <p className="text-stone-500 text-sm">
             The opening statement was delivered over Sessions 6, 7, and 8 of the trial.
           </p>
