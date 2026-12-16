@@ -7,6 +7,8 @@ import JsonLd from '../../components/JsonLd';
 import ServerText from '../../components/ServerText';
 import { testimonyMd } from '@/lib/agent-md';
 import { foldQuery } from "@/lib/fold";
+import { pageMeta } from '@/lib/seo';
+import { witnessMeta } from '@/lib/og-data';
 
 /** Where the trial database is bound, the page reads the new aligned transcript. */
 async function newReaderId(name: string): Promise<string | null> {
@@ -30,17 +32,13 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { name } = await params;
   const witnessName = decodeURIComponent(name);
-  
-  return {
-    title: witnessName,
-    alternates: { canonical: `/witnesses/${encodeURIComponent(witnessName)}` },
-    description: `Read the testimony of ${witnessName} from the Eichmann Trial in Jerusalem, 1961. Full trial transcript and historical context.`,
-    openGraph: {
-      title: `${witnessName} | The Eichmann Trial`,
-      description: `Testimony of ${witnessName} at the Eichmann Trial, Jerusalem 1961.`,
-    },
-    keywords: [witnessName, "Eichmann Trial", "Holocaust Testimony", "Witness Testimony", "Jerusalem 1961"],
-  };
+  const id = await newReaderId(witnessName);
+  const meta = id ? await witnessMeta(id).catch(() => null) : null;
+  return meta || pageMeta({
+    title: `${witnessName} · Testimony`,
+    description: `The testimony of ${witnessName} at the trial of Adolf Eichmann, Jerusalem 1961.`,
+    path: `/witnesses/${encodeURIComponent(witnessName)}`,
+  });
 }
 
 export default async function WitnessDetailPage({ params }: PageProps) {

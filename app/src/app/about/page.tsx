@@ -1,16 +1,13 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import PageHero from '../components/PageHero';
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/about" },
-  title: "About",
-  description: "When survivors became witnesses. Learn about this digital archive preserving the testimonies from the 1961 Eichmann Trial in Jerusalem.",
-  openGraph: {
-    title: "About | The Eichmann Trial",
-    description: "When survivors became witnesses. Learn about this digital archive preserving the testimonies from the 1961 Eichmann Trial.",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: 'About',
+  description: 'When survivors became witnesses. About this digital archive of the 1961 Eichmann trial in Jerusalem: who made it, from what sources, and how.',
+  path: '/about',
+});
 
 export default function AboutPage() {
   return (

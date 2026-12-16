@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import ServerText from '../components/ServerText';
 import { trialDb } from '@/lib/trial-db';
 import { sessionMd } from '@/lib/agent-md';
@@ -6,16 +7,11 @@ import { sessionMd } from '@/lib/agent-md';
 export const dynamic = 'force-dynamic';
 import VerdictClient from './VerdictClient';
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/verdict" },
-  title: "The Verdict",
-  description: "The judgment rendered by the District Court of Jerusalem in December 1961. Adolf Eichmann was found guilty on all counts.",
-  openGraph: {
-    title: "The Verdict | The Eichmann Trial",
-    description: "The judgment rendered by the District Court of Jerusalem, December 1961.",
-  },
-  keywords: ["Eichmann Verdict", "Trial Judgment", "Jerusalem Court", "Holocaust Justice"],
-};
+export const metadata: Metadata = pageMeta({
+  title: 'The Judgment',
+  description: 'The judgment of the District Court of Jerusalem, December 1961: Adolf Eichmann was found guilty on all counts. The full text, line by line.',
+  path: '/verdict',
+});
 
 export default async function VerdictPage() {
   const db = trialDb();

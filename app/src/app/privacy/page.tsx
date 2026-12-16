@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import PageHero from '../components/PageHero';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Privacy policy',
   description: 'How The Eichmann Trial archive handles data: no accounts, no advertising, no tracking cookies, and what happens to the questions you ask.',
-  alternates: { canonical: '/privacy' },
-};
+  path: '/privacy',
+});
 
 const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-serif text-2xl text-stone-100 pt-6">{children}</h2>;
 
