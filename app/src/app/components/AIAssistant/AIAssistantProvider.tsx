@@ -197,8 +197,14 @@ Keep it short: a few sentences, or a short list.` + GUARDRAILS;
 
 const INITIAL_PROMPTS: Record<string, string> = {
   'opening-statement': 'Give me a brief summary of this opening statement in a few paragraphs.',
-  'testimony': 'Give me a brief summary of this testimony: who is the witness and what are the key points?',
+  'testimony': 'Give me a short summary of this testimony.',
   'verdict': 'Give me a brief summary of this judgment and its key conclusions.'
+};
+
+// How long the first, automatic answer should be. Sent with the request but not shown in the
+// chat: the model keeps to a length given in the question far better than in its instructions.
+const INITIAL_LIMITS: Record<string, string> = {
+  'testimony': ' (Answer in 3 or 4 sentences of plain prose: who the witness was and the heart of what they told the court. No headings, no lists.)',
 };
 
 interface AIAssistantProviderProps {
@@ -282,7 +288,12 @@ export function AIAssistantProvider({ children }: AIAssistantProviderProps) {
           contextType: currentContextType,
           contextContent: currentContextContent,
           contextTitle,
-          messages: [...currentMessages, userMsg].map(m => ({ role: m.role, content: m.content })),
+          messages: [...currentMessages, userMsg].map(m => ({
+            role: m.role,
+            content: m.role === 'user' && m.content === INITIAL_PROMPTS[currentContextType] && INITIAL_LIMITS[currentContextType]
+              ? m.content + INITIAL_LIMITS[currentContextType]
+              : m.content,
+          })),
           systemPrompt: SYSTEM_PROMPTS[currentContextType]
         })
       });

@@ -5,6 +5,7 @@
 // transcript from the trial database. English, Hebrew, or both side by side, line by line.
 // Names link to their records; ?hl= highlights search terms; #s27-t413-en opens a line.
 import { useEffect, useMemo, useState } from 'react';
+import SessionAudio from './SessionAudio';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
@@ -321,6 +322,7 @@ export default function TestimonyView({ id }: { id: string }) {
           {/* Right sidebar */}
           <div className="lg:w-72 xl:w-80 flex-shrink-0 order-3">
             <div className="space-y-5">
+              <SessionAudio sessions={meta.sessions} witnessId={meta.witnessId} />
               {video && (
                 <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4">
                   <h3 className="text-xs text-stone-500 uppercase tracking-wider mb-3">Video Recording</h3>
