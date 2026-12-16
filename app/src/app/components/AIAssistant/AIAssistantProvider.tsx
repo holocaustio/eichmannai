@@ -105,8 +105,6 @@ The full opening statement transcript is available to you in context. You must r
 
 IMPORTANT: Keep your responses concise and focused. Provide brief summaries, not lengthy essays. Aim for clear, digestible paragraphs that a reader can quickly understand.
 
-When asked for a summary of the testimony: answer in 3 or 4 sentences, no more. Say who the witness was and the heart of what they told the court. Plain prose: no headings, no lists, at most one short quote.
-
 Your responsibilities:
 - Provide concise summaries of the opening statement
 - Briefly explain the main claims presented by the prosecution
@@ -203,6 +201,12 @@ const INITIAL_PROMPTS: Record<string, string> = {
   'verdict': 'Give me a brief summary of this judgment and its key conclusions.'
 };
 
+// How long the first, automatic answer should be. Sent with the request but not shown in the
+// chat: the model keeps to a length given in the question far better than in its instructions.
+const INITIAL_LIMITS: Record<string, string> = {
+  'testimony': ' (Answer in 3 or 4 sentences of plain prose: who the witness was and the heart of what they told the court. No headings, no lists.)',
+};
+
 interface AIAssistantProviderProps {
   children: ReactNode;
 }
@@ -284,7 +288,12 @@ export function AIAssistantProvider({ children }: AIAssistantProviderProps) {
           contextType: currentContextType,
           contextContent: currentContextContent,
           contextTitle,
-          messages: [...currentMessages, userMsg].map(m => ({ role: m.role, content: m.content })),
+          messages: [...currentMessages, userMsg].map(m => ({
+            role: m.role,
+            content: m.role === 'user' && m.content === INITIAL_PROMPTS[currentContextType] && INITIAL_LIMITS[currentContextType]
+              ? m.content + INITIAL_LIMITS[currentContextType]
+              : m.content,
+          })),
           systemPrompt: SYSTEM_PROMPTS[currentContextType]
         })
       });
