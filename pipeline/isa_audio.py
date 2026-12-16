@@ -25,6 +25,7 @@ How each upload is placed
 
 Stages (cached under pipeline/work/isa/, so a re-run only fetches what is new):
   python3 pipeline/isa_audio.py list      channel + playlists via yt-dlp --flat-playlist
+  YT_API_KEY=... python3 pipeline/isa_audio.py api   descriptions via the YouTube Data API (fast)
   python3 pipeline/isa_audio.py describe  descriptions from the watch pages (slow, throttled;
                                           YouTube rate-limits; re-run to resume)
   python3 pipeline/isa_audio.py frames    the three frames per candidate, classified
@@ -78,7 +79,8 @@ def candidates():
     ids = {x['id'] for x in load(W / f'pl_{TRIAL_PL}.json')['entries']}
     for i, e in enumerate(d):
         # the trial uploads sit in these stretches of the upload history (newest first)
-        if TRIAL_WORDS.search(e.get('title') or '') or i < 1300 or 2700 <= i < 3000 or 3400 <= i < 3700:
+        desc = (load(W / 'meta2' / f"{e['id']}.json", {}) or {}).get('description') or ''
+        if TRIAL_WORDS.search(e.get('title') or '') or re.search(r'אייכמן|Eichmann', desc) or i < 1300 or 2700 <= i < 3000 or 3400 <= i < 3700:
             ids.add(e['id'])
     return sorted(ids)
 
@@ -133,6 +135,30 @@ def stage_describe(limit=None):
         time.sleep(3)
         if n % 50 == 0:
             print(n, flush=True)
+
+
+def stage_api():
+    """Descriptions, exact durations and publish dates from the YouTube Data API (50 per call).
+    Needs YT_API_KEY in the environment; never stored."""
+    key = os.environ['YT_API_KEY']
+    (W / 'meta2').mkdir(parents=True, exist_ok=True)
+    ids = [e['id'] for e in channel()]   # the whole channel: cheap, and catches trial uploads outside the usual stretches
+    n = 0
+    for k in range(0, len(ids), 50):
+        batch = ids[k:k + 50]
+        url = 'https://www.googleapis.com/youtube/v3/videos?part=snippet,contentDetails&maxResults=50&id=' + ','.join(batch)
+        req = urllib.request.Request(url, headers={'X-Goog-Api-Key': key})
+        j = json.loads(urllib.request.urlopen(req, timeout=60).read())
+        for it in j.get('items', []):
+            sn = it['snippet']
+            dur = it['contentDetails'].get('duration', '')
+            m = re.match(r'P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', dur)
+            secs = sum(int(x or 0) * f for x, f in zip(m.groups(), (86400, 3600, 60, 1))) if m else None
+            (W / 'meta2' / f"{it['id']}.json").write_text(json.dumps({
+                'id': it['id'], 'title': sn.get('title'), 'description': sn.get('description'),
+                'published': sn.get('publishedAt'), 'duration': secs, 'via': 'api'}, ensure_ascii=False))
+            n += 1
+    print('described via API', n, 'of', len(ids))
 
 
 def trial_ids_for_describe():
@@ -350,15 +376,22 @@ def stage_build():
             continue
         kind, ftypes = media(v)
         related = bool(RELATED.search(title)) and not ts
-        dur = e.get('duration')
+        dur = (meta.get(v) or {}).get('duration') or e.get('duration')
         if dur and dur < 700 and re.search(r'Israel State Archives|Witnesses at|Verdict -|Opening Session of', title):
             kind = 'compilation'   # the archive's short English montages
         # decide the session
+        # The archive often labels a whole tape by the morning sitting's number, while the court
+        # numbered every sitting; a strong match to the protocol text wins over the title. Weak
+        # matches (or the Judgment, whose Hebrew text we do not hold) keep the title, flagged.
         session, how, flag = None, None, None
-        if ts and strong(m) and m['session'] not in ts:
-            flag = f'title says {ts}, text matches {m["session"]}'
         if strong(m) and (not ts or m['session'] in ts):
             session, how = m['session'], 'text' + ('+title' if ts else '')
+        elif ts and strong(m):
+            if m['hits'] >= 10 and not any(115 <= t <= 118 for t in ts):
+                session, how = m['session'], f'text (title says {"+".join(map(str, ts))})'
+            else:
+                session, how = ts[0], 'title'
+                flag = f'text points to session {m["session"]} ({m["hits"]} matches); kept the title'
         elif ts:
             session, how = ts[0], 'title'
         elif strong(m):
@@ -373,7 +406,7 @@ def stage_build():
                 if a <= m['turnTo'] and b >= m['turnFrom']:
                     wit.append(w)
             wfrom = 'text' if wit else None
-        if not wit and session:
+        if session:
             # a title or description that names a witness heard in that session
             txt = ' '.join(words(title + ' ' + desc))
             for a, b, w in seg.get(session, []):
@@ -381,7 +414,7 @@ def stage_build():
                 sur = words(he)[-1] if words(he) else ''
                 if len(sur) >= 3 and re.search(rf'(?<![\u0590-\u05FF]){re.escape(sur)}(?![\u0590-\u05FF])', txt) and w not in wit:
                     wit.append(w)
-            wfrom = 'name' if wit else None
+            wfrom = wfrom or ('name' if wit else None)
         rows.append({
             'category': 'related' if related else 'trial',
             'id': v, 'url': f'https://www.youtube.com/watch?v={v}', 'title': title,
@@ -457,7 +490,7 @@ def write_md(out, names):
          f'- Trial recordings placed in a session: **{len(trial)}** ({sum(r["media"] == "audio" for r in trial)} audio, {sum(r["media"] == "film" for r in trial)} film)',
          f'- Trial uploads not yet placed: {len(unplaced)} (mostly film excerpts titled only "משפט אייכמן" or an archive number)',
          f'- Related, not the trial (1960 police interrogation, documentaries): {len(related)}',
-         f'- Descriptions read: {out["withDescription"]} (YouTube rate-limits; re-run `describe` to add more)', '',
+         f'- Descriptions read: {out["withDescription"]} (from the YouTube Data API)', '',
          'Audio vs film is read from YouTube\'s three frames of each upload: audio uploads show the archive\'s logo or framed stock photos, film shows courtroom footage. '
          '`text` = placed by matching the title/description against our Hebrew protocol (turn numbers `t…` are in our session record); `title` = from the title only; `name` = a witness named in the title.', '',
          '## Sessions: film vs archive audio', '',
@@ -503,7 +536,9 @@ if __name__ == '__main__':
     st = sys.argv[1] if len(sys.argv) > 1 else 'build'
     if st in ('list', 'all'):
         stage_list()
-    if st in ('describe', 'all'):
+    if st == 'api' or (st == 'all' and os.environ.get('YT_API_KEY')):
+        stage_api()
+    elif st in ('describe', 'all'):
         stage_describe()
     if st in ('frames', 'all'):
         stage_frames()
