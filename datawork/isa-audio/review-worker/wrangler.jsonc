@@ -1,0 +1,10 @@
+{
+  // Private tool for marking where each testimony starts and ends in the
+  // Israel State Archives trial audio. Not part of the public site.
+  "name": "trial-audio-review",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "kv_namespaces": [{ "binding": "MARKS", "id": "9cf2e8c134024d07a3aa4ffd0d903f93" }]
+}
