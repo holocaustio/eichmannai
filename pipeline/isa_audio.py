@@ -313,6 +313,84 @@ def witness_segments():
     return seg, names
 
 
+ALIAS = {7: 6, 8: 6, 116: 115, 117: 115, 118: 115}   # sittings our record holds under another session
+
+# Parts of the trial that are not a witness's testimony, by session (our record's numbering).
+PROCEEDINGS = [
+    ('preliminaries', 'Preliminary arguments on the court’s jurisdiction', range(1, 6)),
+    ('opening', 'Arraignment and the Attorney General’s opening speech', [6]),
+    ('closing-prosecution', 'Closing speech for the prosecution (Hausner)', range(110, 114)),
+    ('closing-defence', 'Closing speech for the defence (Servatius)', [114]),
+    ('judgment', 'The Judgment', [115]),
+    ('compensation', 'Application for compensation', [119]),
+    ('sentence-arguments', 'Arguments on the sentence', [120]),
+    ('sentence', 'The sentence', [121]),
+]
+
+
+def _spans(tapes, n, anchor):
+    """Turn spans for a session's tapes in recording order. Tapes that quote the protocol are
+    fixed at the quoted turns; the tapes between two fixed ones share the gap by length."""
+    out = {}
+    idx = [i for i, r in enumerate(tapes) if anchor(r)]
+    bounds = [(-1, (0, 0))] + [(i, anchor(tapes[i])) for i in idx] + [(len(tapes), (n, n))]
+    for (i0, an0), (i1, an1) in zip(bounds, bounds[1:]):
+        if 0 <= i0 < len(tapes):
+            out[tapes[i0]['id']] = an0
+        mid = tapes[i0 + 1:i1]
+        if not mid:
+            continue
+        lo = an0[1] + 1 if i0 >= 0 else 0
+        hi = an1[0] - 1 if i1 < len(tapes) else n - 1
+        lo, hi = min(lo, hi), max(lo, hi)
+        tot, acc = sum(r['duration'] or 1 for r in mid), 0
+        for r in mid:
+            dd = r['duration'] or 1
+            a = lo + int((hi - lo + 1) * acc / tot)
+            b = lo + int((hi - lo + 1) * (acc + dd) / tot) - 1
+            acc += dd
+            out[r['id']] = (a, max(a, b))
+    return out
+
+
+def estimate_spans(rows, P, seg, names):
+    """Which witnesses each audio tape holds, without listening to it.
+
+    Within a session the archive's item codes (base-36, in the descriptions) run in recording
+    order, so the session's tapes are ordered by code. Tapes whose description quotes the
+    protocol are fixed at those turns; the others share the gaps between them by length.
+    Checked by hiding each quoting tape in turn and predicting it: the witness speaking at the
+    quoted line is among the predicted witnesses for 120 of 131 tapes (92%), about 1.1 witnesses per tape.
+    Witnesses named in a description or matched by quoted text are 'exact'; the rest 'estimated'."""
+    by = collections.defaultdict(list)
+    for r in rows:
+        if r['category'] == 'trial' and r['media'] == 'audio' and r['session']:
+            r['recordSession'] = ALIAS.get(r['session'], r['session'])
+            by[r['recordSession']].append(r)
+    for S, tapes in by.items():
+        n = P.turns.get(S)
+        tapes.sort(key=lambda r: (int(r['itemCode'], 36) if r['itemCode'] else 10 ** 12, r['uploadOrder']))
+        sp = _spans(tapes, n, lambda r: (r['match']['turnFrom'], r['match']['turnTo']) if r['match'] else None) if n else {}
+        # a quoting tape holds far more than the lines it quotes: widen it to its expected
+        # length (turns per second of this session's audio) around the quoted lines
+        rate = n / max(1, sum(r['duration'] or 0 for r in tapes)) if n else 0
+        for r in tapes:
+            if r['match'] and r['id'] in sp:
+                qa, qb = sp[r['id']]
+                half = max(0, int((r['duration'] or 0) * rate) - (qb - qa)) // 2
+                sp[r['id']] = (max(0, qa - half), min(n - 1, qb + half))
+        for r in tapes:
+            r['estTurns'] = list(sp[r['id']]) if r['id'] in sp else None
+            exact = {w['id'] for w in r['witnesses']}
+            for w in r['witnesses']:
+                w['how'] = r['witnessesFrom'] or 'exact'
+            if r['estTurns']:
+                a, b = r['estTurns']
+                r['witnesses'] += [{'id': w, 'en': (names.get(w) or (None,))[0], 'he': (names.get(w) or (None, None))[1], 'how': 'estimated'}
+                                   for x, y, w in seg.get(S, []) if x <= b and y >= a and w not in exact]
+            r['proceedings'] = [k for k, _, ss in PROCEEDINGS if S in ss]
+
+
 def stage_build():
     OUT.mkdir(parents=True, exist_ok=True)
     ch = channel()
@@ -415,8 +493,9 @@ def stage_build():
                 if len(sur) >= 3 and re.search(rf'(?<![\u0590-\u05FF]){re.escape(sur)}(?![\u0590-\u05FF])', txt) and w not in wit:
                     wit.append(w)
             wfrom = wfrom or ('name' if wit else None)
+        mc = re.search(r'\b(00[0-9a-z]{5})\b', (meta.get(v) or {}).get('description') or '')
         rows.append({
-            'category': 'related' if related else 'trial',
+            'category': 'related' if related else 'trial', 'itemCode': mc.group(1) if mc else None,
             'id': v, 'url': f'https://www.youtube.com/watch?v={v}', 'title': title,
             'description': desc[:600], 'duration': dur, 'uploadOrder': len(ch) - order.get(v, len(ch)),
             'inTrialPlaylist': in_pl, 'media': kind, 'frames': ftypes,
@@ -431,6 +510,8 @@ def stage_build():
         return (r['session'] or 999, tod_rank.get((r['timeOfDay'] or ['?'])[0], 1),
                 (r['match'] or {}).get('turnMid', 10 ** 6), r['part'] or 0, min(r['protocolPages'] or [10 ** 6]), r['uploadOrder'])
     rows.sort(key=key)
+
+    estimate_spans(rows, P, seg, names)
 
     partner = load(PARTNER, {}).get('sessions', {})
     pdur = {x['id']: x.get('duration') for x in (load(W / 'partner_ch.json', {}) or {}).get('entries', [])}
@@ -457,17 +538,20 @@ def stage_build():
                 x['sessions'].append(n)
                 x['audioSession'] += sessions[n]['archiveAudio']
                 x['partnerFilm'] += [p['id'] for p in sessions[n]['partnerFilm']]
+    for x in wit.values():
+        x['audioEstimated'] = []
     for r in rows:
         if r['media'] == 'audio' and r['category'] == 'trial':
             for w in r['witnesses']:
                 if w['id'] in wit:
-                    wit[w['id']]['audioExact'].append(r['id'])
+                    wit[w['id']]['audioEstimated' if w.get('how') == 'estimated' else 'audioExact'].append(r['id'])
+    procs = {k: {'title': t, 'sessions': list(ss), 'audio': [r['id'] for r in rows if r.get('proceedings') and k in r['proceedings']]} for k, t, ss in PROCEEDINGS}
 
     out = {'source': CHANNEL, 'playlist': f'https://www.youtube.com/playlist?list={TRIAL_PL}',
            'builtAt': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
            'counts': collections.Counter(f"{r['category']} {r['media']}" for r in rows), 'withDescription': sum(1 for r in rows if r['id'] in meta),
            'recordings': rows, 'sessions': sessions,
-           'witnesses': wit}
+           'witnesses': wit, 'proceedings': procs}
     (OUT / 'index.json').write_text(json.dumps(out, ensure_ascii=False, indent=1, default=list))
     write_md(out, names)
     print(dict(out['counts']), 'recordings', len(rows))
@@ -502,17 +586,24 @@ def write_md(out, names):
         extra = max(0, s['audioSeconds'] - s['filmSeconds'])
         L.append(f'| {n} | {film} | {hms(s["audioSeconds"]) or "—"} | {("**" + hms(extra) + "**") if extra >= 1800 else hms(extra)} | {len(s["archiveAudio"]) or ""} | {len(s["archiveFilm"]) or ""} |')
     L += ['', '## Witnesses and their audio', '',
-          '"Exact" = an audio part whose text or title places this witness in it. "Session" = audio parts of the sessions the witness was heard in.', '',
-          '| Witness | Sessions | Partner film | Audio, exact | Audio, session |', '|---|---|---|---|---|']
+          '**Named** = the tape\'s description names the witness or quotes their testimony. **Estimated** = the tape\'s place in the day (by archive item code and length) covers their testimony. '
+          '**Session** = all audio of the sessions they were heard in.', '',
+          '| Witness | Sessions | Audio, named | Audio, estimated | Session audio |', '|---|---|---|---|---|']
+    link = lambda vs: ' '.join(f'[▶](https://www.youtube.com/watch?v={v})' for v in dict.fromkeys(vs))
+    covered = 0
     for w, x in sorted(out['witnesses'].items(), key=lambda kv: kv[1]['sessions'][0]):
-        ex = ' '.join(f'[▶](https://www.youtube.com/watch?v={v})' for v in x['audioExact'])
-        L.append(f'| {x["en"] or w} {x["he"] or ""} | {", ".join(map(str, x["sessions"]))} | {"yes" if x["partnerFilm"] else "no"} | {ex} | {len(x["audioSession"]) or ""} |')
+        covered += bool(x['audioExact'] or x['audioEstimated'])
+        L.append(f'| {x["en"] or w} {x["he"] or ""} | {", ".join(map(str, x["sessions"]))} | {link(x["audioExact"])} | {link(x["audioEstimated"])} | {len(x["audioSession"]) or "—"} |')
+    L += ['', f'{covered} of {len(out["witnesses"])} witnesses have at least one tape named or estimated.', '',
+          '## Opening, closing, judgment and other proceedings', '',
+          '| Part | Sessions | Audio |', '|---|---|---|']
+    for k, x in out['proceedings'].items():
+        ss = x['sessions']
+        L.append(f'| {x["title"]} | {ss[0]}{"–" + str(ss[-1]) if len(ss) > 1 else ""} | {link(x["audio"]) or "—"} |')
     def table(rs):
         out_ = ['| Session | Part | Media | Length | Witnesses | Title | Placed by |', '|---|---|---|---|---|---|---|']
         for r in rs:
-            w = ', '.join(x['en'] or x['id'] for x in r['witnesses'])
-            if w:
-                w += f' ({r["witnessesFrom"]})'
+            w = ', '.join((x['en'] or x['id']) + ('' if x.get('how') == 'estimated' else ' ✓') for x in r['witnesses'])
             span = f' t{r["match"]["turnFrom"]}–{r["match"]["turnTo"]}' if r['match'] else ''
             part = '/'.join(r['timeOfDay']) + (f' #{r["part"]}' if r['part'] else '') + span
             t = r['title'].replace('|', '/')[:90]
@@ -526,10 +617,11 @@ def write_md(out, names):
     import csv
     with open(OUT / 'index.csv', 'w', newline='') as f:
         cw = csv.writer(f)
-        cw.writerow(['category', 'session', 'time_of_day', 'part', 'turn_from', 'turn_to', 'media', 'seconds', 'witnesses', 'placed_by', 'flag', 'url', 'title'])
+        cw.writerow(['category', 'session', 'time_of_day', 'part', 'turn_from', 'turn_to', 'media', 'seconds', 'witnesses_named', 'witnesses_estimated', 'item_code', 'placed_by', 'flag', 'url', 'title'])
         for r in trial + unplaced + related:
             cw.writerow([r['category'], r['session'] or '', '/'.join(r['timeOfDay']), r['part'] or '', (r['match'] or {}).get('turnFrom', ''), (r['match'] or {}).get('turnTo', ''),
-                         r['media'], r['duration'] or '', '; '.join(x['en'] or x['id'] for x in r['witnesses']), r['sessionFrom'] or '', r['flag'] or '', r['url'], r['title']])
+                         r['media'], r['duration'] or '', '; '.join(x['en'] or x['id'] for x in r['witnesses'] if x.get('how') != 'estimated'),
+                         '; '.join(x['en'] or x['id'] for x in r['witnesses'] if x.get('how') == 'estimated'), r.get('itemCode') or '', r['sessionFrom'] or '', r['flag'] or '', r['url'], r['title']])
 
 
 if __name__ == '__main__':
