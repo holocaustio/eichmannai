@@ -180,7 +180,6 @@ export default function SessionAudio({ sessions, witnessId }: { sessions: number
 
   const controls = (
     <div className="flex-1 min-w-0">
-      <div className="mb-2 rounded-lg bg-stone-950/60 px-2"><AudioWave mode={state} /></div>
       <div className="flex items-center gap-1">
         <button className={iconBtn} onClick={() => play(cur - 1)} disabled={cur === 0} aria-label="Previous tape">
           <svg aria-hidden viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12 18 6v12z" /></svg>
@@ -214,10 +213,15 @@ export default function SessionAudio({ sessions, witnessId }: { sessions: number
 
   return (
     <div ref={root} className="relative bg-stone-900 border border-stone-800 rounded-2xl p-4">
-      <h3 className="text-xs text-stone-500 uppercase tracking-wider mb-1">Courtroom audio</h3>
-      <p className="text-xs text-stone-500 mb-3">
+      <div className="flex items-center justify-between gap-3 mb-3">
+        <div className="min-w-0">
+          <h3 className="text-xs text-stone-500 uppercase tracking-wider mb-1">Courtroom audio</h3>
+          <p className="text-xs text-stone-500">
         {multi ? `Sessions ${[...new Set(rows.map((r) => r.session))].join(', ')}` : `Session ${rows[0].session}`} · {rows.length} {rows.length === 1 ? 'tape' : 'tapes'} · {fmt(total)}
-      </p>
+          </p>
+        </div>
+        <AudioWave mode={state} />
+      </div>
       {hidden}
       {controls}
       {err && <p className="mt-2 text-sm text-stone-400">{err}</p>}

@@ -157,3 +157,14 @@ html.js .ssr-text { display: none; }
 /* one column for the whole site: the header's width and padding */
 .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1rem; }
 @media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+
+/* audio player voice indicator */
+@keyframes voice {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1.15); }
+}
+.voice-bar { transform-origin: center; }
+.voice-bar-on { animation-name: voice; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .voice-bar-on { animation-duration: 2.4s !important; }
+}
