@@ -636,3 +636,83 @@ if __name__ == '__main__':
         stage_frames()
     if st in ('build', 'all'):
         stage_build()
+
+
+# ---------- review page data ----------
+def stage_review():
+    """Data for the marking page: each witness (and each part of the proceedings) by session,
+    with the first and last lines of that stretch in Hebrew and English, and the session's audio
+    tapes in recording order, the likely ones first, each with a hint of where to start listening."""
+    idx = json.loads((OUT / 'index.json').read_text())
+    seg, names = witness_segments()
+    en_seg = collections.defaultdict(dict)
+    for f in BOUND.glob('*.en.json'):
+        d = json.loads(f.read_text())
+        for s in d.get('segments') or []:
+            en_seg[d['session']][s['witnessId']] = (s['startTurn'], s['endTurn'])
+    turns = {}
+    def T(S, lang):
+        if (S, lang) not in turns:
+            f = SESS / f'{S:03d}.{lang}.json'
+            turns[(S, lang)] = json.loads(f.read_text())['turns'] if f.exists() else []
+        return turns[(S, lang)]
+    def lines(S, lang, a, b):
+        t = [x for x in T(S, lang)[a:b + 1] if x.get('text')]
+        fmt = lambda x: {'who': x.get('speaker') or '', 'text': x['text'][:260]}
+        return [fmt(x) for x in t[:3]], [fmt(x) for x in t[-3:]]
+    tapes_by = collections.defaultdict(list)
+    for r in idx['recordings']:
+        if r.get('recordSession'):
+            tapes_by[r['recordSession']].append(r)
+    for v in tapes_by.values():
+        v.sort(key=lambda r: (int(r['itemCode'], 36) if r['itemCode'] else 10 ** 12, r['uploadOrder']))
+
+    def tape_rows(S, wid, a, b):
+        out = []
+        for r in tapes_by.get(S, []):
+            how = next((w.get('how') for w in r['witnesses'] if w['id'] == wid), None)
+            est = r.get('estTurns')
+            hint = None
+            if est and est[0] <= a <= est[1] and r['duration']:
+                hint = int(r['duration'] * (a - est[0]) / max(1, est[1] - est[0] + 1))
+            elif est and est[0] > a and est[0] <= b:
+                hint = 0
+            likely = 'named' if how and how != 'estimated' else 'estimated' if how == 'estimated' else None
+            if wid is None and est and est[0] <= b and est[1] >= a:
+                likely = 'estimated'
+            out.append({'id': r['id'], 'title': r['title'], 'code': r['itemCode'], 'dur': r['duration'],
+                        'tod': r['timeOfDay'], 'likely': likely, 'hint': hint, 'est': est})
+        return out
+
+    items = []
+    for w, x in idx['witnesses'].items():
+        segs = []
+        for S in x['sessions']:
+            ab = next(((a, b) for a, b, ww in seg.get(S, []) if ww == w), None)
+            if not ab:
+                continue
+            he0, he1 = lines(S, 'he', *ab)
+            eab = en_seg.get(S, {}).get(w)
+            en0, en1 = lines(S, 'en', *eab) if eab else ([], [])
+            segs.append({'session': S, 'turns': list(ab), 'heStart': he0, 'heEnd': he1, 'enStart': en0, 'enEnd': en1,
+                         'tapes': tape_rows(S, w, *ab)})
+        items.append({'id': w, 'kind': 'witness', 'en': x['en'], 'he': x['he'], 'first': x['sessions'][0], 'segments': segs})
+    for k, x in idx['proceedings'].items():
+        segs = []
+        for S in x['sessions']:
+            n = len(T(S, 'he'))
+            if not n:
+                continue
+            he0, he1 = lines(S, 'he', 0, n - 1)
+            en0, en1 = lines(S, 'en', 0, len(T(S, 'en')) - 1)
+            segs.append({'session': S, 'turns': [0, n - 1], 'heStart': he0, 'heEnd': he1, 'enStart': en0, 'enEnd': en1,
+                         'tapes': tape_rows(S, None, 0, n - 1)})
+        items.append({'id': 'p-' + k, 'kind': 'proceeding', 'en': x['title'], 'he': '', 'first': x['sessions'][0], 'segments': segs})
+    items.sort(key=lambda i: (i['first'], i['segments'][0]['turns'][0] if i['segments'] else 0))
+    (OUT / 'review.json').write_text(json.dumps(items, ensure_ascii=False, separators=(',', ':')))
+    print('review items', len(items), 'segments', sum(len(i['segments']) for i in items),
+          'tapes listed', sum(len(s['tapes']) for i in items for s in i['segments']))
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'review':
+    stage_review()
