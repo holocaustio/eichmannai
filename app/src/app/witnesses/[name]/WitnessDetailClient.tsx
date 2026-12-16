@@ -34,6 +34,7 @@ interface TestimonyIndex {
 interface SessionVideo {
   videoId: string;
   title: string;
+  page?: string;
 }
 
 interface SessionVideosData {
@@ -85,7 +86,7 @@ export default function WitnessDetailClient() {
         const [consolidatedRes, testimonyIndexRes, videosRes] = await Promise.all([
           fetch('/data/entities-consolidated.json'),
           fetch('/data/testimonies/_index.json'),
-          fetch('/data/session-videos.json')
+          fetch('/data/session-videos.json?v=2')
         ]);
         const consolidated: EntityGraphData & { nodes: Witness[] } = await consolidatedRes.json();
         const testimonyIndex = await testimonyIndexRes.json();
@@ -592,10 +593,15 @@ export default function WitnessDetailClient() {
                       className="w-full h-full"
                     />
                   </div>
+                  <p className="mt-2 text-xs text-stone-500">Recording courtesy of <a href={sessionVideos[0].page || 'https://www.eichmanntrial.com'} target="_blank" rel="noopener" className="text-stone-400 hover:text-brass underline-offset-2 hover:underline">The Eichmann Trial</a></p>
                   {sessionVideos.length > 1 && (
-                    <p className="text-stone-600 text-xs mt-2 text-center">
-                      +{sessionVideos.length - 1} more videos available
-                    </p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {sessionVideos.slice(1).map((v) => (
+                        <a key={v.videoId} href={`https://www.youtube.com/watch?v=${v.videoId}`} target="_blank" rel="noopener noreferrer" className="rounded-full border border-stone-700 px-2.5 py-1 text-xs text-stone-300 hover:border-brass">
+                          {v.title.replace(/^The Eichmann Trial: /, '').replace(/ \(subtitled\)$/, '')}
+                        </a>
+                      ))}
+                    </div>
                   )}
                 </div>
               )}
