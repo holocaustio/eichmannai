@@ -716,3 +716,35 @@ def stage_review():
 
 if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'review':
     stage_review()
+
+
+# ---------- site: the audio list the website plays ----------
+def stage_site():
+    idx = json.loads((OUT / 'index.json').read_text())
+    rows = [r for r in idx['recordings'] if r.get('media') == 'audio' and r.get('category') == 'trial' and r.get('session')]
+    rows.sort(key=lambda r: (r['session'], r.get('itemCode') or 'zzz', r.get('uploadOrder') or 0))
+    sessions = {}
+    for r in rows:
+        sessions.setdefault(str(r['session']), []).append({
+            'id': r['id'], 'title': r['title'], 'dur': r.get('duration'),
+            'part': r.get('timeOfDay') or None})
+    witnesses = {}
+    for wid, w in idx['witnesses'].items():
+        v = {'named': w.get('audioExact') or [], 'likely': w.get('audioEstimated') or []}
+        if not (v['named'] or v['likely']):
+            continue
+        witnesses[wid] = v                      # the witness page id, e.g. israel-carmel
+    out = {
+        'source': 'Israel State Archives', 'channelUrl': 'https://www.youtube.com/@israelarchive',
+        'note': 'Courtroom sound recordings of the trial, by session, in recording order.',
+        'aliases': {str(k): v for k, v in ALIAS.items()},
+        'sessions': sessions, 'witnesses': witnesses,
+    }
+    p = ROOT / 'app/public/data/session-audio.json'
+    p.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
+    print('site audio:', len(sessions), 'sessions,', sum(len(v) for v in sessions.values()), 'tapes,',
+          len(witnesses), 'witnesses ->', p)
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'site':
+    stage_site()
