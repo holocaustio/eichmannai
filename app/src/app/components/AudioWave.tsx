@@ -1,7 +1,7 @@
 'use client';
 
-// A decorative wave for the audio player: it moves while a tape plays, rests when paused,
-// and breathes while a tape loads. The sound itself is inside YouTube's player, which a page
+// A decorative wave for the audio player: a flat line until the tape is really playing, then it
+// moves (slower and calmer for readers who ask their device to reduce motion). The sound itself is inside YouTube's player, which a page
 // cannot read, so this is not the tape's real waveform.
 import { useEffect, useRef } from 'react';
 
@@ -15,8 +15,9 @@ export default function AudioWave({ mode }: { mode: 'idle' | 'loading' | 'playin
     if (!cv) return;
     const ctx = cv.getContext('2d');
     if (!ctx) return;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let raf = 0, amp = 0.08, t = 0, last = performance.now();
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const pace = calm ? 0.4 : 1;
+    let raf = 0, amp = 0, t = 0, last = performance.now();
 
     const draw = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
@@ -31,11 +32,10 @@ export default function AudioWave({ mode }: { mode: 'idle' | 'loading' | 'playin
 
       const m = modeRef.current;
       // speech-like loudness: a slow swell with quick syllable flutter
-      const target = m === 'playing' ? 0.55 + 0.3 * Math.sin(t * 0.9) * Math.sin(t * 2.3) + 0.15 * Math.sin(t * 7.1)
-        : m === 'loading' ? 0.18 + 0.12 * Math.sin(t * 3)
-        : 0.06;
+      const target = m === 'playing' ? (calm ? 0.6 : 1) * (0.55 + 0.3 * Math.sin(t * 0.9) * Math.sin(t * 2.3) + 0.15 * Math.sin(t * 7.1))
+        : 0;
       amp += (target - amp) * Math.min(1, dt * 6);
-      if (m !== 'paused' && m !== 'idle') t += dt;
+      if (m === 'playing') t += dt * pace;
 
       const mid = h / 2;
       const layers = [
@@ -55,7 +55,7 @@ export default function AudioWave({ mode }: { mode: 'idle' | 'loading' | 'playin
         ctx.lineWidth = L.lw;
         ctx.stroke();
       }
-      if (!still) raf = requestAnimationFrame(draw);
+      raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(raf);

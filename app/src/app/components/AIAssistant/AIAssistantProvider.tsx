@@ -105,6 +105,8 @@ The full opening statement transcript is available to you in context. You must r
 
 IMPORTANT: Keep your responses concise and focused. Provide brief summaries, not lengthy essays. Aim for clear, digestible paragraphs that a reader can quickly understand.
 
+When asked for a summary of the testimony: answer in 3 or 4 sentences, no more. Say who the witness was and the heart of what they told the court. Plain prose: no headings, no lists, at most one short quote.
+
 Your responsibilities:
 - Provide concise summaries of the opening statement
 - Briefly explain the main claims presented by the prosecution
@@ -197,7 +199,7 @@ Keep it short: a few sentences, or a short list.` + GUARDRAILS;
 
 const INITIAL_PROMPTS: Record<string, string> = {
   'opening-statement': 'Give me a brief summary of this opening statement in a few paragraphs.',
-  'testimony': 'Give me a brief summary of this testimony: who is the witness and what are the key points?',
+  'testimony': 'Give me a short summary of this testimony.',
   'verdict': 'Give me a brief summary of this judgment and its key conclusions.'
 };
 
