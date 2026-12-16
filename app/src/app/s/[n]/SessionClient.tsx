@@ -129,7 +129,7 @@ function Session({ videos }: { videos: string[] }) {
       </PageHero>
       <div className="wrap pt-10">
       <div className="max-w-3xl mx-auto">
-        <div className="mb-10"><SessionAudio sessions={[s]} wide /></div>
+        <div className="mb-10"><SessionAudio sessions={[s]} /></div>
         {!turns && <p className="text-stone-500">Loading…</p>}
         {turns && turns.length === 0 && (
           <p className="text-stone-500">

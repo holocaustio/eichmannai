@@ -1,8 +1,9 @@
 'use client';
 
-// The courtroom sound recordings of a session (Israel State Archives, on YouTube), with our own
-// audio controls. YouTube's terms do not allow a hidden player, so a small window (min 200px high)
-// shows the tape's still image while it plays; nothing loads until the reader presses play.
+// The courtroom sound recordings of a session (Israel State Archives, on YouTube), as an audio
+// player: our own controls, the YouTube player kept off screen to play the sound (by the site
+// owner's choice; YouTube's embed rules ask for a visible player), and a link to the tape on
+// YouTube. Nothing loads until the reader presses play.
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 type Tape = { id: string; title: string; dur: number | null; part: string[] | null };
@@ -35,7 +36,7 @@ const fmt = (s: number) => {
 };
 const RATES = [1, 1.25, 1.5, 2];
 
-export default function SessionAudio({ sessions, witnessId, wide = false }: { sessions: number[]; witnessId?: string; wide?: boolean }) {
+export default function SessionAudio({ sessions, witnessId }: { sessions: number[]; witnessId?: string }) {
   const [data, setData] = useState<AudioData | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
   const [state, setState] = useState<'idle' | 'loading' | 'playing' | 'paused'>('idle');
@@ -45,6 +46,7 @@ export default function SessionAudio({ sessions, witnessId, wide = false }: { se
   const [err, setErr] = useState<string | null>(null);
   const holder = useRef<HTMLDivElement>(null);
   const player = useRef<any>(null);
+  const list = useRef<HTMLOListElement>(null);
   const live = useRef({ cur: 0, rate: 1, rows: [] as Row[] });
 
   useEffect(() => { loadData().then(setData).catch(() => {}); }, []);
@@ -75,6 +77,10 @@ export default function SessionAudio({ sessions, witnessId, wide = false }: { se
     return () => clearInterval(iv);
   }, [state]);
   useEffect(() => () => { try { player.current?.destroy(); } catch {} }, []);
+  useEffect(() => {
+    const ol = list.current, li = ol?.querySelector<HTMLElement>('[data-cur]');
+    if (ol && li) ol.scrollTop = li.offsetTop - ol.offsetTop - 4;
+  }, [cur, rows.length]);
 
   async function play(i: number, at = 0) {
     const row = live.current.rows[i];
@@ -98,7 +104,7 @@ export default function SessionAudio({ sessions, witnessId, wide = false }: { se
             if (n < live.current.rows.length) play(n); else setState('paused');
           }
         },
-        onError: () => { setErr('This tape cannot play here.'); setState('paused'); },
+        onError: () => { setErr('This tape cannot play here. Use “Open on YouTube”.'); setState('paused'); },
       },
     });
   }
@@ -121,21 +127,8 @@ export default function SessionAudio({ sessions, witnessId, wide = false }: { se
   const playing = state === 'playing';
   const iconBtn = 'inline-flex items-center justify-center w-11 h-11 rounded-full text-stone-300 hover:text-brass hover:bg-stone-800 disabled:opacity-30 disabled:hover:bg-transparent';
 
-  const screen = (
-    <div className={`relative overflow-hidden rounded-lg bg-stone-950 ${wide ? 'w-full sm:w-72 shrink-0' : 'w-full'} h-[200px]`}>
-      <div ref={holder} className="absolute inset-0 [&>iframe]:w-full [&>iframe]:h-full" />
-      {state === 'idle' && (
-        <button onClick={() => play(cur)} className="group absolute inset-0 flex flex-col items-center justify-center gap-3 text-stone-200">
-          <span className="absolute inset-0 bg-cover bg-center opacity-25 grayscale" style={{ backgroundImage: 'url(/herobg.jpg)' }} />
-          <span className="relative flex items-center justify-center w-16 h-16 rounded-full bg-brass text-stone-950 shadow-lg group-hover:scale-105 transition-transform">
-            <svg aria-hidden viewBox="0 0 24 24" className="w-7 h-7 ml-1" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
-          </span>
-          <span className="relative text-sm">Listen to the courtroom</span>
-        </button>
-      )}
-      {err && <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-stone-300 bg-stone-950">{err} <a className="ml-1 text-brass underline" href={`https://www.youtube.com/watch?v=${row.id}`} target="_blank" rel="noopener noreferrer">Open on YouTube</a></div>}
-    </div>
-  );
+  // the player stays on the page (it is what plays the sound) but is never shown
+  const hidden = <div ref={holder} aria-hidden className="fixed w-[200px] h-[200px] -left-[10000px] top-0 overflow-hidden pointer-events-none [&>iframe]:w-full [&>iframe]:h-full" />;
 
   const controls = (
     <div className="flex-1 min-w-0">
@@ -169,21 +162,20 @@ export default function SessionAudio({ sessions, witnessId, wide = false }: { se
   );
 
   return (
-    <div className="bg-stone-900 border border-stone-800 rounded-2xl p-4">
+    <div className="relative bg-stone-900 border border-stone-800 rounded-2xl p-4">
       <h3 className="text-xs text-stone-500 uppercase tracking-wider mb-1">Courtroom audio</h3>
       <p className="text-xs text-stone-500 mb-3">
         {multi ? `Sessions ${[...new Set(rows.map((r) => r.session))].join(', ')}` : `Session ${rows[0].session}`} · {rows.length} {rows.length === 1 ? 'tape' : 'tapes'} · {fmt(total)}
       </p>
-      <div className={wide ? 'flex flex-col sm:flex-row gap-4 sm:items-center' : 'space-y-3'}>
-        {screen}
-        {controls}
-      </div>
-      <ol className="mt-3 space-y-1">
+      {hidden}
+      {controls}
+      {err && <p className="mt-2 text-sm text-stone-400">{err}</p>}
+      <ol ref={list} className="mt-3 space-y-1 max-h-48 overflow-y-auto overscroll-contain pr-1 -mr-1 [scrollbar-width:thin]">
         {rows.map((r, i) => {
           const tg = tag(r.id);
           const on = i === cur;
           return (
-            <li key={r.id + r.session}>
+            <li key={r.id + r.session} data-cur={on || undefined}>
               <button onClick={() => play(i)} className={`w-full text-left rounded-lg px-2.5 py-2 min-h-11 border transition-colors ${on ? 'border-brass/60 bg-stone-800/60' : 'border-transparent hover:bg-stone-800/40'}`}>
                 <span className="flex items-center gap-2 text-sm">
                   <span className={`whitespace-nowrap ${on ? 'text-brass' : 'text-stone-300'}`}>{multi ? `S${r.session} · ` : ''}Tape {i + 1}</span>
@@ -196,10 +188,10 @@ export default function SessionAudio({ sessions, witnessId, wide = false }: { se
           );
         })}
       </ol>
-      <p className="mt-3 text-xs text-stone-500">
-        Sound recordings of the trial from the <a href="https://www.youtube.com/@israelarchive" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-brass underline-offset-2 hover:underline">Israel State Archives</a>
-        {' · '}<a href={`https://www.youtube.com/watch?v=${row.id}`} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-brass underline-offset-2 hover:underline">this tape on YouTube</a>
-      </p>
+      <div className="mt-3 flex items-center justify-between gap-3 text-xs text-stone-500">
+        <span>Sound recordings from the <a href="https://www.youtube.com/@israelarchive" target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-brass underline-offset-2 hover:underline">Israel State Archives</a></span>
+        <a href={`https://www.youtube.com/watch?v=${row.id}${t > 5 ? `&t=${Math.floor(t)}s` : ''}`} target="_blank" rel="noopener noreferrer" className="shrink-0 inline-flex items-center gap-1 rounded-lg border border-stone-700 px-2.5 py-1.5 text-stone-300 hover:border-brass hover:text-brass">Open on YouTube ↗</a>
+      </div>
     </div>
   );
 }
