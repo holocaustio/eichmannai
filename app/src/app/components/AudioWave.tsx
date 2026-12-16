@@ -1,27 +1,29 @@
 'use client';
 
-// The player's voice indicator: five rounded bars in a soft circle. Still while idle, loading or
-// paused; the bars move like a voice once the tape is really playing. (Decorative: the sound is
-// inside YouTube's player, which a page cannot read.)
-const BARS = [
-  { h: 8, d: '0.9s', delay: '-0.2s' },
-  { h: 14, d: '0.7s', delay: '-0.5s' },
-  { h: 22, d: '0.8s', delay: '-0.1s' },
-  { h: 14, d: '0.65s', delay: '-0.35s' },
-  { h: 8, d: '0.95s', delay: '-0.6s' },
-];
+// The player's sound wave: a row of thin bars, centred on a line. A dim, still silhouette while
+// idle, loading or paused; once the tape is really playing the bars turn gold and move like
+// speech. (Decorative: the sound is inside YouTube's player, which a page cannot read.)
+const N = 44;
+// a fixed, speech-like profile: louder in phrases, quieter between them
+const BARS = Array.from({ length: N }, (_, i) => {
+  const u = i / (N - 1);
+  const phrase = 0.55 + 0.45 * Math.abs(Math.sin(u * Math.PI * 2.6 + 0.4));
+  const jitter = 0.35 + 0.65 * Math.abs(Math.sin(i * 12.9898) * 0.5 + Math.sin(i * 4.1414) * 0.5);
+  const h = Math.max(0.12, phrase * jitter);
+  return { h, d: (0.55 + ((i * 37) % 9) * 0.07).toFixed(2) + 's', delay: (-((i * 53) % 11) * 0.09).toFixed(2) + 's' };
+});
 
 export default function AudioWave({ mode }: { mode: 'idle' | 'loading' | 'playing' | 'paused' }) {
   const on = mode === 'playing';
   return (
-    <span aria-hidden className={`inline-flex items-center justify-center gap-[3px] w-11 h-11 rounded-full shrink-0 transition-colors ${on ? 'bg-brass/15' : 'bg-stone-800/70'}`}>
+    <div aria-hidden className="flex items-center justify-between h-12 w-full">
       {BARS.map((b, i) => (
         <span
           key={i}
-          className={`voice-bar w-[3px] rounded-full ${on ? 'bg-brass voice-bar-on' : 'bg-stone-300'}`}
-          style={{ height: b.h, animationDuration: b.d, animationDelay: b.delay }}
+          className={`voice-bar w-[3px] rounded-full transition-colors duration-300 ${on ? 'bg-brass voice-bar-on' : 'bg-stone-600'}`}
+          style={{ height: `${Math.round(b.h * 100)}%`, animationDuration: b.d, animationDelay: b.delay }}
         />
       ))}
-    </span>
+    </div>
   );
 }

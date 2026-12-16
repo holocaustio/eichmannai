@@ -160,8 +160,8 @@ html.js .ssr-text { display: none; }
 
 /* audio player voice indicator */
 @keyframes voice {
-  0%, 100% { transform: scaleY(0.35); }
-  50% { transform: scaleY(1.15); }
+  0%, 100% { transform: scaleY(0.3); }
+  50% { transform: scaleY(1); }
 }
 .voice-bar { transform-origin: center; }
 .voice-bar-on { animation-name: voice; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }

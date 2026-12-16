@@ -220,8 +220,8 @@ export default function SessionAudio({ sessions, witnessId }: { sessions: number
         {multi ? `Sessions ${[...new Set(rows.map((r) => r.session))].join(', ')}` : `Session ${rows[0].session}`} · {rows.length} {rows.length === 1 ? 'tape' : 'tapes'} · {fmt(total)}
           </p>
         </div>
-        <AudioWave mode={state} />
       </div>
+      <div className="mb-3"><AudioWave mode={state} /></div>
       {hidden}
       {controls}
       {err && <p className="mt-2 text-sm text-stone-400">{err}</p>}
