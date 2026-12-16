@@ -98,6 +98,7 @@ function Session({ videos }: { videos: string[] }) {
               {videos.length > 1 ? `Recording, part ${k + 1}` : 'Watch the recording'}
             </a>
           ))}
+          {videos.length > 0 && <a href="https://www.eichmanntrial.com" target="_blank" rel="noopener" className="self-center text-xs text-stone-500 hover:text-brass">Recording courtesy of The Eichmann Trial</a>}
           <span className="w-2" />
           <div role="group" aria-label="Language" className="flex p-1 rounded-xl bg-stone-950/70 border border-stone-800">
             <button onClick={() => router.push(`/s/${s}?lang=en`)} className={`px-3 py-1 rounded-lg ${!he ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>English</button>

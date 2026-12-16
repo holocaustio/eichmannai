@@ -23,7 +23,7 @@ type Meta = {
   events: { id: string; type: string; titleEn: string; summaryEn: string; dateText: string; dateStart: string; placeName: string | null; evidence: Ev | null }[];
   entities: { id: string; nameEn: string; nameHe: string | null; group: string; n: number }[];
 };
-type Video = { videoId: string; title: string };
+type Video = { videoId: string; title: string; page?: string };
 type Lang = 'en' | 'he' | 'both';
 
 const PRED = (p: string) => p.toLowerCase().replace(/_/g, ' ');
@@ -88,7 +88,7 @@ export default function TestimonyView({ id }: { id: string }) {
   useEffect(() => {
     fetch(`/api/v2/doc?key=t:${id}`).then(async (r) => (r.ok ? setMeta(await r.json()) : setMissing(true)));
     fetch('/data/witness-images.json?v=3').then((r) => r.json()).then((m: Record<string, string>) => setImage(m[id] || null)).catch(() => {});
-    fetch('/data/session-videos.json').then((r) => r.json()).then((d) => setVideos(d.sessions || {})).catch(() => {});
+    fetch('/data/session-videos.json?v=2').then((r) => r.json()).then((d) => setVideos(d.sessions || {})).catch(() => {});
   }, [id]);
 
   // which session to open: the one in the link, else the first (a long testimony is read a session at a time)
@@ -327,6 +327,7 @@ export default function TestimonyView({ id }: { id: string }) {
                   <div className="aspect-video bg-stone-900 overflow-hidden rounded-lg">
                     <iframe src={`https://www.youtube.com/embed/${video.videoId}`} title={video.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen className="w-full h-full" />
                   </div>
+                  <p className="mt-2 text-xs text-stone-500">Recording courtesy of <a href={video.page || 'https://www.eichmanntrial.com'} target="_blank" rel="noopener" className="text-stone-400 hover:text-brass underline-offset-2 hover:underline">The Eichmann Trial</a></p>
                 </div>
               )}
 
