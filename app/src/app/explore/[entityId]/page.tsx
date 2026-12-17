@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import { redirect } from 'next/navigation';
 import EntityDetailClient from './EntityDetailClient';
 import EntityView from '../../components/EntityView';
@@ -48,15 +49,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { entityId } = await params;
   const raw = decodeURIComponent(entityId);
   const entityName = (await nameOf(raw)) || raw.replace(/^(person|place|org|doc|event|family)-/, '').replace(/_/g, ' ').replace(/-/g, ' ');
-  return {
+  return pageMeta({
     title: entityName,
-    alternates: { canonical: `/explore/${encodeURIComponent(raw)}` },
-    description: `Learn about ${entityName} and its connections in the Eichmann Trial. Explore related witnesses, locations, and events.`,
-    openGraph: {
-      title: `${entityName} | The Eichmann Trial`,
-      description: `${entityName} - Entity from the Eichmann Trial archive.`,
-    },
-  };
+    description: `${entityName} in the record of the Eichmann trial, 1961: where it is named in testimony, by whom, and what it is connected to.`,
+    path: `/explore/${encodeURIComponent(raw)}`,
+  });
 }
 
 export default async function EntityDetailPage({ params }: PageProps) {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import PageHero from '../components/PageHero';
 import { trialDb } from '@/lib/trial-db';
@@ -8,11 +9,11 @@ import { LAST_SESSION, sessionInfo, witnesses } from '@/lib/trial';
 // Rendered on the server, so it reads the same with or without JavaScript.
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'The sessions',
-  description: 'All 121 sessions of the trial of Adolf Eichmann, 11 April to 15 December 1961: the date of each, who testified, and the record in English and Hebrew.',
-  alternates: { canonical: '/sessions' },
-};
+  description: 'All 121 sessions of the trial of Adolf Eichmann, 11 April to 15 December 1961: the date of each, who testified, the record in English and Hebrew, and the courtroom audio.',
+  path: '/sessions',
+});
 
 const PHASES = [
   { id: 'pre', a: 1, b: 5, label: 'Charges and jurisdiction', body: 'The indictment is read, and the defence challenges the court’s right to try the accused.', tone: '#4a4338' },

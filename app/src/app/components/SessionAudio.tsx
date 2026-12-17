@@ -37,6 +37,13 @@ const fmt = (s: number) => {
 };
 const RATES = [1, 1.25, 1.5, 2];
 
+/** How many archive tapes these sessions have (0 until the list has loaded). */
+export function useTapeCount(sessions: number[]) {
+  const [data, setData] = useState<AudioData | null>(null);
+  useEffect(() => { loadData().then(setData).catch(() => {}); }, []);
+  return data ? sessions.reduce((a, s) => a + (data.sessions[String(s)]?.length || 0), 0) : 0;
+}
+
 export default function SessionAudio({ sessions, witnessId }: { sessions: number[]; witnessId?: string }) {
   const [data, setData] = useState<AudioData | null>(null);
   const [picked, setPicked] = useState<number | null>(null);
@@ -212,7 +219,7 @@ export default function SessionAudio({ sessions, witnessId }: { sessions: number
   );
 
   return (
-    <div ref={root} className="relative bg-stone-900 border border-stone-800 rounded-2xl p-4">
+    <div ref={root} id="audio" className="relative scroll-mt-24 bg-stone-900 border border-stone-800 rounded-2xl p-4">
       <div className="flex items-center justify-between gap-3 mb-3">
         <div className="min-w-0">
           <h3 className="text-xs text-stone-500 uppercase tracking-wider mb-1">Courtroom audio</h3>

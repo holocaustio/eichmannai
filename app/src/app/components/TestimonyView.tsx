@@ -5,7 +5,7 @@
 // transcript from the trial database. English, Hebrew, or both side by side, line by line.
 // Names link to their records; ?hl= highlights search terms; #s27-t413-en opens a line.
 import { useEffect, useMemo, useState } from 'react';
-import SessionAudio from './SessionAudio';
+import SessionAudio, { useTapeCount } from './SessionAudio';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
@@ -85,6 +85,7 @@ export default function TestimonyView({ id }: { id: string }) {
   const [videos, setVideos] = useState<Record<string, Video[]>>({});
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const { setContext, openAssistant } = useAIAssistant();
+  const tapes = useTapeCount(meta?.sessions || []);
 
   useEffect(() => {
     fetch(`/api/v2/doc?key=t:${id}`).then(async (r) => (r.ok ? setMeta(await r.json()) : setMissing(true)));
@@ -182,6 +183,13 @@ export default function TestimonyView({ id }: { id: string }) {
           </div>
           <div className="flex flex-wrap justify-center gap-2">
             {video && <a href={`https://www.youtube.com/watch?v=${video.videoId}`} target="_blank" rel="noopener noreferrer" className="px-4 py-2.5 rounded-xl border border-stone-700 text-sm text-stone-200 hover:border-stone-500">Watch the session</a>}
+            {tapes > 0 && (
+              <a href="#audio" onClick={(e) => { e.preventDefault(); document.getElementById('audio')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }}
+                className="lg:hidden inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-stone-700 text-sm text-stone-200 hover:border-stone-500">
+                <svg aria-hidden viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4" /></svg>
+                Listen to the session
+              </a>
+            )}
             <button onClick={openAssistant} className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brass text-stone-950 text-sm font-medium hover:bg-brass-soft">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.8} strokeLinecap="round" aria-hidden><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" /></svg>
               Ask about this testimony

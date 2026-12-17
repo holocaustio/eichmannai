@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import ServerText from '../components/ServerText';
 import { trialDb } from '@/lib/trial-db';
 import { sessionMd } from '@/lib/agent-md';
@@ -6,16 +7,11 @@ import { sessionMd } from '@/lib/agent-md';
 export const dynamic = 'force-dynamic';
 import OpeningStatementClient from './OpeningStatementClient';
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/opening-statement" },
-  title: "Opening Statement",
-  description: "Attorney General Gideon Hausner's historic opening statement at the Eichmann Trial, April 1961. 'I do not stand alone. With me stand six million accusers.'",
-  openGraph: {
-    title: "Opening Statement | The Eichmann Trial",
-    description: "Attorney General Gideon Hausner's historic opening statement, April 1961.",
-  },
-  keywords: ["Gideon Hausner", "Opening Statement", "Eichmann Trial", "Six Million Accusers"],
-};
+export const metadata: Metadata = pageMeta({
+  title: 'The opening statement',
+  description: "Attorney General Gideon Hausner's opening speech at the Eichmann trial, April 1961: “I do not stand alone. With me stand six million accusers.”",
+  path: '/opening-statement',
+});
 
 export default async function OpeningStatementPage() {
   const db = trialDb();

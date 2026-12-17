@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
+import { pageMeta } from '@/lib/seo';
 import PageHero from '../components/PageHero';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Developers: API, MCP server and markdown pages',
   description: 'Free, open access to the complete record of the Eichmann trial: a REST API, an MCP server for AI agents, in-page WebMCP tools and a markdown version of every page. No key, no sign-up.',
-  alternates: { canonical: '/developers' },
-};
+  path: '/developers',
+});
 
 const O = 'https://theeichmanntrial.org';
 
