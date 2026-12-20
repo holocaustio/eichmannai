@@ -141,7 +141,7 @@ def main():
         name(f"t:{w['id']}", "witness", w["english"], w["hebrew"], sub, forms, 100000)
     he_spell = load(os.path.join(W, "hebrew-spellings.json")) if os.path.exists(os.path.join(W, "hebrew-spellings.json")) else {}
     have_record = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(PUB, "records/*.json"))}
-    kinds = {"PERSON": "person", "FAMILY": "family", "PLACE": "place", "ORG": "organisation", "DOC": "document", "EVENT": "event"}
+    kinds = {"PERSON": "person", "FAMILY": "family", "PLACE": "place", "ORG": "organisation", "DOC": "document", "EVENT": "event", "COLLECTIVE": "group of people", "OBJECT": "object", "WORK": "work"}
     witness_of = {w["entityId"]: w for w in index["witnesses"] if w.get("entityId")}
     for e in index["entities"]:
         if e["id"] not in have_record or "-@" in e["id"]:

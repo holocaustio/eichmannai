@@ -13,7 +13,7 @@ from build_d1 import doc_sql  # noqa: E402
 
 PUB = os.path.join(HERE, 'work/public')
 OLD = os.path.join(HERE, '../app/public/data/entities-consolidated.json')
-TYPE = {'PERSON': 'PERSON', 'FAMILY': 'PERSON', 'PLACE': 'LOCATION', 'ORG': 'ORGANIZATION', 'EVENT': 'EVENT', 'DOC': 'DOCUMENT'}
+TYPE = {'PERSON': 'PERSON', 'FAMILY': 'PERSON', 'PLACE': 'LOCATION', 'ORG': 'ORGANIZATION', 'EVENT': 'EVENT', 'DOC': 'DOCUMENT', 'COLLECTIVE': 'GROUP', 'OBJECT': 'DOCUMENT', 'WORK': 'DOCUMENT'}
 
 index = json.load(open(os.path.join(PUB, 'index.json')))
 witnesses = index['witnesses']

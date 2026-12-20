@@ -294,6 +294,7 @@ export default function ExploreClient() {
     'DATE': { label: 'Dates', icon: '📆', color: 'text-rose-400' },
     'WITNESS': { label: 'Witnesses', icon: '🎤', color: 'text-cyan-400' },
     'DOCUMENT': { label: 'Documents', icon: '📄', color: 'text-stone-300' },
+    'GROUP': { label: 'Groups of people', icon: '👥', color: 'text-amber-300' },
   };
 
   if (loading) {
@@ -574,7 +575,7 @@ function GraphVisualization({ nodes, edges }: { nodes: Entity[]; edges: Edge[] }
   const networkRef = useRef<InstanceType<typeof import('vis-network').Network> | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedNode, setSelectedNode] = useState<Entity | null>(null);
-  const [activeFilters, setActiveFilters] = useState<Set<string>>(new Set(['SESSION', 'LOCATION', 'ORGANIZATION', 'PERSON', 'EVENT', 'DATE', 'WITNESS']));
+  const [activeFilters, setActiveFilters] = useState<Set<string>>(new Set(['SESSION', 'LOCATION', 'ORGANIZATION', 'PERSON', 'EVENT', 'DATE', 'WITNESS', 'GROUP']));
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   // Handle Escape key to exit fullscreen
@@ -606,6 +607,7 @@ function GraphVisualization({ nodes, edges }: { nodes: Entity[]; edges: Edge[] }
     'EVENT': { bg: '#22c55e', border: '#4ade80' },
     'DATE': { bg: '#ef4444', border: '#f87171' },
     'WITNESS': { bg: '#06b6d4', border: '#22d3ee' },
+    'GROUP': { bg: '#d97706', border: '#fbbf24' },
   };
 
   // Calculate node degrees

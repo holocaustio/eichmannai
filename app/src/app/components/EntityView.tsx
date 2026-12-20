@@ -11,7 +11,7 @@ type Ev = { w: string; s: number; t: number; a: number; b: number; q: string };
 type Rec = {
   id: string; group: string; type: string; subtypes?: string[]; witnessId?: string | null; nameEn: string; nameHe: string | null; aliases: string[];
   summaries: string[]; mentions: number; witnesses: { id: string; nameEn: string; n: number }[];
-  evidence: Ev[]; facts: { dir: string; predicate: string; other: string | null; otherName: string | null; literal: string | null; evidence: Ev | null }[];
+  evidence: Ev[]; facts: { dir: string; predicate: string; other: string | null; otherName: string | null; literal: string | null; evidence: Ev | null; said?: { role: string; speaker: string } }[];
   events: { event: string; witness: string; titleEn: string; dateStart: string; evidence: Ev | null }[];
   together: { id: string; nameEn: string; group: string; n: number; witnesses: number }[]; togetherNote?: string;
 };
@@ -24,7 +24,16 @@ const TYPES: Record<string, { label: string; icon: string; color: string }> = {
   ORG: { label: 'Organization', icon: '🏛️', color: 'text-purple-400' },
   EVENT: { label: 'Event', icon: '📅', color: 'text-emerald-400' },
   DOC: { label: 'Document', icon: '📄', color: 'text-stone-300' },
+  COLLECTIVE: { label: 'Group of people', icon: '👥', color: 'text-brass' },
+  OBJECT: { label: 'Object', icon: '🧳', color: 'text-stone-300' },
+  WORK: { label: 'Work', icon: '🎵', color: 'text-stone-300' },
 };
+/** Whose words a fact is read from, when they are not the witness's own answer. */
+const SAID: Record<string, string> = { QUESTION: 'question', DEFENCE: 'Defence Counsel', PROSECUTION: 'Prosecution', COURT: 'the Court', OTHER: 'said in court' };
+const saidLine = (said: { role: string; speaker: string } | undefined, witness: string) =>
+  !said || said.role === 'WITNESS' ? witness
+    : said.role === 'ACCUSED' ? 'the Accused, his own account'
+    : `${said.role === 'QUESTION' ? 'a question' : said.speaker || SAID[said.role]}, not the witness's words (testimony of ${witness})`;
 const PRED = (p: string) => p.toLowerCase().replace(/_/g, ' ');
 
 export default function EntityView({ id, fallback }: { id: string; fallback?: React.ReactNode }) {
@@ -131,7 +140,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
                         </p>
                         {f.evidence && (
                           <Link href={lineHref(f.evidence)} className="block text-sm text-stone-400 hover:text-stone-200 mt-1">
-                            “{f.evidence.q}” <span className="text-stone-600">— {wName(f.evidence.w)}, session {f.evidence.s}</span>
+                            “{f.evidence.q}” <span className="text-stone-600">— {saidLine(f.said, wName(f.evidence.w))}, session {f.evidence.s}</span>
                           </Link>
                         )}
                       </li>
