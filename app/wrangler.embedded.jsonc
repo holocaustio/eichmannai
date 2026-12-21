@@ -22,9 +22,6 @@
       "fallthrough": false
     }
   ],
-  "images": {
-    "binding": "IMAGES"
-  },
   // The trial database (search, testimony reader, records, explore graph). Read-only from the
   // site; the same database staging was checked on. Without it the site serves the old pages.
   "d1_databases": [

@@ -27,9 +27,6 @@
       "fallthrough": false
     }
   ],
-  "images": {
-    "binding": "IMAGES"
-  },
   "d1_databases": [
     {
       "binding": "DB",

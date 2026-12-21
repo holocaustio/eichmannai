@@ -2,6 +2,8 @@ import { initOpenNextCloudflareForDev } from '@opennextjs/cloudflare';
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Images are served as is: no resizing (each resize was a billable Cloudflare Images call).
+  images: { unoptimized: true },
   // Agent discovery files (see /agents.md); served by routes under /api/well-known.
   async redirects() {
     return [
