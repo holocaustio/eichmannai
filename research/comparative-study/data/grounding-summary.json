@@ -1,0 +1,35 @@
+{
+ "factQuoteCheck": {
+  "exact": 4444
+ },
+ "eventQuoteCheck": {
+  "exact": 2658
+ },
+ "factConfidence": {
+  "MEDIUM": 515,
+  "HIGH": 3802,
+  "LOW": 127
+ },
+ "factsChecked": {
+  "True": 4444
+ },
+ "setAsideReasons": {
+  "NOT_STATED": 2223,
+  "CONTRADICTED": 91,
+  "grounding-rule": 90,
+  "REVERSED": 8
+ },
+ "factcheckVerdicts": {
+  "NOT_STATED": 2226,
+  "SUPPORTED": 4247,
+  "CONTRADICTED": 89,
+  "REVERSED": 194
+ },
+ "segments": {
+  "COMPLETE": 173,
+  "BEGINS_HERE_CONTINUES_LATER": 47,
+  "CONTINUES_FROM_EARLIER_AND_LATER": 46,
+  "CONTINUES_FROM_EARLIER": 50,
+  "RECALLED": 4
+ }
+}

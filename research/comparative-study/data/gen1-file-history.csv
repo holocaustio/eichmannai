@@ -1,0 +1,26 @@
+file,commit,date,nodes,edges,internal_timestamp,commit_subject
+app/public/data/entities-consolidated.json,f65e089,2026-12-09,1209,6318,2025-12-31T14:05:52.241780,"Fix wrong witness photos: Yoel Brand, Avraham Gordon, Moshe Rosenberg"
+app/public/data/entities-consolidated.json,76a1598,2026-01-24,1209,6318,2025-12-31T14:05:52.241780,"Update entities-consolidated.json to reflect changes in total nodes and edges, add new anonymous witnesses, and adjust s"
+app/public/data/entities-consolidated.json,d702415,2026-01-21,1207,6318,2025-12-31T14:05:52.241780,"Update entities-consolidated.json to reflect changes in total nodes and edges, adjust date values for multiple sessions,"
+app/public/data/entities-consolidated.json,50246a3,2026-01-04,1195,6299,2025-12-31T14:05:52.241780,Update witness image paths in entities-consolidated.json and witness-index.json to reflect correct filenames for Zivia L
+app/public/data/entities-consolidated.json,29e8595,2026-01-01,1195,6299,2025-12-31T14:05:52.241780,Update witness testimony files with enhanced metadata and standardized formatting. Refactor various components for impro
+app/public/data/entities-consolidated.json,abd1e9f,2025-12-31,1195,5864,2025-12-31T14:05:52.241780,Update documentation and remove obsolete testimony files. Enhance witness index with canonical witness list and variants
+app/public/data/entities-consolidated.json,a422349,2025-12-30,279,2766,2025-12-30T14:05:50.616406,Update witness testimony files with standardized formatting and enhanced metadata. Refactor extract_complete.py and extr
+app/public/data/entities-consolidated.json,2101597,2025-12-30,279,227,2025-12-30T12:34:46.375872,Update witness testimony files to standardize formatting and enhance metadata. Adjust image paths for consistency and im
+app/public/data/entities-consolidated.json,c0ce337,2025-12-30,279,227,2025-12-30T01:58:17.189471,Refactor witness testimony files and update metadata across various documents. Enhance the structure of testimony entrie
+app/public/data/entities-consolidated.json,582f04a,2025-12-29,331,2128,2025-12-29T11:26:42.621Z,"Update entities-consolidated.json to reflect new witness data, including additional metadata, images, and testimony file"
+app/public/data/entities-consolidated.json,5ff067e,2025-12-29,202,2076,2025-12-29T11:14:06.033Z,Consolidate entity data handling by replacing individual entity files with a unified entities-consolidated.json. Update 
+app/public/data/entities-consolidated.json,1e3f13e,2025-12-29,203,2076,2025-12-29T11:14:06.033Z,Enhance witness data structure by adding images and updating metadata in JSON files. Update package dependencies to incl
+app/public/data/entities-consolidated.json,7f1b688,2025-12-27,,,unreadable at this commit,"Remove deprecated OCR scripts and trained data files, consolidating the project structure by eliminating unused resource"
+app/public/data/entities.json,c0ce337,2025-12-30,95,432,2025-12-29T13:41:40.268112,Refactor witness testimony files and update metadata across various documents. Enhance the structure of testimony entrie
+app/public/data/entities.json,5ff067e,2025-12-29,162,762,2025-12-28T19:42:04.133443,Consolidate entity data handling by replacing individual entity files with a unified entities-consolidated.json. Update 
+app/public/data/entities.json,1e3f13e,2025-12-29,162,762,2025-12-28T19:42:04.133443,Enhance witness data structure by adding images and updating metadata in JSON files. Update package dependencies to incl
+app/public/data/entities.json,afb777e,2025-12-29,162,762,2025-12-28T19:42:04.133443,"Update entities and witnesses data structure, enhancing metadata and session tracking. Refactor witness page to support "
+app/public/data/entities.json,7f1b688,2025-12-27,0,0,2025-12-27T12:37:29.847Z,"Remove deprecated OCR scripts and trained data files, consolidating the project structure by eliminating unused resource"
+app/public/data/entity-graph.json,1e3f13e,2025-12-29,134,908,,Enhance witness data structure by adding images and updating metadata in JSON files. Update package dependencies to incl
+app/public/data/entity-graph.json,7f1b688,2025-12-27,,,unreadable at this commit,"Remove deprecated OCR scripts and trained data files, consolidating the project structure by eliminating unused resource"
+app/public/data/entity-graph-v2.json,1e3f13e,2025-12-29,95,356,2025-12-26T22:41:46.949Z,Enhance witness data structure by adding images and updating metadata in JSON files. Update package dependencies to incl
+app/public/data/entity-graph-v2.json,7f1b688,2025-12-27,,,unreadable at this commit,"Remove deprecated OCR scripts and trained data files, consolidating the project structure by eliminating unused resource"
+eichmann-entities/entities.json,afb777e,2025-12-29,677,9206,2025-12-27T18:17:01.060Z,"Update entities and witnesses data structure, enhancing metadata and session tracking. Refactor witness page to support "
+eichmann-entities/entities.json,7f1b688,2025-12-27,0,0,2025-12-27T12:37:29.847Z,"Remove deprecated OCR scripts and trained data files, consolidating the project structure by eliminating unused resource"
+eichmann-entities/entities-python.json,afb777e,2025-12-29,545,45920,2025-12-27T21:50:20.358429,"Update entities and witnesses data structure, enhancing metadata and session tracking. Refactor witness page to support "

@@ -1,0 +1,2754 @@
+{
+ "1_place_across_witnesses": {
+  "record": "place-sobibor",
+  "nameHe": "סוביבור",
+  "witnesses": [
+   {
+    "id": "dov-freiberg",
+    "nameEn": "Dov Freiberg",
+    "n": 5
+   },
+   {
+    "id": "moshe-bahir",
+    "nameEn": "Moshe Bahir",
+    "n": 5
+   },
+   {
+    "id": "adolf-eichmann",
+    "nameEn": "Adolf Eichmann",
+    "n": 5
+   },
+   {
+    "id": "yacov-biskowitz",
+    "nameEn": "Yacov Biskowitz",
+    "n": 3
+   },
+   {
+    "id": "josef-melkmann-michman",
+    "nameEn": "Dr. Josef Melkmann-Michman",
+    "n": 2
+   },
+   {
+    "id": "ada-lichtman",
+    "nameEn": "Ada Lichtman",
+    "n": 1
+   },
+   {
+    "id": "yitzhak-zuckerman",
+    "nameEn": "Yitzhak Zuckerman",
+    "n": 1
+   },
+   {
+    "id": "ernst-abeles",
+    "nameEn": "Dr. Ernst Abeles",
+    "n": 1
+   },
+   {
+    "id": "david-wdowinsky",
+    "nameEn": "Dr. David Wdowinsky",
+    "n": 1
+   }
+  ],
+  "mentions": 24,
+  "firstQuotePerWitness": {
+   "ada-lichtman": {
+    "witness": "ada-lichtman",
+    "session": 20,
+    "turn": 499,
+    "chars": [
+     38,
+     58
+    ],
+    "quote": "in the Sobibor Camp.",
+    "url": "https://theeichmanntrial.org/s/20"
+   },
+   "yitzhak-zuckerman": {
+    "witness": "yitzhak-zuckerman",
+    "session": 25,
+    "turn": 460,
+    "chars": [
+     186,
+     226
+    ],
+    "quote": "in Treblinka, in Sobibor, and in Janoska",
+    "url": "https://theeichmanntrial.org/s/25"
+   },
+   "josef-melkmann-michman": {
+    "witness": "josef-melkmann-michman",
+    "session": 34,
+    "turn": 194,
+    "chars": [
+     0,
+     57
+    ],
+    "quote": "She was sent off immediately on the transport to Sobibor.",
+    "url": "https://theeichmanntrial.org/s/34"
+   },
+   "ernst-abeles": {
+    "witness": "ernst-abeles",
+    "session": 49,
+    "turn": 253,
+    "chars": [
+     183,
+     198
+    ],
+    "quote": "Opole, Sobibor.",
+    "url": "https://theeichmanntrial.org/s/49"
+   },
+   "dov-freiberg": {
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 366,
+    "chars": [
+     4,
+     58
+    ],
+    "quote": "the train arrived at the concentration camp of Sobibor",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   "yacov-biskowitz": {
+    "witness": "yacov-biskowitz",
+    "session": 65,
+    "turn": 180,
+    "chars": [
+     94,
+     113
+    ],
+    "quote": "to the Sobibor camp",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   "moshe-bahir": {
+    "witness": "moshe-bahir",
+    "session": 65,
+    "turn": 35,
+    "chars": [
+     0,
+     34
+    ],
+    "quote": "I reached Sobibor on 20 March 1942",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   "david-wdowinsky": {
+    "witness": "david-wdowinsky",
+    "session": 67,
+    "turn": 322,
+    "chars": [
+     236,
+     256
+    ],
+    "quote": "escaped from Sobibor",
+    "url": "https://theeichmanntrial.org/s/67"
+   },
+   "adolf-eichmann": {
+    "witness": "adolf-eichmann",
+    "session": 93,
+    "turn": 267,
+    "chars": [
+     52,
+     78
+    ],
+    "quote": "They were sent to Sobibor.",
+    "url": "https://theeichmanntrial.org/s/93"
+   }
+  },
+  "events": [
+   {
+    "eventWitness": "josef-melkmann-michman",
+    "type": "TRANSPORT",
+    "title": "Deportation of the young woman to Sobibor",
+    "date": "",
+    "witness": "josef-melkmann-michman",
+    "session": 34,
+    "turn": 194,
+    "chars": [
+     0,
+     57
+    ],
+    "quote": "She was sent off immediately on the transport to Sobibor.",
+    "url": "https://theeichmanntrial.org/s/34"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "TRANSPORT",
+    "title": "Deportation from Krasnystaw to Sobibor",
+    "date": "1942-05",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 365,
+    "chars": [
+     188,
+     275
+    ],
+    "quote": "In my car, too, two women died in the course of the journey, which was relatively short",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "GASSING",
+    "title": "Women and children sent to Sobibor gas chambers",
+    "date": "1942-05",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 376,
+    "chars": [
+     330,
+     385
+    ],
+    "quote": "the women and the children went off to the gas chambers",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "SELECTION",
+    "title": "Selection of prisoners for labor at Sobibor",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 392,
+    "chars": [
+     289,
+     373
+    ],
+    "quote": "Afterwards, they selected the young and healthy lads in the following way: \"Du, du!\"",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "FORCED_LABOR",
+    "title": "Forced labor and killings at Sobibor",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 396,
+    "chars": [
+     5,
+     42
+    ],
+    "quote": "On that day, we were at work all day.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "TRANSPORT",
+    "title": "Transports arrived at Sobibor",
+    "date": "1942",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 414,
+    "chars": [
+     0,
+     141
+    ],
+    "quote": "In 1942, in the middle of the year 1942, transports arrived from Poland; others came from Czechoslovakia, from Slovakia, Austria and Germany.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "FORCED_LABOR",
+    "title": "Freiberg's forced labor at Sobibor",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 441,
+    "chars": [
+     38,
+     105
+    ],
+    "quote": "Most of my work was in the stores for sorting out personal effects.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "TRANSPORT",
+    "title": "Weekly transport from Holland arrives",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 509,
+    "chars": [
+     317,
+     364
+    ],
+    "quote": "a transport from Holland arrived every Thursday",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "TRANSPORT",
+    "title": "Transport of mental patients arrives",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 511,
+    "chars": [
+     261,
+     301
+    ],
+    "quote": "This was a transport of mental patients.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "TRANSPORT",
+    "title": "Complete hospital transport arrives",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 511,
+    "chars": [
+     302,
+     356
+    ],
+    "quote": "Later on, there was a transport of a complete hospital",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "TRANSPORT",
+    "title": "Transport arrives from Bialystok",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 517,
+    "chars": [
+     0,
+     65
+    ],
+    "quote": "This was a transport, the like of which we had never seen before.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "FORCED_LABOR",
+    "title": "Freiberg lays narrow-gauge railway",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 521,
+    "chars": [
+     24,
+     85
+    ],
+    "quote": "I was then working on laying down a narrow-gauge railway line",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "EMIGRATION",
+    "title": "SS officer leaves after requesting transfer",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 523,
+    "chars": [
+     1026,
+     1093
+    ],
+    "quote": "I immediately requested a transfer, so now I am going to leave you.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "IMPRISONMENT",
+    "title": "Dov Freiberg imprisoned at Sobibor",
+    "date": "1942-05",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 565,
+    "chars": [
+     0,
+     84
+    ],
+    "quote": "I was there for seventeen months, from May 1942 until October 1943, 14 October 1943.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "RESISTANCE_OR_UPRISING",
+    "title": "Sobibor revolt",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 569,
+    "chars": [
+     143,
+     179
+    ],
+    "quote": "after we had carried out the revolt.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "TRANSPORT",
+    "title": "Transport from Majdanek arrived at Sobibor",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 624,
+    "chars": [
+     0,
+     39
+    ],
+    "quote": "Once a transport arrived from Majdanek.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "GASSING",
+    "title": "Transport prisoners taken to the gas chambers",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 624,
+    "chars": [
+     683,
+     737
+    ],
+    "quote": "The next morning, they were taken to the gas chambers.",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "dov-freiberg",
+    "type": "FORCED_LABOR",
+    "title": "Prisoners ordered to carry bodies to carts",
+    "date": "",
+    "witness": "dov-freiberg",
+    "session": 64,
+    "turn": 624,
+    "chars": [
+     905,
+     1120
+    ],
+    "quote": "Then Untersturmfuehrer Fraenzel came and selected twenty men - I was one of them - and said to us: \"Don't be afraid - you have to undress completely and carry the bodies that have remained in the yard to the carts.\"",
+    "url": "https://theeichmanntrial.org/s/64"
+   },
+   {
+    "eventWitness": "yacov-biskowitz",
+    "type": "DEPORTATION",
+    "title": "Deportation from Hrubieszow to Sobibor",
+    "date": "1942-06",
+    "witness": "yacov-biskowitz",
+    "session": 65,
+    "turn": 181,
+    "chars": [
+     0,
+     8
+    ],
+    "quote": "Correct.",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "yacov-biskowitz",
+    "type": "FORCED_LABOR",
+    "title": "Construction work at Sobibor",
+    "date": "",
+    "witness": "yacov-biskowitz",
+    "session": 65,
+    "turn": 197,
+    "chars": [
+     74,
+     145
+    ],
+    "quote": "We were engaged in constructing the camp, putting up barbed-wire fences",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "yacov-biskowitz",
+    "type": "MURDER",
+    "title": "Biskowitz’s family killed at Sobibor",
+    "date": "",
+    "witness": "yacov-biskowitz",
+    "session": 65,
+    "turn": 281,
+    "chars": [
+     19,
+     53
+    ],
+    "quote": "that was the day they were killed.",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "yacov-biskowitz",
+    "type": "ESCAPE",
+    "title": "Two prisoners escape Sobibor",
+    "date": "",
+    "witness": "yacov-biskowitz",
+    "session": 65,
+    "turn": 287,
+    "chars": [
+     487,
+     516
+    ],
+    "quote": "and I remained in the middle.",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "moshe-bahir",
+    "type": "TRANSPORT",
+    "title": "Arrival at Sobibor",
+    "date": "1942-03-18",
+    "witness": "moshe-bahir",
+    "session": 65,
+    "turn": 35,
+    "chars": [
+     0,
+     53
+    ],
+    "quote": "I reached Sobibor on 20 March 1942, in the afternoon.",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "moshe-bahir",
+    "type": "IMPRISONMENT",
+    "title": "Bahir imprisoned at Sobibor",
+    "date": "1942-03-20",
+    "witness": "moshe-bahir",
+    "session": 65,
+    "turn": 71,
+    "chars": [
+     0,
+     45
+    ],
+    "quote": "Until 14 October 1943, the day of the revolt.",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "moshe-bahir",
+    "type": "MEETING",
+    "title": "Senior officers arrive at Sobibor",
+    "date": "1942-07",
+    "witness": "moshe-bahir",
+    "session": 65,
+    "turn": 83,
+    "chars": [
+     182,
+     255
+    ],
+    "quote": "A group of senior officers alighted from it, and it was headed by Himmler",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "moshe-bahir",
+    "type": "MEETING",
+    "title": "Officers arrive by plane at Sobibor",
+    "date": "1943-02",
+    "witness": "moshe-bahir",
+    "session": 65,
+    "turn": 87,
+    "chars": [
+     117,
+     151
+    ],
+    "quote": "then the officers arrived by plane",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "moshe-bahir",
+    "type": "MEETING",
+    "title": "Himmler's second visit",
+    "date": "1943-02",
+    "witness": "moshe-bahir",
+    "session": 65,
+    "turn": 133,
+    "chars": [
+     0,
+     108
+    ],
+    "quote": "From the second visit, in February 1943, I identified in the photograph Himmler, Eichmann and Kaltenbrunner.",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "moshe-bahir",
+    "type": "MEETING",
+    "title": "First visit by Himmler and Eichmann",
+    "date": "",
+    "witness": "moshe-bahir",
+    "session": 65,
+    "turn": 99,
+    "chars": [
+     31,
+     77
+    ],
+    "quote": "On the first occasion, I saw Himmler, Eichmann",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "moshe-bahir",
+    "type": "TRANSPORT",
+    "title": "High frequency of transports to Sobibor",
+    "date": "1942-05",
+    "witness": "moshe-bahir",
+    "session": 65,
+    "turn": 111,
+    "chars": [
+     198,
+     269
+    ],
+    "quote": "The peak period which I can remember was from May to July, August 1942.",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "moshe-bahir",
+    "type": "TRANSPORT",
+    "title": "Another high frequency period of transports",
+    "date": "1942-10",
+    "witness": "moshe-bahir",
+    "session": 65,
+    "turn": 111,
+    "chars": [
+     270,
+     342
+    ],
+    "quote": "The second period was from October 1942 to the beginning of January 1943",
+    "url": "https://theeichmanntrial.org/s/65"
+   },
+   {
+    "eventWitness": "david-wdowinsky",
+    "type": "ESCAPE",
+    "title": "Karp's escape from Sobibor",
+    "date": "",
+    "witness": "david-wdowinsky",
+    "session": 67,
+    "turn": 322,
+    "chars": [
+     229,
+     256
+    ],
+    "quote": "he had escaped from Sobibor",
+    "url": "https://theeichmanntrial.org/s/67"
+   }
+  ],
+  "gen1": []
+ },
+ "2_eichmann_testimony": {
+  "sessions": [
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   86,
+   87,
+   88,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "rows": 9924,
+  "rowsEn": 9529,
+  "rowsHe": 9150,
+  "facts": 1269,
+  "events": 531,
+  "segmentsEn": 31,
+  "witnessesNamingEichmann": 44,
+  "gen1_testimony_file": false,
+  "predicates": [
+   [
+    "MENTIONED_IN",
+    195
+   ],
+   [
+    "AUTHORED_BY",
+    160
+   ],
+   [
+    "WORKED_AT",
+    126
+   ],
+   [
+    "LOCATED_IN",
+    93
+   ],
+   [
+    "PARTICIPATED_IN",
+    86
+   ],
+   [
+    "ORDERED",
+    82
+   ],
+   [
+    "AFFILIATED_WITH",
+    65
+   ],
+   [
+    "MEMBER_OF",
+    61
+   ],
+   [
+    "LED_BY",
+    53
+   ],
+   [
+    "PART_OF",
+    48
+   ],
+   [
+    "MET",
+    42
+   ],
+   [
+    "MIGRATED_TO",
+    35
+   ]
+  ],
+  "sampleFacts": [
+   {
+    "claim": "Streckenbach WORKED_AT Head Office for Reich Security",
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 253,
+    "chars": [
+     21,
+     92
+    ],
+    "quote": "Streckenbach, the personnel chief of the Head Office for Reich Security",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "claim": "Adolf Eichmann WORKED_AT Austrian Vacuum Oil Company",
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 258,
+    "chars": [
+     32,
+     90
+    ],
+    "quote": "I was a sales official for the Austrian Vacuum Oil Company",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "claim": "Hinckel WORKED_AT Reich Ministry of Propaganda",
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 295,
+    "chars": [
+     0,
+     76
+    ],
+    "quote": "Hinckel was Reich cultural administrator in the Reich Ministry of Propaganda",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "claim": "Mueller LED_BY Department IV",
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 323,
+    "chars": [
+     2092,
+     2134
+    ],
+    "quote": "Department Chief SS Gruppenfuehrer Mueller",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "claim": "Rauff LED_BY Group IID",
+    "witness": "adolf-eichmann",
+    "session": 76,
+    "turn": 9,
+    "chars": [
+     129,
+     183
+    ],
+    "quote": "this technical group, under Obersturmbannfuehrer Rauff",
+    "url": "https://theeichmanntrial.org/s/76"
+   },
+   {
+    "claim": "Krumey LED_BY Central Office for Relocation in Litzmannstadt",
+    "witness": "adolf-eichmann",
+    "session": 76,
+    "turn": 18,
+    "chars": [
+     1414,
+     1483
+    ],
+    "quote": "directed such a Central Office for Relocation in Litzmannstadt (Lodz)",
+    "url": "https://theeichmanntrial.org/s/76"
+   }
+  ]
+ },
+ "3_exhibit_T37": {
+  "record": "doc-t-37",
+  "aliases": [
+   "T/37(5)",
+   "T/37(36)",
+   "T/37(106)",
+   "T/37(59)",
+   "T/37(292)",
+   "T/37(217)",
+   "Exhibit T/37(301), document No. 1182",
+   "Exhibit T/37(239), document No. 5",
+   "Exhibit T/37(296), document No. 1167",
+   "Communication from Himmler, T/37(134)",
+   "T/37(179), document No. 408",
+   "T/37(234)",
+   "Document T/37(124)",
+   "T/37(212)",
+   "Exhibit T/37(97)",
+   "Exhibit T/37(51)",
+   "Exhibit T/37",
+   "T/37(216)",
+   "T/37 (first part)",
+   "T/37 (second part)",
+   "Booklet T/37 (a)",
+   "Documents T/37/A",
+   "T/37/240",
+   "T/37(7)",
+   "Document T/37(271)",
+   "Certificate T/37(215)",
+   "T/37(306)"
+  ],
+  "summaries": [
+   "First carton of tapes marked T/37 (first part).",
+   "Second carton of tapes marked T/37 (second part).",
+   "A booklet referenced in court procedure."
+  ],
+  "witnesses": [
+   {
+    "id": "adolf-eichmann",
+    "nameEn": "Adolf Eichmann",
+    "n": 22
+   },
+   {
+    "id": "avner-less",
+    "nameEn": "Avner Less",
+    "n": 7
+   },
+   {
+    "id": "bedrich-steiner",
+    "nameEn": "Dr. Bedrich Steiner",
+    "n": 1
+   },
+   {
+    "id": "avraham-gordon",
+    "nameEn": "Avraham Gordon",
+    "n": 1
+   },
+   {
+    "id": "moshe-rosenberg",
+    "nameEn": "Moshe Rosenberg",
+    "n": 1
+   },
+   {
+    "id": "arieh-breslauer",
+    "nameEn": "Dr. Arieh Breslauer",
+    "n": 1
+   },
+   {
+    "id": "raya-cagan",
+    "nameEn": "Raya Cagan",
+    "n": 1
+   }
+  ],
+  "evidence": [
+   {
+    "witness": "avner-less",
+    "session": 10,
+    "turn": 25,
+    "chars": [
+     36,
+     70
+    ],
+    "quote": "the first carton T/37 (first part)",
+    "url": "https://theeichmanntrial.org/s/10"
+   },
+   {
+    "witness": "avner-less",
+    "session": 10,
+    "turn": 25,
+    "chars": [
+     75,
+     111
+    ],
+    "quote": "the second carton T/37 (second part)",
+    "url": "https://theeichmanntrial.org/s/10"
+   },
+   {
+    "witness": "avner-less",
+    "session": 10,
+    "turn": 39,
+    "chars": [
+     0,
+     34
+    ],
+    "quote": "I shall call the booklet T/37 (a).",
+    "url": "https://theeichmanntrial.org/s/10"
+   },
+   {
+    "witness": "avner-less",
+    "session": 11,
+    "turn": 91,
+    "chars": [
+     0,
+     37
+    ],
+    "quote": "Approximately four hundred documents.",
+    "url": "https://theeichmanntrial.org/s/11"
+   },
+   {
+    "witness": "avner-less",
+    "session": 12,
+    "turn": 57,
+    "chars": [
+     0,
+     71
+    ],
+    "quote": "This is the number of the extract from the Red Cross booklet: T/37/240.",
+    "url": "https://theeichmanntrial.org/s/12"
+   },
+   {
+    "witness": "avner-less",
+    "session": 12,
+    "turn": 212,
+    "chars": [
+     102,
+     139
+    ],
+    "quote": "statements that were recorded in T/37",
+    "url": "https://theeichmanntrial.org/s/12"
+   },
+   {
+    "witness": "avner-less",
+    "session": 12,
+    "turn": 281,
+    "chars": [
+     61,
+     81
+    ],
+    "quote": "which we marked T/37",
+    "url": "https://theeichmanntrial.org/s/12"
+   },
+   {
+    "witness": "bedrich-steiner",
+    "session": 50,
+    "turn": 360,
+    "chars": [
+     327,
+     353
+    ],
+    "quote": "It received No. T/37(271).",
+    "url": "https://theeichmanntrial.org/s/50"
+   },
+   {
+    "witness": "avraham-gordon",
+    "session": 54,
+    "turn": 164,
+    "chars": [
+     472,
+     503
+    ],
+    "quote": "has already been marked T/37(7)",
+    "url": "https://theeichmanntrial.org/s/54"
+   },
+   {
+    "witness": "moshe-rosenberg",
+    "session": 60,
+    "turn": 57,
+    "chars": [
+     169,
+     216
+    ],
+    "quote": "The certificate was given the number T/37(215).",
+    "url": "https://theeichmanntrial.org/s/60"
+   },
+   {
+    "witness": "arieh-breslauer",
+    "session": 61,
+    "turn": 112,
+    "chars": [
+     204,
+     214
+    ],
+    "quote": "T/37(216).",
+    "url": "https://theeichmanntrial.org/s/61"
+   },
+   {
+    "witness": "raya-cagan",
+    "session": 70,
+    "turn": 51,
+    "chars": [
+     43,
+     84
+    ],
+    "quote": "was given the reference number T/37(306).",
+    "url": "https://theeichmanntrial.org/s/70"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 227,
+    "chars": [
+     64,
+     97
+    ],
+    "quote": "document No. 22, that is T/37(5).",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 250,
+    "chars": [
+     24,
+     57
+    ],
+    "quote": "document No. 27, exhibit T/37(36)",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 257,
+    "chars": [
+     370,
+     391
+    ],
+    "quote": "also called T/37(106)",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 231,
+    "chars": [
+     90,
+     106
+    ],
+    "quote": "exhibit T/37(59)",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 236,
+    "chars": [
+     28,
+     43
+    ],
+    "quote": "it is T/37(292)",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 257,
+    "chars": [
+     0,
+     17
+    ],
+    "quote": "Exhibit T/37(217)",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 261,
+    "chars": [
+     21,
+     57
+    ],
+    "quote": "exhibit T/37(301), document No. 1182",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 265,
+    "chars": [
+     10,
+     51
+    ],
+    "quote": "exhibit T/37(239), that is document No. 5",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 75,
+    "turn": 271,
+    "chars": [
+     21,
+     49
+    ],
+    "quote": "T/37(296), document No. 1167",
+    "url": "https://theeichmanntrial.org/s/75"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 77,
+    "turn": 176,
+    "chars": [
+     533,
+     626
+    ],
+    "quote": "This is a communication from Himmler to the Head of the Security Police and Security Service.",
+    "url": "https://theeichmanntrial.org/s/77"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 78,
+    "turn": 161,
+    "chars": [
+     0,
+     8
+    ],
+    "quote": "In T/37?",
+    "url": "https://theeichmanntrial.org/s/78"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 79,
+    "turn": 46,
+    "chars": [
+     202,
+     229
+    ],
+    "quote": "T/37(179), document No. 408",
+    "url": "https://theeichmanntrial.org/s/79"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 79,
+    "turn": 54,
+    "chars": [
+     0,
+     24
+    ],
+    "quote": "It was given number T/37",
+    "url": "https://theeichmanntrial.org/s/79"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 79,
+    "turn": 103,
+    "chars": [
+     168,
+     204
+    ],
+    "quote": "document No. 1180, exhibit T/37(234)",
+    "url": "https://theeichmanntrial.org/s/79"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 81,
+    "turn": 99,
+    "chars": [
+     34,
+     43
+    ],
+    "quote": "T/37(124)",
+    "url": "https://theeichmanntrial.org/s/81"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 81,
+    "turn": 106,
+    "chars": [
+     54,
+     73
+    ],
+    "quote": "submit exhibit T/37",
+    "url": "https://theeichmanntrial.org/s/81"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 83,
+    "turn": 16,
+    "chars": [
+     0,
+     22
+    ],
+    "quote": "I hear it is T/37(212)",
+    "url": "https://theeichmanntrial.org/s/83"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 84,
+    "turn": 13,
+    "chars": [
+     40,
+     56
+    ],
+    "quote": "exhibit T/37(97)",
+    "url": "https://theeichmanntrial.org/s/84"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 84,
+    "turn": 83,
+    "chars": [
+     28,
+     51
+    ],
+    "quote": "also listed as T/37(51)",
+    "url": "https://theeichmanntrial.org/s/84"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 88,
+    "turn": 108,
+    "chars": [
+     5522,
+     5560
+    ],
+    "quote": "Statement to the Police (exhibit T/37)",
+    "url": "https://theeichmanntrial.org/s/88"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 88,
+    "turn": 109,
+    "chars": [
+     5654,
+     5689
+    ],
+    "quote": "his statements to the police (T/37)",
+    "url": "https://theeichmanntrial.org/s/88"
+   },
+   {
+    "witness": "adolf-eichmann",
+    "session": 103,
+    "turn": 114,
+    "chars": [
+     21,
+     30
+    ],
+    "quote": "from T/37",
+    "url": "https://theeichmanntrial.org/s/103"
+   }
+  ]
+ },
+ "4_cross_witness": {
+  "factsInvolvingAnotherWitness": 172,
+  "examples": [
+   {
+    "speaker_": "yehuda-bacon",
+    "about": "adolf-eichmann",
+    "claim": "Dr. Janowich IDENTIFIED Adolf Eichmann",
+    "witness": "yehuda-bacon",
+    "session": 69,
+    "turn": 294,
+    "chars": [
+     100,
+     138
+    ],
+    "quote": "Dr. Janowich, too, identified Eichmann",
+    "url": "https://theeichmanntrial.org/s/69"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Adolf Eichmann PARTICIPATED_IN Valedictory meeting for Joachim Prinz",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 31,
+    "chars": [
+     391,
+     412
+    ],
+    "quote": "Mr. Eichmann is here.",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Benno Cohen MET Adolf Eichmann",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 29,
+    "chars": [
+     42,
+     95
+    ],
+    "quote": "The first meeting was, as far as I remember, in 1937.",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Benno Cohen MET Adolf Eichmann",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 41,
+    "chars": [
+     0,
+     64
+    ],
+    "quote": "After that I met him shortly before I left the country, in 1939.",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Adolf Eichmann AFFILIATED_WITH Gestapo",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 31,
+    "chars": [
+     818,
+     842
+    ],
+    "quote": "he was from the Gestapo.",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Adolf Eichmann POSSIBLY_SAME_AS Adolf Eichmann",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 206,
+    "chars": [
+     915,
+     943
+    ],
+    "quote": "there sat or stood Eichmann.",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Adolf Eichmann POSSIBLY_SAME_AS Adolf Eichmann",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 206,
+    "chars": [
+     915,
+     943
+    ],
+    "quote": "there sat or stood Eichmann.",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Benno Cohen WITNESSED Adolf Eichmann",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 212,
+    "chars": [
+     55,
+     70
+    ],
+    "quote": "Eichmann began.",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Benno Cohen WITNESSED Adolf Eichmann",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 226,
+    "chars": [
+     0,
+     77
+    ],
+    "quote": "Eichmann shouted again, and consulted in whispers with the senior SS officer.",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Adolf Eichmann LOCATED_IN Berlin",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 241,
+    "chars": [
+     281,
+     317
+    ],
+    "quote": "he was only paying a visit to Berlin",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Benno Cohen WITNESSED Adolf Eichmann",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 279,
+    "chars": [
+     18,
+     46
+    ],
+    "quote": "He sat there and took notes.",
+    "url": "https://theeichmanntrial.org/s/15"
+   },
+   {
+    "speaker_": "benno-cohen",
+    "about": "adolf-eichmann",
+    "claim": "Benno Cohen IDENTIFIED Adolf Eichmann",
+    "witness": "benno-cohen",
+    "session": 15,
+    "turn": 298,
+    "chars": [
+     213,
+     273
+    ],
+    "quote": "I recognized him and Eppstein and Stahl also recognized him.",
+    "url": "https://theeichmanntrial.org/s/15"
+   }
+  ],
+  "witnessesNamedByMostOtherWitnesses": [
+   [
+    "adolf-eichmann",
+    43
+   ],
+   [
+    "yoel-brand",
+    6
+   ],
+   [
+    "philippe-freudiger",
+    5
+   ],
+   [
+    "abba-kowner",
+    3
+   ],
+   [
+    "ernst-abeles",
+    3
+   ],
+   [
+    "yitzhak-zuckerman",
+    2
+   ],
+   [
+    "abraham-hadjaj",
+    2
+   ],
+   [
+    "hansi-brand",
+    2
+   ],
+   [
+    "yacov-vernik",
+    1
+   ],
+   [
+    "rachel-auerbach",
+    1
+   ]
+  ]
+ },
+ "5_sequence_hungary_1944": {
+  "events": 44,
+  "witnesses": 14,
+  "items": [
+   {
+    "date": "1944",
+    "speaker": "martin-foldi",
+    "type": "MILITARY_SERVICE",
+    "title": "German entry into Hungary",
+    "place": "Hungary",
+    "witness": "martin-foldi",
+    "session": 53,
+    "turn": 253,
+    "chars": [
+     62,
+     95
+    ],
+    "quote": "after the Germans entered Hungary",
+    "url": "https://theeichmanntrial.org/s/53"
+   },
+   {
+    "date": "1944",
+    "speaker": "alexander-brodie",
+    "type": "EMPLOYMENT",
+    "title": "Brody directed O. M. Z. S. A.",
+    "place": "Budapest",
+    "witness": "alexander-brodie",
+    "session": 52,
+    "turn": 525,
+    "chars": [
+     77,
+     163
+    ],
+    "quote": "I became, in 1944, the director of the department for Jewish aid called O. M. Z. S. A.",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944",
+    "speaker": "moshe-rosenberg",
+    "type": "EMPLOYMENT",
+    "title": "Rosenberg worked as an engineer",
+    "place": "Budapest",
+    "witness": "moshe-rosenberg",
+    "session": 60,
+    "turn": 46,
+    "chars": [
+     0,
+     24
+    ],
+    "quote": "I worked as an engineer.",
+    "url": "https://theeichmanntrial.org/s/60"
+   },
+   {
+    "date": "1944",
+    "speaker": "avraham-gordon",
+    "type": "SCHOOL_ATTENDANCE",
+    "title": "Closure of schools in Hungary",
+    "place": "Hungary",
+    "witness": "avraham-gordon",
+    "session": 54,
+    "turn": 29,
+    "chars": [
+     64,
+     125
+    ],
+    "quote": "a general closure of all the schools in Hungary was declared.",
+    "url": "https://theeichmanntrial.org/s/54"
+   },
+   {
+    "date": "1944-03",
+    "speaker": "henryk-zvi-zimerman",
+    "type": "MILITARY_SERVICE",
+    "title": "German takeover of Hungary",
+    "place": "Hungary",
+    "witness": "henryk-zvi-zimerman",
+    "session": 62,
+    "turn": 132,
+    "chars": [
+     622,
+     662
+    ],
+    "quote": "when the Germans took control of Hungary",
+    "url": "https://theeichmanntrial.org/s/62"
+   },
+   {
+    "date": "1944-03",
+    "speaker": "philippe-freudiger",
+    "type": "ARREST",
+    "title": "Freudiger’s brother released from custody",
+    "place": "Budapest",
+    "witness": "philippe-freudiger",
+    "session": 52,
+    "turn": 37,
+    "chars": [
+     1227,
+     1268
+    ],
+    "quote": "in the afternoon he sent my brother home.",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944-03",
+    "speaker": "martin-foldi",
+    "type": "MIGRATION",
+    "title": "Evacuation from part of the border",
+    "place": "Carpatho-Russia",
+    "witness": "martin-foldi",
+    "session": 53,
+    "turn": 414,
+    "chars": [
+     195,
+     370
+    ],
+    "quote": "with the approach of the Russian army, we thought that the citizens - and first and foremost the Jews - were afraid and therefore these people were moved away from the border.",
+    "url": "https://theeichmanntrial.org/s/53"
+   },
+   {
+    "date": "1944-03",
+    "speaker": "yoel-brand",
+    "type": "NEGOTIATION",
+    "title": "Negotiations over proposed measures for Hungarian Jews",
+    "place": "Budapest",
+    "witness": "yoel-brand",
+    "session": 56,
+    "turn": 101,
+    "chars": [
+     0,
+     58
+    ],
+    "quote": "Two came from the SS: Wisliceny and a Captain Klausnitzer.",
+    "url": "https://theeichmanntrial.org/s/56"
+   },
+   {
+    "date": "1944-03",
+    "speaker": "adolf-eichmann",
+    "type": "MIGRATION",
+    "title": "Security commandos sent to Hungary",
+    "place": "Hungary",
+    "witness": "adolf-eichmann",
+    "session": 86,
+    "turn": 54,
+    "chars": [
+     0,
+     56
+    ],
+    "quote": "This commando must have arrived around the 20th or 21st.",
+    "url": "https://theeichmanntrial.org/s/86"
+   },
+   {
+    "date": "1944-03",
+    "speaker": "adolf-eichmann",
+    "type": "MIGRATION",
+    "title": "Eichmann sent to Hungary",
+    "place": "Hungary",
+    "witness": "adolf-eichmann",
+    "session": 103,
+    "turn": 4,
+    "chars": [
+     0,
+     4
+    ],
+    "quote": "Yes.",
+    "url": "https://theeichmanntrial.org/s/103"
+   },
+   {
+    "date": "1944-03",
+    "speaker": "alexander-brodie",
+    "type": "ARREST",
+    "title": "Arrests of Jews in Hungary",
+    "place": "Budapest",
+    "witness": "alexander-brodie",
+    "session": 52,
+    "turn": 529,
+    "chars": [
+     0,
+     56
+    ],
+    "quote": "They began making arrests right from the very beginning.",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944-03-19",
+    "speaker": "philippe-freudiger",
+    "type": "MILITARY_SERVICE",
+    "title": "German army crosses into Hungary",
+    "place": "Hungary",
+    "witness": "philippe-freudiger",
+    "session": 51,
+    "turn": 365,
+    "chars": [
+     219,
+     284
+    ],
+    "quote": "the German army had crossed the Hungarian border during the night",
+    "url": "https://theeichmanntrial.org/s/51"
+   },
+   {
+    "date": "1944-03-19",
+    "speaker": "hansi-brand",
+    "type": "MILITARY_SERVICE",
+    "title": "German occupation of Hungary",
+    "place": "Hungary",
+    "witness": "hansi-brand",
+    "session": 58,
+    "turn": 94,
+    "chars": [
+     229,
+     262
+    ],
+    "quote": "Once the Germans occupied Hungary",
+    "url": "https://theeichmanntrial.org/s/58"
+   },
+   {
+    "date": "1944-03-19",
+    "speaker": "hansi-brand",
+    "type": "ARREST",
+    "title": "Bandi Grosz arrested after Nazi occupation of Hungary",
+    "place": "Hungary",
+    "witness": "hansi-brand",
+    "session": 59,
+    "turn": 56,
+    "chars": [
+     35,
+     133
+    ],
+    "quote": "the first thing I heard of Bandi Grosz was that he was one of the first Hungarians to be arrested.",
+    "url": "https://theeichmanntrial.org/s/59"
+   },
+   {
+    "date": "1944-03-19",
+    "speaker": "yoel-brand",
+    "type": "ARREST",
+    "title": "Brand taken into protective custody",
+    "place": "Budapest",
+    "witness": "yoel-brand",
+    "session": 56,
+    "turn": 81,
+    "chars": [
+     154,
+     257
+    ],
+    "quote": "Three German army agents came and informed me that Budapest would be occupied by the Nazis that morning",
+    "url": "https://theeichmanntrial.org/s/56"
+   },
+   {
+    "date": "1944-03-19",
+    "speaker": "adolf-eichmann",
+    "type": "ARREST",
+    "title": "Steger's car confiscated",
+    "place": "Budapest",
+    "witness": "adolf-eichmann",
+    "session": 88,
+    "turn": 122,
+    "chars": [
+     672,
+     719
+    ],
+    "quote": "Since my car had been confiscated > immediately",
+    "url": "https://theeichmanntrial.org/s/88"
+   },
+   {
+    "date": "1944-03-19",
+    "speaker": "tibor-ferencz",
+    "type": "MILITARY_SERVICE",
+    "title": "German entry into Hungary",
+    "place": "Hungary",
+    "witness": "tibor-ferencz",
+    "session": 54,
+    "turn": 768,
+    "chars": [
+     206,
+     265
+    ],
+    "quote": "the first day the Germans entered Hungary, on 19 March 1944",
+    "url": "https://theeichmanntrial.org/s/54"
+   },
+   {
+    "date": "1944-03-19",
+    "speaker": "alexander-brodie",
+    "type": "MILITARY_SERVICE",
+    "title": "German entry into Hungary",
+    "place": "Hungary",
+    "witness": "alexander-brodie",
+    "session": 52,
+    "turn": 527,
+    "chars": [
+     11,
+     43
+    ],
+    "quote": "On 19 March 1944, in the morning",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944-03-19",
+    "speaker": "avraham-gordon",
+    "type": "MILITARY_SERVICE",
+    "title": "German occupation of Hungary",
+    "place": "Hungary",
+    "witness": "avraham-gordon",
+    "session": 54,
+    "turn": 27,
+    "chars": [
+     34,
+     93
+    ],
+    "quote": "the German army occupied Hungary and also entered Budapest.",
+    "url": "https://theeichmanntrial.org/s/54"
+   },
+   {
+    "date": "1944-03-20",
+    "speaker": "philippe-freudiger",
+    "type": "MEETING",
+    "title": "Budapest Jewish community leaders assemble",
+    "place": "Budapest",
+    "witness": "philippe-freudiger",
+    "session": 51,
+    "turn": 365,
+    "chars": [
+     1055,
+     1097
+    ],
+    "quote": "So two of us went, Dr. Emil Deutsch and I.",
+    "url": "https://theeichmanntrial.org/s/51"
+   },
+   {
+    "date": "1944-03-20",
+    "speaker": "philippe-freudiger",
+    "type": "MEETING",
+    "title": "Meeting with German officers",
+    "place": "Budapest",
+    "witness": "philippe-freudiger",
+    "session": 51,
+    "turn": 375,
+    "chars": [
+     0,
+     43
+    ],
+    "quote": "On 20 March, at 10:00-10:30 in the morning.",
+    "url": "https://theeichmanntrial.org/s/51"
+   },
+   {
+    "date": "1944-03-21",
+    "speaker": "elisheva-szenes",
+    "type": "ARREST",
+    "title": "Szenes arrested by SS in Budapest",
+    "place": "Budapest",
+    "witness": "elisheva-szenes",
+    "session": 53,
+    "turn": 91,
+    "chars": [
+     98,
+     168
+    ],
+    "quote": "I was awakened by SS men who entered my room and said: \"Come with us.\"",
+    "url": "https://theeichmanntrial.org/s/53"
+   },
+   {
+    "date": "1944-04",
+    "speaker": "philippe-freudiger",
+    "type": "GHETTOIZATION",
+    "title": "Ghettoization of Jews in Hungary's border provinces",
+    "place": "Hungary",
+    "witness": "philippe-freudiger",
+    "session": 52,
+    "turn": 132,
+    "chars": [
+     2313,
+     2412
+    ],
+    "quote": "I have given instructions to place the Jews living in the border provinces of Hungary into ghettos.",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944-04-15",
+    "speaker": "lesley-gordon",
+    "type": "ARREST",
+    "title": "Gordon arrested in Hungary",
+    "place": "Hungary",
+    "witness": "lesley-gordon",
+    "session": 62,
+    "turn": 316,
+    "chars": [
+     0,
+     32
+    ],
+    "quote": "I was arrested April 15th, 1944.",
+    "url": "https://theeichmanntrial.org/s/62"
+   },
+   {
+    "date": "1944-04-15",
+    "speaker": "adolf-eichmann",
+    "type": "NEGOTIATION",
+    "title": "Negotiations over deportation timetable and evacuation",
+    "place": "Hungary",
+    "witness": "adolf-eichmann",
+    "session": 86,
+    "turn": 62,
+    "chars": [
+     799,
+     910
+    ],
+    "quote": "the details of the evacuation were worked out between the Higher SS and Police Leader Winkelman and Veesenmayer",
+    "url": "https://theeichmanntrial.org/s/86"
+   },
+   {
+    "date": "1944-05-15",
+    "speaker": "philippe-freudiger",
+    "type": "DEPORTATION",
+    "title": "Mass deportations from Hungary",
+    "place": "Hungary",
+    "witness": "philippe-freudiger",
+    "session": 52,
+    "turn": 159,
+    "chars": [
+     0,
+     127
+    ],
+    "quote": "The first train left on 15 May, and they concluded the deportations during the first days of July, on the fifth or the seventh.",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944-05-15",
+    "speaker": "philippe-freudiger",
+    "type": "DEPORTATION",
+    "title": "Deportation of Hungarian Jews",
+    "place": "Hungary",
+    "witness": "philippe-freudiger",
+    "session": 52,
+    "turn": 191,
+    "chars": [
+     0,
+     67
+    ],
+    "quote": "Four trains daily, and that is how they went. 12,000 Jews each day.",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944-05-23",
+    "speaker": "arieh-breslauer",
+    "type": "ARREST",
+    "title": "Arrest of Arye Zvi Breszlauer",
+    "place": "Budapest",
+    "witness": "arieh-breslauer",
+    "session": 61,
+    "turn": 75,
+    "chars": [
+     873,
+     913
+    ],
+    "quote": "On 23 May, I was arrested and imprisoned",
+    "url": "https://theeichmanntrial.org/s/61"
+   },
+   {
+    "date": "1944-06",
+    "speaker": "philippe-freudiger",
+    "type": "TRANSPORT",
+    "title": "Distribution of Auschwitz report",
+    "place": "Hungary",
+    "witness": "philippe-freudiger",
+    "session": 52,
+    "turn": 229,
+    "chars": [
+     0,
+     8
+    ],
+    "quote": "In June.",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944-06",
+    "speaker": "avraham-gordon",
+    "type": "DEPORTATION",
+    "title": "Deportations from Budapest suburbs",
+    "place": "Budapest",
+    "witness": "avraham-gordon",
+    "session": 54,
+    "turn": 99,
+    "chars": [
+     69,
+     157
+    ],
+    "quote": "when the deportations began from the suburbs of Budapest, from Ujpest, Kispest and so on",
+    "url": "https://theeichmanntrial.org/s/54"
+   },
+   {
+    "date": "1944-06-22",
+    "speaker": "arieh-breslauer",
+    "type": "GHETTOIZATION",
+    "title": "Concentration of Jews in marked houses",
+    "place": "Budapest",
+    "witness": "arieh-breslauer",
+    "session": 61,
+    "turn": 258,
+    "chars": [
+     0,
+     22
+    ],
+    "quote": "About 150,000 persons.",
+    "url": "https://theeichmanntrial.org/s/61"
+   },
+   {
+    "date": "1944-07-02",
+    "speaker": "philippe-freudiger",
+    "type": "MASS_SHOOTING",
+    "title": "Air raid on Budapest",
+    "place": "Budapest",
+    "witness": "philippe-freudiger",
+    "session": 52,
+    "turn": 270,
+    "chars": [
+     758,
+     812
+    ],
+    "quote": "On 2 July there was a very heavy air raid on Budapest.",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944-07-03",
+    "speaker": "philippe-freudiger",
+    "type": "DECREE_OR_ORDER",
+    "title": "Horthy announces deportations will stop",
+    "place": "Hungary",
+    "witness": "philippe-freudiger",
+    "session": 52,
+    "turn": 272,
+    "chars": [
+     30,
+     143
+    ],
+    "quote": "Horthy stated in his reply to Jaeger that, from 9 July onwards, there would be no more deportations from Hungary.",
+    "url": "https://theeichmanntrial.org/s/52"
+   },
+   {
+    "date": "1944-07-05",
+    "speaker": "arieh-breslauer",
+    "type": "ARREST",
+    "title": "Police interrogation in Budapest",
+    "place": "Budapest",
+    "witness": "arieh-breslauer",
+    "session": 61,
+    "turn": 80,
+    "chars": [
+     107,
+     175
+    ],
+    "quote": "On 5 July I was brought to the police in Budapest for interrogation.",
+    "url": "https://theeichmanntrial.org/s/61"
+   },
+   {
+    "date": "1944-07-17",
+    "speaker": "michael-musmanno",
+    "type": "DECREE_OR_ORDER",
+    "title": "Ribbentrop message on measures against Jews in Budapest",
+    "place": "Budapest",
+    "witness": "michael-musmanno",
+    "session": 40,
+    "turn": 89,
+    "chars": [
+     99,
+     164
+    ],
+    "quote": "a message from Ribbentrop that was sent to Ambassador Veesenmayer",
+    "url": "https://theeichmanntrial.org/s/40"
+   },
+   {
+    "date": "1944-08",
+    "speaker": "arieh-breslauer",
+    "type": "LIBERATION",
+    "title": "Release by the Swiss consulate",
+    "place": "Budapest",
+    "witness": "arieh-breslauer",
+    "session": 61,
+    "turn": 91,
+    "chars": [
+     323,
+     367
+    ],
+    "quote": "That was already at the beginning of August.",
+    "url": "https://theeichmanntrial.org/s/61"
+   },
+   {
+    "date": "1944-08-25",
+    "speaker": "adolf-eichmann",
+    "type": "DEPORTATION",
+    "title": "Planned evacuation of Jews from Budapest",
+    "place": "Budapest",
+    "witness": "adolf-eichmann",
+    "session": 86,
+    "turn": 83,
+    "chars": [
+     138,
+     331
+    ],
+    "quote": "Hungarian Ministry of the Interior has notified Obersturmbannfuehrer Eichmann that with approval of Regent Hungarian Government will start evacuation of Jews from Budapest city area on 25 inst.",
+    "url": "https://theeichmanntrial.org/s/86"
+   },
+   {
+    "date": "1944-08-25",
+    "speaker": "adolf-eichmann",
+    "type": "DEPORTATION",
+    "title": "Planned deportations of Budapest Jews",
+    "place": "Budapest",
+    "witness": "adolf-eichmann",
+    "session": 104,
+    "turn": 69,
+    "chars": [
+     0,
+     48
+    ],
+    "quote": "Yes, I had to do this in accordance with orders.",
+    "url": "https://theeichmanntrial.org/s/104"
+   },
+   {
+    "date": "1944-10",
+    "speaker": "arieh-breslauer",
+    "type": "ARREST",
+    "title": "Seizures of Jews from Budapest streets",
+    "place": "Budapest",
+    "witness": "arieh-breslauer",
+    "session": 61,
+    "turn": 282,
+    "chars": [
+     22,
+     79
+    ],
+    "quote": "And then they began seizing these people off the streets.",
+    "url": "https://theeichmanntrial.org/s/61"
+   },
+   {
+    "date": "1944-10",
+    "speaker": "hansi-brand",
+    "type": "DEATH_MARCH",
+    "title": "Foot march from Budapest",
+    "place": "Budapest",
+    "witness": "hansi-brand",
+    "session": 58,
+    "turn": 329,
+    "chars": [
+     121,
+     237
+    ],
+    "quote": "women, men, children, the old, the young had to wait in the courtyards until groups of SS came to herd them together",
+    "url": "https://theeichmanntrial.org/s/58"
+   },
+   {
+    "date": "1944-10-16",
+    "speaker": "tibor-ferencz",
+    "type": "ORGANIZATION_FOUNDING",
+    "title": "Arrow Cross takes control in Hungary",
+    "place": "Hungary",
+    "witness": "tibor-ferencz",
+    "session": 54,
+    "turn": 770,
+    "chars": [
+     47,
+     113
+    ],
+    "quote": "members of the \"Arrow Cross\" took control of the regime in Hungary",
+    "url": "https://theeichmanntrial.org/s/54"
+   },
+   {
+    "date": "1944-10-16",
+    "speaker": "tibor-ferencz",
+    "type": "EMPLOYMENT",
+    "title": "Gabor Vajna appointed Minister of the Interior",
+    "place": "Hungary",
+    "witness": "tibor-ferencz",
+    "session": 54,
+    "turn": 770,
+    "chars": [
+     223,
+     325
+    ],
+    "quote": "Gabor Vajna, a member of the \"Arrow Cross,\" was appointed to be Minister of the Interior in his stead.",
+    "url": "https://theeichmanntrial.org/s/54"
+   },
+   {
+    "date": "1944-11",
+    "speaker": "arieh-breslauer",
+    "type": "GHETTOIZATION",
+    "title": "Concentration in protected buildings",
+    "place": "Budapest",
+    "witness": "arieh-breslauer",
+    "session": 61,
+    "turn": 294,
+    "chars": [
+     179,
+     234
+    ],
+    "quote": "there were about twenty-five to thirty thousand people.",
+    "url": "https://theeichmanntrial.org/s/61"
+   },
+   {
+    "date": "1944-11",
+    "speaker": "arieh-breslauer",
+    "type": "FORCED_LABOR",
+    "title": "Foot march from Budapest concentration points",
+    "place": "Budapest",
+    "witness": "arieh-breslauer",
+    "session": 61,
+    "turn": 298,
+    "chars": [
+     0,
+     52
+    ],
+    "quote": "In November, and still at the beginning of December.",
+    "url": "https://theeichmanntrial.org/s/61"
+   }
+  ]
+ },
+ "6_gen1_semantic_edges": {
+  "judged": 100,
+  "verdicts": {
+   "NO_PASSAGE": 73,
+   "SUPPORTED": 16,
+   "PARTLY": 2,
+   "NOT_SUPPORTED": 9
+  },
+  "examplesNoPassage": [
+   "Odilo Globocnik — MEMBER_OF — SS",
+   "Hegyeshalom — LOCATED_IN — Hungary",
+   "Adolf Eichmann — PARTICIPATED_IN — Wannsee Conference",
+   "Pierre Laval — OPERATED_IN — France",
+   "Hanover — LOCATED_IN — Germany",
+   "Narva — LOCATED_IN — Estonia",
+   "Ljubljana — LOCATED_IN — Yugoslavia",
+   "Germany — LOCATED_IN — Buchenwald",
+   "Anton Brunner — MEMBER_OF — SS",
+   "Leipzig — LOCATED_IN — Germany"
+  ],
+  "examplesSupported": [
+   {
+    "claim": "Arrow Cross — OPERATED_IN — Hungary",
+    "reason": "The passage states that Arrow Cross members took control of the regime in Hungary and ran the transports there."
+   },
+   {
+    "claim": "Serbia — LOCATED_IN — Yugoslavia",
+    "reason": "The passage identifies Serbia as part of Yugoslavia."
+   },
+   {
+    "claim": "Willem Sassen — OPERATED_IN — Buenos Aires",
+    "reason": "The witness describes meeting Sassen in connection with Skorzeny visiting Buenos Aires."
+   },
+   {
+    "claim": "Vienna — LOCATED_IN — Austria",
+    "reason": "The passage explicitly identifies the Ostmark as Austria and discusses Vienna as an Austrian destination/source."
+   },
+   {
+    "claim": "Werner Best — OPERATED_IN — Denmark",
+    "reason": "The witness identifies Dr. Werner Best as in charge of Jewish affairs in Denmark."
+   }
+  ],
+  "documentationNote": "DOCUMENTATION.md, \"Semantic Relationship Extraction with OpenAI\": edges generated with gpt-4o from entity lists, prompt \"You are an expert historian\""
+ },
+ "7_aligned_row": [
+  {
+   "en": {
+    "s": 29,
+    "i": 272,
+    "sp": "Attorney General",
+    "k": "SPEAKER",
+    "text": "I call Avraham Aviel.",
+    "marks": [
+     [
+      15,
+      20,
+      "person-abraham-aviel"
+     ]
+    ]
+   },
+   "he": {
+    "s": 29,
+    "i": 278,
+    "sp": "היועץ המשפטי",
+    "k": "SPEAKER",
+    "text": "אני קורא לאברהם אביאל (Aviel).",
+    "page": 235,
+    "marks": [
+     [
+      10,
+      21,
+      "person-abraham-aviel",
+      "NAME"
+     ]
+    ]
+   }
+  },
+  {
+   "en": {
+    "s": 29,
+    "i": 285,
+    "sp": "A",
+    "k": "A",
+    "text": "It was in the district of Lida.",
+    "marks": [
+     [
+      14,
+      22,
+      "place-lida-district"
+     ]
+    ]
+   },
+   "he": {
+    "s": 29,
+    "i": 291,
+    "sp": "A",
+    "k": "A",
+    "text": "זה במחוז לידה (Lida).",
+    "page": 235,
+    "marks": [
+     [
+      4,
+      13,
+      "place-lida-district",
+      "NAME"
+     ]
+    ]
+   }
+  },
+  {
+   "en": {
+    "s": 29,
+    "i": 287,
+    "sp": "A",
+    "k": "A",
+    "text": "It was in the Nowogorodek region, between Grodno and Vilna.",
+    "marks": [
+     [
+      14,
+      32,
+      "place-nowogorodek-region"
+     ],
+     [
+      42,
+      48,
+      "place-grodno"
+     ],
+     [
+      53,
+      58,
+      "place-vilna"
+     ]
+    ]
+   },
+   "he": {
+    "s": 29,
+    "i": 293,
+    "sp": "A",
+    "k": "A",
+    "text": "זה בפלך נובוגרודק (Nowogródek), בין גרודנו (Grodno) לווילנה (Vilna).",
+    "page": 235,
+    "marks": [
+     [
+      8,
+      17,
+      "place-nowogorodek-region",
+      "SURNAME"
+     ],
+     [
+      36,
+      42,
+      "place-grodno",
+      "NAME"
+     ],
+     [
+      54,
+      59,
+      "place-vilna",
+      "NAME"
+     ]
+    ]
+   }
+  }
+ ],
+ "8_audio": {
+  "sessionsWithTapes": 114,
+  "tapes": 417,
+  "witnessesMapped": 106,
+  "witnessesNamedInTapeTitle": 67,
+  "witnessesOnlyLikely": 39,
+  "example_israel_carmel": {
+   "named": [
+    "tszifhIe6w0"
+   ],
+   "likely": [
+    "OdHuccy5Lqo"
+   ]
+  },
+  "session24": [
+   {
+    "id": "b7z9D4nucxU",
+    "title": "ישיבה 24- אחה\"צ. המשך עדותו של הנרי גרוס (איש גטו לודג')",
+    "dur": 3813,
+    "part": [
+     "afternoon"
+    ]
+   },
+   {
+    "id": "tszifhIe6w0",
+    "title": "ישיבה 24-אחה\"צ. המשך עדותה של שרה מגטו לודג'.",
+    "dur": 3670,
+    "part": [
+     "afternoon"
+    ]
+   },
+   {
+    "id": "OdHuccy5Lqo",
+    "title": "ישיבה 24-אחה\"צ. המשך עדותו של העד הנוסף מלודג'",
+    "dur": 2750,
+    "part": [
+     "afternoon"
+    ]
+   }
+  ],
+  "source": "Israel State Archives"
+ },
+ "9_gen1_contamination": [
+  {
+   "id": "perla-mark",
+   "name": "Perla Mark",
+   "lang": "he",
+   "prod": "Perla_Mark",
+   "covers": 0.0,
+   "leak": 0.769,
+   "leakFrom": [
+    [
+     "mark-dworzecki",
+     3910
+    ],
+    [
+     "haim-behrendt",
+     3
+    ],
+    [
+     "hildegard-henschel",
+     3
+    ]
+   ],
+   "unfound": 0.136
+  },
+  {
+   "id": "yacov-friedman",
+   "name": "Yacov Friedman",
+   "lang": "he",
+   "prod": "Yacov_Friedman",
+   "covers": 0.001,
+   "leak": 0.732,
+   "leakFrom": [
+    [
+     "rachel-auerbach",
+     1405
+    ],
+    [
+     "adolf-berman",
+     11
+    ],
+    [
+     "david-wdowinsky",
+     2
+    ]
+   ],
+   "unfound": 0.148
+  },
+  {
+   "id": "gedalia-ben-zvi",
+   "name": "Gedalia Ben Zvi",
+   "lang": "he",
+   "prod": "Gedalia_Ben_Zvi",
+   "covers": 0.0,
+   "leak": 0.72,
+   "leakFrom": [
+    [
+     "zvi-pachter",
+     1769
+    ],
+    [
+     "yacov-gurfein",
+     4
+    ],
+    [
+     "michael-musmanno",
+     3
+    ]
+   ],
+   "unfound": 0.169
+  },
+  {
+   "id": "mordechai-eliezer-grynszpan",
+   "name": "Mordechai Eliezer Grynszpan",
+   "lang": "he",
+   "prod": "Mordeichai_Eliezer_Greenspan",
+   "covers": 0.0,
+   "leak": 0.358,
+   "leakFrom": [
+    [
+     "zyndel-shmuel-grynszpan",
+     210
+    ],
+    [
+     "naftali-bar-shalom",
+     4
+    ],
+    [
+     "henryk-ross",
+     4
+    ]
+   ],
+   "unfound": 0.35
+  },
+  {
+   "id": "margit-reich",
+   "name": "Margit Reich",
+   "lang": "he",
+   "prod": "Margit_Reich",
+   "covers": 0.934,
+   "leak": 0.208,
+   "leakFrom": [
+    [
+     "elisheva-szenes",
+     213
+    ],
+    [
+     "martin-foldi",
+     6
+    ],
+    [
+     "israel-carmel",
+     2
+    ]
+   ],
+   "unfound": 0.234
+  },
+  {
+   "id": "vera-alexander",
+   "name": "Vera Alexander",
+   "lang": "he",
+   "prod": "Vera_Alexander",
+   "covers": 0.0,
+   "leak": 0.16,
+   "leakFrom": [
+    [
+     "alexander-arnon",
+     2131
+    ],
+    [
+     "adolf-eichmann",
+     46
+    ],
+    [
+     "avner-less",
+     7
+    ]
+   ],
+   "unfound": 0.276
+  }
+ ],
+ "9_gen1_truncation_en": [
+  {
+   "id": "avner-less",
+   "name": "Avner Less",
+   "prodWords": 1114,
+   "newWords": 33885,
+   "covers": 0.029
+  },
+  {
+   "id": "philippe-freudiger",
+   "name": "Philippe Freudiger",
+   "prodWords": 5116,
+   "newWords": 22304,
+   "covers": 0.23
+  },
+  {
+   "id": "yoel-brand",
+   "name": "Yoel Brand",
+   "prodWords": 8514,
+   "newWords": 26360,
+   "covers": 0.29
+  },
+  {
+   "id": "moritz-fleischman",
+   "name": "Moritz Fleischman",
+   "prodWords": 1792,
+   "newWords": 5432,
+   "covers": 0.302
+  },
+  {
+   "id": "leon-wells",
+   "name": "Dr. Leon Wells",
+   "prodWords": 4471,
+   "newWords": 12104,
+   "covers": 0.384
+  },
+  {
+   "id": "benno-cohen",
+   "name": "Benno Cohen",
+   "prodWords": 7313,
+   "newWords": 18207,
+   "covers": 0.395
+  }
+ ],
+ "10_gen2_resolution": {
+  "person-heinrich-himmler": {
+   "nameEn": "Heinrich Himmler",
+   "nameHe": "היינריך הימלר",
+   "aliases": [
+    "Reichsführer-SS and Chief of German Police"
+   ],
+   "mentions": 1,
+   "witnesses": [
+    {
+     "id": "adolf-eichmann",
+     "nameEn": "Adolf Eichmann",
+     "n": 1
+    }
+   ],
+   "resolvedBy": "model HIGH: Reichsführer-SS and Chief of German Police was Himmler's official title.",
+   "subtypes": [
+    "TITLE_HOLDER"
+   ]
+  },
+  "person-heinrich-himmler-2": {
+   "nameEn": "Heinrich Himmler",
+   "nameHe": "היינריך הימלר",
+   "aliases": [
+    "Himmler"
+   ],
+   "mentions": 176,
+   "witnesses": [
+    {
+     "id": "adolf-eichmann",
+     "nameEn": "Adolf Eichmann",
+     "n": 140
+    },
+    {
+     "id": "michael-musmanno",
+     "nameEn": "Judge Michael Musmanno",
+     "n": 9
+    },
+    {
+     "id": "avner-less",
+     "nameEn": "Avner Less",
+     "n": 6
+    },
+    {
+     "id": "yoel-brand",
+     "nameEn": "Yoel Brand",
+     "n": 5
+    },
+    {
+     "id": "moshe-bahir",
+     "nameEn": "Moshe Bahir",
+     "n": 3
+    },
+    {
+     "id": "gustave-gilbert",
+     "nameEn": "Prof. Gustave Gilbert",
+     "n": 2
+    },
+    {
+     "id": "yacov-biskowitz",
+     "nameEn": "Yacov Biskowitz",
+     "n": 2
+    },
+    {
+     "id": "israel-carmel",
+     "nameEn": "Israel Carmel",
+     "n": 1
+    },
+    {
+     "id": "ernst-grueber",
+     "nameEn": "Ernst Grueber",
+     "n": 1
+    },
+    {
+     "id": "bedrich-steiner",
+     "nameEn": "Dr. Bedrich Steiner",
+     "n": 1
+    },
+    {
+     "id": "philippe-freudiger",
+     "nameEn": "Philippe Freudiger",
+     "n": 1
+    },
+    {
+     "id": "dov-freiberg",
+     "nameEn": "Dov Freiberg",
+     "n": 1
+    },
+    {
+     "id": "eliyahu-rosenberg",
+     "nameEn": "Eliyahu Rosenberg",
+     "n": 1
+    },
+    {
+     "id": "abraham-lindwasser",
+     "nameEn": "Abraham Lindwasser",
+     "n": 1
+    },
+    {
+     "id": "david-wdowinsky",
+     "nameEn": "Dr. David Wdowinsky",
+     "n": 1
+    },
+    {
+     "id": "raya-cagan",
+     "nameEn": "Raya Cagan",
+     "n": 1
+    }
+   ],
+   "resolvedBy": "model HIGH: The full name and surname-only references identify the same Nazi and SS leader.",
+   "subtypes": [
+    "PERSON",
+    "SS leader",
+    "NAZI_OFFICIAL",
+    "SS_OFFICIAL",
+    "POLITICAL_LEADER",
+    "Nazi official",
+    "NAZI OFFICIAL",
+    "SS official",
+    "OFFICIAL",
+    "SS_LEADER",
+    "SS LEADER",
+    "POLITICAL AND SS LEADER",
+    "official"
+   ]
+  },
+  "person-rudolf-hess": {
+   "nameEn": "Rudolf Hess",
+   "nameHe": "Hess .R",
+   "aliases": [
+    "R. Hoess"
+   ],
+   "mentions": 1,
+   "witnesses": [
+    {
+     "id": "benno-cohen",
+     "nameEn": "Benno Cohen",
+     "n": 1
+    }
+   ],
+   "resolvedBy": "model HIGH: The minister without portfolio and Deputy Führer was Rudolf Hess, not the Auschwitz commandant.",
+   "subtypes": [
+    "GOVERNMENT_OFFICIAL"
+   ]
+  },
+  "person-rudolf-hess-2": {
+   "nameEn": "Rudolf Hess",
+   "nameHe": "רודולף הס",
+   "aliases": [],
+   "mentions": 1,
+   "witnesses": [
+    {
+     "id": "gustave-gilbert",
+     "nameEn": "Prof. Gustave Gilbert",
+     "n": 1
+    }
+   ],
+   "resolvedBy": "exact name",
+   "subtypes": [
+    "DEFENDANT"
+   ]
+  },
+  "place-orthodox-jews": {
+   "nameEn": "Orthodox Jews",
+   "nameHe": "האדוקים",
+   "aliases": [
+    "Orthodox"
+   ],
+   "mentions": 1,
+   "witnesses": [
+    {
+     "id": "franz-meyer",
+     "nameEn": "Dr. Franz Meyer",
+     "n": 1
+    }
+   ],
+   "resolvedBy": "model MEDIUM: Refers to the Orthodox Jewish community, but context does not establish identity with the other mention.",
+   "subtypes": [
+    "RELIGIOUS_GROUP"
+   ]
+  },
+  "place-orthodox-jews-2": {
+   "nameEn": "Orthodox Jews",
+   "nameHe": "",
+   "aliases": [],
+   "mentions": 1,
+   "witnesses": [
+    {
+     "id": "ernst-abeles",
+     "nameEn": "Dr. Ernst Abeles",
+     "n": 1
+    }
+   ],
+   "resolvedBy": "model MEDIUM: Names a Jewish religious group; keep separate because the contexts do not clearly identify the same entity.",
+   "subtypes": [
+    "RELIGIOUS_GROUP"
+   ]
+  }
+ }
+}

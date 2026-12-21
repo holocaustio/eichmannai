@@ -1,0 +1,436 @@
+edge,source,type,target,first_turn_both_named_strict,first_turn_both_named_lenient
+edge_5865,Abba Kowner,OPERATED_IN,Lithuania,,
+edge_5866,Ada Lichtman,OPERATED_IN,Poland,s115 t329,s111 t14
+edge_5867,Avner Less,OPERATED_IN,Israel,,s75 t202
+edge_5868,Dov Freiberg,OPERATED_IN,Poland,s115 t661,s115 t661
+edge_5869,Dr. Mark Dworzecki,OPERATED_IN,Lithuania,,
+edge_5870,Dr. David Wdowinsky,OPERATED_IN,Poland,,
+edge_5871,Dr. Adolf Berman,OPERATED_IN,Poland,,s30 t579
+edge_5872,Dr. Bedrich Steiner,OPERATED_IN,Czechoslovakia,,s19 t199
+edge_5873,Dr. Ernst Abeles,OPERATED_IN,Czechoslovakia,,
+edge_5874,Dr. Paul Maerz,OPERATED_IN,Germany,,
+edge_5875,Dr. Aharon Beilin,OPERATED_IN,Poland,,s113 t72
+edge_5876,Dr. Arieh Breslauer,OPERATED_IN,Poland,,
+edge_5877,Alexander Arnon,OPERATED_IN,Israel,,s46 t335
+edge_5878,Alexander Brodie,OPERATED_IN,Israel,,
+edge_5879,Alfred Oppenheimer,OPERATED_IN,Germany,,s112 t2
+edge_5880,Aviva Flieschman,OPERATED_IN,Israel,,
+edge_5881,Abraham Aviel,OPERATED_IN,Poland,,s115 t622
+edge_5882,Baruch Duvdevani,OPERATED_IN,Israel,,s26 t245
+edge_5883,Dr. Leon Wells,COLLABORATED_WITH,Eliyahu Rosenberg,,s113 t48
+edge_5884,Eliyahu Rosenberg,PERPETRATED_AT,Treblinka,,s113 t48
+edge_5885,Hansie Brand,COLLABORATED_WITH,Yoel Brand,,s106 t22
+edge_5886,Henryk Ross,OPERATED_IN,Lodz,s24 t1,s112 t2
+edge_5887,Israel Gutman,OPERATED_IN,Israel,s115 t680,s115 t680
+edge_5888,Dr. George Wellers,OPERATED_IN,France,,s111 t14
+edge_5889,Rivka Yoselevska,PARTICIPATED_IN,Treblinka,,
+edge_5890,Moshe Bahir,PARTICIPATED_IN,Theresienstadt,,
+edge_5891,Shalom Chulawski,PARTICIPATED_IN,Treblinka,,
+edge_5892,Werner David Melchior,OPERATED_IN,Israel,,
+edge_5893,Lesley Gordon,OPERATED_IN,Israel,,s75 t202
+edge_5894,Margit Reich,OPERATED_IN,Israel,,s107 t353
+edge_5895,Max Burger,OPERATED_IN,Israel,,
+edge_5896,Mordechai Ansbacher,OPERATED_IN,Israel,,s44 t124
+edge_5897,Mordeichai Eliezer Greenspan,OPERATED_IN,Israel,,s115 t104
+edge_5898,Mordeichai Zurawski,OPERATED_IN,Israel,,
+edge_5899,Moritz Fleischman,OPERATED_IN,Israel,,s16 t323
+edge_5900,Yoel Brand,OPERATED_IN,Hungary,,s107 t353
+edge_5901,Adolf Hitler,OPERATED_IN,Germany,s5 t32,s75 t217
+edge_5902,Hanns Rauter,OPERATED_IN,Netherlands,,s83 t13
+edge_5903,Hanns Rauter,MEMBER_OF,SS,,s3 t71
+edge_5904,Adolf Eichmann,MEMBER_OF,SS,s107 t369,s106 t6
+edge_5905,Adolf Eichmann,PARTICIPATED_IN,Wannsee Conference,s112 t2,s106 t184
+edge_5906,Adolf Eichmann,LED,Final Solution,s113 t22,s107 t333
+edge_5907,Adolf Eichmann,OPERATED_IN,Hungary,s85 t46,s106 t379
+edge_5908,Adolf Hitler,SUBORDINATE_TO,Adolf Eichmann,s5 t32,s107 t333
+edge_5909,Adolf Eichmann,PARTICIPATED_IN,Israel,s113 t82,s106 t198
+edge_5910,Yitzhak Zukermann,OPERATED_IN,Israel,,
+edge_5911,Zivia Lubetkin Zukermann,OPERATED_IN,Israel,,
+edge_5912,Yhiel De-Nur (Ka-Tzetnik),OPERATED_IN,Israel,,
+edge_5913,Yehuda Bacon,OPERATED_IN,Israel,,
+edge_5914,Rudolf Hoess,MEMBER_OF,SS,s16 t37,s107 t369
+edge_5915,Rudolf Hoess,COLLABORATED_WITH,Adolf Eichmann,s112 t2,s107 t369
+edge_5916,Odilo Globocnik,MEMBER_OF,SS,s16 t31,s107 t124
+edge_5917,Odilo Globocnik,COLLABORATED_WITH,Adolf Eichmann,,s113 t24
+edge_5918,Franz Josef Huber,MEMBER_OF,Gestapo,,
+edge_5919,Franz Josef Huber,COLLABORATED_WITH,Adolf Eichmann,,s47 t16
+edge_5920,Joseph Goebbels,SUBORDINATE_TO,Adolf Hitler,,s76 t140
+edge_5921,Joseph Goebbels,PARTICIPATED_IN,Kristallnacht,,
+edge_5922,Adolf Eichmann,OPERATED_IN,Argentina,s113 t12,s113 t12
+edge_5923,Ricardo Klement,ALIAS_OF,Adolf Eichmann,s4 t34,s4 t34
+edge_5924,Adolf Eichmann,OPERATED_IN,Israel,s113 t82,s106 t198
+edge_5925,Simon Wiesenthal,TRACKED_DOWN,Adolf Eichmann,,s18 t208
+edge_5926,Benito Mussolini,LED,Italy,,s36 t427
+edge_5927,Benito Mussolini,COLLABORATED_WITH,Adolf Hitler,,s113 t22
+edge_5928,Dieter Wisliceny,MEMBER_OF,SS,s16 t7,s106 t379
+edge_5929,Ernst Kaltenbrunner,MEMBER_OF,SS,s115 t288,s106 t63
+edge_5930,Ernst Kaltenbrunner,SUBORDINATE_TO,Adolf Eichmann,s115 t288,s107 t337
+edge_5931,Ernst Kaltenbrunner,OPERATED_IN,Vienna,,s85 t48
+edge_5932,Alois Brunner,SUBORDINATE_TO,Adolf Eichmann,s6 t154,s107 t337
+edge_5933,Alois Brunner,MEMBER_OF,SS,s45 t18,s106 t63
+edge_5934,Franz Stahlecker,MEMBER_OF,SS,,s107 t12
+edge_5935,Paul Blobel,MEMBER_OF,SS,s115 t781,s16 t31
+edge_5936,Otto Ohlendorf,MEMBER_OF,SS,s18 t134,s16 t31
+edge_5937,Walter Schellenberg,MEMBER_OF,SS,s16 t109,s75 t107
+edge_5938,Wilhelm Hoettl,MEMBER_OF,SS,s85 t2,s75 t172
+edge_5939,Walter Huppenkothen,MEMBER_OF,SS,s85 t75,s85 t11
+edge_5940,Eberhard von Thadden,MEMBER_OF,SS,s85 t82,s106 t102
+edge_5941,Rudolf Kastner,OPERATED_IN,Hungary,,s14 t42
+edge_5942,Rudolf Kastner,COLLABORATED_WITH,Adolf Eichmann,,s14 t42
+edge_5943,Anton Brunner,MEMBER_OF,SS,s120 t11,s106 t63
+edge_5944,Anton Brunner,SUBORDINATE_TO,Adolf Eichmann,s120 t11,s107 t337
+edge_5945,Heinrich Himmler,COMMANDED,SS,s101 t3,s106 t351
+edge_5946,Hans Frank,OPERATED_IN,Poland,s24 t350,s76 t202
+edge_5947,Heinrich Himmler,SUBORDINATE_TO,Adolf Eichmann,,s75 t107
+edge_5948,Theodor Dannecker,MEMBER_OF,SS,s20 t370,s36 t435
+edge_5949,Hermann Krumey,MEMBER_OF,SS,s24 t126,s107 t345
+edge_5950,Heinrich Himmler,COMMANDED,Gestapo,,s85 t48
+edge_5951,Hans Guenther,MEMBER_OF,SS,s45 t18,s107 t240
+edge_5952,Juergen Stroop,MEMBER_OF,SS,s27 t15,s27 t15
+edge_5953,Juergen Stroop,OPERATED_IN,Warsaw,s27 t15,s27 t15
+edge_5954,Anton Schmid,OPERATED_IN,Vilna,s110 t37,s27 t580
+edge_5955,Emanuel Ringelblum,OPERATED_IN,Warsaw,s26 t31,s26 t30
+edge_5956,Erich von dem Bach-Zelewski,MEMBER_OF,SS,,s29 t451
+edge_5957,Edmund Veesenmayer,OPERATED_IN,Hungary,s29 t451,s106 t448
+edge_5958,Otto Winkelmann,MEMBER_OF,SS,s85 t48,s107 t353
+edge_5959,Louis Darquier de Pellepoix,OPERATED_IN,France,,s32 t6
+edge_5960,Pierre Laval,OPERATED_IN,France,s111 t22,s111 t22
+edge_5961,Ernst Weizsaecker,OPERATED_IN,Germany,,s75 t169
+edge_5962,Rudolf Rahn,OPERATED_IN,Germany,,
+edge_5963,Wilhelm Zoepf,OPERATED_IN,Netherlands,,s82 t213
+edge_5964,Wilhelm Harster,OPERATED_IN,Netherlands,s34 t450,s83 t23
+edge_5965,Martin Bormann,OPERATED_IN,Germany,,s113 t54
+edge_5966,Werner Best,OPERATED_IN,Denmark,s35 t168,s36 t4
+edge_5967,Pierre Laval,COLLABORATED_WITH,Louis Darquier de Pellepoix,,s32 t10
+edge_5968,Martin Bormann,SUBORDINATE_TO,Adolf Hitler,,s39 t122
+edge_5969,Werner Best,OPERATED_IN,Germany,,s85 t48
+edge_5970,Wilhelm Zoepf,MEMBER_OF,SS,,s111 t14
+edge_5971,Wilhelm Harster,MEMBER_OF,SS,,s83 t21
+edge_5972,Werner Best,MEMBER_OF,SS,s40 t18,s106 t204
+edge_5973,Reinhard Heydrich,SUBORDINATE_TO,Adolf Eichmann,,s106 t184
+edge_5974,Reinhard Heydrich,PARTICIPATED_IN,Wannsee Conference,,s106 t8
+edge_5975,Hermann Goering,SUBORDINATE_TO,Reinhard Heydrich,,s85 t48
+edge_5976,Hermann Goering,LED,Luftwaffe,,s39 t28
+edge_5977,Hermann Goering,PARTICIPATED_IN,Nuremberg,,s85 t48
+edge_5978,Karl Doenitz,PARTICIPATED_IN,Nuremberg,,s39 t10
+edge_5979,Rudolf Kasztner,COLLABORATED_WITH,Adolf Eichmann,,s107 t353
+edge_5980,Adolf Eichmann,OPERATED_IN,Vienna,s85 t46,s107 t353
+edge_5981,Reinhard Heydrich,LED,Gestapo,s115 t291,s107 t234
+edge_5982,Hermann Goering,COMMANDED,Gestapo,,s85 t48
+edge_5983,Reinhard Heydrich,MEMBER_OF,SS,s115 t291,s106 t63
+edge_5984,Hermann Goering,MEMBER_OF,SS,s39 t119,s85 t48
+edge_5985,Karl Doenitz,OPERATED_IN,Germany,,s39 t10
+edge_5986,Hermann Goering,OPERATED_IN,Germany,,s85 t48
+edge_5987,Reinhard Heydrich,OPERATED_IN,Germany,,s75 t315
+edge_5988,Adolf Eichmann,OPERATED_IN,Germany,s113 t16,s75 t286
+edge_5989,Franz Rademacher,OPERATED_IN,Germany,,s85 t82
+edge_5990,Karl Rahm,OPERATED_IN,Terezin,,s113 t70
+edge_5991,Karl Rahm,MEMBER_OF,SS,s45 t2,s45 t2
+edge_5992,Dinko Sakic,OPERATED_IN,Croatia,,
+edge_5993,Dinko Sakic,PERPETRATED_AT,Jasenovac,,
+edge_5994,Andrija Artukovic,OPERATED_IN,Croatia,,s115 t522
+edge_5995,Alexander Belev,OPERATED_IN,Bulgaria,,s47 t100
+edge_5996,Alexander Belev,COLLABORATED_WITH,Bulgaria,,s47 t100
+edge_5997,Ion Antonescu,OPERATED_IN,Romania,s48 t401,s85 t48
+edge_5998,Ion Antonescu,LED,Romania,s48 t401,s85 t48
+edge_5999,Mihai Antonescu,OPERATED_IN,Romania,s101 t94,s85 t48
+edge_6000,Mihai Antonescu,SUBORDINATE_TO,Ion Antonescu,s48 t401,s85 t48
+edge_6001,Radu Lecca,OPERATED_IN,Romania,s48 t434,s48 t159
+edge_6002,Radu Lecca,SUBORDINATE_TO,Ion Antonescu,s48 t650,s48 t159
+edge_6003,Wilhelm Filderman,OPERATED_IN,Romania,,s48 t159
+edge_6004,Monsignor Cassulo,OPERATED_IN,Vatican,,
+edge_6005,Monsignor Cassulo,COLLABORATED_WITH,Romania,s48 t440,s48 t440
+edge_6006,Horia Sima,LED,Iron Guard,s48 t329,s48 t329
+edge_6007,Dieter von Wisliceny,OPERATED_IN,Slovakia,,s76 t104
+edge_6008,Dieter von Wisliceny,SUBORDINATE_TO,Adolf Eichmann,,s106 t379
+edge_6009,Dieter von Wisliceny,MEMBER_OF,SS,s51 t425,s106 t379
+edge_6010,Laszlo Baky,OPERATED_IN,Hungary,s52 t68,s75 t46
+edge_6011,Laszlo Endre,OPERATED_IN,Hungary,s52 t68,s75 t46
+edge_6012,Hauptsturmfuehrer Wisliceny,OPERATED_IN,Slovakia,s60 t291,s76 t104
+edge_6013,Hauptsturmfuehrer Wisliceny,SUBORDINATE_TO,Adolf Eichmann,,s106 t379
+edge_6014,Hauptsturmfuehrer Wisliceny,MEMBER_OF,SS,s51 t385,s106 t379
+edge_6015,Philipp von Freudiger,OPERATED_IN,Hungary,,s106 t447
+edge_6016,Pinchas Freudiger,OPERATED_IN,Hungary,,s106 t447
+edge_6017,Moshe Freudiger,OPERATED_IN,Hungary,,s106 t447
+edge_6018,Shmuel Freudiger,OPERATED_IN,Hungary,,s106 t447
+edge_6019,Oscar Krasnansky,OPERATED_IN,Slovakia,s50 t256,s50 t256
+edge_6020,Rabbi Weissmandel,OPERATED_IN,Slovakia,s51 t346,s51 t346
+edge_6021,Andrej Steiner,OPERATED_IN,Slovakia,s50 t256,s50 t226
+edge_6022,Raoul Wallenberg,OPERATED_IN,Budapest,s54 t569,s114 t30
+edge_6023,Obersturmbannfuehrer Becher,MEMBER_OF,SS,s85 t96,s106 t464
+edge_6024,Joel Brand,COLLABORATED_WITH,Rezsoe Kasztner,,s107 t353
+edge_6025,Rezsoe Kasztner,COLLABORATED_WITH,Saly Mayer,,s106 t448
+edge_6026,Raoul Wallenberg,OPERATED_IN,Hungary,s113 t22,s113 t16
+edge_6027,Franz Novak,MEMBER_OF,SS,s14 t42,s107 t353
+edge_6028,Obersturmbannfuehrer Becher,OPERATED_IN,Hungary,s85 t138,s106 t458
+edge_6029,Raoul Wallenberg,MEMBER_OF,Sweden,s113 t22,s113 t22
+edge_6030,Joel Brand,OPERATED_IN,Hungary,s75 t109,s107 t353
+edge_6031,Rezsoe Kasztner,OPERATED_IN,Hungary,s58 t90,s106 t448
+edge_6032,Hajj Amin al-Husseini,COLLABORATED_WITH,Adolf Eichmann,s113 t16,s113 t16
+edge_6033,Franz Stangl,PERPETRATED_AT,Treblinka,,s66 t565
+edge_6034,Kurt Franz,PERPETRATED_AT,Treblinka,s66 t534,s66 t534
+edge_6035,Kurt Gerstein,MEMBER_OF,SS,s67 t16,s75 t6
+edge_6036,Christian Wirth,PERPETRATED_AT,Belzec,s115 t760,s112 t2
+edge_6037,Franz Stangl,MEMBER_OF,SS,,s66 t565
+edge_6038,Kurt Franz,MEMBER_OF,SS,s66 t538,s57 t368
+edge_6039,Franz Reichleitner,MEMBER_OF,SS,s65 t113,s65 t113
+edge_6040,Hermann Michel,MEMBER_OF,SS,s65 t237,s36 t274
+edge_6041,Christian Wirth,MEMBER_OF,SS,s115 t760,s112 t2
+edge_6042,Kurt Gerstein,PERPETRATED_AT,Belzec,s67 t16,s112 t2
+edge_6043,Karl Brandt,PARTICIPATED_IN,Nuremberg,,s112 t2
+edge_6044,Viktor Brack,PARTICIPATED_IN,Nuremberg,,s112 t16
+edge_6045,Karl Wolff,MEMBER_OF,SS,,s106 t433
+edge_6046,Karl Wolff,OPERATED_IN,Italy,,s75 t12
+edge_6047,Willem Sassen,OPERATED_IN,Buenos Aires,,s105 t9
+edge_6048,Irma Grese,PERPETRATED_AT,Bergen-Belsen,,
+edge_6049,Karl Wolff,SUBORDINATE_TO,Heinrich Himmler,,s75 t15
+edge_6050,Irma Grese,MEMBER_OF,SS,s71 t155,s71 t155
+edge_6051,Heinrich Mueller,LED,Gestapo,s85 t48,s85 t48
+edge_6052,Heinrich Mueller,SUBORDINATE_TO,Adolf Eichmann,,s106 t98
+edge_6053,Arthur Seyss-Inquart,OPERATED_IN,Netherlands,,s83 t23
+edge_6054,Richard Korherr,MEMBER_OF,SS,,s106 t19
+edge_6055,Konrad Morgen,MEMBER_OF,SS,s112 t2,s113 t14
+edge_6056,Juan Peron,OPERATED_IN,Argentina,,s105 t35
+edge_6057,Otto Skorzeny,MEMBER_OF,SS,,s105 t10
+edge_6058,K. H. Frank,OPERATED_IN,Bohemia,s80 t156,s79 t164
+edge_6059,Adolf Eichmann,PARTICIPATED_IN,Jerusalem,s113 t16,s85 t35
+edge_6060,Gideon Hausner,OPERATED_IN,Jerusalem,,s113 t17
+edge_6061,Robert Servatius,OPERATED_IN,Jerusalem,,s85 t34
+edge_6062,Moshe Landau,OPERATED_IN,Jerusalem,,
+edge_6063,Benjamin Halevi,OPERATED_IN,Jerusalem,,
+edge_6064,Yitzhak Raveh,OPERATED_IN,Jerusalem,,
+edge_6065,SS,ADMINISTERED,Buchenwald,s113 t48,s113 t48
+edge_6066,SS,ADMINISTERED,Dachau,s75 t247,s75 t247
+edge_6067,SS,ADMINISTERED,Terezin,s113 t70,s113 t70
+edge_6068,SS,ADMINISTERED,Lublin,s75 t126,s75 t126
+edge_6069,SS,PARTICIPATED_IN,Nuremberg,s106 t280,s106 t280
+edge_6070,Adolf Eichmann,PARTICIPATED_IN,Nuremberg,s113 t48,s107 t337
+edge_6071,Adolf Eichmann,OPERATED_IN,Buenos Aires,s105 t15,s38 t610
+edge_6072,Adolf Eichmann,OPERATED_IN,Berlin,s85 t46,s107 t296
+edge_6073,Centre for Jewish Emigration,OPERATED_IN,Vienna,s31 t44,s106 t405
+edge_6074,Reichsvertretung,OPERATED_IN,Germany,s17 t253,s17 t253
+edge_6075,Jewish Community of Vienna,OPERATED_IN,Vienna,s16 t316,s106 t244
+edge_6076,Secret State Police Office,OPERATED_IN,Germany,s85 t48,s75 t169
+edge_6077,Security Police and SD,OPERATED_IN,Germany,s113 t74,s75 t157
+edge_6078,Waffen-SS,OPERATED_IN,Germany,s85 t48,s85 t48
+edge_6079,Ministry of Propaganda,OPERATED_IN,Germany,s14 t499,s107 t176
+edge_6080,Ministry of the Interior,OPERATED_IN,Germany,s85 t82,s85 t82
+edge_6081,Ministry of Foreign Affairs,OPERATED_IN,Germany,s17 t15,s85 t48
+edge_6082,Ministry of Justice,OPERATED_IN,Germany,s38 t642,s85 t138
+edge_6083,Ministry of Economics and Finance,OPERATED_IN,Germany,,s85 t48
+edge_6084,Reich Economics Ministry,OPERATED_IN,Germany,s18 t160,s75 t169
+edge_6085,SD Head Office,OPERATED_IN,Germany,s115 t1136,s75 t169
+edge_6086,Foreign Office,OPERATED_IN,Germany,s51 t20,s75 t169
+edge_6087,Jewish Agency,OPERATED_IN,Palestine,s47 t24,s47 t24
+edge_6088,International Red Cross,OPERATED_IN,Switzerland,s48 t650,s42 t138
+edge_6089,Nuremberg International Military Tribunal,OPERATED_IN,Nuremberg,s115 t113,s85 t48
+edge_6090,Jewish National Fund,OPERATED_IN,Palestine,s16 t337,s16 t337
+edge_6091,Palaestina-Amt,OPERATED_IN,Germany,s15 t206,s18 t160
+edge_6092,Die Juedische Rundschau,OPERATED_IN,Germany,s14 t385,s14 t385
+edge_6093,Gestapo,OPERATED_IN,Germany,s85 t48,s85 t48
+edge_6094,Reichsfuehrung SS,SUBORDINATE_TO,Gestapo,,s111 t2
+edge_6095,German Reich Railways,OPERATED_IN,Germany,s63 t464,s63 t464
+edge_6096,Hungarian Government,COLLABORATED_WITH,Germany,s85 t137,s75 t217
+edge_6097,Jewish Community in Salonika,OPERATED_IN,Greece,s47 t211,s51 t206
+edge_6098,Central Jewish Council,OPERATED_IN,Hungary,s84 t190,s106 t415
+edge_6099,Jewish Police,SUBORDINATE_TO,Jewish Community in Salonika,,s51 t208
+edge_6100,World Jewish Congress,OPERATED_IN,United States,,s1 t90
+edge_6101,Ministry for the Eastern Occupied Territories,OPERATED_IN,Germany,s78 t127,s16 t109
+edge_6102,Reichsfuehrung SS,OPERATED_IN,Germany,,s111 t2
+edge_6103,Gestapo,OPERATED_IN,Poland,s113 t22,s113 t22
+edge_6104,German Reich Railways,OPERATED_IN,Poland,s63 t464,s107 t353
+edge_6105,Jewish Historical Institute,OPERATED_IN,Poland,s26 t234,s26 t106
+edge_6106,Reichsfuehrung SS,SUBORDINATE_TO,SS,s29 t11,s36 t248
+edge_6107,Gestapo,SUBORDINATE_TO,SS,s107 t31,s107 t31
+edge_6108,SS,SUBORDINATE_TO,German Reich Government,s101 t3,s106 t45
+edge_6109,SS,ADMINISTERED,Inspectorate of Concentration Camps,s101 t188,s107 t332
+edge_6110,German Security Service,SUBORDINATE_TO,Head Office for Security,,s106 t69
+edge_6111,Reich Foreign Ministry,SUBORDINATE_TO,German Reich Government,,s85 t82
+edge_6112,Arrow Cross,OPERATED_IN,Hungary,s112 t14,s75 t66
+edge_6113,Hlinka Guard,OPERATED_IN,Slovakia,s84 t153,s51 t161
+edge_6114,Iron Guard,OPERATED_IN,Romania,s48 t330,s112 t16
+edge_6115,National Socialist Party,SUBORDINATE_TO,German Reich Government,,s75 t77
+edge_6116,Reich Association of Jews,OPERATED_IN,Germany,s115 t450,s106 t280
+edge_6117,Jewish Central Office,OPERATED_IN,Germany,,s75 t169
+edge_6118,Economic-Administrative Head Office,SUBORDINATE_TO,SS,s75 t180,s106 t15
+edge_6119,Race and Resettlement Head Office,SUBORDINATE_TO,SS,s79 t164,s106 t15
+edge_6120,Resettlement Central Office,SUBORDINATE_TO,SS,s77 t44,s106 t15
+edge_6121,Main Trustee Office East,SUBORDINATE_TO,SS,s76 t164,s106 t15
+edge_6122,Reich Bank,SUBORDINATE_TO,German Reich Government,,s75 t217
+edge_6123,Weiss-Manfred Works,OPERATED_IN,Hungary,s85 t137,s85 t137
+edge_6124,Vacuum Oil Company,OPERATED_IN,Hungary,,s111 t14
+edge_6125,Austrian Vacuum Oil Company,OPERATED_IN,Austria,s75 t258,s75 t258
+edge_6126,Jewish Brigade,OPERATED_IN,Israel,s73 t392,s111 t16
+edge_6127,War Refugee Board,OPERATED_IN,United States,s57 t163,s57 t153
+edge_6128,Adolf Eichmann,MEMBER_OF,Gestapo,s113 t12,s85 t48
+edge_6129,Gestapo,OPERATED_IN,Austria,s85 t48,s85 t48
+edge_6130,Gestapo,OPERATED_IN,Czechoslovakia,s112 t10,s112 t10
+edge_6131,Gestapo,OPERATED_IN,France,s16 t238,s16 t238
+edge_6132,Gestapo,OPERATED_IN,Netherlands,s114 t25,s114 t25
+edge_6133,Gestapo,OPERATED_IN,Belgium,s113 t22,s113 t22
+edge_6134,Gestapo,OPERATED_IN,Norway,s1 t5,s1 t5
+edge_6135,Gestapo,OPERATED_IN,Denmark,s36 t2,s36 t2
+edge_6136,Gestapo,OPERATED_IN,Greece,s51 t206,s51 t206
+edge_6137,Gestapo,OPERATED_IN,Yugoslavia,s112 t2,s112 t2
+edge_6138,Adolf Eichmann,OPERATED_IN,Budapest,s85 t51,s107 t353
+edge_6139,Israel,LOCATED_IN,Jerusalem,s36 t313,s36 t313
+edge_6140,Argentina,LOCATED_IN,Buenos Aires,s105 t15,s105 t15
+edge_6141,Hungary,LOCATED_IN,Budapest,s106 t447,s106 t447
+edge_6142,Germany,LOCATED_IN,Dachau,s113 t47,s113 t47
+edge_6143,Germany,LOCATED_IN,Buchenwald,s113 t47,s113 t47
+edge_6144,Czechoslovakia,LOCATED_IN,Terezin,s1 t5,s1 t5
+edge_6145,Poland,LOCATED_IN,Lublin,s113 t38,s113 t38
+edge_6146,Germany,LOCATED_IN,Nuremberg,s106 t280,s106 t280
+edge_6147,Wannsee,LOCATED_IN,Berlin,s113 t68,s113 t68
+edge_6148,Krakow,LOCATED_IN,Poland,,
+edge_6149,Lodz,LOCATED_IN,Poland,s113 t34,s113 t34
+edge_6150,Bratislava,LOCATED_IN,Czechoslovakia,s49 t73,s49 t73
+edge_6151,Linz,LOCATED_IN,Austria,s75 t258,s75 t258
+edge_6152,Zagreb,LOCATED_IN,Croatia,s47 t24,s47 t24
+edge_6153,Bucharest,LOCATED_IN,Romania,s76 t104,s76 t104
+edge_6154,Sofia,LOCATED_IN,Bulgaria,s47 t86,s47 t86
+edge_6155,Athens,LOCATED_IN,Greece,s51 t206,s51 t206
+edge_6156,Bohemia,LOCATED_IN,Czechoslovakia,s13 t3,s13 t3
+edge_6157,Moravia,LOCATED_IN,Czechoslovakia,s13 t3,s13 t3
+edge_6158,Sudetenland,LOCATED_IN,Czechoslovakia,s13 t13,s13 t13
+edge_6159,Paris,LOCATED_IN,France,s36 t274,s36 t274
+edge_6160,Hamburg,LOCATED_IN,Germany,s38 t593,s38 t593
+edge_6161,Duesseldorf,LOCATED_IN,Germany,s17 t389,s17 t389
+edge_6162,Wiesbaden,LOCATED_IN,Germany,s4 t11,s4 t11
+edge_6163,Wuerzburg,LOCATED_IN,Germany,s45 t332,s45 t332
+edge_6164,Bordeaux,LOCATED_IN,France,s115 t496,s115 t496
+edge_6165,Ljubljana,LOCATED_IN,Yugoslavia,s46 t335,s46 t335
+edge_6166,Galicia,LOCATED_IN,Poland,s51 t325,s51 t325
+edge_6167,Warsaw,LOCATED_IN,Poland,s112 t10,s112 t10
+edge_6168,Lvov,LOCATED_IN,Poland,s26 t27,s26 t27
+edge_6169,Breslau,LOCATED_IN,Germany,s17 t181,s17 t181
+edge_6170,Salonika,LOCATED_IN,Greece,s51 t206,s51 t206
+edge_6171,Copenhagen,LOCATED_IN,Denmark,s36 t4,s36 t4
+edge_6172,Poznan,LOCATED_IN,Poland,s75 t132,s75 t132
+edge_6173,Florence,LOCATED_IN,Italy,s36 t291,s36 t291
+edge_6174,Albania,LOCATED_IN,Yugoslavia,s13 t15,s13 t15
+edge_6175,Serbia,LOCATED_IN,Yugoslavia,s16 t214,s16 t214
+edge_6176,Upper Austria,LOCATED_IN,Austria,s13 t114,s107 t144
+edge_6177,Salzburg,LOCATED_IN,Austria,s17 t164,s17 t164
+edge_6178,Danzig,LOCATED_IN,Germany,s14 t32,s14 t32
+edge_6179,Hanover,LOCATED_IN,Germany,s16 t109,s16 t109
+edge_6180,Leipzig,LOCATED_IN,Germany,,
+edge_6181,Essen,LOCATED_IN,Germany,s85 t175,s85 t175
+edge_6182,Bremen,LOCATED_IN,Germany,s85 t121,s85 t121
+edge_6183,Beuthen,LOCATED_IN,Germany,s35 t130,s35 t130
+edge_6184,Meineke Street,LOCATED_IN,Berlin,s14 t351,s51 t206
+edge_6185,Theresienstadt,LOCATED_IN,Terezin,s51 t259,s51 t259
+edge_6186,Theresienstadt,LOCATED_IN,Czechoslovakia,s51 t261,s51 t261
+edge_6187,Oranienburg,LOCATED_IN,Germany,s38 t610,s38 t610
+edge_6188,Lublin District,LOCATED_IN,Poland,s113 t38,s107 t353
+edge_6189,Koenigsberg,LOCATED_IN,Germany,,
+edge_6190,Koenigsberg,LOCATED_IN,Prussia,,
+edge_6191,Munich,LOCATED_IN,Germany,s38 t117,s38 t117
+edge_6192,Stuttgart,LOCATED_IN,Germany,,
+edge_6193,Cologne,LOCATED_IN,Germany,s17 t13,s17 t13
+edge_6194,Vienna,LOCATED_IN,Austria,s85 t46,s85 t46
+edge_6195,Belgrade,LOCATED_IN,Yugoslavia,s45 t484,s45 t484
+edge_6196,Sarajevo,LOCATED_IN,Yugoslavia,s46 t172,s46 t172
+edge_6197,Trieste,LOCATED_IN,Italy,s19 t165,s19 t165
+edge_6198,Haifa,LOCATED_IN,Israel,s106 t198,s106 t198
+edge_6199,Istanbul,LOCATED_IN,Turkey,s57 t165,s57 t165
+edge_6200,Rotterdam,LOCATED_IN,Netherlands,s35 t60,s35 t60
+edge_6201,Brno,LOCATED_IN,Czechoslovakia,,
+edge_6202,USSR,LOCATED_IN,Soviet Union,,
+edge_6203,Mexico,LOCATED_IN,United States,s115 t218,s31 t176
+edge_6204,Belzec,LOCATED_IN,Generalgouvernement,s112 t2,s112 t2
+edge_6205,Treblinka,LOCATED_IN,Generalgouvernement,s113 t38,s113 t38
+edge_6206,Chelmno,LOCATED_IN,Poland,s113 t48,s113 t48
+edge_6207,Chelm,LOCATED_IN,Poland,s113 t48,s113 t48
+edge_6208,Czestochowa,LOCATED_IN,Poland,s66 t732,s66 t732
+edge_6209,Radom,LOCATED_IN,Poland,s14 t123,s14 t123
+edge_6210,Zamosc,LOCATED_IN,Poland,s113 t48,s113 t48
+edge_6211,Vilna,LOCATED_IN,Lithuania,s29 t234,s29 t234
+edge_6212,Ponar,LOCATED_IN,Vilna,s26 t420,s26 t420
+edge_6213,Litzmannstadt,LOCATED_IN,Poland,s107 t353,s107 t353
+edge_6214,Zichenau/Schroettersburg,LOCATED_IN,Poland,,
+edge_6215,Sanok,LOCATED_IN,Poland,s111 t14,s111 t14
+edge_6216,Eastern Galicia,LOCATED_IN,Ukraine,,s51 t311
+edge_6217,Stalingrad,LOCATED_IN,Soviet Union,s25 t287,s25 t287
+edge_6218,Katowice,LOCATED_IN,Poland,s50 t176,s50 t176
+edge_6219,Dresden,LOCATED_IN,Germany,s45 t235,s45 t235
+edge_6220,Holon,LOCATED_IN,Israel,,
+edge_6221,Rehovot,LOCATED_IN,Israel,s21 t646,s21 t646
+edge_6222,Jaffa,LOCATED_IN,Israel,s71 t337,s71 t337
+edge_6223,Zaglebie,LOCATED_IN,Poland,s27 t35,s27 t35
+edge_6224,Riga Ghetto,LOCATED_IN,Latvia,s29 t49,s29 t29
+edge_6225,Kaiserwald,LOCATED_IN,Latvia,s29 t210,s29 t210
+edge_6226,Stutthof,LOCATED_IN,Poland,s71 t575,s71 t575
+edge_6227,Drancy,LOCATED_IN,France,s36 t276,s36 t276
+edge_6228,Beaune-la-Rolande,LOCATED_IN,France,s111 t14,s111 t14
+edge_6229,Ninth Fort,LOCATED_IN,Lithuania,s28 t354,s113 t22
+edge_6230,Grodno,LOCATED_IN,Belorussia,,
+edge_6231,Lida,LOCATED_IN,Belorussia,,
+edge_6232,Mogilev,LOCATED_IN,Belorussia,s30 t479,s30 t479
+edge_6233,Zhitomir,LOCATED_IN,Ukraine,,
+edge_6234,Dnepropetrovsk,LOCATED_IN,Ukraine,,
+edge_6235,Kolomea,LOCATED_IN,Ukraine,,
+edge_6236,Czernowitz,LOCATED_IN,Ukraine,,
+edge_6237,Smolensk,LOCATED_IN,Soviet Union,,
+edge_6238,Narva,LOCATED_IN,Estonia,s27 t396,s27 t396
+edge_6239,Kureme,LOCATED_IN,Estonia,s27 t396,s27 t396
+edge_6240,Dautmergen,LOCATED_IN,Germany,,
+edge_6241,Baden-Baden,LOCATED_IN,Germany,,s38 t696
+edge_6242,Bochum,LOCATED_IN,Germany,s29 t236,s29 t236
+edge_6243,Hannover,LOCATED_IN,Germany,,
+edge_6244,Bergen-Belsen,LOCATED_IN,Germany,s112 t2,s112 t2
+edge_6245,Westerbork,LOCATED_IN,Netherlands,s35 t48,s35 t48
+edge_6246,Gurs,LOCATED_IN,France,s38 t33,s38 t33
+edge_6247,Ravensbrueck Camp,LOCATED_IN,Germany,s42 t224,s85 t48
+edge_6248,Vichy,LOCATED_IN,France,s111 t22,s111 t22
+edge_6249,Bergen-Belsen,ADMINISTERED,SS,s85 t155,s106 t464
+edge_6250,Ravensbrueck Camp,ADMINISTERED,SS,s42 t210,s106 t198
+edge_6251,Gurs,OPERATED_IN,Vichy,,
+edge_6252,Westerbork,ADMINISTERED,SS,s42 t202,s42 t202
+edge_6253,Theresienstadt Camp,LOCATED_IN,Terezin,,s113 t70
+edge_6254,Theresienstadt Camp,ADMINISTERED,SS,s45 t2,s106 t198
+edge_6255,Jasenovac,LOCATED_IN,Croatia,s46 t267,s46 t267
+edge_6256,Untersteiermark,LOCATED_IN,Slovenia,s46 t431,s46 t431
+edge_6257,Kosice,LOCATED_IN,Slovakia,s53 t341,s53 t341
+edge_6258,Bessarabia,LOCATED_IN,Romania,s48 t287,s48 t287
+edge_6259,Transnistria,LOCATED_IN,Romania,s113 t82,s113 t82
+edge_6260,Bamberg,LOCATED_IN,Germany,,
+edge_6261,Graz,LOCATED_IN,Austria,,
+edge_6262,Dubrovnik,LOCATED_IN,Croatia,s83 t125,s83 t125
+edge_6263,Bruenn,LOCATED_IN,Czechoslovakia,,
+edge_6264,Zilina,LOCATED_IN,Slovakia,s71 t24,s71 t24
+edge_6265,Szeged,LOCATED_IN,Hungary,s51 t317,s51 t317
+edge_6266,Kistarcsa,LOCATED_IN,Hungary,s53 t19,s53 t19
+edge_6267,Nyiregyhaza,LOCATED_IN,Hungary,s52 t132,s52 t132
+edge_6268,Csepel,LOCATED_IN,Hungary,s86 t27,s86 t27
+edge_6269,Strasshof,LOCATED_IN,Austria,s104 t86,s104 t86
+edge_6270,Hegyeshalom,LOCATED_IN,Hungary,s112 t14,s112 t14
+edge_6271,Uzhgorod,LOCATED_IN,Ukraine,,
+edge_6272,Auschwitz-Birkenau,LOCATED_IN,Poland,s115 t662,s71 t530
+edge_6273,Majdanek,LOCATED_IN,Poland,s113 t48,s113 t48
+edge_6274,Kulmhof,LOCATED_IN,Poland,s25 t287,s25 t287
+edge_6275,Theresienstadt Ghetto,LOCATED_IN,Czechoslovakia,,s112 t10
+edge_6276,Cracow Ghetto,LOCATED_IN,Poland,s111 t14,s113 t34
+edge_6277,Budapest Ghetto,LOCATED_IN,Hungary,s94 t78,s106 t427
+edge_6278,Izbica,LOCATED_IN,Poland,,
+edge_6279,Zamosc district,LOCATED_IN,Poland,s115 t1036,s113 t48
+edge_6280,Buda,LOCATED_IN,Budapest,s106 t447,s106 t447
+edge_6281,Eretz Israel,LOCATED_IN,Palestine,,s29 t395
+edge_6282,Auschwitz-Birkenau,ADMINISTERED,SS,s69 t237,s45 t166
+edge_6283,Majdanek,ADMINISTERED,SS,s113 t48,s113 t48
+edge_6284,Kulmhof,ADMINISTERED,SS,s115 t638,s115 t638
+edge_6285,Theresienstadt Ghetto,ADMINISTERED,SS,s45 t37,s106 t447
+edge_6286,Cracow Ghetto,ADMINISTERED,SS,s111 t14,s106 t447
+edge_6287,Budapest Ghetto,ADMINISTERED,SS,s94 t72,s106 t447
+edge_6288,Izbica,ADMINISTERED,SS,s38 t583,s38 t583
+edge_6289,Zamosc district,ADMINISTERED,SS,s115 t1036,s113 t48
+edge_6290,Wannsee Conference,PARTICIPATED_IN,Final Solution,s107 t333,s106 t172
+edge_6291,Holocaust,PARTICIPATED_IN,Final Solution,s120 t11,s120 t2
+edge_6292,Nuremberg Laws,PARTICIPATED_IN,Holocaust,s110 t3,s113 t48
+edge_6293,Kristallnacht,PARTICIPATED_IN,Holocaust,,
+edge_6294,Reinhardt Operation,PARTICIPATED_IN,Holocaust,,s26 t67
+edge_6295,Second World War,PARTICIPATED_IN,Holocaust,s13 t3,s113 t14
+edge_6296,Wannsee Conference,PARTICIPATED_IN,Holocaust,s111 t14,s111 t14
+edge_6297,Moscow Declaration,PARTICIPATED_IN,Second World War,s5 t10,s106 t298
+edge_6298,Final Solution,PARTICIPATED_IN,Reinhardt Operation,s113 t68,s107 t333
+edge_6299,Wannsee Conference,PARTICIPATED_IN,Reinhardt Operation,s113 t68,s106 t21
