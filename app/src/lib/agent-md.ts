@@ -3,6 +3,7 @@
 // Written for an agent to read top to bottom: what this is, then the record, then where each
 // line lives on the site so it can be quoted and linked exactly.
 import { getDoc, type D1 } from '@/lib/trial-db';
+import { saidLine, dateNote } from '@/lib/said';
 import {
   SITE_NAME, LAST_SESSION, witnessPath, sessionPath, recordPath, linePath, anchor, sessionInfo, sessionTurns, sessionWitnesses,
   witnesses, findWitness, testimony, testimonyRows, findRecord, searchTrial, type Row, type Side,
@@ -289,13 +290,13 @@ export async function recordMd(db: D1, o: string, q: string) {
       const pred = f.predicate.toLowerCase().replace(/_/g, ' ');
       const other = f.otherName ? (f.other ? `[${esc(f.otherName)}](${o}${recordPath(f.other)}.md)` : esc(f.otherName)) : one(f.literal);
       const s = f.dir === 'in' ? `${other} — ${pred} — ${esc(r.nameEn)}` : `${esc(r.nameEn)} — ${pred} — ${other}`;
-      out.push(`- ${s}: "${one(f.evidence.q)}" (${who(f.evidence.w)}, ${lk(f.evidence)})`);
+      out.push(`- ${s}: "${one(f.evidence.q)}" (${saidLine(f.said, who(f.evidence.w))}, ${lk(f.evidence)})`);
     }
     out.push('');
   }
   if (r.events?.length) {
     out.push('## Events told in testimony');
-    for (const e of r.events.slice(0, 40)) out.push(`- ${one(e.titleEn)}${e.dateStart ? ` (${e.dateStart})` : ''}: "${one(e.evidence.q)}" (${who(e.evidence.w)}, ${lk(e.evidence)})`);
+    for (const e of r.events.slice(0, 40)) out.push(`- ${one(e.titleEn)}${e.dateStart ? ` (${e.dateStart}${dateNote(e.dateBasis) ? `, ${dateNote(e.dateBasis)}` : ''})` : ''}: "${one(e.evidence.q)}" (${saidLine(e.said, who(e.evidence.w))}, ${lk(e.evidence)})`);
     out.push('');
   }
   if (r.evidence?.length) {

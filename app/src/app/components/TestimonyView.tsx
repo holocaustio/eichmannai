@@ -12,6 +12,7 @@ import { useSearchParams } from 'next/navigation';
 import { useAIAssistant } from './AIAssistant';
 import MarkedText from './MarkedText';
 import { foldQuery } from '@/lib/fold';
+import { saidLine, dateNote, type Said } from '@/lib/said';
 
 type Side = { s: number; i: number; sp: string | null; k: string; text: string; int?: string; page?: number; marks: [number, number, string, string?][] };
 type Row = { en?: Side; he?: Side };
@@ -20,8 +21,8 @@ type Meta = {
   witnessId: string; nameEn: string; nameHe: string; role: string; sessions: number[]; rowSessions: number[];
   card: { summaryEn?: string; witnessBackgroundEn?: string; keyMoments?: { titleEn: string; evidenceQuote: string; at: { session: number; turn: number } | null }[];
     sessionCards?: { session: number; summaryEn: string }[] };
-  facts: { subject: string; subjectName: string; predicate: string; object: string | null; objectName: string; evidence: Ev | null; question: string | null }[];
-  events: { id: string; type: string; titleEn: string; summaryEn: string; dateText: string; dateStart: string; placeName: string | null; evidence: Ev | null }[];
+  facts: { subject: string; subjectName: string; predicate: string; object: string | null; objectName: string; said?: Said; evidence: Ev | null; question: string | null }[];
+  events: { id: string; type: string; titleEn: string; summaryEn: string; dateText: string; dateStart: string; dateBasis?: string | null; said?: Said; placeName: string | null; evidence: Ev | null }[];
   entities: { id: string; nameEn: string; nameHe: string | null; group: string; n: number }[];
 };
 type Video = { videoId: string; title: string; page?: string };
@@ -307,7 +308,7 @@ export default function TestimonyView({ id }: { id: string }) {
                       </p>
                       {f.evidence && (
                         <button onClick={() => goTo(f.evidence)} className="text-left text-sm text-stone-400 hover:text-stone-200 mt-1">
-                          “{f.evidence.q}” <span className="text-stone-600">— session {f.evidence.s}</span>
+                          “{f.evidence.q}” <span className="text-stone-600">— {f.said && f.said.role !== 'WITNESS' ? `${saidLine(f.said, meta.nameEn)}, ` : ''}session {f.evidence.s}</span>
                         </button>
                       )}
                     </li>
@@ -319,10 +320,10 @@ export default function TestimonyView({ id }: { id: string }) {
                 <ul className="p-6 md:p-8 space-y-5">
                   {[...meta.events].sort((a, b) => (a.dateStart || '9999').localeCompare(b.dateStart || '9999')).map((e) => (
                     <li key={e.id} className="border-l-2 border-stone-700 pl-4">
-                      <p className="text-xs text-brass/80 tracking-wide">{e.dateText || e.dateStart || 'Undated'}{e.placeName ? ` · ${e.placeName}` : ''}</p>
+                      <p className="text-xs text-brass/80 tracking-wide">{e.dateText || e.dateStart || 'Undated'}{dateNote(e.dateBasis) ? ` (${dateNote(e.dateBasis)})` : ''}{e.placeName ? ` · ${e.placeName}` : ''}</p>
                       <p className="text-stone-200">{e.titleEn}</p>
                       <p className="text-stone-400 text-sm">{e.summaryEn}</p>
-                      {e.evidence && <button onClick={() => goTo(e.evidence)} className="text-left text-sm text-stone-500 hover:text-stone-200 mt-1">“{e.evidence.q}”</button>}
+                      {e.evidence && <button onClick={() => goTo(e.evidence)} className="text-left text-sm text-stone-500 hover:text-stone-200 mt-1">“{e.evidence.q}”{e.said && e.said.role !== 'WITNESS' && <span className="text-stone-600"> — {saidLine(e.said, meta.nameEn)}</span>}</button>}
                     </li>
                   ))}
                 </ul>

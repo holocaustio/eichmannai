@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 W = os.path.join(ROOT, "pipeline/work")
 PUB = os.path.join(W, "public")
 OUT = os.path.join(W, "d1")
+VERSION = "G4.2"  # written to meta.version, so the site's database says which version it is
 PART = 40_000  # bytes of UTF-8 per statement value; D1 allows 100 KB statements
 FINALS = str.maketrans("ךםןףץ", "כמנפצ")
 SPECIAL = {"ł": "l", "Ł": "l", "đ": "d", "ø": "o", "Ø": "o", "ı": "i", "ß": "s"}
@@ -157,6 +158,9 @@ def main():
         name(f"e:{e['id']}", kinds.get(e["group"], "entity"), e["nameEn"], e.get("nameHe"), sub, forms, n * 100 + min(e.get("mentions") or 0, 99) + (300 if e["group"] == "EVENT" else 0))
     sessions = sorted({int(os.path.basename(f)[:3]) for f in glob.glob(os.path.join(W, "sessions/*.en.json"))})
     for s in sessions:
+        if s == 115:
+            name("s:115", "session", "Session 115 · The Judgment", "ישיבה 115 · פסק הדין", "Full text", ["Session 115", "ישיבה 115", "The Judgment", "פסק הדין"], 60)
+            continue
         name(f"s:{s}", "session", f"Session {s}", f"ישיבה {s}", "Full transcript", [f"Session {s}", f"ישיבה {s}"], 50)
     rows = [f"INSERT INTO names (target,kind,label,label_he,sub,form,norm,weight) VALUES ({','.join(q(x) for x in r)});" for r in names]
     rows.append("INSERT INTO names_fts(rowid, norm) SELECT id, norm FROM names;")
@@ -185,6 +189,7 @@ def main():
                 fts.append(f"INSERT INTO turns_fts(rowid, norm) VALUES ({n * 100 + k},{q(fold(p))});")
     open(os.path.join(OUT, "30-turns.sql"), "w").write("\n".join(out) + "\n")
     fts.append(f"INSERT OR REPLACE INTO meta VALUES ('built', {q(json.dumps({'turns': n, 'names': len(names), 'docs': len(docs)}))});")
+    fts.append(f"INSERT OR REPLACE INTO meta VALUES ('version', {q(VERSION)});")
     open(os.path.join(OUT, "40-fts.sql"), "w").write("\n".join(fts) + "\n")
     sizes = {os.path.basename(p): round(os.path.getsize(p) / 1e6, 1) for p in sorted(glob.glob(os.path.join(OUT, "*.sql")))}
     print(f"{n} turns, {len(names)} name forms, {len(docs)} doc parts; MB: {sizes}")
