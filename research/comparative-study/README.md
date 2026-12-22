@@ -22,7 +22,7 @@ Establish whether, and how, two generations of AI-assisted processing turned the
 
 ## Update, 2026-12-22
 
-- **This folder describes G4.0** ("gen 2"). The live site moved to G4.1 on 2026-12-20, and G4.2 is on staging. See **g4-versions.md**, which also corrects two statements made here earlier.
+- **This folder describes G4.0** ("gen 2"). The live site moved to G4.1 on 2026-12-20 and to G4.2 on 2026-12-22. See **g4-versions.md**, which also corrects two statements made here earlier.
 - **The data is now preserved.** See **ARCHIVE.md**.
 
 ## The two generations
@@ -115,7 +115,7 @@ python3 research/comparative-study/scripts/inventory.py
 - **Gen 2:** only the published subset (in D1) and the code (in git). The intermediate data and the rejected claims were only in this environment's `pipeline/work/`; archived 2026-12-22 (ARCHIVE.md).
 
 **Discrepancies found:**
-1. **The production site read the database named "staging"** until 2026-12-20. It now reads `eichmann-trial-g41`.
+1. **The production site read the database named "staging"** until 2026-12-20. It read `eichmann-trial-g41` from then, and reads `eichmann-trial-g42` since 2026-12-22.
 2. **`meta.built` in D1 says 85,445 turns; the table holds 87,203.** The difference (1,758) is the opening speech and the Judgment, added afterwards by `ingest_extra.py` (`60-extra-turns.sql`). The metadata was not updated.
 3. **EVAL-RESULTS.md (2026-12-04) is not the published state:**
    - It reports 6,766 facts; 4,444 were published after the later fact-check.

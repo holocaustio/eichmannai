@@ -7,8 +7,8 @@ Made 2026-12-22. Private Cloudflare R2 bucket `eichmann-research-archive`, folde
 | `g4.0-pipeline-work-2026-12-22.tar.gz` | All of `pipeline/work/` (24,541 files): segmented sessions, raw model extractions, resolution decisions, fact-check and judge verdicts, set-aside claims, cost meter |
 | `g4.0-pipeline-work-files.sha256` | A checksum for each file inside it |
 | `g4.0-d1-2026-12-22.sqlite.gz` | The site's database until 2026-12-20 |
-| `g4.1-d1-2026-12-22.sqlite.gz` | The database live on 2026-12-22 |
-| `g4.2-d1-2026-12-22.sqlite.gz` | The next version, on staging on 2026-12-22 |
+| `g4.1-d1-2026-12-22.sqlite.gz` | The database live 2026-12-20 to 2026-12-22 |
+| `g4.2-d1-2026-12-22.sqlite.gz` | The database live since 2026-12-22 |
 | `g4.2-held-facts.json` | Every claim held back by the G4.1 and G4.2 rules, with the reason |
 
 The database copies hold the content tables (`turns`, `names`, `docs`, `meta`), checked against the live database by row count and total text length. The full-text search indexes are left out; they are rebuilt from these tables.

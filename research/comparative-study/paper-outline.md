@@ -120,6 +120,6 @@ Each finding states its evidence type: **[det]** deterministic or counted, **[mo
 - **Gen-1 models.** Which models gen 1 used is known only from the code's defaults (o4-mini, gpt-4o, gpt-4o-mini and others). The models were never logged, so the paper must say "named in code", not "used".
 - **Model judges.** The model judge and fact-checker belong to the same model family as the extractor, so their errors may be correlated with its errors.
 - **No recall measure.** Precision can be estimated from the workbook; recall cannot.
-- **Which version.** Figures here describe G4.0. The live site is G4.1 (`g4-versions.md`). Choose one baseline for the paper; G4.1 is recommended, with G4.0 as a comparison.
+- **Which version.** Figures here describe G4.0. The live site is G4.2 (`g4-versions.md`). Choose one baseline for the paper and keep the others as comparisons; every version is archived.
 - **Single annotator.** Until double-coding is done, there is one expert annotator.
 - **Language.** The Hebrew analysis relies on alignment with English turns. Hebrew-only phenomena are under-examined.

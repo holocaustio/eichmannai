@@ -10,8 +10,8 @@ Two studies ran in parallel and named the versions differently. The names in the
 |---|---|---|
 | Gen 1 (G1b) | G3 | **G3**: the graph to November 2026 |
 | Gen 2 (G2a–G2k) | G4.0 | **G4.0**: live 2026-12-06 to 2026-12-20 |
-| not covered | G4.1 | **G4.1**: live since 2026-12-20 |
-| not covered | – | **G4.2**: on staging 2026-12-22, not live |
+| not covered | G4.1 | **G4.1**: live 2026-12-20 to 2026-12-22 |
+| not covered | – | **G4.2**: live since 2026-12-22 (worker version `419aefe4`) |
 
 Everything else in this folder that says "gen 2" describes **G4.0**.
 
