@@ -6,13 +6,14 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import PageHero from './PageHero';
+import { saidLine, dateNote, type Said } from '@/lib/said';
 
 type Ev = { w: string; s: number; t: number; a: number; b: number; q: string };
 type Rec = {
   id: string; group: string; type: string; subtypes?: string[]; witnessId?: string | null; nameEn: string; nameHe: string | null; aliases: string[];
   summaries: string[]; mentions: number; witnesses: { id: string; nameEn: string; n: number }[];
-  evidence: Ev[]; facts: { dir: string; predicate: string; other: string | null; otherName: string | null; literal: string | null; evidence: Ev | null; said?: { role: string; speaker: string } }[];
-  events: { event: string; witness: string; titleEn: string; dateStart: string; evidence: Ev | null }[];
+  evidence: Ev[]; facts: { dir: string; predicate: string; other: string | null; otherName: string | null; literal: string | null; evidence: Ev | null; said?: Said }[];
+  events: { event: string; witness: string; titleEn: string; dateStart: string; dateBasis?: string | null; said?: Said; evidence: Ev | null }[];
   together: { id: string; nameEn: string; group: string; n: number; witnesses: number }[]; togetherNote?: string;
 };
 type W = { id: string; nameEn: string; nameHe: string };
@@ -28,12 +29,6 @@ const TYPES: Record<string, { label: string; icon: string; color: string }> = {
   OBJECT: { label: 'Object', icon: '🧳', color: 'text-stone-300' },
   WORK: { label: 'Work', icon: '🎵', color: 'text-stone-300' },
 };
-/** Whose words a fact is read from, when they are not the witness's own answer. */
-const SAID: Record<string, string> = { QUESTION: 'question', DEFENCE: 'Defence Counsel', PROSECUTION: 'Prosecution', COURT: 'the Court', OTHER: 'said in court' };
-const saidLine = (said: { role: string; speaker: string } | undefined, witness: string) =>
-  !said || said.role === 'WITNESS' ? witness
-    : said.role === 'ACCUSED' ? 'the Accused, his own account'
-    : `${said.role === 'QUESTION' ? 'a question' : said.speaker || SAID[said.role]}, not the witness's words (testimony of ${witness})`;
 const PRED = (p: string) => p.toLowerCase().replace(/_/g, ' ');
 
 export default function EntityView({ id, fallback }: { id: string; fallback?: React.ReactNode }) {
@@ -156,7 +151,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
                   {[...r.events].sort((a, b) => (a.dateStart || '9999').localeCompare(b.dateStart || '9999')).slice(0, 40).map((e, n) => (
                     <li key={n} className="border-l-2 border-stone-700 pl-4">
                       <Link href={e.evidence ? lineHref(e.evidence) : `/witnesses/${encodeURIComponent(wName(e.witness))}`} className="text-stone-200 hover:text-brass-soft">{e.titleEn}</Link>
-                      <p className="text-stone-500 text-sm">{e.dateStart ? `${e.dateStart} · ` : ''}{wName(e.witness)}</p>
+                      <p className="text-stone-500 text-sm">{e.dateStart ? `${e.dateStart}${dateNote(e.dateBasis) ? ` (${dateNote(e.dateBasis)})` : ''} · ` : ''}{saidLine(e.said, wName(e.witness))}</p>
                     </li>
                   ))}
                 </ul>

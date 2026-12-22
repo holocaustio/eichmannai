@@ -2,6 +2,7 @@
 // pages for agents (/x.md), the MCP server (/mcp) and the documented API. Pages and agents read
 // the same records, and every answer carries the link to the exact line it comes from.
 import { foldQuery, findTerms } from '@/lib/fold';
+import type { Said } from '@/lib/said';
 import { getDoc, witnessMap, type D1, type WitnessInfo } from '@/lib/trial-db';
 import DATES from '@/lib/session-dates.json';
 import VIDEOS from '../../public/data/session-videos.json';
@@ -101,8 +102,8 @@ export type Card = {
 export type Testimony = {
   witnessId: string; nameEn: string; nameHe: string; role: string; entityId: string | null; sessions: number[];
   card?: Card; rowSessions?: number[];
-  facts?: { subjectName: string; predicate: string; objectName?: string; literal?: string; evidence: { s: number; t: number; q: string } }[];
-  events?: { titleEn: string; summaryEn?: string; dateText?: string; dateStart?: string; placeName?: string; evidence: { s: number; t: number; q: string } }[];
+  facts?: { subjectName: string; predicate: string; objectName?: string; literal?: string; said?: Said; evidence: { s: number; t: number; q: string } }[];
+  events?: { titleEn: string; summaryEn?: string; dateText?: string; dateStart?: string; dateBasis?: string | null; said?: Said; placeName?: string; evidence: { s: number; t: number; q: string } }[];
   entities?: { id: string; nameEn: string; nameHe?: string; group: string; n: number }[];
 };
 
@@ -115,8 +116,8 @@ export type RecordDoc = {
   id: string; group: string; type: string; nameEn: string; nameHe?: string; aliases?: string[]; summaries?: string[]; mentions: number;
   witnesses: { id: string; nameEn: string; n: number }[];
   evidence: { w: string; s: number; t: number; q: string }[];
-  facts?: { dir: string; predicate: string; other?: string; otherName?: string; literal?: string | null; evidence: { w: string; s: number; t: number; q: string } }[];
-  events?: { witness: string; titleEn: string; dateStart?: string; evidence: { w: string; s: number; t: number; q: string } }[];
+  facts?: { dir: string; predicate: string; other?: string; otherName?: string; literal?: string | null; said?: Said; evidence: { w: string; s: number; t: number; q: string } }[];
+  events?: { witness: string; titleEn: string; dateStart?: string; dateBasis?: string | null; said?: Said; evidence: { w: string; s: number; t: number; q: string } }[];
   together?: { id: string; nameEn: string; group: string; n: number; witnesses: number }[];
   witnessId?: string | null;
 };

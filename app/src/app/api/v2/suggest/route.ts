@@ -11,7 +11,7 @@ export async function GET(req: Request) {
   const sp = new URL(req.url).searchParams;
   if (!sp.has('q')) return problem(400, 'missing_query', 'The q parameter is required.', 'Add ?q=<name>, e.g. /api/v2/suggest?q=Kovner');
   const q = sp.get('q') || '';
-  const nq = foldQuery(q).slice(0, 80);
+  const nq = foldQuery(q).slice(0, 80).trim();
   if (nq.length < 2) return json({ q, items: [] });
 
   const sql = 'SELECT target, kind, label, label_he, sub, form, norm, weight FROM names';

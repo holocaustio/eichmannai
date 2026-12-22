@@ -1,0 +1,12 @@
+script,label,model_returned_by_api,tier,calls,usd,first,last,input_tokens,output_tokens
+boundaries.mjs,eval-boundaries,gpt-6-luna,default,38,0.0657,2026-12-04T21:37:53.964Z,2026-12-04T21:50:27.681Z,709359,18881
+boundaries.mjs,eval-boundaries,gpt-5.6-terra,flex,4,0.1023,2026-12-04T21:48:48.718Z,2026-12-04T21:48:59.407Z,90666,1944
+extract.mjs,,gpt-6-luna,default,1095,2.2514,2026-12-04T21:53:56.740Z,2026-12-04T22:48:17.994Z,4676718,3807197
+boundaries.mjs,,gpt-6-luna,default,398,0.73,2026-12-04T22:29:10.756Z,2026-12-04T22:38:45.676Z,6940830,139360
+boundaries.mjs,,gpt-5.6-terra,flex,24,0.4349,2026-12-04T22:29:18.156Z,2026-12-04T22:37:16.029Z,504334,11736
+resolve.mjs,,text-embedding-3-small,default,15,0.0013,2026-12-04T22:41:03.418Z,2026-12-04T22:49:15.692Z,64080,0
+resolve.mjs,,gpt-6-luna,default,763,0.2467,2026-12-04T22:49:16.866Z,2026-12-04T22:52:20.507Z,787682,335823
+paths.mjs,,gpt-6-luna,default,4,0.0441,2026-12-04T22:53:22.826Z,2026-12-04T23:25:34.296Z,229567,42199
+judge.mjs,,gpt-5.6-terra,flex,647,0.5449,2026-12-04T22:54:46.121Z,2026-12-04T22:57:21.685Z,374277,28429
+factcheck.mjs,,gpt-6-luna,default,895,0.8608,2026-12-04T23:11:00.816Z,2026-12-04T23:16:47.986Z,3529192,1015861
+hebrew-names.mjs,,gpt-6-luna,default,226,0.2519,2026-12-04T23:14:39.144Z,2026-12-04T23:15:33.589Z,1451399,213584

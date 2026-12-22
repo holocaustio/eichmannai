@@ -20,7 +20,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fold, personFold, resolutionKey, displayGroup } from "./lib/names.mjs";
+import { GROUP, fold, personFold, resolutionKey, displayGroup } from "./lib/names.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const WORK = path.join(ROOT, "pipeline/work");
@@ -166,6 +166,35 @@ function saidBy(turn, witnessId) {
 const DENIES = /^\s*(no\b(?![.\s]*\d)|not\b|never\b|that is not|this is not|incorrect|wrong)/i;
 const NEGATION = /\b(not|never|didn't|did not|wasn't|was not|couldn't|could not|failed|unable|refused|denied|neither|nor)\b|\bno\b(?![.\s]*\d)/i;
 const POSITIVE = new Set(["ESCAPED_FROM", "MET", "WITNESSED", "ORDERED", "RESCUED", "SURVIVED", "PARTICIPATED_IN", "DEPORTED_TO", "MURDERED_AT", "COMMANDED", "NEGOTIATED_WITH", "LED_BY", "MEMBER_OF", "WORKED_AT"]);
+// Relations that read "X is led / written by Y". A person as X with an organisation, place, group
+// or document as Y is the model's subject and object the wrong way round, whatever the names.
+const BY_A_PERSON = { LED_BY: new Set(["ORG", "PLACE", "EVENT"]), AUTHORED_BY: new Set(["DOC"]) };
+const backwards = (predicate, s, o) => Boolean(o && GROUP[s.type] === "PERSON" && BY_A_PERSON[predicate]?.has(GROUP[o.type]));
+
+// "T/37(215)" is document 215 of the set submitted as T/37, not the exhibit T/37 itself
+// (Eichmann's statement to the police). The name key reads both as T/37, so the part gets its own record.
+const EXHIBIT_PART = /\b([TN])\s*\/\s*(\d+)\s*(?:\(\s*(\d+)\s*\)|\/\s*(\d+)\b)/;
+const splitFrom = new Set(); // exhibits some of whose names were parts
+function exhibitPart(m) {
+  if (GROUP[m.entityType] !== "DOC") return null;
+  const x = `${m.displayNameEn} ${m.originalName || ""}`.match(EXHIBIT_PART);
+  return x ? { base: `doc-${x[1].toLowerCase()}-${x[2]}`, series: x[1], no: x[2], part: x[3] || x[4] } : null;
+}
+
+// Is an event's date in the transcript where the event is cited (the three turns before the line,
+// the line, the one after)? STATED: every part of the date is. CONTEXT: at least one part is not,
+// so it was worked out from elsewhere in the testimony, or supplied by the model.
+const MONTHS = ["jan(?:uary)?", "feb(?:ruary)?", "mar(?:ch)?", "apr(?:il)?", "may", "june?", "july?", "aug(?:ust)?", "sept?(?:ember)?", "oct(?:ober)?", "nov(?:ember)?", "dec(?:ember)?"].map((m) => new RegExp(`\\b${m}\\b`, "i"));
+function dateBasis(date, text) {
+  const [y, m, d] = (date || "").split("-");
+  if (!y) return null;
+  const numeric = [...text.matchAll(/\b(\d{1,2})[./](\d{1,2})[./](\d{4}|\d{2})\b/g)].map((x) => [x[3].length === 2 ? `19${x[3]}` : x[3], +x[2], +x[1]]);
+  if (numeric.some(([ny, nm, nd]) => ny === y && (!m || nm === +m) && (!d || nd === +d))) return "STATED";
+  const year = new RegExp(`\\b${y}\\b|(?:19\\d\\d\\s*[-–/]\\s*|['’])${y.slice(2)}\\b`).test(text);
+  const month = !m || MONTHS[+m - 1]?.test(text);
+  const day = !d || new RegExp(`\\b0?${+d}(?:st|nd|rd|th)?\\b`).test(text);
+  return year && month && day ? "STATED" : "CONTEXT";
+}
 const held = []; // facts kept off the site until a person has read them (graph-held.json)
 
 // Hebrew: find a name in a turn, allowing the prefixes Hebrew glues to words (ו ה ב ל מ ש כ)
@@ -186,7 +215,8 @@ function heFind(text, nameHe, taken) {
 }
 
 function main() {
-  fs.rmSync(OUT, { recursive: true, force: true });
+  // only what this script writes: reading-paths.json (paths.mjs, a model run) stays
+  for (const d of ["records", "testimonies"]) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
   fs.mkdirSync(path.join(OUT, "records"), { recursive: true });
   fs.mkdirSync(path.join(OUT, "testimonies"), { recursive: true });
   const witnessEntity = new Map(); // witnessId -> entityId
@@ -213,7 +243,17 @@ function main() {
       for (const m of p.mentions) {
         if (!m.at) continue;
         const rk = resolutionKey(m, w.id);
-        const id = rk ? keyTo[rk] || null : null;
+        let id = rk ? keyTo[rk] || null : null;
+        const part = id ? exhibitPart(m) : null;
+        if (part && part.base === id) {
+          id = `${part.base}-${part.part}`;
+          if (!entityById.has(id)) {
+            const e = { id, group: "DOC", nameEn: `${part.series}/${part.no}(${part.part})`, nameHe: `${part.series === "T" ? "ת" : "נ"}/${part.no}(${part.part})`, aliases: [], how: "rule: numbered part of an exhibit" };
+            entities.push(e); entityById.set(id, e); splitFrom.add(part.base);
+          }
+          const e = entityById.get(id);
+          if (m.displayNameEn !== e.nameEn && !e.aliases.includes(m.displayNameEn)) e.aliases.push(m.displayNameEn);
+        }
         const lid = id || `local:${p.passageId}:${m.localKey}`;
         local.set(`${p.passageId}|${m.localKey}`, { id: lid, named: Boolean(id), name: m.displayNameEn, type: m.entityType });
         const k = `${m.at.session}#${m.at.turn}`;
@@ -291,6 +331,15 @@ function main() {
           if (fc.verdict === "REVERSED") { [s, o] = [o, s]; fact = { ...fact, subject: s.id, subjectName: s.name, object: o.id, objectName: o.name, turnedRound: true }; }
           fact.checked = true;
         }
+        if (backwards(c.predicate, s, o)) {
+          [s, o] = [o, s];
+          fact = { ...fact, subject: s.id, subjectName: s.name, object: o.id, objectName: o.name, turnedRound: true };
+          stats.turnedByType = (stats.turnedByType || 0) + 1;
+          // the same relation read twice from the same line, once each way round
+          if (facts.some((f) => f.subject === fact.subject && f.predicate === fact.predicate && f.object === fact.object && f.evidence?.s === fact.evidence?.s && f.evidence?.t === fact.evidence?.t)) { stats.turnedDuplicate = (stats.turnedDuplicate || 0) + 1; continue; }
+        }
+        // a relation from a record to itself says nothing ("Himmler SAME_AS Himmler")
+        if (o && s.id === o.id) { held.push({ w: w.id, why: "SELF_REFERENCE", fact, next: null }); stats.heldSELF_REFERENCE = (stats.heldSELF_REFERENCE || 0) + 1; continue; }
         facts.push(fact);
         stats.facts++;
         if (!s.named || (o && !o.named)) { stats.factsSkippedUnnamed++; continue; }
@@ -309,10 +358,17 @@ function main() {
           dateText: e.dateTextOriginal, place: place?.id || null, placeName: place?.name || null,
           participants: parts.map((q) => ({ id: q.ref.id, name: q.ref.name, role: q.role })), confidence: e.confidence,
           evidence: e.at ? ref(w.id, e.at, e.evidenceQuote) : null, question: e.question || null };
+        const evTurn = e.at ? enTurn.get(`${e.at.session}#${e.at.turn}`) : null;
+        if (evTurn) {
+          ev.said = saidBy(evTurn, w.id);
+          const after = enTurn.get(`${e.at.session}#${e.at.turn + 1}`);
+          ev.dateBasis = dateBasis(ev.dateStart, [...before(e.at, 3), evTurn, after].filter(Boolean).map((x) => x.text).join("\n"));
+          if (ev.dateBasis) stats[`date${ev.dateBasis}`] = (stats[`date${ev.dateBasis}`] || 0) + 1;
+        }
         events.push(ev);
         stats.events++;
-        for (const q of parts) if (q.ref.named) node(q.ref.id).events.push({ event: ev.id, witness: w.id, role: q.role, type: ev.type, titleEn: ev.titleEn, dateStart: ev.dateStart, evidence: ev.evidence });
-        if (place?.named) node(place.id).events.push({ event: ev.id, witness: w.id, role: "PLACE", type: ev.type, titleEn: ev.titleEn, dateStart: ev.dateStart, evidence: ev.evidence });
+        for (const q of parts) if (q.ref.named) node(q.ref.id).events.push({ event: ev.id, witness: w.id, role: q.role, type: ev.type, titleEn: ev.titleEn, dateStart: ev.dateStart, dateBasis: ev.dateBasis, said: ev.said, evidence: ev.evidence });
+        if (place?.named) node(place.id).events.push({ event: ev.id, witness: w.id, role: "PLACE", type: ev.type, titleEn: ev.titleEn, dateStart: ev.dateStart, dateBasis: ev.dateBasis, said: ev.said, evidence: ev.evidence });
       }
     }
 
@@ -376,6 +432,14 @@ function main() {
       summaryEn: x.card.summaryEn, roleInTrial: x.card.roleInTrial, topics: x.card.topics, turns: rows.length });
   }
 
+  // an exhibit whose numbered parts now have their own records keeps only its own names
+  for (const id of splitFrom) {
+    const e = entityById.get(id);
+    e.aliases = (e.aliases || []).filter((a) => !EXHIBIT_PART.test(a));
+    e.nameEn = e.nameEn.replace(/\s*\(\s*\d+\s*\)$/, "");
+    if (e.nameHe) e.nameHe = e.nameHe.replace(/\s*\(\s*\d+\s*\)$/, "");
+  }
+
   // ------------------------------------------------------------------ records
   const witnessOfEntity = new Map([...witnessEntity.entries()].map(([w, e]) => [e, w]));
   // one record per name: resolve.mjs splits large candidate groups into pieces and gave a second
@@ -385,7 +449,9 @@ function main() {
   const sameName = new Map();
   for (const e of entities) {
     if (!acc.has(e.id) || scopedId(e.id)) continue;
-    const k = `${e.group}|${e.group === "PERSON" ? personFold(e.nameEn) : fold(e.nameEn)}`;
+    // a bare surname keeps its rank: Obersturmfuehrer Mueller (Plaszow) is not Oberfuehrer Mueller
+    const bare = e.group === "PERSON" && !personFold(e.nameEn).includes(" ");
+    const k = `${e.group}|${e.group === "PERSON" && !bare ? personFold(e.nameEn) : fold(e.nameEn)}`;
     (sameName.get(k) || sameName.set(k, []).get(k)).push(e.id);
   }
   const mergedInto = new Map();
@@ -406,8 +472,9 @@ function main() {
     }
   }
   const canon = (id) => mergedInto.get(id) || id;
-  for (const n of acc.values()) {
+  for (const [id, n] of acc) {
     for (const f of n.facts) if (f.other) f.other = canon(f.other);
+    n.facts = n.facts.filter((f) => f.other !== id); // the two ends turned out to be one record
     n.together = new Map([...n.together].map(([o, v]) => [canon(o), v]));
   }
   stats.mergedSameName = mergedInto.size;
@@ -444,6 +511,11 @@ function main() {
       const id = canon(x.id), y = merged.get(id);
       if (y) y.n += x.n; else merged.set(id, { ...x, id, group: groupOf.get(id) || x.group });
     }
+    reader.facts = reader.facts.filter((f) => {
+      const self = f.object && canon(f.subject) === canon(f.object);
+      if (self) { held.push({ w: wid, why: "SELF_REFERENCE", fact: f, next: null }); stats.heldSELF_REFERENCE++; stats.facts--; }
+      return !self;
+    });
     reader.entities = [...merged.values()].sort((a, b) => b.n - a.n);
     fs.writeFileSync(path.join(OUT, "testimonies", `${wid}.json`), remapIds(JSON.stringify(reader)));
   }
@@ -474,6 +546,7 @@ function main() {
     }
     if (to) map[o.id] = to; else unmapped[o.type] = (unmapped[o.type] || 0) + 1;
   }
+  for (const k of Object.keys(map)) map[k] = map[k].replace(/^entity:(.+)$/, (m, id) => `entity:${canon(id)}`);
   for (const [from, to] of mergedInto) map[from] = `entity:${to}`;
   fs.writeFileSync(path.join(OUT, "old-id-map.json"), JSON.stringify({ map, unmapped }, null, 1));
 

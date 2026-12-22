@@ -1,0 +1,110 @@
+﻿item,stratum,claim_or_name,in G4.1,in G4.2
+001,entity:PERSON,Bauchwitz [PERSON],unchanged,unchanged
+002,entity:PERSON,Untersturmführer Neumann [PERSON],unchanged,unchanged
+003,entity:PERSON,Bonnet [PERSON],unchanged,unchanged
+004,entity:PERSON,Vincent [PERSON/PERSON],unchanged,unchanged
+005,entity:PERSON,Martin Bormann [PERSON/NAZI_OFFICIAL],unchanged,unchanged
+006,entity:PERSON,Rachel [PERSON/PERSON],unchanged,unchanged
+007,entity:PERSON,Blitz [PERSON/ARCHITECT],unchanged,unchanged
+008,entity:PERSON,Galewski [PERSON/CAMP ELDER],unchanged,unchanged
+009,entity:PERSON,Gefrorener [PERSON/ALIAS],unchanged,unchanged
+010,entity:PERSON,Dr. Haensch [PERSON/OFFICIAL],unchanged,unchanged
+011,entity:PERSON,Benjamin Rosenberg [PERSON],unchanged,unchanged
+012,entity:PERSON,Ernst Biberstein [PERSON/DEFENDANT],unchanged,unchanged
+013,entity:PERSON,Günther [PERSON],unchanged,unchanged
+014,entity:PERSON,Simha Ratajzer [PERSON/RESISTANCE_FIGHTER],unchanged,unchanged
+015,entity:PERSON,Stubendienst [PERSON/UNNAMED_PERSON],unchanged,unchanged
+016,entity:PLACE,Jewish communities [PLACE/JEWISH_COMMUNITY],"changed (shown as COLLECTIVE, 1 mentions)","changed (shown as COLLECTIVE, 1 mentions)"
+017,entity:PLACE,"The 1,200 children [PLACE/GROUP]","changed (shown as COLLECTIVE, 1 mentions)","changed (shown as COLLECTIVE, 1 mentions)"
+018,entity:PLACE,Bavaria [PLACE/REGION],unchanged,unchanged
+019,entity:PLACE,"London [PLACE/CITY,TOWN]",unchanged,unchanged
+020,entity:PLACE,Gdansk [PLACE/TOWN],unchanged,unchanged
+021,entity:PLACE,"Cairo [PLACE/TOWN,CITY]",unchanged,unchanged
+022,entity:PLACE,Italian-occupied part of Greece [PLACE/REGION],unchanged,unchanged
+023,entity:PLACE,Lublin-Lipowa [PLACE/TOWN],unchanged,unchanged
+024,entity:PLACE,Forest near Nesvizh [PLACE/FOREST],unchanged,unchanged
+025,entity:PLACE,Latvia [PLACE/COUNTRY],unchanged,unchanged
+026,entity:ORG,Ministry of Economics [ORG/MINISTRY],unchanged,unchanged
+027,entity:ORG,Refugee committee [ORG/REFUGEE_COMMITTEE],unchanged,unchanged
+028,entity:ORG,"RSHA Department IVB4 [ORG/Department IVB4,SS_DEPARTMENT,OFFICE,SS DEPARTMENT,GOVERNMENT_DEPARTMENT,OFFICE,DEPARTMENT]",unchanged,unchanged
+029,entity:ORG,Youth Aliyah [ORG/YOUTH_ORGANIZATION],unchanged,unchanged
+030,entity:ORG,State Police Department [ORG/POLICE_DEPARTMENT],unchanged,unchanged
+031,entity:ORG,Germans [ORG],unchanged,unchanged
+032,entity:ORG,Germans [ORG/German forces],unchanged,unchanged
+033,entity:ORG,Russian soldiers [ORG/ARMY],unchanged,unchanged
+034,entity:ORG,Polizeifuehrer [ORG/POLICE_LEADER],unchanged,unchanged
+035,entity:ORG,Department for the Provincial Towns [ORG/DEPARTMENT],unchanged,unchanged
+036,entity:DOC,Document No. 161 [DOC/DOCUMENT],unchanged,unchanged
+037,entity:DOC,Document No. 5 [DOC/DOCUMENT_NO_5],unchanged,unchanged
+038,entity:DOC,T/1384 [DOC/exhibit],unchanged,unchanged
+039,entity:DOC,Body-transfer lift [DOC/Lift],"changed (shown as OBJECT, 1 mentions)","changed (shown as OBJECT, 1 mentions)"
+040,entity:DOC,Exhibit T/1191 [DOC/COURT EXHIBIT],unchanged,unchanged
+041,entity:DOC,Court exhibit T/230 [DOC/COURT_EXHIBIT],unchanged,unchanged
+042,entity:DOC,"T/1261, document No. 1311 [DOC/TRIAL_EXHIBIT]",unchanged,unchanged
+043,entity:DOC,T/1329 [DOC/COURT_EXHIBIT],unchanged,unchanged
+044,entity:EVENT,Second World War [EVENT/NAMED],unchanged,unchanged
+045,entity:EVENT,The Holocaust [EVENT/NAMED],unchanged,unchanged
+046,entity:EVENT,Anschluss (annexation of Austria) [EVENT/NAMED],unchanged,unchanged
+047,entity:EVENT,Wannsee Conference [EVENT/NAMED],unchanged,unchanged
+048,entity:EVENT,Treblinka uprising [EVENT/NAMED],unchanged,unchanged
+049,fact:HIGH,Leon Weliczker Wells — MEMBER_OF_FAMILY — Leon Wells's father,unchanged,unchanged
+050,fact:HIGH,Witness's unnamed brother — SIBLING_OF — Joseph Zalman Kleinman,unchanged,unchanged
+051,fact:HIGH,Josef Melkmann-Michman's wife — PARENT_OF — Josef Melkmann-Michman's son,unchanged,unchanged
+052,fact:HIGH,Vera Alexander — IDENTIFIED — Drawing of a selection,unchanged,unchanged
+053,fact:HIGH,Leo Haas — WORKED_AT — Theresienstadt,unchanged,unchanged
+054,fact:HIGH,Adolf Eichmann — ORDERED — Jewish functionaries,unchanged,unchanged
+055,fact:HIGH,Dr. Boda — MEMBER_OF — Central Jewish Committee (Zentralrat),unchanged,unchanged
+056,fact:HIGH,Ya'akov Wiernik — LIVED_AT — Treblinka 2,unchanged,unchanged
+057,fact:HIGH,Weiss-Manfred Works — LOCATED_IN — Csepel,unchanged,unchanged
+058,fact:HIGH,Dr. Stahlecker — AFFILIATED_WITH — Security Police and Security Service,unchanged,unchanged
+059,fact:HIGH,Theresienstadt — MENTIONED_IN — Adolf Eichmann,unchanged,unchanged
+060,fact:HIGH,Adolf Eichmann — IDENTIFIED — T/201,unchanged,unchanged
+061,fact:HIGH,Eliahu Rosenberg — WITNESSED — Gas chambers,unchanged,unchanged
+062,fact:HIGH,Benno Cohen — MEMBER_OF — Reich Association of Jewish Cultural Unions,unchanged,unchanged
+063,fact:HIGH,"T/310, document No. 788 — AUTHORED_BY — Section IVB4",unchanged,unchanged
+064,fact:MEDIUM,Eichmann’s Section — AFFILIATED_WITH — Section IVB4,unchanged,unchanged
+065,fact:MEDIUM,"T/761, document No. 535 — DESCRIBED_BY — Decree on foreign nationals",unchanged,unchanged
+066,fact:MEDIUM,Witness's mother — DEPORTED_TO — Sobibor,unchanged,unchanged
+067,fact:MEDIUM,Zangfele — SAME_AS — Roman Zangefele,unchanged,unchanged
+068,fact:MEDIUM,Adolf Eichmann — MENTIONED_IN — Kaltenbrunner testimony before Judge Morgen,unchanged,unchanged
+069,fact:MEDIUM,Arthur Greiser — ORDERED — Litzmannstadt,not published,not published
+070,fact:LOW,Jewish Historical Institute — LOCATED_IN — Warsaw,unchanged,unchanged
+071,fact:LOW,Adolf Eichmann — OWNED — Eichmann's front-line regiments,unchanged,unchanged
+072,fact:LOW,Georges Wellers — IMPRISONED_AT — Compiègne camp,unchanged,unchanged
+073,fact:LOW,Adolf Eichmann — LIVED_AT — Minsk,unchanged,unchanged
+074,event:dated,"October action in the Riga ghetto (AKTION_OR_RAID, 1941-10-30, Riga)",unchanged,"unchanged, date labelled as not in the cited lines"
+075,event:dated,"Initial questioning of Adolf Eichmann (MEETING, 1960-05-29, Iyar camp)",unchanged,unchanged
+076,event:dated,"Prisoners marched from Gleiwitz (DEATH_MARCH, 1945-01-17, Gleiwitz camp)",unchanged,unchanged
+077,event:dated,"Government meeting (MEETING, 1942-12-09)",unchanged,unchanged
+078,event:dated,"SS court orders Eichmann's arrest (ARREST, 1944, Berlin)",unchanged,unchanged
+079,event:dated,"Meeting with German officers (MEETING, 1944-03-20, Budapest)",unchanged,"unchanged, date labelled as not in the cited lines"
+080,event:dated,"Departure from Belgrade (MIGRATION, 1941-07-31, Belgrade)",unchanged,unchanged
+081,event:dated,"Kovner entered Vilna with partisans (MILITARY_SERVICE, 1944-07-13, Vilna)",unchanged,unchanged
+082,event:dated,"Nuremberg synagogue ordered demolished (FIRE, 1938, Nuremberg)",unchanged,unchanged
+083,event:dated,"Arrival at Auschwitz (TRANSPORT, 1943-01-18)",unchanged,unchanged
+084,translation:he-mark,"HE span ""ת/1284"" = T/1284",not compared,not compared
+085,translation:he-mark,"HE span ""מקסימיר (Miximir)"" = Miximir",not compared,not compared
+086,translation:he-mark,"HE span ""מחנה B3"" = Camp B3",not compared,not compared
+087,translation:he-mark,"HE span ""ולר"" = Georges Wellers",not compared,not compared
+088,translation:he-mark,"HE span ""הולנד"" = Holland",not compared,not compared
+089,translation:he-mark,"HE span ""קסולו"" = Umberto Cassulo",not compared,not compared
+090,translation:he-mark,"HE span ""וייס"" = Weiss",not compared,not compared
+091,translation:he-mark,"HE span ""גסטאפו"" = Gestapo",not compared,not compared
+092,translation:he-mark,"HE span ""אסן"" = Essen",not compared,not compared
+093,translation:he-mark,"HE span ""שער"" = Treblinka entrance gate",not compared,not compared
+094,testimony:boundary,Ernst Grueber: testimony CONTINUES_FROM_EARLIER session 42 turns 1-83,not compared,not compared
+095,testimony:boundary,Judge Michael Musmanno: testimony CONTINUES_FROM_EARLIER session 40 turns 12-302,not compared,not compared
+096,testimony:boundary,Adolf Eichmann: testimony CONTINUES_FROM_EARLIER_AND_LATER session 77 turns 2-214,not compared,not compared
+097,testimony:boundary,Esther Goldstein: testimony COMPLETE session 70 turns 451-603,not compared,not compared
+098,testimony:boundary,Batsheva Rufeisen: testimony COMPLETE session 26 turns 351-405,not compared,not compared
+099,testimony:boundary,Adolf Eichmann: testimony CONTINUES_FROM_EARLIER session 102 turns 1-407,not compared,not compared
+100,testimony:boundary,Adolf Eichmann: testimony CONTINUES_FROM_EARLIER_AND_LATER session 88 turns 1-359,not compared,not compared
+101,testimony:boundary,Adolf Eichmann: testimony BEGINS_HERE_CONTINUES_LATER session 75 turns 188-326,not compared,not compared
+112,resolution:model-merge,Heinrich Grüber = Canon Grueber = Dean Grueber = Ernst Grueber = Dr. Grueber = Heinrich Karl Ernst Grueber = Pastor Grueber,not compared,not compared
+113,resolution:model-merge,Paul Eppstein = Dr. Eppstein = Eppstein = Mr. Eppstein,not compared,not compared
+114,resolution:model-merge,Richard Glücks = Brigade-Gruppenführer Gluecks = Gluecks = SS Gruppenfuehrer Gluecks,not compared,not compared
+115,resolution:model-merge,Higher SS and Police Leader = Higher SS and Police Fuehrer = Higher SS Police Leader = Senior SS and Police Leader,not compared,not compared
+116,resolution:model-merge,Camp 3 (Sobibor) = Camp 3,not compared,not compared
+117,resolution:model-merge,Płaszów = Plaszow = Plaszow camp,not compared,not compared
+118,resolution:model-merge,Concentration camps = Concentration camp = concentration camps = Various concentration camps,not compared,not compared
+119,resolution:model-merge,RSHA Group IIB = Group IIB,not compared,not compared
