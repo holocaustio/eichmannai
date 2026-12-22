@@ -136,7 +136,7 @@ export default function Courtroom({ assets }: { assets?: (name: string) => strin
           <button className="ct-x" onClick={() => setPicked(null)} aria-label="Close">×</button>
           <h2>{p.name}</h2><p className="ct-role">{p.role}</p>
           {p.about && <p>{p.about}</p>}
-          <p className="ct-src">{p.likeness === 'photo' ? 'Face fitted to a 1961 photograph.' : p.likeness === 'eye' ? 'Face modelled by eye from 1961 photographs.' : p.id === 'public' ? 'Generic figures.' : 'A generic face, not a portrait.'}</p>
+          <p className="ct-src">{p.likeness === 'photo' ? 'Approximate face, fitted to a single 1961 photograph.' : p.likeness === 'eye' ? 'Face modelled by eye from 1961 photographs.' : p.id === 'public' ? 'Generic figures.' : 'A generic face, not a portrait.'}</p>
           <div className="ct-acts">
             {!p.stands && p.id !== 'public' && <button onClick={() => stand(p.id)}>{state[p.id].up ? 'Sit down' : 'Stand up'}</button>}
             {p.id !== 'public' && p.group !== 'police' && <button aria-pressed={speaker === p.id} onClick={() => speak(p.id)}>{speaker === p.id ? 'Stop speaking' : 'Speak'}</button>}

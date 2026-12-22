@@ -8,6 +8,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/examples/jsm/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { Rig, type Hand, type Pose } from './pose';
 import { PEOPLE, VIEWS, sitting, standing, type Person } from './cast';
 
@@ -52,13 +53,39 @@ const LookShader = {
     float h(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
     void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb; vec2 d=(vUv-.5)*vec2(min(aspect,1.4),1.0);
       float g=dot(c,vec3(.30,.56,.14)); g=smoothstep(-.03,.90,g); vec3 bw=vec3(g)*vec3(1.0,.985,.955);
-      c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.12); c=mix(c,c*c*(3.0-2.0*c),.38);
+      c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.12); c=mix(c,c*c*(3.0-2.0*c),.62);
       float n=h(floor(gl_FragCoord.xy*.7)+floor(time*18.0)*7.13)-.5;
       c=mix(c,bw+n*.09*(1.0-abs(g*2.0-1.0)*.5),mono); c*=1.0-dot(d,d)*mix(.32,.75,mono);
       c+=(h(gl_FragCoord.xy)-.5)/255.0; gl_FragColor=vec4(c,1.0); }`,
 };
 
+const GRAIN = `varying vec3 vCut;
+  float hh(vec3 p){ p=fract(p*.3183099+.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+  float vn(vec3 x){ vec3 i=floor(x),f=fract(x); f=f*f*(3.0-2.0*f); return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+`;
+
+/** averages many slightly different frames of a still view, the way a camera exposes a photograph */
+class ExposurePass extends Pass {
+  n = 0; private a: THREE.WebGLRenderTarget; private b: THREE.WebGLRenderTarget;
+  private quad: FullScreenQuad; private mat = new THREE.ShaderMaterial({
+    uniforms: { now: { value: null }, sum: { value: null }, w: { value: 1 } }, depthTest: false, depthWrite: false,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.0,1.0); }',
+    fragmentShader: 'uniform sampler2D now,sum; uniform float w; varying vec2 vUv; void main(){ vec4 c=texture2D(now,vUv); gl_FragColor=w>=1.0?c:mix(texture2D(sum,vUv),c,w); }' });
+  constructor(type: THREE.TextureDataType) { super(); const o = { type, depthBuffer: false, minFilter: THREE.LinearFilter, magFilter: THREE.NearestFilter }; o.minFilter = THREE.NearestFilter as never; this.a = new THREE.WebGLRenderTarget(4, 4, o); this.b = this.a.clone(); this.quad = new FullScreenQuad(this.mat); }
+  setSize(w: number, h: number) { this.a.setSize(w, h); this.b.setSize(w, h); this.n = 0; }
+  render(r: THREE.WebGLRenderer, write: THREE.WebGLRenderTarget, read: THREE.WebGLRenderTarget) {
+    const u = this.mat.uniforms; u.now.value = read.texture; u.sum.value = this.a.texture; u.w.value = 1 / (this.n + 1);
+    r.setRenderTarget(this.b); this.quad.render(r); [this.a, this.b] = [this.b, this.a];
+    u.now.value = this.a.texture; u.w.value = 1; r.setRenderTarget(write); this.quad.render(r); this.n++;
+  }
+  dispose() { this.a.dispose(); this.b.dispose(); this.mat.dispose(); this.quad.dispose(); }
+}
+/** low-discrepancy sample positions */
+const halton = (i: number, b: number) => { let f = 1, r = 0; for (; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r; };
+const EXPOSURE = 56;
+
 export class Court {
+  private film: ExposurePass | null = null; private rest = 0; private holding = false; private full = 1; private seen = new Float32Array(9);
   private renderer: THREE.WebGLRenderer; private scene = new THREE.Scene(); private camera: THREE.PerspectiveCamera;
   private controls: OrbitControls; private composer: EffectComposer | null = null; private ao: GTAOPass | null = null; private look = new ShaderPass(LookShader);
   private figures = new Map<string, Figure>(); private spots: THREE.SpotLight[] = []; private crowd: THREE.InstancedMesh[] = []; private crowdFade = { value: 0 }; private crowdOn = false;
@@ -70,7 +97,7 @@ export class Court {
 
   constructor(private host: HTMLElement, private url: (name: string) => string, private lm: LightmapInfo, private ev: Events, public quality: Quality) {
     const r = (this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }));
-    this.scale = Math.min(window.devicePixelRatio || 1, quality === 'high' ? 2 : 1.35);
+    this.scale = this.full = Math.min(window.devicePixelRatio || 1, 2); if (quality !== 'high') this.scale = Math.min(this.scale, 1.5);
     r.setPixelRatio(this.scale); r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = 1.75;
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false;
     r.domElement.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;outline:none'; r.domElement.tabIndex = 0;
@@ -128,7 +155,9 @@ export class Court {
         if (/lamp|light|glow/.test(mat.name) || (mat.emissive && mat.emissive.getHex())) { m.receiveShadow = false; return; }
         this.bakedMaterial(c, s ? stage : hall, s ? this.lm.stage : this.lm.hall); if (h) this.hallMats.add(c); m.receiveShadow = true; m.castShadow = s;
       } else if (/glass/.test(mat.name)) {
-        const c = new THREE.MeshPhysicalMaterial({ color: 0xdfeeea, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.045, depthWrite: false, side: THREE.DoubleSide, envMapIntensity: 0.9 }); m.material = c; m.userData.noAO = true; m.renderOrder = 5;
+        const c = new THREE.MeshPhysicalMaterial({ color: 0xdfeeea, roughness: 0.03, metalness: 0, transparent: true, opacity: 0.045, depthWrite: false, side: /pane|glass/.test(mat.name) && mat.side === THREE.FrontSide ? THREE.FrontSide : THREE.DoubleSide, envMapIntensity: 0.9 }); m.material = c; m.userData.noAO = true; m.renderOrder = 5;
+      } else if (mat.transparent) {
+        m.castShadow = false; m.receiveShadow = true; m.userData.noAO = true; mat.depthWrite = false; m.renderOrder = 4;
       } else if (under(m, 'booth_roof')) {
         m.castShadow = false; m.userData.noAO = true;
       } else { m.castShadow = m.receiveShadow = true; }
@@ -144,7 +173,7 @@ export class Court {
       this.scene.add(l, l.target); this.spots.push(l);
     }
   }
-  private fill = new THREE.HemisphereLight(0xfff0dc, 0x5a3a2c, 1.5);
+  private fill = new THREE.HemisphereLight(0xfff4e8, 0x4d4038, 0.95);
   /** what the room looks like from the stage and from the hall: this lights the figures */
   private probe() {
     const pm = new THREE.PMREMGenerator(this.renderer); this.renderer.shadowMap.needsUpdate = true;
@@ -160,14 +189,27 @@ export class Court {
   private hallEnv: THREE.Texture | null = null;
 
   /** figures appear and leave through a fine dissolve */
-  private shell(m: THREE.Material, fade: { value: number }): THREE.Material {
-    const c = m.clone() as THREE.MeshStandardMaterial, skin = /^skin/.test(m.name);
+  private shell(m: THREE.Material, fade: { value: number }, grain = { value: 1 }): THREE.Material {
+    const skin = /^skin/.test(m.name), wool = !skin && !/^(hair|eyes|brow|lens|plastic|tortoise|metal|shoes|cap_peak)/.test(m.name);
+    let c = m.clone() as THREE.MeshStandardMaterial;
+    if (wool) {
+      const f = new THREE.MeshPhysicalMaterial(); THREE.MeshStandardMaterial.prototype.copy.call(f, m as THREE.MeshStandardMaterial); f.defines = { STANDARD: '', PHYSICAL: '' };
+      f.roughness = 0.86; f.sheen = 0.35; f.sheenRoughness = 0.45; f.sheenColor = new THREE.Color(0.32, 0.31, 0.32); c = f;
+    }
     c.onBeforeCompile = (s) => {
-      if (skin) s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = dotNL * directLight.color; vec3 wrapNL = clamp( ( dot( geometryNormal, directLight.direction ) + vec3( .34, .13, .07 ) ) / ( 1.0 + vec3( .34, .13, .07 ) ), 0.0, 1.0 ); vec3 bleed = wrapNL * directLight.color; reflectedLight.directDiffuse += max( bleed - irradiance, 0.0 ) * BRDF_Lambert( material.diffuseColor ) * .8;'));
+      if (skin) s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = dotNL * directLight.color; vec3 wrapNL = clamp( ( dot( geometryNormal, directLight.direction ) + vec3( .08, .05, .04 ) ) / ( 1.0 + vec3( .08, .05, .04 ) ), 0.0, 1.0 ); vec3 bleed = wrapNL * directLight.color; reflectedLight.directDiffuse += max( bleed - irradiance, 0.0 ) * BRDF_Lambert( material.diffuseColor ) * .6;'));
       s.uniforms.uFade = fade;
+      if (skin || wool) {
+        // threads and pores: worked out from the garment's own cut, so they hold up at any distance
+        s.uniforms.uGrain = grain;
+        s.vertexShader = 'varying vec3 vCut; uniform float uGrain;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCut = position * uGrain;');
+        s.fragmentShader = GRAIN + s.fragmentShader
+          .replace('#include <map_fragment>', '#include <map_fragment>\n' + (skin ? 'float sl = dot( diffuseColor.rgb, vec3( .3, .6, .1 ) ); diffuseColor.rgb = mix( vec3( sl ), diffuseColor.rgb, .68 ) * vec3( .98, 1.0, 1.02 ); diffuseColor.rgb *= 1.0 + .07 * ( vn( vCut * 260.0 ) - .5 ) + .06 * ( vn( vCut * 60.0 ) - .5 );' : 'vec3 th = vCut * 2600.0; float tk = 1.0 - smoothstep( .35, 1.6, length( fwidth( th ) ) ); float tw = sin( th.x + th.z + th.y ) * .6 + sin( th.y * 1.9 - th.x ) * .4; diffuseColor.rgb *= 1.0 + tk * .16 * tw + .16 * ( vn( vCut * 38.0 ) - .5 ) + .12 * ( vn( vCut * 420.0 ) - .5 );'))
+          .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (skin ? 'float pk = 1.0 - smoothstep( .4, 1.8, length( fwidth( vCut * 900.0 ) ) ); normal = normalize( normal + pk * .16 * ( vec3( vn( vCut * 900.0 ), vn( vCut * 900.0 + 17.0 ), .5 ) - .5 ) );' : 'normal = normalize( normal + tk * .10 * vec3( cos( th.x + th.z + th.y ), cos( th.y * 1.9 - th.x ), 0.0 ) );'));
+      }
       s.fragmentShader = 'uniform float uFade;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n float dz=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))); if(dz>uFade) discard;');
     };
-    c.customProgramCacheKey = () => (skin ? 'skin' : 'figure'); return c;
+    c.customProgramCacheKey = () => (skin ? 'skin' : wool ? 'wool' : 'figure'); return c;
   }
   private dress(root: THREE.Object3D, fade: { value: number }) {
     const out: THREE.Object3D[] = [], soft: THREE.Mesh[] = []; const cache = new Map<THREE.Material, THREE.Material>();
@@ -175,8 +217,9 @@ export class Court {
       const m = o as THREE.Mesh; if (!m.isMesh) return; const src = m.material as THREE.MeshStandardMaterial, n = src.name;
       let c = cache.get(src) as THREE.MeshStandardMaterial | undefined;
       if (!c) {
-        c = this.shell(src, fade) as THREE.MeshStandardMaterial; cache.set(src, c);
-        if (/^skin/.test(n)) { c.roughness = 0.5; c.bumpMap = c.map; c.bumpScale = 1.6; }
+        const sk = m as THREE.SkinnedMesh, col = new V3().setFromMatrixColumn(sk.isSkinnedMesh ? sk.skeleton.boneInverses[0] : m.matrix, 0);
+        c = this.shell(src, fade, { value: col.length() * root.getWorldScale(new V3()).x }) as THREE.MeshStandardMaterial; cache.set(src, c);
+        if (/^skin/.test(n)) { c.roughness = 0.5; c.bumpMap = c.map; c.bumpScale = 0.5; }
         if (/^hair/.test(n)) { c.transparent = false; c.alphaTest = 0.5; c.roughness = 0.5; }
         if (n === 'lens') { c.opacity = 0.05; c.depthWrite = false; }
         if (c.map) c.map.anisotropy = 4;
@@ -215,10 +258,13 @@ export class Court {
     for (let r = 0; r < 16; r++) { const z = 7.6 + r * 0.98; for (const [a, b] of [[-9.6, -4.7], [-3.6, 3.6], [4.7, 9.6]]) { const n = Math.floor((b - a) / 0.56); for (let k = 0; k < n; k++) seats.push({ x: a + ((k + 0.5) * (b - a)) / n, y: hallFloor(z), z }); } }
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new V3(1, 1, 1), P = new V3(), up = new V3(0, 1, 0);
     if (this.seat) {
-      this.seat.updateMatrixWorld(true); const inv = this.seat.matrixWorld.clone().setPosition(0, 0, 0).invert();
+      this.seat.updateMatrixWorld(true);
       this.seat.traverse((o) => {
         const m = o as THREE.Mesh; if (!m.isMesh) return; const mat = (m.material as THREE.MeshStandardMaterial).clone(); mat.envMap = this.hallEnv;
-        const geo = m.geometry.clone().applyMatrix4(m.matrixWorld.clone().premultiply(inv)); const im = new THREE.InstancedMesh(geo, mat, seats.length);
+        const geo = m.geometry.clone();
+        // the file stores compressed integers: unpack them before scaling
+        for (const k of ['position', 'normal']) { const s = geo.getAttribute(k); if (!s) continue; const a = new Float32Array(s.count * 3); for (let i = 0; i < s.count; i++) a.set([s.getX(i), s.getY(i), s.getZ(i)], i * 3); geo.setAttribute(k, new THREE.BufferAttribute(a, 3)); }
+        geo.applyMatrix4(m.matrixWorld); const im = new THREE.InstancedMesh(geo, mat, seats.length);
         Q.setFromAxisAngle(up, Math.PI); seats.forEach((s, i) => im.setMatrixAt(i, M.compose(P.set(s.x, s.y, s.z), Q, S))); im.frustumCulled = false; this.scene.add(im);
       });
     }
@@ -243,14 +289,16 @@ export class Court {
   }
 
   private post() {
-    if (this.quality !== 'high') return;
     const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }); const c = (this.composer = new EffectComposer(this.renderer, rt));
     c.addPass(new RenderPass(this.scene, this.camera));
+    if (this.quality === 'high') {
     const ao = (this.ao = new GTAOPass(this.scene, this.camera, 4, 4)); ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.2, thickness: 0.6, scale: 1.0, samples: 12, distanceFallOff: 1, screenSpaceRadius: false }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 12 }); ao.blendIntensity = 0.85;
     // hair cards, lenses and glass would leave dark cut-outs in the occlusion
     const hidden: THREE.Object3D[] = []; const pass = ao.render.bind(ao); const skip: THREE.Object3D[] = []; this.scene.traverse((o) => { if (o.userData.noAO) skip.push(o); });
     ao.render = (...a: Parameters<typeof pass>) => { hidden.length = 0; for (const o of skip) if (o.visible) { hidden.push(o); o.visible = false; } pass(...a); for (const o of hidden) o.visible = true; };
-    c.addPass(ao); c.addPass(new OutputPass()); c.addPass(this.look);
+    c.addPass(ao);
+    }
+    c.addPass(new OutputPass()); c.addPass((this.film = new ExposurePass(this.renderer.extensions.has('EXT_color_buffer_float') ? THREE.FloatType : THREE.HalfFloatType))); c.addPass(this.look);
   }
 
   // ---------------------------------------------------------------- figures
@@ -275,8 +323,8 @@ export class Court {
     f.root.updateMatrixWorld(true); const h = f.rig.bones.head; if (h) f.head.setFromMatrixPosition(h.matrixWorld); f.proxy.scale.y = lerp(1, 1.35, u); f.proxy.position.y = lerp(0.68, 0.92, u);
   }
 
-  private step(dt: number) {
-    const speaker = [...this.figures.values()].find((f) => f.speaking && f.on); let busy = false; this.frame++;
+  private step(dt: number): boolean {
+    const speaker = [...this.figures.values()].find((f) => f.speaking && f.on); let busy = false, any = !!speaker; this.frame++;
     let i = 0;
     for (const f of this.figures.values()) {
       i++; if (!f.rig) continue; const to = f.on ? 1 : 0;
@@ -288,11 +336,13 @@ export class Court {
       let turn = f.p.look ?? 0;
       if (speaker && speaker !== f && f.p.group !== 'staff') { const a = Math.atan2(speaker.head.x - f.head.x, speaker.head.z - f.head.z) - f.p.face; turn = clamp(Math.atan2(Math.sin(a), Math.cos(a)), -1.0, 1.0) * 0.8; }
       if (Math.abs(turn - f.turn) > 0.002) { f.turn = damp(f.turn, turn, 2.2, dt); moving = true; }
-      if (moving || f.speak > 0.01 || (!this.still && (i + this.frame) % 3 === 0)) this.pose(f);
+      if (moving || f.speak > 0.01) any = true;
+      if (moving || f.speak > 0.01 || (!this.still && !this.holding && (i + this.frame) % 3 === 0)) this.pose(f);
     }
-    const c = this.crowdOn ? 1 : 0; if (this.crowdFade.value !== c) { this.crowdFade.value = clamp(this.crowdFade.value + Math.sign(c - this.crowdFade.value) * dt * (this.still ? 99 : 1.2), 0, 1); this.crowd.forEach((m) => { m.visible = this.crowdFade.value > 0; }); }
+    const c = this.crowdOn ? 1 : 0; if (this.crowdFade.value !== c) { this.crowdFade.value = clamp(this.crowdFade.value + Math.sign(c - this.crowdFade.value) * dt * (this.still ? 99 : 1.2), 0, 1); this.crowd.forEach((m) => { m.visible = this.crowdFade.value > 0; }); any = true; }
     if (busy) this.shadowsDirty = 2;
     if (this.shadowsDirty > 0 || (speaker && this.frame % 4 === 0)) { this.renderer.shadowMap.needsUpdate = true; this.shadowsDirty--; }
+    return any || busy;
   }
 
   // ---------------------------------------------------------------- public controls
@@ -300,8 +350,10 @@ export class Court {
   show(id: string, on: boolean) { const f = this.figures.get(id); if (!f) return; f.on = on; if (id === 'public') this.crowdOn = on; if (!on) f.speaking = false; }
   stand(id: string, on: boolean) { const f = this.figures.get(id); if (f && !f.p.stands) f.upTo = on ? 1 : 0; }
   speak(id: string | null) { this.figures.forEach((f) => { f.speaking = f.p.id === id; }); }
-  mono(on: boolean) { this.look.uniforms.mono.value = on ? 1 : 0; this.host.style.filter = on && !this.composer ? 'grayscale(1) contrast(1.12)' : ''; }
-  select(id: string | null) { this.selected = id; }
+  /** redraw: something changed that is not a movement */
+  private wake() { this.rest = 0; }
+  mono(on: boolean) { this.wake(); this.look.uniforms.mono.value = on ? 1 : 0; this.host.style.filter = on && !this.composer ? 'grayscale(1) contrast(1.12)' : ''; }
+  select(id: string | null) { this.selected = id; this.wake(); }
   view(id: string, now = false) { const v = VIEWS.find((x) => x.id === id); if (v) { this.leaveSeat(); this.go(new V3(...v.from), new V3(...v.to), now); } }
   /** look at the room through someone's eyes */
   sitIn(id: string) {
@@ -364,13 +416,13 @@ export class Court {
   // ---------------------------------------------------------------- frame
   private resize() {
     const w = this.host.clientWidth || 1, h = this.host.clientHeight || 1; this.renderer.setPixelRatio(this.scale); this.renderer.setSize(w, h, false); this.composer?.setPixelRatio(this.scale); this.composer?.setSize(w, h);
-    this.camera.aspect = w / h; this.camera.fov = w / h < 0.8 ? 62 : 42; if (this.lift) this.camera.setViewOffset(w, h, 0, h * this.lift, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix(); this.look.uniforms.aspect.value = w / h;
+    this.camera.aspect = w / h; this.camera.fov = w / h < 0.8 ? 62 : 42; if (this.lift) this.camera.setViewOffset(w, h, 0, h * this.lift, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix(); this.look.uniforms.aspect.value = w / h; this.wake();
   }
   private kick() { if (this.raf || this.dead || !this.spots.length) return; this.last = performance.now(); this.raf = requestAnimationFrame(this.tick); }
   private tick = (now: number) => {
-    this.raf = 0; if (this.dead || !this.visible || document.hidden) return; const raw = (now - this.last) / 1000, dt = Math.min(raw, 0.1); this.last = now; this.t += dt;
+    this.raf = 0; if (this.dead || !this.visible || document.hidden) return; const raw = (now - this.last) / 1000, dt = Math.min(raw, 0.1); this.last = now; if (!this.holding) this.t += dt;
     // a slow graphics chip gets fewer pixels rather than a slideshow
-    this.slow = raw > 0.045 ? this.slow + 1 : Math.max(0, this.slow - 1); if (this.slow > 40 && this.scale > 0.75) { this.scale = Math.max(0.75, this.scale * 0.8); this.slow = 0; if (this.scale < 1.1 && this.ao) this.ao.enabled = false; this.resize(); }
+    if (!this.holding) this.slow = raw > 0.045 ? this.slow + 1 : Math.max(0, this.slow - 1); if (this.slow > 40 && this.scale > 1) { this.scale = Math.max(1, this.scale * 0.8); this.slow = 0; if (this.scale < 1.1 && this.ao) this.ao.enabled = false; this.resize(); }
     if (this.fly) {
       const f = this.fly; f.t = Math.min(1, f.t + dt / f.d); const k = ease(f.t); this.camera.position.lerpVectors(f.a, f.b, k); this.controls.target.lerpVectors(f.ta, f.tb, k); if (f.t >= 1) this.fly = null;
     } else if (this.keys.size && !this.seated) {
@@ -381,10 +433,30 @@ export class Court {
       const p = this.camera.position.clone(); this.keep(p); if (this.walking) p.y = damp(this.camera.position.y, this.ground(p) + 1.62, 7, dt);
       const d = p.clone().sub(this.camera.position); if (d.lengthSq() > 1e-9) { this.camera.position.copy(p); if (this.walking) this.controls.target.add(d); }
     }
-    this.controls.update(dt); this.step(dt); this.tag(); this.look.uniforms.time.value = this.t;
-    if (this.composer) this.composer.render(dt); else this.renderer.render(this.scene, this.camera);
+    this.controls.update(dt); const moved = this.step(dt) || this.shifted(); this.tag(); this.look.uniforms.time.value = this.t;
+    this.rest = moved || this.fly ? 0 : this.rest + dt;
+    if (this.rest > 0.35 && this.film) this.expose(); else { if (this.holding) this.release(); if (this.film) this.film.n = 0; this.composer?.render(dt); }
     this.raf = requestAnimationFrame(this.tick);
   };
+  private shifted() {
+    const p = this.camera.position, q = this.camera.quaternion, s = this.seen; const v = [p.x, p.y, p.z, q.x, q.y, q.z, q.w, this.camera.fov, this.seated ? 1 : 0]; let d = false;
+    for (let i = 0; i < 9; i++) { if (Math.abs(v[i] - s[i]) > 4e-5) d = true; } if (d) s.set(v); return d;
+  }
+  private pixels(k: number) { const w = this.host.clientWidth || 1, h = this.host.clientHeight || 1; this.renderer.setPixelRatio(k); this.renderer.setSize(w, h, false); this.composer?.setPixelRatio(k); this.composer?.setSize(w, h); }
+  /** nothing moves: keep adding frames with the lens, the pixel grid and the lamps shifted a little, then stop drawing */
+  private expose() {
+    const film = this.film!; if (!this.holding) { this.holding = true; if (this.scale !== this.full) this.pixels(this.full); film.n = 0; }
+    if (film.n >= EXPOSURE) return;
+    const n = film.n + 1, cam = this.camera, w = this.host.clientWidth || 1, h = this.host.clientHeight || 1; const jx = (halton(n, 2) - 0.5) / this.full * 1.15, jy = (halton(n, 3) - 0.5) / this.full * 1.15;
+    cam.setViewOffset(w, h, jx, h * this.lift + jy, w, h); const at = cam.position.clone(), q = cam.quaternion.clone(); const far = at.distanceTo(this.controls.target);
+    if (far > 0.8 && far < 4 && this.selected) { const a = halton(n, 5) * Math.PI * 2, r = Math.sqrt(halton(n, 7)) * 0.0045 * far; cam.translateX(Math.cos(a) * r); cam.translateY(Math.sin(a) * r); cam.lookAt(this.controls.target); }
+    cam.updateMatrixWorld();
+    const home = this.spots.map((l) => l.position.clone()); this.spots.forEach((l, i) => { const a = halton(n + i * 9, 3) * Math.PI * 2, r = Math.sqrt(halton(n + i * 9, 2)) * 0.2; l.position.x += Math.cos(a) * r; l.position.y += Math.sin(a) * r; l.updateMatrixWorld(); });
+    this.renderer.shadowMap.needsUpdate = true; this.composer!.render(0);
+    this.spots.forEach((l, i) => { l.position.copy(home[i]); l.updateMatrixWorld(); }); cam.position.copy(at); cam.quaternion.copy(q); this.unshift();
+  }
+  private unshift() { const w = this.host.clientWidth || 1, h = this.host.clientHeight || 1; if (this.lift) this.camera.setViewOffset(w, h, 0, h * this.lift, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix(); this.camera.updateMatrixWorld(); }
+  private release() { this.holding = false; if (this.scale !== this.full) this.pixels(this.scale); this.shadowsDirty = 1; }
   private tag() {
     if (!this.ev.tag) return; const id = this.hovered ?? this.selected; const f = id ? this.figures.get(id) : null; if (!f || !f.rig || !f.on || this.seated === id) return this.ev.tag(null, 0, 0);
     const v = f.head.clone(); v.y += 0.3; v.project(this.camera); if (v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1.05) return this.ev.tag(null, 0, 0); this.ev.tag(id, ((v.x + 1) / 2) * this.host.clientWidth, ((1 - v.y) / 2) * this.host.clientHeight);
