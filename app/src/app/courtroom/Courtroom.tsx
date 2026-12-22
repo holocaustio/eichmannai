@@ -52,6 +52,7 @@ export default function Courtroom({ assets }: { assets?: (name: string) => strin
 
   const run = (id: string) => {
     const s = SCENES.find((x) => x.id === id)!;
+    for (const p of PEOPLE) if (p.rise) court.current?.spot(p.id, s.spots?.[p.id] ?? null);
     setState(arrange(id)); setSpeaker(s.speak?.[0] ?? null); setScene(id); setPicked(null); setSeat(null); setWalk(false); court.current?.walk(false); if (s.view) court.current?.view(s.view);
   };
   const toggle = (ids: string[], on: boolean) => {
@@ -136,7 +137,7 @@ export default function Courtroom({ assets }: { assets?: (name: string) => strin
           <button className="ct-x" onClick={() => setPicked(null)} aria-label="Close">×</button>
           <h2>{p.name}</h2><p className="ct-role">{p.role}</p>
           {p.about && <p>{p.about}</p>}
-          <p className="ct-src">{p.likeness === 'photo' ? 'Approximate face, fitted to a single 1961 photograph.' : p.likeness === 'eye' ? 'Face modelled by eye from 1961 photographs.' : p.id === 'public' ? 'Generic figures.' : 'A generic face, not a portrait.'}</p>
+          <p className="ct-src">{p.likeness === 'photo' ? 'Approximate face and build, fitted to 1961 photographs. Colours, and whatever the camera did not see, are estimated.' : p.likeness === 'eye' ? 'Face modelled by eye from 1961 photographs.' : p.id === 'public' ? 'Generic figures.' : 'A generic face, not a portrait.'}</p>
           <div className="ct-acts">
             {!p.stands && p.id !== 'public' && <button onClick={() => stand(p.id)}>{state[p.id].up ? 'Sit down' : 'Stand up'}</button>}
             {p.id !== 'public' && p.group !== 'police' && <button aria-pressed={speaker === p.id} onClick={() => speak(p.id)}>{speaker === p.id ? 'Stop speaking' : 'Speak'}</button>}

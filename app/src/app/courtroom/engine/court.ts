@@ -10,7 +10,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { Rig, type Hand, type Pose } from './pose';
-import { PEOPLE, VIEWS, sitting, standing, type Person } from './cast';
+import { PEOPLE, VIEWS, sitting, standing, type Person, type Spot } from './cast';
 
 const V3 = THREE.Vector3;
 /** height of the hall floor, which rises towards the back */
@@ -21,7 +21,7 @@ const lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp, damp = THREE.M
 type Shell = { material: THREE.Material; uFade: { value: number } };
 type Figure = {
   p: Person; root: THREE.Object3D; rig: Rig | null; meshes: THREE.Object3D[]; fade: { value: number }; cloth: THREE.Mesh[];
-  on: boolean; up: number; upTo: number; speak: number; speaking: boolean; turn: number; seed: number;
+  on: boolean; up: number; upTo: number; speak: number; speaking: boolean; turn: number; seed: number; rise?: Spot;
   chair?: THREE.Object3D; chairAt?: THREE.Vector3; proxy: THREE.Mesh; head: THREE.Vector3;
 };
 export type Quality = 'high' | 'low';
@@ -37,11 +37,12 @@ export type LightmapInfo = { stage: number; hall: number };
 const mixHand = (a: Hand | undefined, b: Hand | undefined, t: number): Hand | undefined => {
   if (!a || !b) return b ?? a;
   const m = (u: number[] | undefined, v: number[] | undefined) => (u && v ? (u.map((x, i) => lerp(x, v[i], t)) as [number, number, number]) : ((v ?? u) as [number, number, number] | undefined));
-  return { at: m(a.at, b.at)!, palm: m(a.palm, b.palm), point: m(a.point, b.point), curl: lerp(a.curl ?? 0.25, b.curl ?? 0.25, t) };
+  return { at: m(a.at, b.at)!, palm: m(a.palm, b.palm), point: m(a.point, b.point), elbow: m(a.elbow ?? (b.elbow && [0, -1, -0.5]), b.elbow ?? (a.elbow && [0, -1, -0.5])), face: lerp(a.face ?? 0, b.face ?? 0, t), curl: lerp(a.curl ?? 0.25, b.curl ?? 0.25, t) };
 };
 const mixPose = (a: Pose, b: Pose, t: number): Pose => {
   const o: Pose = {};
-  for (const k of ['sit', 'hip', 'lean', 'twist', 'bow', 'turn', 'tilt', 'jaw', 'knees'] as const) o[k] = lerp(a[k] ?? (k === 'knees' ? 0.16 : k === 'hip' ? 0.55 : 0), b[k] ?? (k === 'knees' ? 0.16 : k === 'hip' ? 0.55 : 0), t);
+  for (const k of ['sit', 'hip', 'lean', 'twist', 'bow', 'turn', 'tilt', 'side', 'jaw', 'knees'] as const) o[k] = lerp(a[k] ?? (k === 'knees' ? 0.16 : k === 'hip' ? 0.55 : 0), b[k] ?? (k === 'knees' ? 0.16 : k === 'hip' ? 0.55 : 0), t);
+  if (a.feet) o.feet = [a.feet[0] * (1 - t), a.feet[1] * (1 - t)];
   o.L = mixHand(a.L, b.L, t); o.R = mixHand(a.R, b.R, t);
   return o;
 };
@@ -240,13 +241,13 @@ export class Court {
     // second copies are taken before anyone is posed
     const count = new Map<string, number>(); const body = PEOPLE.map((p) => { const o = src.get(p.model), n = count.get(p.model) ?? 0; count.set(p.model, n + 1); return o && n ? cloneSkinned(o) : o; });
     PEOPLE.forEach((p, i) => {
-      const fade = { value: 0 }; const root = new THREE.Group(); root.position.set(...p.at); root.rotation.y = p.face; let rig: Rig | null = null; let meshes: THREE.Object3D[] = [];
+      const fade = { value: 0 }; const root = new THREE.Group(); root.position.set(...p.at); root.rotation.y = p.face; root.scale.setScalar(p.size ?? 1); let rig: Rig | null = null; let meshes: THREE.Object3D[] = [];
       const s = body[i];
       if (s) { const o = s; o.position.set(0, 0, 0); o.rotation.set(0, 0, 0); root.add(o); rig = new Rig(o); }
       const proxy = new THREE.Mesh(new THREE.CapsuleGeometry(0.27, 0.75, 4, 10), new THREE.MeshBasicMaterial()); proxy.visible = false; proxy.userData.id = p.id; proxy.position.y = 0.68;
       if (s) root.add(proxy);
       this.scene.add(root); if (rig) meshes = this.dress(rig.root, fade);
-      const f: Figure = { p, root, rig, meshes, fade, cloth: meshes.filter((m) => (m as THREE.Mesh).morphTargetInfluences?.length) as THREE.Mesh[], on: false, up: p.stands ? 1 : 0, upTo: p.stands ? 1 : 0, speak: 0, speaking: false, turn: p.look ?? 0, seed: i * 1.7, proxy, head: new V3(0, 1.3, 0) };
+      const f: Figure = { p, root, rig, meshes, fade, cloth: meshes.filter((m) => (m as THREE.Mesh).morphTargetInfluences?.length) as THREE.Mesh[], on: false, rise: p.rise, up: p.stands ? 1 : 0, upTo: p.stands ? 1 : 0, speak: 0, speaking: false, turn: p.look ?? 0, seed: i * 1.7, proxy, head: new V3(0, 1.3, 0) };
       const w = new V3(...p.at); let best = 0.5;
       for (const c of this.chairs) { const d = Math.hypot(c.position.x - w.x, c.position.z - w.z); if (d < best) { best = d; f.chair = c; f.chairAt = c.position.clone(); } }
       root.visible = false; this.figures.set(p.id, f); this.pose(f);
@@ -318,7 +319,8 @@ export class Court {
   }
   private pose(f: Figure) {
     if (!f.rig) return; const u = ease(clamp(f.up, 0, 1)), fw = f.p.stands ? 0 : 0.2 * u; const o = f.rig.root;
-    f.rig.apply(this.bodyPose(f)); o.position.z = fw; for (const m of f.cloth) m.morphTargetInfluences![0] = 1 - u;
+    const r = f.rise; if (r) { f.root.position.set(lerp(f.p.at[0], r[0], u), f.p.at[1], lerp(f.p.at[2], r[1], u)); f.root.rotation.y = lerp(f.p.face, r[2], u); }
+    f.rig.apply(this.bodyPose(f)); o.position.z = r ? 0 : fw; for (const m of f.cloth) m.morphTargetInfluences![0] = 1 - u;
     if (f.chair && f.chairAt) f.chair.position.set(f.chairAt.x - Math.sin(f.p.face) * 0.2 * u, f.chairAt.y, f.chairAt.z - Math.cos(f.p.face) * 0.2 * u);
     f.root.updateMatrixWorld(true); const h = f.rig.bones.head; if (h) f.head.setFromMatrixPosition(h.matrixWorld); f.proxy.scale.y = lerp(1, 1.35, u); f.proxy.position.y = lerp(0.68, 0.92, u);
   }
@@ -333,8 +335,8 @@ export class Court {
       let moving = false;
       if (f.up !== f.upTo) { f.up = clamp(f.up + Math.sign(f.upTo - f.up) * dt * (this.still ? 99 : 0.75), 0, 1); moving = busy = true; }
       const s = f.speaking ? 1 : 0; if (Math.abs(f.speak - s) > 0.001) { f.speak = damp(f.speak, s, 4, dt); moving = true; }
-      let turn = f.p.look ?? 0;
-      if (speaker && speaker !== f && f.p.group !== 'staff') { const a = Math.atan2(speaker.head.x - f.head.x, speaker.head.z - f.head.z) - f.p.face; turn = clamp(Math.atan2(Math.sin(a), Math.cos(a)), -1.0, 1.0) * 0.8; }
+      const own = lerp(f.p.look ?? 0, standing(f.p).turn ?? 0, f.upTo), facing = f.rise && f.upTo ? f.rise[2] : f.p.face; let turn = own;
+      if (speaker && speaker !== f && f.p.group !== 'staff') { const a = Math.atan2(speaker.head.x - f.head.x, speaker.head.z - f.head.z) - facing; turn = clamp(Math.atan2(Math.sin(a), Math.cos(a)), -0.95, 0.95) * 0.7 + own * 0.2; }
       if (Math.abs(turn - f.turn) > 0.002) { f.turn = damp(f.turn, turn, 2.2, dt); moving = true; }
       if (moving || f.speak > 0.01) any = true;
       if (moving || f.speak > 0.01 || (!this.still && !this.holding && (i + this.frame) % 3 === 0)) this.pose(f);
@@ -349,6 +351,8 @@ export class Court {
   has(id: string) { return this.figures.has(id); }
   show(id: string, on: boolean) { const f = this.figures.get(id); if (!f) return; f.on = on; if (id === 'public') this.crowdOn = on; if (!on) f.speaking = false; }
   stand(id: string, on: boolean) { const f = this.figures.get(id); if (f && !f.p.stands) f.upTo = on ? 1 : 0; }
+  /** somewhere else to stand for this scene; null goes back to the usual place */
+  spot(id: string, at: Spot | null) { const f = this.figures.get(id); if (!f) return; const to = at ?? f.p.rise; if (to !== f.rise) { f.rise = to; if (f.up >= 1 && !f.p.stands) f.up = 0; this.wake(); } }
   speak(id: string | null) { this.figures.forEach((f) => { f.speaking = f.p.id === id; }); }
   /** redraw: something changed that is not a movement */
   private wake() { this.rest = 0; }
@@ -366,7 +370,7 @@ export class Court {
   focus(id: string) {
     const f = this.figures.get(id); if (!f) return; this.leaveSeat(); if (this.walking) this.walk(false); if (id === 'public') return this.go(new V3(0, 2.1, 4.6), new V3(0, 0.6, 11));
     const a = f.p.face + (f.p.at[0] > 0 || f.p.group === 'dock' ? -0.35 : 0.35); const d = f.p.group === 'bench' ? 1.75 : f.p.group === 'dock' ? 2.4 : 1.6; const t = f.head.clone().add(new V3(0, 0.0, 0));
-    if (f.upTo !== f.up) t.y += (f.upTo - f.up) * 0.45; this.go(t.clone().add(new V3(Math.sin(a) * d, 0.12, Math.cos(a) * d)), t);
+    if (f.upTo !== f.up) { const k = f.upTo - f.up; t.y += k * 0.45; if (f.rise) { t.x += k * (f.rise[0] - f.p.at[0]); t.z += k * (f.rise[1] - f.p.at[2]); } } this.go(t.clone().add(new V3(Math.sin(a) * d, 0.12, Math.cos(a) * d)), t);
   }
   walk(on: boolean) {
     this.leaveSeat(); this.walking = on;
@@ -380,10 +384,10 @@ export class Court {
   }
   /** the floor under a point: hall, stage, the middle tier or the judges' dais */
   private ground(p: THREE.Vector3) {
-    if (p.z > 3.3) return hallFloor(p.z); if (p.z < -3.62 && Math.abs(p.x) < 3.3) return 1.0; if (p.z < -3.9 && Math.abs(p.x) < 5.2) return 0.72; if (p.z < -0.7) return 0.45; return 0;
+    if (p.z > 3.6) return hallFloor(p.z); if (p.z < -2.87 && Math.abs(p.x) < 2.86) return 1.08; if (p.z < -3.96 && Math.abs(p.x) < 4.85) return 0.74; if (p.z < -1.05) return 0.5; return 0;
   }
   private keep(p: THREE.Vector3) {
-    p.z = clamp(p.z, -5.75, 23); const w = p.z < 3.2 ? 6.7 + ((p.z + 6) / 9.2) * 1.8 : 9.9; p.x = clamp(p.x, -w, w); p.y = clamp(p.y, this.ground(p) + 0.25, 5.5);
+    p.z = clamp(p.z, -5.2, 23); const w = p.z < 3.2 ? 4.65 + ((p.z + 5.4) / 8.6) * 3.9 : 9.9; p.x = clamp(p.x, -w, w); p.y = clamp(p.y, this.ground(p) + 0.25, 5.5);
   }
 
   // ---------------------------------------------------------------- input

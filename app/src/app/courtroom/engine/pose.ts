@@ -3,7 +3,8 @@
 // hand positions, not as bone angles.
 import * as THREE from 'three';
 
-export type Hand = { at: [number, number, number]; palm?: [number, number, number]; point?: [number, number, number]; curl?: number };
+/** `at` is the wrist. With `face` it is measured from the base of the skull and moves with the head; `elbow` is where the elbow points */
+export type Hand = { at: [number, number, number]; face?: number; elbow?: [number, number, number]; palm?: [number, number, number]; point?: [number, number, number]; curl?: number };
 export type Pose = {
   sit?: number;            // 0 standing … 1 seated
   hip?: number;            // height of the hip joint above the floor when seated
@@ -13,7 +14,9 @@ export type Pose = {
   turn?: number;           // head turn, radians (+ = to the figure's left)
   tilt?: number;
   jaw?: number;
+  side?: number;           // torso sideways, radians (+ = towards the figure's right)
   knees?: number;          // spread
+  feet?: [number, number]; // how far the left and right foot slide forward, metres
   L?: Hand; R?: Hand;      // hands, metres, in the figure frame, relative to the hip joint
 };
 
@@ -80,12 +83,12 @@ export class Rig {
     this.q = {};
     const root = this.bones.root;
     root.position.copy(this.rest.root).add(V(0, hip - this.hipRest, 0));
-    const lean = o.lean ?? 0, tw = o.twist ?? 0;
+    const lean = o.lean ?? 0, tw = o.twist ?? 0, side = o.side ?? 0;
     const E = (x: number, y: number, z = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, 'YXZ'));
     this.set('root', E(-0.16 * sit, 0));
-    ['spine05', 'spine04', 'spine03', 'spine02', 'spine01'].forEach((n, i) => { const k = (i + 1) / 5; this.set(n, E(-0.16 * sit * (1 - k) + (lean + 0.10 * sit) * Math.sin((k * Math.PI) / 2), tw * k)); });
+    ['spine05', 'spine04', 'spine03', 'spine02', 'spine01'].forEach((n, i) => { const k = (i + 1) / 5; this.set(n, E(-0.16 * sit * (1 - k) + (lean + 0.10 * sit) * Math.sin((k * Math.PI) / 2), tw * k, side * k)); });
     const bow = o.bow ?? 0, turn = o.turn ?? 0, tilt = o.tilt ?? 0;
-    ['neck01', 'neck02', 'neck03', 'head'].forEach((n, i) => { const k = (i + 1) / 4; this.set(n, E(lean * (1 - k) + bow * k, tw + turn * k, tilt * k)); });
+    ['neck01', 'neck02', 'neck03', 'head'].forEach((n, i) => { const k = (i + 1) / 4; this.set(n, E(lean * (1 - k) + bow * k, tw + turn * k, side * (1 - k) + tilt * k)); });
     this.follow('jaw'); this.set('jaw', this.q.head.clone().multiply(E(o.jaw ?? 0, 0)));
     this.set('eyeL', this.q.head.clone()); this.set('eyeR', this.q.head.clone());
     for (const s of ['L', 'R'] as const) {
@@ -94,7 +97,8 @@ export class Rig {
       const legDir = (a: string, b: string) => this.rest[b].clone().sub(this.rest[a]).normalize();
       const spread = (o.knees ?? 0.1) * sx;
       const thigh = V(spread, -0.08, 1).normalize().multiplyScalar(sit).add(V(0.03 * sx, -1, 0.02).multiplyScalar(1 - sit)).normalize();
-      const shin = V(0.02 * sx, -1, -0.04 * sit).normalize();
+      const slide = (o.feet?.[s === 'L' ? 0 : 1] ?? -0.02) * sit;
+      const shin = V(0.02 * sx - (slide > 0.1 ? spread * 0.8 : 0), -1, slide / 0.42).normalize();
       const fwd = V(0, 0, 1);
       const qT = mapBasis(legDir('upperleg01' + s, 'lowerleg01' + s), fwd, thigh, V(0, sit, 1 - sit + 0.001).normalize());
       this.set('upperleg01' + s, qT); this.set('upperleg02' + s, qT);
@@ -109,10 +113,11 @@ export class Rig {
     const sx = s === 'L' ? 1 : -1, r = this.rest, n = (b: string) => b + s;
     this.follow(n('clavicle')); this.follow(n('shoulder01'));
     const A = this.pos(n('upperarm01')); const T = V(h.at[0], h.at[1] + hip, h.at[2]);
+    if (h.face) T.lerp(V(...h.at).applyQuaternion(this.q.head).add(this.pos('head')), h.face);
     const l1 = r[n('upperarm01')].distanceTo(r[n('lowerarm01')]), l2 = r[n('lowerarm01')].distanceTo(r[n('wrist')]);
     const d = T.clone().sub(A); const L = Math.min(d.length(), (l1 + l2) * 0.995); d.normalize();
     const c = THREE.MathUtils.clamp((l1 * l1 + L * L - l2 * l2) / (2 * l1 * L), -1, 1);
-    const pole = V(0.34 * sx, -1, -0.5); pole.addScaledVector(d, -pole.dot(d)).normalize();
+    const pole = h.elbow ? V(...h.elbow) : V(0.34 * sx, -1, -0.5); pole.addScaledVector(d, -pole.dot(d)).normalize();
     const elbow = A.clone().addScaledVector(d, l1 * c).addScaledVector(pole, l1 * Math.sqrt(1 - c * c));
     const wrist = A.clone().addScaledVector(d, L);
     const uD = elbow.clone().sub(A).normalize(), fD = wrist.clone().sub(elbow).normalize();
