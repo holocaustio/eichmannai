@@ -37,6 +37,9 @@ const GROUPS: { key: string; icon: string; color: string; label: string }[] = [
   { key: 'ORG', icon: '🏛️', color: 'text-purple-400', label: 'Organizations' },
   { key: 'EVENT', icon: '📅', color: 'text-emerald-400', label: 'Events' },
   { key: 'DOC', icon: '📄', color: 'text-stone-300', label: 'Documents' },
+  { key: 'COLLECTIVE', icon: '👥', color: 'text-brass', label: 'Groups of people' },
+  { key: 'OBJECT', icon: '🧳', color: 'text-stone-300', label: 'Objects' },
+  { key: 'WORK', icon: '🎵', color: 'text-stone-300', label: 'Works' },
 ];
 
 /** One side of a line, in the archive's transcript style. */

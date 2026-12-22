@@ -7,6 +7,12 @@ export const GROUP = {
   DOCUMENT: "DOC", EXHIBIT: "DOC", PHOTOGRAPH: "DOC", PUBLICATION: "DOC", WORK: "DOC", OBJECT: "DOC",
   EVENT: "EVENT"
 };
+// Display group of a record. GROUP above decides which mentions may share a record and is
+// left as it is (changing it would change resolution keys and need resolve.mjs again).
+// This only says what a record is shown as: a group of people is not a place, and an
+// object or a song is not a document.
+export const DISPLAY_GROUP = { COMMUNITY: "COLLECTIVE", OBJECT: "OBJECT", WORK: "WORK" };
+export const displayGroup = (group, type) => DISPLAY_GROUP[type] || group;
 export const TITLES = /\b(dr|mr|mrs|ms|miss|prof|professor|rabbi|judge|colonel|col|captain|capt|major|general|lieutenant|lt|sergeant|sgt|ss|obersturmbannfuhrer|sturmbannfuhrer|hauptsturmfuhrer|obersturmfuhrer|untersturmfuhrer|standartenfuhrer|oberfuhrer|brigadefuhrer|gruppenfuhrer|obergruppenfuhrer|reichsfuhrer|minister|count|baron|the|herr|frau)\b\.?/g;
 export function fold(s) {
   return (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
