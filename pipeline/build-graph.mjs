@@ -20,7 +20,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { fold, personFold, resolutionKey } from "./lib/names.mjs";
+import { fold, personFold, resolutionKey, displayGroup } from "./lib/names.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const WORK = path.join(ROOT, "pipeline/work");
@@ -139,7 +139,34 @@ const node = (id) => {
   if (!acc.has(id)) acc.set(id, { evidence: [], summaries: new Map(), types: {}, witnesses: new Map(), facts: [], events: [], together: new Map() });
   return acc.get(id);
 };
-const ref = (witnessId, at, quote) => ({ w: witnessId, s: at.session, t: at.turn, a: at.start, b: at.end, q: quote });
+const ref = (witnessId, at, quote, text) => {
+  const r = { w: witnessId, s: at.session, t: at.turn, a: at.start, b: at.end, q: quote };
+  // the model's range may be the name inside the quote: keep it as `name`, point a/b at the quote
+  if (text && quote && text.slice(r.a, r.b) !== quote) {
+    const i = text.indexOf(quote);
+    if (i >= 0) { r.name = [r.a, r.b]; r.a = i; r.b = i + quote.length; }
+  }
+  return r;
+};
+
+// ------------------------------------------------------------------ who says it
+// A fact is taken from one line. Whose line it is matters: a witness's answer, the Accused's own
+// account, or words of counsel, the judges or a document read out, which the witness may deny.
+const ANSWER_SPEAKER = /^(a|witness|the witness|accused|the accused)\b/i;
+function saidBy(turn, witnessId) {
+  const sp = (turn?.speaker || "").trim();
+  const answer = turn && (turn.kind === "A" || ANSWER_SPEAKER.test(sp));
+  if (answer) return { role: witnessId === "adolf-eichmann" ? "ACCUSED" : "WITNESS", speaker: sp || "A" };
+  if (turn?.kind === "Q" || sp === "Q") return { role: "QUESTION", speaker: sp || "Q" };
+  if (/servatius|wechtenbruch/i.test(sp)) return { role: "DEFENCE", speaker: sp };
+  if (/judge/i.test(sp)) return { role: "COURT", speaker: sp };
+  if (/attorney|hausner|bach|bar-or|terlo/i.test(sp)) return { role: "PROSECUTION", speaker: sp };
+  return { role: "OTHER", speaker: sp };
+}
+const DENIES = /^\s*(no\b(?![.\s]*\d)|not\b|never\b|that is not|this is not|incorrect|wrong)/i;
+const NEGATION = /\b(not|never|didn't|did not|wasn't|was not|couldn't|could not|failed|unable|refused|denied|neither|nor)\b|\bno\b(?![.\s]*\d)/i;
+const POSITIVE = new Set(["ESCAPED_FROM", "MET", "WITNESSED", "ORDERED", "RESCUED", "SURVIVED", "PARTICIPATED_IN", "DEPORTED_TO", "MURDERED_AT", "COMMANDED", "NEGOTIATED_WITH", "LED_BY", "MEMBER_OF", "WORKED_AT"]);
+const held = []; // facts kept off the site until a person has read them (graph-held.json)
 
 // Hebrew: find a name in a turn, allowing the prefixes Hebrew glues to words (ו ה ב ל מ ש כ)
 const HE_EDGE = "[\\s\"'״׳()\\[\\]\\-–—,.:;?!]";
@@ -165,6 +192,7 @@ function main() {
   const witnessEntity = new Map(); // witnessId -> entityId
   const stats = { testimonies: 0, enMarks: 0, heMarks: 0, heMissed: 0, facts: 0, factsSkippedUnnamed: 0, events: 0 };
   const index = { witnesses: [], entities: [] };
+  const readers = []; // testimonies are written after the records, once merges and display groups are known
 
   for (const w of backbone.witnesses) {
     const tf = path.join(WORK, "testimonies", `${w.id}.json`);
@@ -196,7 +224,7 @@ function main() {
         if (!id) continue;
         if (m.subtype === "WITNESS") ownCounts.set(id, (ownCounts.get(id) || 0) + 1);
         const n = node(id);
-        if (n.evidence.length < EVIDENCE_MAX) n.evidence.push(ref(w.id, m.at, m.evidenceQuote));
+        if (n.evidence.length < EVIDENCE_MAX) n.evidence.push(ref(w.id, m.at, m.evidenceQuote, tx?.text));
         n.evidenceTotal = (n.evidenceTotal || 0) + 1;
         n.types[`${m.entityType}/${m.subtype}`] = (n.types[`${m.entityType}/${m.subtype}`] || 0) + 1;
         n.witnesses.set(w.id, (n.witnesses.get(w.id) || 0) + 1);
@@ -247,7 +275,15 @@ function main() {
         if (!selfAnswer && !showsAny(words, at0, ...before(c.at, 2))) { stats.factsUngrounded = (stats.factsUngrounded || 0) + 1; ungrounded.push({ w: w.id, claim: `${s.name} ${c.predicate} ${o?.name || c.objectLiteralEn}`, q: c.evidenceQuote }); continue; }
         if (c.question === undefined || c.at.reanchored) c.question = before(c.at, 1).map((x) => x.text).join("") || null;
         let fact = { subject: s.id, subjectName: s.name, predicate: c.predicate, object: o?.id || null, objectName: o?.name || c.objectLiteralEn,
-          confidence: c.confidence, evidence: c.at ? ref(w.id, c.at, c.evidenceQuote) : null, question: c.question || null };
+          confidence: c.confidence, evidence: c.at ? ref(w.id, c.at, c.evidenceQuote, at0?.text) : null, question: c.question || null,
+          said: saidBy(at0, w.id) };
+        // held for review, not published: a positive claim read from a line with a negation in it,
+        // or words not the witness's own that the witness denies in the next line
+        const next = enTurn.get(`${c.at.session}#${c.at.turn + 1}`);
+        const ownWords = fact.said.role === "WITNESS" || fact.said.role === "ACCUSED";
+        const hold = POSITIVE.has(c.predicate) && NEGATION.test(c.evidenceQuote) ? "NEGATION_IN_QUOTE"
+          : !ownWords && next && saidBy(next, w.id).role.match(/WITNESS|ACCUSED/) && DENIES.test(next.text) ? "DENIED_IN_NEXT_ANSWER" : null;
+        if (hold) { held.push({ w: w.id, why: hold, fact, next: next?.text?.slice(0, 300) || null }); stats[`held${hold}`] = (stats[`held${hold}`] || 0) + 1; continue; }
         const fc = factcheck[factKey(w.id, fact)];
         if (fc) {
           stats[`factcheck${fc.verdict}`] = (stats[`factcheck${fc.verdict}`] || 0) + 1;
@@ -258,8 +294,8 @@ function main() {
         facts.push(fact);
         stats.facts++;
         if (!s.named || (o && !o.named)) { stats.factsSkippedUnnamed++; continue; }
-        node(s.id).facts.push({ dir: "out", predicate: c.predicate, other: o?.id || null, otherName: o?.name || null, literal: o ? null : c.objectLiteralEn, confidence: c.confidence, evidence: fact.evidence, question: fact.question });
-        if (o) node(o.id).facts.push({ dir: "in", predicate: c.predicate, other: s.id, otherName: s.name, literal: null, confidence: c.confidence, evidence: fact.evidence, question: fact.question });
+        node(s.id).facts.push({ dir: "out", predicate: c.predicate, other: o?.id || null, otherName: o?.name || null, literal: o ? null : c.objectLiteralEn, confidence: c.confidence, evidence: fact.evidence, question: fact.question, said: fact.said });
+        if (o) node(o.id).facts.push({ dir: "in", predicate: c.predicate, other: s.id, otherName: s.name, literal: null, confidence: c.confidence, evidence: fact.evidence, question: fact.question, said: fact.said });
       }
       for (const e of p.events) {
         const parts = e.participants.map((q) => ({ ...q, ref: L(q.entityLocalKey) })).filter((q) => q.ref);
@@ -335,23 +371,61 @@ function main() {
       locals: [...new Map([...local.values()].filter((v) => !v.named).map((v) => [v.id, { id: v.id, name: v.name, type: v.type }])).values()],
       quoteCheck: x.quoteCheck
     };
-    fs.writeFileSync(path.join(OUT, "testimonies", `${w.id}.json`), JSON.stringify(reader));
+    readers.push([w.id, reader]);
     index.witnesses.push({ id: w.id, nameEn: w.english, nameHe: w.hebrew, role: reader.role, sessions, entityId: own,
       summaryEn: x.card.summaryEn, roleInTrial: x.card.roleInTrial, topics: x.card.topics, turns: rows.length });
   }
 
   // ------------------------------------------------------------------ records
   const witnessOfEntity = new Map([...witnessEntity.entries()].map(([w, e]) => [e, w]));
+  // one record per name: resolve.mjs splits large candidate groups into pieces and gave a second
+  // record of an existing name a "-2" id. Records with the same group and name (not the ones kept
+  // apart per testimony, whose id ends in the witness id) are merged into the one more witnesses name.
+  const scopedId = (id) => backbone.witnesses.some((w) => id.endsWith(`-${w.id}`));
+  const sameName = new Map();
+  for (const e of entities) {
+    if (!acc.has(e.id) || scopedId(e.id)) continue;
+    const k = `${e.group}|${e.group === "PERSON" ? personFold(e.nameEn) : fold(e.nameEn)}`;
+    (sameName.get(k) || sameName.set(k, []).get(k)).push(e.id);
+  }
+  const mergedInto = new Map();
+  for (const ids of sameName.values()) {
+    if (ids.length < 2) continue;
+    const keep = ids.sort((a, b) => acc.get(b).witnesses.size - acc.get(a).witnesses.size)[0];
+    const K = acc.get(keep);
+    for (const id of ids.slice(1)) {
+      const D = acc.get(id);
+      K.evidence.push(...D.evidence.slice(0, Math.max(0, EVIDENCE_MAX - K.evidence.length)));
+      K.evidenceTotal = (K.evidenceTotal || 0) + (D.evidenceTotal || 0);
+      for (const [t, c] of Object.entries(D.types)) K.types[t] = (K.types[t] || 0) + c;
+      for (const [w, c] of D.witnesses) K.witnesses.set(w, (K.witnesses.get(w) || 0) + c);
+      for (const [s, ws] of D.summaries) K.summaries.set(s, (K.summaries.get(s) || []).concat(ws));
+      for (const [o, v] of D.together) if (!K.together.has(o)) K.together.set(o, v);
+      K.facts.push(...D.facts); K.events.push(...D.events);
+      acc.delete(id); mergedInto.set(id, keep);
+    }
+  }
+  const canon = (id) => mergedInto.get(id) || id;
+  for (const n of acc.values()) {
+    for (const f of n.facts) if (f.other) f.other = canon(f.other);
+    n.together = new Map([...n.together].map(([o, v]) => [canon(o), v]));
+  }
+  stats.mergedSameName = mergedInto.size;
+  const groupOf = new Map();
+  // an id of a merged record, anywhere in a document, becomes the id it was merged into
+  const remapIds = (json) => mergedInto.size ? json.replace(/"([a-z]+-[^"]+)"/g, (m, id) => (mergedInto.has(id) ? `"${mergedInto.get(id)}"` : m)) : json;
   for (const e of entities) {
     const n = acc.get(e.id);
     if (!n) continue;
     const type = Object.entries(n.types).sort((a, b) => b[1] - a[1])[0]?.[0] || "";
     const summaries = [...n.summaries.entries()].sort((a, b) => new Set(b[1]).size - new Set(a[1]).size || b[1].length - a[1].length).slice(0, 3).map(([s]) => s);
     const together = [...n.together.entries()]
-      .map(([id, v]) => ({ id, nameEn: entityById.get(id)?.nameEn, group: entityById.get(id)?.group, n: v.n, witnesses: v.witnesses.size }))
+      .map(([id, v]) => ({ id, nameEn: entityById.get(id)?.nameEn, group: entityById.get(id)?.group, n: v.n, witnesses: v.witnesses.size })).filter((x) => x.id !== e.id)
       .sort((a, b) => b.witnesses - a.witnesses || b.n - a.n).slice(0, TOGETHER_MAX);
+    const group = displayGroup(e.group, type.split("/")[0]);
+    groupOf.set(e.id, group);
     const rec = {
-      id: e.id, group: e.group, type: type.split("/")[0], subtypes: Object.keys(n.types).map((t) => t.split("/")[1]).filter(Boolean),
+      id: e.id, group, type: type.split("/")[0], subtypes: Object.keys(n.types).map((t) => t.split("/")[1]).filter(Boolean),
       nameEn: e.nameEn, nameHe: e.nameHe, aliases: e.aliases, resolvedBy: e.how,
       witnessId: witnessOfEntity.get(e.id) || null,
       summaries, mentions: n.evidenceTotal, witnesses: [...n.witnesses.entries()].map(([id, c]) => ({ id, nameEn: witnessById.get(id)?.english, n: c })).sort((a, b) => b.n - a.n),
@@ -359,10 +433,20 @@ function main() {
       together, togetherNote: "mentioned in the same or the next turn of a testimony; not a stated relationship"
     };
     fs.writeFileSync(path.join(OUT, "records", `${e.id}.json`), JSON.stringify(rec));
-    index.entities.push({ id: e.id, group: e.group, type: rec.type, nameEn: e.nameEn, nameHe: e.nameHe, aliases: e.aliases.slice(0, 8),
+    index.entities.push({ id: e.id, group, type: rec.type, nameEn: e.nameEn, nameHe: e.nameHe, aliases: e.aliases.slice(0, 8),
       mentions: rec.mentions, witnesses: rec.witnesses.length, witnessId: rec.witnessId, summary: summaries[0] || "" });
   }
   index.entities.sort((a, b) => b.witnesses - a.witnesses || b.mentions - a.mentions);
+
+  for (const [wid, reader] of readers) {
+    const merged = new Map();
+    for (const x of reader.entities) {
+      const id = canon(x.id), y = merged.get(id);
+      if (y) y.n += x.n; else merged.set(id, { ...x, id, group: groupOf.get(id) || x.group });
+    }
+    reader.entities = [...merged.values()].sort((a, b) => b.n - a.n);
+    fs.writeFileSync(path.join(OUT, "testimonies", `${wid}.json`), remapIds(JSON.stringify(reader)));
+  }
 
   // ------------------------------------------------------------------ old site ids
   const old = read(path.join(ROOT, "app/public/data/entities-consolidated.json"));
@@ -390,6 +474,7 @@ function main() {
     }
     if (to) map[o.id] = to; else unmapped[o.type] = (unmapped[o.type] || 0) + 1;
   }
+  for (const [from, to] of mergedInto) map[from] = `entity:${to}`;
   fs.writeFileSync(path.join(OUT, "old-id-map.json"), JSON.stringify({ map, unmapped }, null, 1));
 
   const manifest = {
@@ -401,6 +486,7 @@ function main() {
   fs.writeFileSync(path.join(OUT, "index.json"), JSON.stringify(index));
   fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null, 1));
   fs.writeFileSync(path.join(WORK, "graph-set-aside.json"), JSON.stringify(ungrounded, null, 1));
+  fs.writeFileSync(path.join(WORK, "graph-held.json"), JSON.stringify(held, null, 1));
   console.error(JSON.stringify(manifest, null, 1));
 }
 
