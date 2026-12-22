@@ -153,6 +153,8 @@ export class Court {
       if (mat.map) mat.map.anisotropy = max;
       if (s || h) {
         const c = mat.clone(); m.material = c;
+        // the 1961 colour photographs show a deeper, browner veneer than the scanned wood
+        if (mat.name === 'wood') mat.color.multiply(new THREE.Color(0.66, 0.74, 0.86)); else if (mat.name === 'oak') mat.color.multiply(new THREE.Color(0.84, 0.86, 0.9));
         if (/lamp|light|glow/.test(mat.name) || (mat.emissive && mat.emissive.getHex())) { m.receiveShadow = false; return; }
         this.bakedMaterial(c, s ? stage : hall, s ? this.lm.stage : this.lm.hall); if (h) this.hallMats.add(c); m.receiveShadow = true; m.castShadow = s;
       } else if (/glass/.test(mat.name)) {
