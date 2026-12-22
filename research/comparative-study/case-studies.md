@@ -38,7 +38,7 @@ The record also links 31 events (dated and undated) to Sobibor, from 5 witnesses
 Two witnesses date the revolt independently, in consecutive sessions.
 
 ⚑ **Errors visible in this record:**
-- **A date that contradicts its own quote.** Bahir's event "Arrival at Sobibor" carries `dateStart 1942-03-18`, but its quote says "20 March 1942" (s65 t35).
+- *Corrected 2026-12-22:* an earlier version listed Bahir's "Arrival at Sobibor" date as an error. It is not: the event runs from 18 March (departure) to 20 March 1942 (arrival), and he states both.
 - **A witness date that needs checking.** The date he gives should be checked against the historiography of when the camp opened.
 - **A weak quote behind a fact.** The fact "Dov Freiberg WITNESSED Sobibor" rests on "I stood amongst the men." (s64 t373). The quote is genuine, but on its own it is weak evidence for the claim.
 

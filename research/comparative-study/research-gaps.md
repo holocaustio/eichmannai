@@ -2,6 +2,8 @@
 
 ## A. Preservation risks (act on these first)
 
+> **Items 1 and 2 were dealt with on 2026-12-22:** `pipeline/work/` and all database versions are archived with checksums (ARCHIVE.md), and each version now has its own database. The text below is the finding as made on 2026-12-21.
+
 1. **The gen-2 dataset is not in git.**
    - `pipeline/.gitignore` excludes `work/` (400 MB, 24,541 files). That includes every intermediate and final gen-2 output:
      - turn-segmented sessions;

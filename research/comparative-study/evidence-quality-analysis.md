@@ -71,8 +71,8 @@ From reading records, not from a sample. See case-studies.md for references.
 
 | Pattern | Example | Where it comes from |
 |---|---|---|
-| Reversed direction | "Mueller LED_BY Department IV" (s75 t323) | extraction; fact-check missed it |
-| Date not in quote / contradicts quote | "Arrival at Sobibor" dated 1942-03-18, quote says 20 March 1942 (s65 t35) | extraction (events) |
+| Reversed direction | "Mueller LED_BY Department IV" (s75 t323); 183 such facts, found by rule (g4-versions.md) | extraction; fact-check missed it |
+| Date supplied for an event without being in the cited lines | 332 of 1,288 dated events; a rule-based label, not an error count (g4-versions.md) | extraction (events) |
 | Date supplied from context | Yoel Brand, 19 March 1944 (s56 t81), not in the turn | extraction |
 | Attribution of read documents to the witness | Steger affidavit read during Eichmann's testimony (s88 t122) | segmentation: a testimony includes documents read into it |
 | Over-merge in resolution | `doc-t-37`: 27 labels incl. "Certificate T/37(215)", "Booklet T/37 (a)" | resolution (model) |

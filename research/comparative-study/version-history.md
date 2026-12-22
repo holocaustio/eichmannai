@@ -32,6 +32,8 @@ Compiled 2026-12-21 from the git history of `holocaustio/eichmannai` (73 commits
 | **G2j – automated evaluation** | 588acc6; 22:54–22:57Z | **Recorded:** `gpt-5.6-terra`, flex, 647 calls | `eichmann-judge-v1` | 400 sampled items | `judge/results.json`, `EVAL-RESULTS.md` | Model-as-judge (not ground truth) plus deterministic text comparison (`eval_prod.py`, `eval_graph.py`). |
 | **G2k – database and site** | 17b12cd 2026-12-04 → 321f48e 2026-12-06; D1 created 2026-12-04T23:18Z; manifest builtAt 2026-12-04T23:24Z | — | — | G2f–G2i | D1 `eichmann-trial-staging` (serves staging AND production); site PRs #13–#17 | Full-text search (trigram FTS5), readers and MCP. |
 | **G2l – audio index** | d51a629 … 0283e95 2026-12-16 | none for matching (YouTube Data API metadata plus deterministic text matching). Transcriber script written but **not run** on the archive | — | 754 Israel State Archives YouTube items | `datawork/isa-audio/`, `app/public/data/session-audio.json` | Tape → session → witness mapping, labelled named / text / estimated. |
+| **G4.1** | live 2026-12-20; PR #18 merged 2026-12-22 | none | — | G4.0 published data | D1 `eichmann-trial-g41` | Deterministic corrections. See g4-versions.md. |
+| **G4.2** | 2026-12-22, staging only | none | — | preserved G4.0 model outputs | D1 `eichmann-trial-g42` | Pipeline re-run with added deterministic rules. See g4-versions.md. |
 
 Total recorded gen-2 model spend: **US$5.53** across 4,109 calls (`data/gen2-model-calls.csv`). Gen-1 spend is UNKNOWN; DOCUMENTATION.md gives estimates only.
 
@@ -88,5 +90,6 @@ Total recorded gen-2 model spend: **US$5.53** across 4,109 calls (`data/gen2-mod
 | #15 | 2026-12-16 | Session videos from the partner YouTube channel |
 | #16 | 2026-12-16 | Courtroom audio: archive index, audio player, transcriber |
 | #17 | 2026-12-17 | SEO, share images |
+| #18 | 2026-12-22 | G4.1 data corrections (live since 2026-12-20) |
 
 The gen-2 pipeline commits (db4fdce → 321f48e, 2026-12-04/06) went to `master` directly. They were not reviewed as a pull request.

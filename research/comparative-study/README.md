@@ -20,12 +20,17 @@ Establish whether, and how, two generations of AI-assisted processing turned the
 - **Model judgments are labelled as such** and are never called ground truth.
 - **Missing information is marked UNKNOWN.**
 
+## Update, 2026-12-22
+
+- **This folder describes G4.0** ("gen 2"). The live site moved to G4.1 on 2026-12-20, and G4.2 is on staging. See **g4-versions.md**, which also corrects two statements made here earlier.
+- **The data is now preserved.** See **ARCHIVE.md**.
+
 ## The two generations
 
 | | Gen 1 | Gen 2 |
 |---|---|---|
 | Built | 2025-12-25 → 2026-01-24 | 2026-12-04 → 2026-12-16 |
-| Baseline used here | git commit `76a1598`: `app/public/data/entities-consolidated.json`, `testimonies/`, `entities.json`, `entity-graph*.json`, `eichmann-entities/` | `pipeline/work/` (not in git), plus D1 `eichmann-trial-staging` (live) |
+| Baseline used here | git commit `76a1598`: `app/public/data/entities-consolidated.json`, `testimonies/`, `entities.json`, `entity-graph*.json`, `eichmann-entities/` | `pipeline/work/` (not in git), plus D1 `eichmann-trial-staging` (live until 2026-12-20) |
 | Unit of text | OCR file and line range / whole Nizkor session | numbered speaker turn, EN and HE, with character offsets |
 | Core task | named-entity recognition, then LLM consolidation; relationships generated from model knowledge | claim and event extraction with a mandatory quote, located in the transcript; model fact-check |
 | Models | per code: DictaBERT, spaCy, gpt-4o, o4-mini, gpt-5-nano (not logged at run time) | recorded per call: gpt-6-luna, gpt-5.6-terra, text-embedding-3-small |
@@ -43,6 +48,8 @@ Full timeline and version matrix: **version-history.md**.
 | `case-studies.md` | 10 evidence-backed examples, each with session/turn references |
 | `renana-validation-workbook.csv` | 119-item stratified sample for independent historical review (UTF-8 with BOM; opens in Excel and Google Sheets) |
 | `research-gaps.md` | Preservation risks, missing metadata, missing data, unverifiable claims, confounders |
+| `g4-versions.md` | G4.0, G4.1 and G4.2 compared; version names; corrections; how this folder relates to the local one |
+| `ARCHIVE.md` | Where the preserved copies are, with checksums |
 | `paper-outline.md` | Proposed structure, research questions, hypotheses, findings the evidence supports, limitations |
 | `data/` | Detail tables behind the metrics: duplicates, predicates, gen-1 edge co-occurrence, gen-1 file history, gen-2 model calls, case-study records |
 | `scripts/` | `analyze.py`, `case_studies.py`, `workbook.py`, `inventory.py`, each read-only |
@@ -105,10 +112,10 @@ python3 research/comparative-study/scripts/inventory.py
 
 **Are both generations preserved?**
 - **Gen 1:** fully, in git, and every intermediate version can be rebuilt from history (`data/gen1-file-history.csv`).
-- **Gen 2:** only the published subset (in D1) and the code (in git). The intermediate data and the rejected claims exist only in this environment's `pipeline/work/`.
+- **Gen 2:** only the published subset (in D1) and the code (in git). The intermediate data and the rejected claims were only in this environment's `pipeline/work/`; archived 2026-12-22 (ARCHIVE.md).
 
 **Discrepancies found:**
-1. **The production site reads the database named "staging".** Both worker configs bind D1 `eichmann-trial-staging`.
+1. **The production site read the database named "staging"** until 2026-12-20. It now reads `eichmann-trial-g41`.
 2. **`meta.built` in D1 says 85,445 turns; the table holds 87,203.** The difference (1,758) is the opening speech and the Judgment, added afterwards by `ingest_extra.py` (`60-extra-turns.sql`). The metadata was not updated.
 3. **EVAL-RESULTS.md (2026-12-04) is not the published state:**
    - It reports 6,766 facts; 4,444 were published after the later fact-check.

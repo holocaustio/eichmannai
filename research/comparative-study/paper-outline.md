@@ -53,7 +53,7 @@ Working title (placeholder): *From model memory to cited testimony: two generati
    - Hebrew contamination
 8. **Error taxonomy.** Gen-1 errors and gen-2 errors side by side (`evidence-quality-analysis.md` error-pattern table).
 9. **Discussion.** Model vs. pipeline; more vs. more accurate; what "grounded" does and does not guarantee; the historian's role.
-10. **Preservation and reproducibility** (`research-gaps.md`). Intermediate outputs are not in version control. The live database is unversioned. Gen-1 run metadata is missing.
+10. **Preservation and reproducibility** (`research-gaps.md`). Intermediate outputs were outside version control until archived on 2026-12-22 (`ARCHIVE.md`). Gen-1 run metadata is missing.
 11. **Limitations** (below).
 12. **Conclusion.** Write only after validation.
 
@@ -96,14 +96,14 @@ Each finding states its evidence type: **[det]** deterministic or counted, **[mo
     - 21 split-entity groups
     - Over-merged records (T/37)
     - Wrong entity types
-    - Reversed claims
+    - Reversed claims (183 found by rule; the model fact-check had marked 182 of them SUPPORTED; `g4-versions.md`)
     - Dates supplied by the model
     - 25 self-loop facts
     - Documents read in court attributed to the testifying witness
     - Weak quotes: 115 facts whose quote is a bare yes/no answer
 
 **Preservation**
-11. **[obs]** Gen-1 data files are still publicly served. Gen-2 intermediate outputs (`pipeline/work/`, about 400 MB) exist only outside version control.
+11. **[obs]** Gen-1 data files are still publicly served. Gen-2 intermediate outputs (`pipeline/work/`, about 400 MB) are outside version control; archived 2026-12-22 (`ARCHIVE.md`).
 
 ## 5. What is needed before the paper can claim more
 
@@ -112,7 +112,7 @@ Each finding states its evidence type: **[det]** deterministic or counted, **[mo
 - The fact stratum is extended to at least 200 items, for a usable precision interval.
 - Recall: there is no gold standard. A small hand-annotated set of sessions would be needed to estimate what each generation missed.
 - Gen-1 run metadata (which model actually ran, and when) can't be recovered from the repository. Only the code's defaults are known. Ask whoever ran gen 1 whether any logs exist.
-- Archive `pipeline/work/` and export the D1 database to fixed storage. Both are owner decisions; neither was done here.
+- Redraw the fact sample from the version the paper reports on (`data/workbook-status.csv`).
 
 ## 6. Limitations
 
@@ -120,6 +120,6 @@ Each finding states its evidence type: **[det]** deterministic or counted, **[mo
 - **Gen-1 models.** Which models gen 1 used is known only from the code's defaults (o4-mini, gpt-4o, gpt-4o-mini and others). The models were never logged, so the paper must say "named in code", not "used".
 - **Model judges.** The model judge and fact-checker belong to the same model family as the extractor, so their errors may be correlated with its errors.
 - **No recall measure.** Precision can be estimated from the workbook; recall cannot.
-- **Unversioned database.** The production database is live and unversioned. Figures here describe its state on 2026-12-21.
+- **Which version.** Figures here describe G4.0. The live site is G4.1 (`g4-versions.md`). Choose one baseline for the paper; G4.1 is recommended, with G4.0 as a comparison.
 - **Single annotator.** Until double-coding is done, there is one expert annotator.
 - **Language.** The Hebrew analysis relies on alignment with English turns. Hebrew-only phenomena are under-examined.
