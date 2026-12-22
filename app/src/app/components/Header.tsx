@@ -12,6 +12,7 @@ const navItems = [
   { href: '/opening-statement', label: 'Opening statement', also: ['/s/6', '/s/7', '/s/8'] },
   { href: '/sessions', label: 'Sessions', also: ['/s/'] },
   { href: '/verdict', label: 'Verdict', also: ['/s/115', '/s/116', '/s/117', '/s/118'] },
+  { href: '/courtroom', label: 'Courtroom', also: [] },
   { href: '/explore', label: 'Explore', also: ['/e/'] },
   { href: '/about', label: 'About', also: ['/developers', '/contact', '/privacy', '/terms'] },
 ];

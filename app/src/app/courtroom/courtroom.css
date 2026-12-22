@@ -1,0 +1,36 @@
+.ct{position:relative;height:calc(100dvh - 4rem);min-height:430px;background:#0b0a09;color:#e7e5e4;overflow:hidden;font-family:var(--font-inter,Inter,system-ui,sans-serif);--brass:#d9bb6c;--line:rgba(231,229,228,.13);--glass:rgba(18,16,14,.86)}
+.ct:fullscreen{height:100dvh}
+.ct button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ct button:focus-visible,.ct a:focus-visible,.ct summary:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.ct-stage{position:absolute;inset:0 0 0 20rem;cursor:grab}.ct-stage:active{cursor:grabbing}
+.ct h1,.ct h2,.ct-load p{font-family:var(--font-newsreader,Newsreader,Georgia,serif);font-weight:500}
+.ct-load{position:absolute;inset:0 0 0 20rem;display:grid;place-content:center;gap:1rem;text-align:center;font-size:1.35rem;padding:1.5rem;background:#0b0a09}
+.ct-bar{width:min(16rem,60vw);height:2px;background:var(--line);margin:auto}.ct-bar i{display:block;height:100%;background:var(--brass);transform-origin:left;transition:transform .3s}
+.ct-panel{position:absolute;inset:0 auto 0 0;width:20rem;background:#12100e;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:3}
+.ct-head{padding:1.25rem 1.25rem .9rem;position:relative}.ct-head h1{font-size:1.65rem;line-height:1.15;margin:0}.ct-head p{font-size:.86rem;line-height:1.5;color:#a8a29e;margin:.4rem 0 0}
+.ct-x{position:absolute;right:.5rem;top:.5rem;width:2.5rem;height:2.5rem;font-size:1.4rem!important;color:#a8a29e!important}.ct-head .ct-x{display:none}
+.ct-scroll{overflow-y:auto;flex:1;padding:0 1.25rem 1.5rem;scrollbar-width:thin;scrollbar-color:#44403c transparent}
+.ct-scenes{display:flex;flex-wrap:wrap;gap:.4rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+.ct-scenes button,.ct-acts button{border:1px solid var(--line)!important;border-radius:4px;font-size:.82rem!important;padding:.42rem .65rem}
+.ct-scenes button:hover,.ct-acts button:hover{border-color:#78716c!important}.ct-scenes [aria-pressed=true],.ct-acts [aria-pressed=true]{border-color:var(--brass)!important;color:var(--brass)}
+.ct section{padding-top:1rem}.ct-group{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.ct-group h2{font-size:1.05rem;margin:0}.ct-group button{font-size:.78rem;color:#a8a29e;padding:.3rem 0}.ct-group button:hover{color:var(--brass)}
+.ct ul{list-style:none;margin:.2rem 0 0;padding:0}.ct li{display:flex;align-items:center;gap:.7rem}
+.ct-sw{flex:none;padding:.7rem 0!important}.ct-sw i{display:block;width:30px;height:17px;border-radius:9px;background:#3a3531;position:relative;transition:background .2s}.ct-sw i:after{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#a8a29e;transition:transform .2s,background .2s}
+.ct-sw[aria-checked=true] i{background:var(--brass)}.ct-sw[aria-checked=true] i:after{transform:translateX(13px);background:#12100e}
+.ct-name{flex:1;text-align:left;padding:.4rem 0!important;line-height:1.3}.ct-name b{display:block;font-weight:500;font-size:.9rem;color:#a8a29e}.ct li.on .ct-name b{color:#f5f5f4}.ct-name span{font-size:.76rem;color:#8d867f}.ct-name:hover b{color:var(--brass)!important}
+.ct-about{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:.9rem;font-size:.82rem;line-height:1.55;color:#a8a29e}.ct-about summary{cursor:pointer;color:#d6d3d1;padding:.2rem 0}.ct-about p{margin:.6rem 0 0}.ct-about a,.ct-link{color:var(--brass);text-decoration:underline;text-underline-offset:3px}
+.ct-top{position:absolute;top:.9rem;left:21rem;right:1rem;display:flex;gap:.4rem;z-index:2;pointer-events:none}.ct-top button,.ct-views button{pointer-events:auto;background:var(--glass);border:1px solid var(--line);border-radius:4px;font-size:.82rem;padding:.5rem .75rem;white-space:nowrap}.ct-top button:hover,.ct-views button:hover{border-color:#78716c}.ct-top [aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+.ct-gap{flex:1}.ct .ct-people{display:none}
+.ct-foot{position:absolute;left:21rem;right:5.5rem;bottom:1rem;z-index:2;pointer-events:none}.ct-note{margin:0 0 .6rem;font-size:.86rem;line-height:1.45;color:#e7e5e4;text-shadow:0 1px 3px #000,0 0 10px #000;max-width:38rem}
+.ct-views{display:flex;gap:.4rem;flex-wrap:wrap}
+.ct-tag{position:absolute;left:20rem;top:0;z-index:2;pointer-events:none;background:var(--glass);border-bottom:2px solid var(--brass);padding:.35rem .65rem;text-align:center;white-space:nowrap;will-change:transform}.ct-tag b{display:block;font-weight:500;font-size:.86rem}.ct-tag span{font-size:.74rem;color:#bdb7b1}
+.ct-card{position:absolute;right:1rem;top:4.2rem;width:19rem;max-height:calc(100% - 9rem);overflow:auto;background:var(--glass);border:1px solid var(--line);border-radius:6px;padding:1.1rem 1.1rem 1.2rem;z-index:3;font-size:.86rem;line-height:1.55}.ct-card h2{font-size:1.35rem;line-height:1.2;margin:0;padding-right:2rem}.ct-card p{margin:.6rem 0 0}.ct-card .ct-role{color:var(--brass);margin-top:.15rem}.ct-card .ct-src{color:#a8a29e;font-size:.78rem}
+.ct-acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}.ct-link{display:inline-block;margin-top:.9rem}
+.ct-pad{position:absolute;right:1rem;bottom:6.2rem;display:grid;grid-template-columns:repeat(3,2.8rem);gap:.3rem;z-index:2;touch-action:none;user-select:none}.ct-pad button{height:2.8rem;background:var(--glass);border:1px solid var(--line);border-radius:4px;touch-action:none}.ct-pad button:first-child{grid-column:2}.ct-pad button:nth-child(2){grid-column:1}
+@media (max-width:900px){
+.ct-stage,.ct-load{left:0;inset-inline-start:0}.ct-tag{left:0}.ct-top,.ct-foot{left:.75rem;right:.75rem}.ct .ct-people{display:block}.ct-fs{display:none}
+.ct-panel{width:min(22rem,100%);transform:translateX(-102%);visibility:hidden;transition:transform .28s,visibility .28s;z-index:5}.ct-open .ct-panel{transform:none;visibility:visible}.ct-head .ct-x{display:block}
+.ct-views{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none;margin-right:3.6rem}.ct-views button{padding:.65rem .8rem}.ct-top button{padding:.65rem .8rem}.ct-sw{padding:.85rem 0!important}
+.ct-card{left:.75rem;right:.75rem;width:auto;top:auto;bottom:.75rem;max-height:50%;background:#12100ef5;z-index:4}.ct-card .ct-acts button{padding:.6rem .75rem}
+}
+@media (prefers-reduced-motion:reduce){.ct *{transition:none!important}}
