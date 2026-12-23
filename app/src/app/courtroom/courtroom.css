@@ -28,7 +28,7 @@
 .ct-acts{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}.ct-link{display:inline-block;margin-top:.9rem}
 .ct-pad{position:absolute;right:1rem;bottom:6.2rem;display:grid;grid-template-columns:repeat(3,2.8rem);gap:.3rem;z-index:2;touch-action:none;user-select:none}.ct-pad button{height:2.8rem;background:var(--glass);border:1px solid var(--line);border-radius:4px;touch-action:none}.ct-pad button:first-child{grid-column:2}.ct-pad button:nth-child(2){grid-column:1}
 @media (max-width:900px){
-.ct-stage,.ct-load{left:0;inset-inline-start:0}.ct-tag{left:0}.ct-top,.ct-foot{left:.75rem;right:.75rem}.ct .ct-people{display:block}.ct-fs{display:none}
+.ct-stage,.ct-load{left:0;inset-inline-start:0}.ct .ct-tag{display:none}.ct-top,.ct-foot{left:.75rem;right:.75rem}.ct .ct-people{display:block}.ct-fs{display:none}
 .ct-panel{width:min(22rem,100%);transform:translateX(-102%);visibility:hidden;transition:transform .28s,visibility .28s;z-index:5}.ct-open .ct-panel{transform:none;visibility:visible}.ct-head .ct-x{display:block}
 .ct-views{flex-wrap:nowrap;overflow-x:auto;pointer-events:auto;scrollbar-width:none;margin-right:3.6rem}.ct-views button{padding:.65rem .8rem}.ct-top button{padding:.65rem .8rem}.ct-sw{padding:.85rem 0!important}
 .ct-card{left:.75rem;right:.75rem;width:auto;top:auto;bottom:.75rem;max-height:50%;background:#12100ef5;z-index:4}.ct-card .ct-acts button{padding:.6rem .75rem}

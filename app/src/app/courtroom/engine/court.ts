@@ -47,6 +47,10 @@ const mixPose = (a: Pose, b: Pose, t: number): Pose => {
   return o;
 };
 
+/** how much of a photographed face is its own light, and how much the room's */
+const FACE = { own: 0.23, lit: 0.27, contrast: 1.16, mid: 0.27 };
+/** length of each man's hair, in metres: grown from the hairline in his photograph */
+const HAIR: Record<string, number> = { eichmann: 0.007, landau: 0.0035, raveh: 0.005, halevi: 0.011, hausner: 0.004, servatius: 0.013, bach: 0.008, baror: 0.008 };
 const LookShader = {
   uniforms: { tDiffuse: { value: null }, mono: { value: 0 }, time: { value: 0 }, aspect: { value: 1 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
@@ -192,8 +196,8 @@ export class Court {
   private hallEnv: THREE.Texture | null = null;
 
   /** figures appear and leave through a fine dissolve */
-  private shell(m: THREE.Material, fade: { value: number }, grain = { value: 1 }): THREE.Material {
-    const skin = /^skin/.test(m.name), wool = !skin && !/^(hair|eyes|brow|lens|plastic|tortoise|metal|shoes|cap_peak)/.test(m.name);
+  private shell(m: THREE.Material, fade: { value: number }, grain = { value: 1 }, strand?: { k: number; len: number }): THREE.Material {
+    const skin = /^skin/.test(m.name), wool = !skin && !/^(face|hair|eyes|brow|lens|plastic|tortoise|metal|shoes|cap_peak)/.test(m.name);
     let c = m.clone() as THREE.MeshStandardMaterial;
     if (wool) {
       const f = new THREE.MeshPhysicalMaterial(); THREE.MeshStandardMaterial.prototype.copy.call(f, m as THREE.MeshStandardMaterial); f.defines = { STANDARD: '', PHYSICAL: '' };
@@ -202,6 +206,15 @@ export class Court {
     c.onBeforeCompile = (s) => {
       if (skin) s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = dotNL * directLight.color; vec3 wrapNL = clamp( ( dot( geometryNormal, directLight.direction ) + vec3( .08, .05, .04 ) ) / ( 1.0 + vec3( .08, .05, .04 ) ), 0.0, 1.0 ); vec3 bleed = wrapNL * directLight.color; reflectedLight.directDiffuse += max( bleed - irradiance, 0.0 ) * BRDF_Lambert( material.diffuseColor ) * .6;'));
       s.uniforms.uFade = fade;
+      if (/^face/.test(m.name)) for (const [k, v] of [['map', 'diffuseColor'], ['emissivemap', 'totalEmissiveRadiance']]) s.fragmentShader = s.fragmentShader.replace(`#include <${k}_fragment>`, `#include <${k}_fragment>\n ${v}.rgb *= pow( max( dot( ${k === 'map' ? 'sampledDiffuseColor' : 'emissiveColor'}.rgb, vec3( .3, .6, .1 ) ), .002 ) / ${FACE.mid}, ${(FACE.contrast - 1).toFixed(2)} );`);
+      // hair takes no shine from the lamps
+      if (/^face/.test(m.name) && c.vertexColors) s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n material.specularColor *= 1.0 - .85 * vColor.a; material.specularColorBlended *= 1.0 - .85 * vColor.a; material.specularF90 *= 1.0 - .85 * vColor.a;');
+      if (strand) {
+        // one of several thin layers over the scalp: together they read as separate hairs
+        s.uniforms.uK = { value: strand.k }; s.uniforms.uLen = { value: strand.len };
+        s.vertexShader = 'uniform float uK, uLen;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normalize( objectNormal + vec3( 0.0, -.45, -.35 ) * uK ) * uLen * uK * color.a * mix( .3, 1.0, smoothstep( -.1, .75, objectNormal.y ) );');
+        s.fragmentShader = 'uniform float uK;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n vec2 hc = vMapUv * 640.0, hq = fract( hc ) - .5; float hn = fract( sin( dot( floor( hc ), vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ); if ( hn < uK * .9 || dot( hq, hq ) > .32 * ( 1.0 - .55 * uK ) || vColor.a < .3 + .4 * hn ) discard; diffuseColor.rgb *= .72 + .5 * uK;');
+      }
       if (skin || wool) {
         // threads and pores: worked out from the garment's own cut, so they hold up at any distance
         s.uniforms.uGrain = grain;
@@ -212,24 +225,38 @@ export class Court {
       }
       s.fragmentShader = 'uniform float uFade;\n' + s.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n float dz=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))); if(dz>uFade) discard;');
     };
-    c.customProgramCacheKey = () => (skin ? 'skin' : wool ? 'wool' : 'figure'); return c;
+    c.customProgramCacheKey = () => (skin ? 'skin' : wool ? 'wool' : strand ? 'strand' : /^face/.test(m.name) ? 'face' : 'figure'); return c;
   }
   private dress(root: THREE.Object3D, fade: { value: number }) {
-    const out: THREE.Object3D[] = [], soft: THREE.Mesh[] = []; const cache = new Map<THREE.Material, THREE.Material>();
+    const out: THREE.Object3D[] = [], soft: THREE.Mesh[] = []; const cache = new Map<THREE.Material, THREE.Material>(); const heads: [THREE.SkinnedMesh, THREE.Material, number][] = [];
     root.traverse((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return; const src = m.material as THREE.MeshStandardMaterial, n = src.name;
       let c = cache.get(src) as THREE.MeshStandardMaterial | undefined;
       if (!c) {
         const sk = m as THREE.SkinnedMesh, col = new V3().setFromMatrixColumn(sk.isSkinnedMesh ? sk.skeleton.boneInverses[0] : m.matrix, 0);
-        c = this.shell(src, fade, { value: col.length() * root.getWorldScale(new V3()).x }) as THREE.MeshStandardMaterial; cache.set(src, c);
+        const unit = col.length() * root.getWorldScale(new V3()).x;
+        c = this.shell(src, fade, { value: unit }) as THREE.MeshStandardMaterial; cache.set(src, c); if (/^face/.test(n) && m.geometry.getAttribute('color')) heads.push([sk, src, unit]);
         if (/^skin/.test(n)) { c.roughness = 0.5; c.bumpMap = c.map; c.bumpScale = 0.5; }
+        // the photographed heads already hold the light of the day: the room only tints and shades them
+        if (/^face/.test(n)) { c.color.setScalar(FACE.lit); c.emissive.setScalar(FACE.own); c.emissiveMap = c.map; c.roughness = 0.62; c.envMapIntensity = 0.5; if (c.map) c.map.anisotropy = 8; }
         if (/^hair/.test(n)) { c.transparent = false; c.alphaTest = 0.5; c.roughness = 0.5; }
         if (n === 'lens') { c.opacity = 0.05; c.depthWrite = false; }
-        if (c.map) c.map.anisotropy = 4;
+        if (c.map && !/^face/.test(n)) c.map.anisotropy = 4;
       }
       m.material = c; const fine = /^(hair|brow|lens|eyes)/.test(n); m.userData.noAO = fine; m.castShadow = !/^(brow|lens|eyes)/.test(n); m.receiveShadow = n !== 'lens'; m.frustumCulled = false; out.push(m);
       if (/^hair/.test(n)) soft.push(m);
     });
+    for (const [m, src, unit] of heads) {
+      const g = m.geometry, a = g.getAttribute('color'), ix = g.index!, keep: number[] = [];
+      for (let i = 0; i < ix.count; i += 3) { const t = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (t.some((v) => a.getW(v) > 0.3)) keep.push(...t); }
+      const part = new THREE.BufferGeometry(); for (const k of Object.keys(g.attributes)) part.setAttribute(k, g.attributes[k]); part.setIndex(keep);
+      const len = (HAIR[src.name.split('@')[1]] ?? 0.005) / unit, n = this.quality === 'high' ? 7 : 3;
+      for (let i = 1; i <= n; i++) {
+        const c = this.shell(src, fade, undefined, { k: i / n, len }) as THREE.MeshStandardMaterial, w = m.material as THREE.MeshStandardMaterial;
+        c.color.copy(w.color); c.emissive.copy(w.emissive); c.emissiveMap = c.map; c.roughness = 0.6; c.envMapIntensity = 0.5;
+        const e = new THREE.SkinnedMesh(part, c); e.bind(m.skeleton, m.bindMatrix); e.position.copy(m.position); e.quaternion.copy(m.quaternion); e.scale.copy(m.scale); e.castShadow = false; e.receiveShadow = true; e.frustumCulled = false; e.userData.noAO = true; e.userData.strand = true; m.parent!.add(e); out.push(e);
+      }
+    }
     // hair: a solid core, then the fine ends blended over it
     for (const m of soft) {
       const c = this.shell(m.material as THREE.Material, fade) as THREE.MeshStandardMaterial; c.name = 'hair_ends'; c.transparent = true; c.depthWrite = false; c.alphaTest = 0.03;
@@ -333,7 +360,7 @@ export class Court {
     for (const f of this.figures.values()) {
       i++; if (!f.rig) continue; const to = f.on ? 1 : 0;
       if (f.fade.value !== to) { const n = f.fade.value + Math.sign(to - f.fade.value) * dt * (this.still ? 99 : 1.9); f.fade.value = clamp(n, 0, 1); busy = true; }
-      f.root.visible = f.fade.value > 0; if (!f.root.visible) continue;
+      f.root.visible = f.fade.value > 0; if (!f.root.visible) continue; const near = f.head.distanceToSquared(this.camera.position) < 30; for (const m of f.meshes) if (m.userData.strand) m.visible = near;
       let moving = false;
       if (f.up !== f.upTo) { f.up = clamp(f.up + Math.sign(f.upTo - f.up) * dt * (this.still ? 99 : 0.75), 0, 1); moving = busy = true; }
       const s = f.speaking ? 1 : 0; if (Math.abs(f.speak - s) > 0.001) { f.speak = damp(f.speak, s, 4, dt); moving = true; }

@@ -108,7 +108,7 @@ export default function Courtroom({ assets }: { assets?: (name: string) => strin
           <details className="ct-about">
             <summary>About this reconstruction</summary>
             <p>The room was modelled from photographs taken during the trial. Measurements are estimates.</p>
-            <p>The faces of Eichmann, the three judges, Hausner and Servatius were fitted to 1961 press photographs. Bach and Bar-Or were modelled by eye, because the photographs found show them only in profile. Everyone else, the witnesses included, is a generic figure. Seating changed from day to day.</p>
+            <p>The heads of Eichmann, the three judges, the prosecutors and Servatius were shaped to 1961 press photographs, and their faces are painted from the same pictures. Each is built from a single photograph, so the side the camera did not see mirrors the side it did. Bach and Bar-Or were photographed only in profile: the front of their faces is an estimate. Colour was added by hand where the photograph is black and white. Everyone else, the witnesses included, is a generic figure. Seating changed from day to day.</p>
             <p>Speaking figures move without sound. No words are put in anyone’s mouth: read what was said in the <Link href="/sessions">sessions</Link>.</p>
             <p>Photographs: Israel Government Press Office, 1961, public domain, by way of Wikimedia Commons. Figures built with MakeHuman (CC0).</p>
           </details>
@@ -137,7 +137,7 @@ export default function Courtroom({ assets }: { assets?: (name: string) => strin
           <button className="ct-x" onClick={() => setPicked(null)} aria-label="Close">×</button>
           <h2>{p.name}</h2><p className="ct-role">{p.role}</p>
           {p.about && <p>{p.about}</p>}
-          <p className="ct-src">{p.likeness === 'photo' ? 'Approximate face and build, fitted to 1961 photographs. Colours, and whatever the camera did not see, are estimated.' : p.likeness === 'eye' ? 'Face modelled by eye from 1961 photographs.' : p.id === 'public' ? 'Generic figures.' : 'A generic face, not a portrait.'}</p>
+          <p className="ct-src">{p.likeness === 'photo' ? 'Head and face built from a 1961 photograph. Whatever the camera did not see is estimated.' : p.likeness === 'profile' ? 'Head and face built from a 1961 photograph taken in profile. The front of the face is an estimate.' : p.id === 'public' ? 'Generic figures.' : 'A generic face, not a portrait.'}</p>
           <div className="ct-acts">
             {!p.stands && p.id !== 'public' && <button onClick={() => stand(p.id)}>{state[p.id].up ? 'Sit down' : 'Stand up'}</button>}
             {p.id !== 'public' && p.group !== 'police' && <button aria-pressed={speaker === p.id} onClick={() => speak(p.id)}>{speaker === p.id ? 'Stop speaking' : 'Speak'}</button>}
