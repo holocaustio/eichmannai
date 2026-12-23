@@ -164,6 +164,9 @@ app/src/app/courtroom/
 * **Keys**: space plays and pauses, arrows step, Escape closes.
 * The YouTube player is made ready on the entry page and started inside the tap on Enter, because phones refuse sound
   that starts later. If a tape does not start, the words go on at reading pace, the page says so and offers to try again.
+* Checking the sound from a cloud machine: with an emulated phone every scene tried starts within 3 seconds. In desktop
+  Chromium there, YouTube plays a long video from its beginning but not from a later point, and that is so for videos
+  that have nothing to do with the archive too. Check desktop sound on a real computer.
 
 What it reads: `/api/v2/doc?session=&lang=&marks=1`, `/api/v2/ask-context`, `/api/ai-assistant`. It writes nothing to
 the database. Progress and settings stay in the browser (`courtroom.v1` in local storage).
