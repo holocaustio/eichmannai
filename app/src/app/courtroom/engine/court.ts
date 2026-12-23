@@ -202,7 +202,7 @@ export class Court {
     if (wool) {
       const f = new THREE.MeshPhysicalMaterial(); THREE.MeshStandardMaterial.prototype.copy.call(f, m as THREE.MeshStandardMaterial); f.defines = { STANDARD: '', PHYSICAL: '' };
       // black cloth shows its folds only by what it catches of the light: gowns a little more than suits
-      const gown = m.name === 'robe'; f.roughness = gown ? 0.76 : 0.82; f.sheen = gown ? 0.7 : 0.5; f.sheenRoughness = 0.5; f.sheenColor = new THREE.Color(0.34, 0.335, 0.35); c = f;
+      const gown = m.name.startsWith('robe'); f.roughness = gown ? 0.78 : 0.86; f.sheen = gown ? 0.6 : 0.4; f.sheenRoughness = 0.5; f.sheenColor = new THREE.Color(0.34, 0.335, 0.35); c = f;
     }
     c.onBeforeCompile = (s) => {
       if (skin) s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = dotNL * directLight.color; vec3 wrapNL = clamp( ( dot( geometryNormal, directLight.direction ) + vec3( .08, .05, .04 ) ) / ( 1.0 + vec3( .08, .05, .04 ) ), 0.0, 1.0 ); vec3 bleed = wrapNL * directLight.color; reflectedLight.directDiffuse += max( bleed - irradiance, 0.0 ) * BRDF_Lambert( material.diffuseColor ) * .6;'));

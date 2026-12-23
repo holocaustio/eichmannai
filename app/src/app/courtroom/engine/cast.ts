@@ -42,7 +42,7 @@ export const PEOPLE: Person[] = [
   { id: 'steno1', model: 'steno1', group: 'staff', name: 'Stenographer', role: 'Keeping the record', at: [2.48, 0.5, -1.8], face: -P / 2, seat: 0.55, desk: 0.8, reach: 0.52, look: 0.45 },
   { id: 'steno2', model: 'steno2', group: 'staff', name: 'Stenographer', role: 'Keeping the record', at: [2.48, 0.5, -2.42], face: -P / 2, seat: 0.55, desk: 0.8, reach: 0.52, look: 0 },
   { id: 'clerk1', model: 'clerk1', group: 'staff', name: 'Court official', role: 'At the end of the bench', at: [-4.2, 0.74, -4.5], face: P / 2, seat: 0.55, desk: 0.79, reach: 0.5, look: -0.15 },
-  { id: 'clerk2', model: 'clerk2', group: 'staff', name: 'Court official', role: 'At the end of the bench, behind the witness stand', at: [4.2, 0.74, -4.5], face: -P / 2, seat: 0.55, desk: 0.79, reach: 0.5, look: 0.4 },
+  { id: 'clerk2', model: 'clerk2', group: 'staff', name: 'Court official', role: 'At the end of the bench, behind the witness stand', at: [4.27, 0.74, -4.5], face: -P / 2, seat: 0.55, desk: 0.79, reach: 0.5, look: 0.4 },
   { id: 'guard1', model: 'guard1', group: 'police', name: 'Guard', role: 'In the booth', at: [-5.5, 0.42, 0.62], face: P / 2, seat: 0.55, look: 0.12 },
   { id: 'guard2', model: 'guard2', group: 'police', name: 'Guard', role: 'In the booth', at: [-5.55, 0.42, -0.22], face: P / 2, seat: 0.55, look: -0.1 },
   { id: 'guard3', model: 'guard2', group: 'police', name: 'Guard', role: 'Beside the booth', at: [-3.35, 0, -0.62], face: 0.3, seat: 0.55, look: 0.25 },
