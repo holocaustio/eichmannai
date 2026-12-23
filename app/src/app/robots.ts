@@ -18,13 +18,17 @@ const HUMAN_DRIVEN_AGENTS = [
   'Perplexity-User', 'DuckAssistBot', 'MistralAI-User', 'Gemini-Deep-Research',
 ];
 
+/** AI search indexes (ChatGPT search, Claude, Perplexity): they cite and link, they don't train. */
+const AI_SEARCH = ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'];
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: '*', allow: '/', disallow: COPIES },
       { userAgent: HUMAN_DRIVEN_AGENTS, allow: ['/', '/llms.txt', '/llms-full.txt', '/agents.md', '/openapi.json', '/mcp', '/md/', '/*.md$', '/api/v2/search', '/api/v2/suggest'] },
-      // AI indexing crawlers are refused too (the Cloudflare firewall blocks them, as on yadkehilot.com)
-      { userAgent: [...TRAINING_BOTS, ...SEO_BOTS, 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot'], disallow: '/' },
+      // AI search indexes send readers, so they may read the pages, slowly (the firewall lets them in too)
+      { userAgent: AI_SEARCH, allow: '/', disallow: COPIES, crawlDelay: 10 },
+      { userAgent: [...TRAINING_BOTS, ...SEO_BOTS], disallow: '/' },
     ],
     sitemap: `${SITE}/sitemap.xml`,
     host: SITE,

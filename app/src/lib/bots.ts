@@ -1,6 +1,7 @@
 // Crawlers the archive does not serve: AI-model training crawlers, and SEO/marketing crawlers
 // that send no readers. Named in robots.txt; the SEO ones that ignore it are refused in src/proxy.ts.
-// (Cloudflare's "block AI training" setting already stops the training crawlers at the edge.)
+// (Cloudflare firewall rules stop them by name at the edge. Keep Cloudflare's own "block AI training"
+// setting off: since September 2026 it blocks Googlebot and Bingbot too.)
 
 export const TRAINING_BOTS = [
   'GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Bytespider', 'Diffbot',
