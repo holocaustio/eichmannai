@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { pageMeta } from '@/lib/seo';
-import Courtroom from './Courtroom';
+import Trial from './Trial';
 
 export const metadata: Metadata = pageMeta({
-  title: 'The courtroom in 3D',
-  description: 'Walk through the Jerusalem courtroom of 1961: the bench, the glass booth, the witness stand and the hall. Bring in the judges, the prosecution, the defence and the accused one by one.',
+  title: 'Inside the trial',
+  description: 'The Eichmann trial step by step inside a 3D reconstruction of the Jerusalem courtroom of 1961: the opening speech, 109 witnesses, the defence, Eichmann’s testimony and the judgment, with the original sound tapes. Stop at any line to ask about it.',
   path: '/courtroom',
 });
 
 export default function CourtroomPage() {
-  return <main className="pt-16"><Courtroom /></main>;
+  return <main className="pt-16"><Trial /></main>;
 }

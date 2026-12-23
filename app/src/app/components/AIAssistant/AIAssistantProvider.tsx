@@ -96,7 +96,7 @@ If asked an off-topic question, respond with:
 Do NOT attempt to be helpful by answering off-topic questions. Stay strictly within scope.`;
 
 // System prompts for each context type
-const SYSTEM_PROMPTS: Record<string, string> = {
+export const SYSTEM_PROMPTS: Record<string, string> = {
   'opening-statement': `You are a historical guide assisting a reader who is viewing the opening statement of the Eichmann Trial.
 
 Your role is to help the reader understand the structure, purpose, and content of the opening statement as it appears in the historical record.

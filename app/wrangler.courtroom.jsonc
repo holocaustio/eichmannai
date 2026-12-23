@@ -1,0 +1,21 @@
+// TEST ONLY: the courtroom experience on its own worker (eichmannai-courtroom-test) on workers.dev, never on theeichmanntrial.org.
+// Deploy: npm run deploy:courtroom. The database is the site's own and is only read.
+// Ask needs the secret OPENAI_API_KEY on this worker; without it the page shows the matching lines of the record instead of an answer.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eichmannai-courtroom-test",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "NEXT_PUBLIC_SITE_URL": "https://theeichmanntrial.org",
+    "OPENAI_MODEL": "gpt-5-nano-2025-08-07",
+    "OPENAI_MODEL_ASSISTANT": "gpt-5.1"
+  },
+  "main": "cf-courtroom.mjs",
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "eichmann-trial-g42", "database_id": "07f8506a-68c4-4cf7-b424-008c4d00ff5a" }
+  ]
+}

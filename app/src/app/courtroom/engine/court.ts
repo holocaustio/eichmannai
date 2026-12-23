@@ -10,7 +10,8 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 import { Pass, FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 import { Rig, type Hand, type Pose } from './pose';
-import { PEOPLE, VIEWS, sitting, standing, type Person, type Spot } from './cast';
+import { PEOPLE, SHOTS, VIEWS, sitting, standing, type Person, type Spot } from './cast';
+import { Relief, type Cut } from './relief';
 
 const V3 = THREE.Vector3;
 /** height of the hall floor, which rises towards the back */
@@ -31,6 +32,8 @@ export type Events = {
   pick?: (id: string | null) => void;
   /** screen position of the tag above a figure, or null when it is out of sight */
   tag?: (id: string | null, x: number, y: number) => void;
+  /** the viewer took hold of the camera */
+  hold?: () => void;
 };
 export type LightmapInfo = { stage: number; hall: number };
 
@@ -98,7 +101,7 @@ export class Court {
   private fly: { a: THREE.Vector3; b: THREE.Vector3; ta: THREE.Vector3; tb: THREE.Vector3; t: number; d: number } | null = null;
   private seated: string | null = null; private walking = false; private hovered: string | null = null; private selected: string | null = null; private still: boolean;
   private ro: ResizeObserver; private io: IntersectionObserver; private off: (() => void)[] = []; private shadowsDirty = 3; private slow = 0; private scale = 1;
-  private ray = new THREE.Raycaster();
+  private ray = new THREE.Raycaster(); private relief: Relief | null = null; private leaving: Relief[] = []; private asked = ''; private lens = 42; private lensTo = 42; private drift = 0;
 
   constructor(private host: HTMLElement, private url: (name: string) => string, private lm: LightmapInfo, private ev: Events, public quality: Quality) {
     const r = (this.renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }));
@@ -112,7 +115,7 @@ export class Court {
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.06, 60);
     const c = (this.controls = new OrbitControls(this.camera, r.domElement));
     c.enableDamping = true; c.dampingFactor = 0.09; c.screenSpacePanning = true; c.minDistance = 0.4; c.maxDistance = 22; c.maxPolarAngle = Math.PI * 0.94; c.zoomToCursor = true; c.zoomSpeed = 0.7;
-    c.addEventListener('start', () => { this.fly = null; });
+    c.addEventListener('start', () => { this.fly = null; this.drift = 0; this.ev.hold?.(); });
     this.still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     const v = VIEWS[0]; this.camera.position.set(...v.from); c.target.set(...v.to); c.update();
     this.ro = new ResizeObserver(() => this.resize()); this.ro.observe(host);
@@ -326,7 +329,7 @@ export class Court {
     const ao = (this.ao = new GTAOPass(this.scene, this.camera, 4, 4)); ao.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.2, thickness: 0.6, scale: 1.0, samples: 12, distanceFallOff: 1, screenSpaceRadius: false }); ao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 4, radiusExponent: 1, rings: 2, samples: 12 }); ao.blendIntensity = 0.85;
     // hair cards, lenses and glass would leave dark cut-outs in the occlusion
     const hidden: THREE.Object3D[] = []; const pass = ao.render.bind(ao); const skip: THREE.Object3D[] = []; this.scene.traverse((o) => { if (o.userData.noAO) skip.push(o); });
-    ao.render = (...a: Parameters<typeof pass>) => { hidden.length = 0; for (const o of skip) if (o.visible) { hidden.push(o); o.visible = false; } pass(...a); for (const o of hidden) o.visible = true; };
+    ao.render = (...a: Parameters<typeof pass>) => { hidden.length = 0; for (const o of [...skip, ...(this.relief ? [this.relief.group] : []), ...this.leaving.map((x) => x.group)]) if (o.visible) { hidden.push(o); o.visible = false; } pass(...a); for (const o of hidden) o.visible = true; };
     c.addPass(ao);
     }
     c.addPass(new OutputPass()); c.addPass((this.film = new ExposurePass(this.renderer.extensions.has('EXT_color_buffer_float') ? THREE.FloatType : THREE.HalfFloatType))); c.addPass(this.look);
@@ -359,7 +362,7 @@ export class Court {
     const speaker = [...this.figures.values()].find((f) => f.speaking && f.on); let busy = false, any = !!speaker; this.frame++;
     let i = 0;
     for (const f of this.figures.values()) {
-      i++; if (!f.rig) continue; const to = f.on ? 1 : 0;
+      i++; if (!f.rig) continue; const to = f.on && !(f.p.group === 'witness' && this.relief?.covers) ? 1 : 0;
       if (f.fade.value !== to) { const n = f.fade.value + Math.sign(to - f.fade.value) * dt * (this.still ? 99 : 1.9); f.fade.value = clamp(n, 0, 1); busy = true; }
       f.root.visible = f.fade.value > 0; if (!f.root.visible) continue; const near = f.head.distanceToSquared(this.camera.position) < 30; for (const m of f.meshes) if (m.userData.strand) m.visible = near;
       let moving = false;
@@ -371,6 +374,8 @@ export class Court {
       if (moving || f.speak > 0.01) any = true;
       if (moving || f.speak > 0.01 || (!this.still && !this.holding && (i + this.frame) % 3 === 0)) this.pose(f);
     }
+    if (this.relief?.update(this.camera.position, dt, this.still)) any = true;
+    if (this.leaving.length) { any = true; this.leaving = this.leaving.filter((x) => { x.update(this.camera.position, dt, this.still); if (x.gone) x.dispose(); return !x.gone; }); }
     const c = this.crowdOn ? 1 : 0; if (this.crowdFade.value !== c) { this.crowdFade.value = clamp(this.crowdFade.value + Math.sign(c - this.crowdFade.value) * dt * (this.still ? 99 : 1.2), 0, 1); this.crowd.forEach((m) => { m.visible = this.crowdFade.value > 0; }); any = true; }
     if (busy) this.shadowsDirty = 2;
     if (this.shadowsDirty > 0 || (speaker && this.frame % 4 === 0)) { this.renderer.shadowMap.needsUpdate = true; this.shadowsDirty--; }
@@ -384,26 +389,42 @@ export class Court {
   /** somewhere else to stand for this scene; null goes back to the usual place */
   spot(id: string, at: Spot | null) { const f = this.figures.get(id); if (!f) return; const to = at ?? f.p.rise; if (to !== f.rise) { f.rise = to; if (f.up >= 1 && !f.p.stands) f.up = 0; this.wake(); } }
   speak(id: string | null) { this.figures.forEach((f) => { f.speaking = f.p.id === id; }); }
+  /** calls a witness to the stand: from their photograph where there is one, otherwise as a plain figure. null clears the stand */
+  async witness(photo: { file: string; cut: Cut } | null, woman = false, present = true) {
+    const id = photo?.file ?? (present ? (woman ? '-f' : '-m') : ''); if (id === this.asked) return; this.asked = id;
+    const tex = photo ? await new THREE.TextureLoader().loadAsync(this.url(`witnesses/${photo.file}.webp`)).catch(() => null) : null; if (this.dead || this.asked !== id) { tex?.dispose(); return; }
+    if (this.relief) { this.relief.leave(); this.leaving.push(this.relief); this.relief = null; }
+    if (tex && photo) { this.relief = new Relief(tex, photo.cut); this.scene.add(this.relief.group); }
+    const on = !!photo || present; for (const [k, w] of [['witness_m', false], ['witness_f', true]] as const) { this.show(k, on && w === woman); this.stand(k, !!photo?.cut.up); }
+    this.wake();
+  }
+  /** a ready-made shot: `cut` jumps there, otherwise the camera travels. The picture then closes in very slowly while `drift` is on */
+  shot(id: string, o: { cut?: boolean; drift?: boolean } = {}) {
+    const s = SHOTS[id]; if (!s) return; this.leaveSeat(); if (this.walking) this.walk(false); const to = new V3(...s.to), from = new V3(...s.from);
+    if (this.relief && id.startsWith('witness')) to.y = this.relief.head.y - (id === 'witness' ? 0.16 : 0.05);
+    this.lensTo = s.lens; if (o.cut || this.still) this.lens = s.lens; this.go(from, to, o.cut); this.fit(); this.drift = o.drift && !this.still ? 1 : 0; this.wake();
+  }
   /** redraw: something changed that is not a movement */
   private wake() { this.rest = 0; }
   mono(on: boolean) { this.wake(); this.look.uniforms.mono.value = on ? 1 : 0; this.host.style.filter = on && !this.composer ? 'grayscale(1) contrast(1.12)' : ''; }
   select(id: string | null) { this.selected = id; this.wake(); }
-  view(id: string, now = false) { const v = VIEWS.find((x) => x.id === id); if (v) { this.leaveSeat(); this.go(new V3(...v.from), new V3(...v.to), now); } }
+  view(id: string, now = false) { const v = VIEWS.find((x) => x.id === id); if (v) { this.leaveSeat(); this.lensTo = 42; this.drift = 0; this.go(new V3(...v.from), new V3(...v.to), now); } }
   /** look at the room through someone's eyes */
   sitIn(id: string) {
-    const f = this.figures.get(id); if (!f) return; this.leaveSeat(); const h = id === 'public' ? new V3(0.5, hallFloor(9.6) + 1.2, 9.6) : f.head.clone().add(new V3(Math.sin(f.p.face) * 0.13, 0.09, Math.cos(f.p.face) * 0.13));
+    const f = this.figures.get(id); if (!f) return; this.leaveSeat(); this.lensTo = 42; this.drift = 0; const h = id === 'public' ? new V3(0.5, hallFloor(9.6) + 1.2, 9.6) : f.head.clone().add(new V3(Math.sin(f.p.face) * 0.13, 0.09, Math.cos(f.p.face) * 0.13));
     const a = f.p.face, d = id === 'public' ? new V3(-0.05, 0.03, -1) : id.startsWith('witness') ? new V3(-1, -0.02, -0.12) : new V3(Math.sin(a), f.p.group === 'bench' ? -0.2 : 0.02, Math.cos(a));
     this.go(h, h.clone().addScaledVector(d.normalize(), 0.5)); this.seated = id; this.inside(true); if (f.rig) f.rig.root.visible = false;
   }
   leaveSeat() { if (!this.seated) return; const f = this.figures.get(this.seated); if (f?.rig) f.rig.root.visible = true; this.seated = null; if (!this.walking) this.inside(false); }
   /** close-up of one figure, from the side it faces */
   focus(id: string) {
-    const f = this.figures.get(id); if (!f) return; this.leaveSeat(); if (this.walking) this.walk(false); if (id === 'public') return this.go(new V3(0, 2.1, 4.6), new V3(0, 0.6, 11));
+    const f = this.figures.get(id); if (!f) return; if (f.p.group === 'witness' && this.relief) return this.shot('witness');
+    this.leaveSeat(); if (this.walking) this.walk(false); this.lensTo = 42; this.drift = 0; if (id === 'public') return this.go(new V3(0, 2.1, 4.6), new V3(0, 0.6, 11));
     const a = f.p.face + (f.p.at[0] > 0 || f.p.group === 'dock' ? -0.35 : 0.35); const d = f.p.group === 'bench' ? 1.75 : f.p.group === 'dock' ? 2.4 : 1.6; const t = f.head.clone().add(new V3(0, 0.0, 0));
     if (f.upTo !== f.up) { const k = f.upTo - f.up; t.y += k * 0.45; if (f.rise) { t.x += k * (f.rise[0] - f.p.at[0]); t.z += k * (f.rise[1] - f.p.at[2]); } } this.go(t.clone().add(new V3(Math.sin(a) * d, 0.12, Math.cos(a) * d)), t);
   }
   walk(on: boolean) {
-    this.leaveSeat(); this.walking = on;
+    this.leaveSeat(); this.walking = on; this.lensTo = 42; this.drift = 0;
     if (on) { const d = new V3(); this.camera.getWorldDirection(d); d.y = 0; d.normalize(); const p = this.camera.position.clone(); p.y = this.ground(p) + 1.62; this.inside(true); this.go(p, p.clone().addScaledVector(d, 0.5)); }
     else { this.inside(false); const d = new V3(); this.camera.getWorldDirection(d); this.controls.target.copy(this.camera.position).addScaledVector(d, 4); }
   }
@@ -450,8 +471,10 @@ export class Court {
   // ---------------------------------------------------------------- frame
   private resize() {
     const w = this.host.clientWidth || 1, h = this.host.clientHeight || 1; this.renderer.setPixelRatio(this.scale); this.renderer.setSize(w, h, false); this.composer?.setPixelRatio(this.scale); this.composer?.setSize(w, h);
-    this.camera.aspect = w / h; this.camera.fov = w / h < 0.8 ? 62 : 42; if (this.lift) this.camera.setViewOffset(w, h, 0, h * this.lift, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix(); this.look.uniforms.aspect.value = w / h; this.wake();
+    this.camera.aspect = w / h; this.fit(); if (this.lift) this.camera.setViewOffset(w, h, 0, h * this.lift, w, h); else this.camera.clearViewOffset(); this.camera.updateProjectionMatrix(); this.look.uniforms.aspect.value = w / h; this.wake();
   }
+  /** the lens: a tall screen needs a wider one to hold the same width */
+  private fit() { const w = this.host.clientWidth || 1, h = this.host.clientHeight || 1, k = w / h < 0.8 ? 1.565 : 1; this.camera.fov = 2 * THREE.MathUtils.RAD2DEG * Math.atan(Math.tan((this.lens / 2) * THREE.MathUtils.DEG2RAD) * k); this.camera.updateProjectionMatrix(); }
   private kick() { if (this.raf || this.dead || !this.spots.length) return; this.last = performance.now(); this.raf = requestAnimationFrame(this.tick); }
   private tick = (now: number) => {
     this.raf = 0; if (this.dead || !this.visible || document.hidden) return; const raw = (now - this.last) / 1000, dt = Math.min(raw, 0.1); this.last = now; if (!this.holding) this.t += dt;
@@ -463,6 +486,8 @@ export class Court {
       const k = this.keys, s = (k.has('ShiftLeft') ? 4.4 : 2.2) * dt; const has = (a: string, b: string) => (k.has(a) || k.has(b) ? 1 : 0);
       this.advance((has('ArrowUp', 'KeyW') - has('ArrowDown', 'KeyS')) * s, (has('ArrowRight', 'KeyD') - has('ArrowLeft', 'KeyA')) * s, this.walking ? 0 : (has('KeyE', '') - has('KeyQ', '')) * s);
     }
+    if (Math.abs(this.lens - this.lensTo) > 0.01) { this.lens = this.fly ? lerp(this.lens, this.lensTo, clamp((dt / this.fly.d) * 2.6, 0, 1)) : damp(this.lens, this.lensTo, 6, dt); if (Math.abs(this.lens - this.lensTo) <= 0.05) this.lens = this.lensTo; this.fit(); }
+    if (!this.fly && this.drift > 0.9) { const k = dt * 0.0045; this.camera.position.lerp(this.controls.target, k); this.drift -= k; }
     if (!this.fly) {
       const p = this.camera.position.clone(); this.keep(p); if (this.walking) p.y = damp(this.camera.position.y, this.ground(p) + 1.62, 7, dt);
       const d = p.clone().sub(this.camera.position); if (d.lengthSq() > 1e-9) { this.camera.position.copy(p); if (this.walking) this.controls.target.add(d); }
@@ -493,10 +518,10 @@ export class Court {
   private release() { this.holding = false; if (this.scale !== this.full) this.pixels(this.scale); this.shadowsDirty = 1; }
   private tag() {
     if (!this.ev.tag) return; const id = this.hovered ?? this.selected; const f = id ? this.figures.get(id) : null; if (!f || !f.rig || !f.on || this.seated === id) return this.ev.tag(null, 0, 0);
-    const v = f.head.clone(); v.y += 0.3; v.project(this.camera); if (v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1.05) return this.ev.tag(null, 0, 0); this.ev.tag(id, ((v.x + 1) / 2) * this.host.clientWidth, ((1 - v.y) / 2) * this.host.clientHeight);
+    const v = (f.p.group === 'witness' && this.relief ? this.relief.head : f.head).clone(); v.y += 0.3; v.project(this.camera); if (v.z > 1 || Math.abs(v.x) > 1 || Math.abs(v.y) > 1.05) return this.ev.tag(null, 0, 0); this.ev.tag(id, ((v.x + 1) / 2) * this.host.clientWidth, ((1 - v.y) / 2) * this.host.clientHeight);
   }
   dispose() {
-    this.dead = true; cancelAnimationFrame(this.raf); this.off.forEach((f) => f()); this.ro.disconnect(); this.io.disconnect(); this.controls.dispose(); this.composer?.dispose();
+    this.dead = true; this.relief?.dispose(); this.leaving.forEach((x) => x.dispose()); cancelAnimationFrame(this.raf); this.off.forEach((f) => f()); this.ro.disconnect(); this.io.disconnect(); this.controls.dispose(); this.composer?.dispose();
     this.scene.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.geometry.dispose(); (Array.isArray(m.material) ? m.material : [m.material]).forEach((x) => { for (const v of Object.values(x)) if (v instanceof THREE.Texture) v.dispose(); x.dispose(); }); });
     this.renderer.dispose(); this.renderer.domElement.remove();
   }

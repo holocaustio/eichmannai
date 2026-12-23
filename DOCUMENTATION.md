@@ -20,6 +20,7 @@
 9. [Technologies & Libraries Used](#technologies--libraries-used)
 10. [Final Results & Statistics](#final-results--statistics)
 11. [Lessons Learned](#lessons-learned)
+12. [The Courtroom](#the-courtroom)
 
 ---
 
@@ -1187,3 +1188,24 @@ python add_semantic_edges.py
 | `app/public/data/testimonies/*.md` | 108 Hebrew testimony files |
 | `eichmann-entities/witness-index.json` | Canonical witness list with variants |
 
+---
+
+## The Courtroom
+
+`/courtroom` is the trial as an experience: a 3D model of the hall in which the visitor goes from the opening through
+the witnesses, the defence, the questioning of Eichmann and the verdict, with the court's own words and tapes. At any
+point they can stop, ask a question, look around, or review the session.
+
+| Step | Script | Output |
+|------|--------|--------|
+| Copy the record (read only) | `pipeline/courtroom/pull.py` | local database, not committed |
+| Match English and Hebrew lines | `pipeline/courtroom/align.py` | `align.json`, not committed |
+| Running order, moments, tapes | `pipeline/courtroom/programme.py` | `app/public/data/courtroom/programme.json` |
+| Witnesses from their photographs | `pipeline/courtroom/photos_*.py` | `app/public/courtroom/witnesses/` |
+| Room, court and staff | `pipeline/courtroom/model/` | `app/public/courtroom/*.glb` |
+
+Two things to know: the place of a line on a tape is an estimate, about a minute off at best and several at worst, and the
+models are a reconstruction, with what the camera did not see estimated.
+
+Everything else, including how to add a witness, how the page is put together and how to deploy the test site, is in
+[pipeline/courtroom/README.md](pipeline/courtroom/README.md).

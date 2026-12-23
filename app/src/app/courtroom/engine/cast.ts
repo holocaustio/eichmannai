@@ -75,16 +75,6 @@ export function standing(p: Person): Pose {
   return { ...base, lean: 0.03, bow: 0.07, L: { at: [0.235, -0.03, 0.035], palm: [-1, 0, 0.15], point: [-0.05, -1, 0.12], curl: 0.42 }, R: { at: [-0.235, -0.025, 0.05], palm: [1, 0, 0.15], point: [0.05, -1, 0.14], curl: 0.46 } };
 }
 
-export type Scene = { id: string; label: string; note: string; show: 'all' | Group[]; hide?: string[]; stand?: string[]; speak?: string[]; view?: string; /** stands somewhere other than usual */ spots?: Record<string, Spot> };
-export const SCENES: Scene[] = [
-  { id: 'empty', label: 'Empty room', note: 'The hall before the court sits.', show: [], view: 'balcony' },
-  { id: 'session', label: 'In session', note: 'The court is sitting.', show: 'all', hide: ['witness_m', 'witness_f'], view: 'balcony' },
-  { id: 'opening', label: 'Opening for the prosecution', note: 'Gideon Hausner rises to address the bench.', show: 'all', hide: ['witness_m', 'witness_f'], stand: ['hausner'], speak: ['hausner'], view: 'prosecution' },
-  { id: 'testimony', label: 'A witness testifies', note: 'The witness and the accused face each other across the room.', show: 'all', hide: ['witness_f'], stand: ['hausner'], speak: ['witness_m'], view: 'witness', spots: { hausner: [3.78, 1.42, 2.75] } },
-  { id: 'accused', label: 'The accused stands', note: 'Eichmann stands in the booth to answer the court.', show: 'all', hide: ['witness_m', 'witness_f'], stand: ['eichmann'], view: 'booth' },
-  { id: 'judgment', label: 'Judgment', note: 'December 1961. Eichmann stands as the presiding judge reads.', show: 'all', hide: ['witness_m', 'witness_f'], stand: ['eichmann', 'guard1', 'guard2'], speak: ['landau'], view: 'bench' },
-];
-
 export const VIEWS: { id: string; label: string; from: [number, number, number]; to: [number, number, number] }[] = [
   { id: 'balcony', label: 'Balcony', from: [-5.6, 4.2, 9.6], to: [-0.35, 0.95, -1.1] },
   { id: 'hall', label: 'Public seats', from: [0.4, 2.3, 12.2], to: [0, 1.4, -3] },
@@ -94,3 +84,24 @@ export const VIEWS: { id: string; label: string; from: [number, number, number];
   { id: 'prosecution', label: 'Counsel tables', from: [-0.4, 1.8, -1.0], to: [0.9, 1.05, 1.8] },
   { id: 'judge', label: 'From the bench', from: [0.72, 2.8, -4.7], to: [0, 0.75, 2.2] },
 ];
+
+/** the shots of the running trial, most of them where press photographers and the television cameras stood. `lens` is the vertical angle in degrees */
+export const SHOTS: Record<string, { from: Spot; to: Spot; lens: number }> = {
+  room: { from: [-5.6, 4.2, 9.6], to: [-0.35, 0.95, -1.1], lens: 42 },
+  hall: { from: [0.4, 2.3, 12.2], to: [0, 1.4, -3], lens: 36 },
+  bench: { from: [-0.6, 2.35, 1.6], to: [0, 2.0, -4.1], lens: 34 },
+  landau: { from: [-0.55, 2.3, 0.2], to: [0, 2.06, -4.02], lens: 22 },
+  halevi: { from: [-0.4, 2.3, 0.2], to: [-1.38, 2.06, -4.02], lens: 22 },
+  raveh: { from: [0.4, 2.3, 0.2], to: [1.38, 2.06, -4.02], lens: 22 },
+  eichmann: { from: [-1.5, 1.85, 0.7], to: [-4.75, 1.5, 0.2], lens: 27 },
+  hausner: { from: [-1.2, 1.75, -1.7], to: [0.95, 1.4, 1.5], lens: 30 },
+  bach: { from: [-0.2, 1.7, -1.4], to: [1.67, 1.3, 1.64], lens: 28 },
+  baror: { from: [0.4, 1.7, -1.4], to: [2.3, 1.3, 1.73], lens: 28 },
+  robinson: { from: [1.0, 1.7, -1.3], to: [2.92, 1.25, 1.82], lens: 28 },
+  servatius: { from: [0.6, 1.75, -1.2], to: [-1.55, 1.35, 1.75], lens: 28 },
+  witness: { from: [1.9, 1.95, 2.86], to: [4.14, 1.5, 0.3], lens: 27 },
+  witnessClose: { from: [1.9, 1.95, 2.86], to: [4.14, 1.62, 0.3], lens: 16 },
+  eichmannClose: { from: [-1.7, 1.75, 0.35], to: [-4.75, 1.62, 0.2], lens: 15 },
+  interpreter1: { from: [0.2, 1.9, -1.2], to: [-2.48, 1.55, -1.95], lens: 28 },
+  clerk1: { from: [-1.8, 2.2, -2.2], to: [-4.2, 1.75, -4.5], lens: 28 },
+};
