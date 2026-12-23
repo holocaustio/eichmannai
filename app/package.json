@@ -10,7 +10,7 @@
     "prebuild": "node scripts/gen-bundled-data.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy:staging": "OPENAI_API_KEY=${OPENAI_API_KEY:-build-placeholder} opennextjs-cloudflare build && opennextjs-cloudflare populateCache remote -c wrangler.staging.jsonc && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.staging.jsonc",
-    "deploy:courtroom": "OPENAI_API_KEY=${OPENAI_API_KEY:-build-placeholder} opennextjs-cloudflare build && wrangler deploy -c wrangler.courtroom.jsonc",
+    "deploy:courtroom": "OPENAI_API_KEY=${OPENAI_API_KEY:-build-placeholder} opennextjs-cloudflare build && SKIP=ocr,data/entities-consolidated.backup.json node scripts/embed-assets.mjs && wrangler deploy -c wrangler.courtroom.jsonc",
     "deploy:embedded": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache remote -c wrangler.embedded.jsonc && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.embedded.jsonc"
   },
   "dependencies": {

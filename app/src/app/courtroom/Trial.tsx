@@ -38,7 +38,7 @@ export default function Trial() {
   // ---- the script, then the room
   useEffect(() => {
     let p: Player | null = null, gone = false;
-    Script.load().then((x) => { if (gone) return; p = new Player(x); if (deck.current) p.attach(deck.current); setPlayer(p); }).catch((e) => { console.error(e); if (!gone) setError('The running order of the trial could not be loaded. Try again in a moment.'); });
+    Script.load().then((x) => { if (gone) return; p = new Player(x); if (deck.current) p.attach(deck.current); p.prepare(); setPlayer(p); }).catch((e) => { console.error(e); if (!gone) setError('The running order of the trial could not be loaded. Try again in a moment.'); });
     return () => { gone = true; p?.dispose(); };
   }, []);
   useEffect(() => {
@@ -225,7 +225,7 @@ function Transport({ s, player, scene }: { s: Snap; player: Player; scene: Scene
         <button onClick={() => player.step(-1)} aria-label="Line before"><Icon name="prev" /></button>
         <button className="ct-play" onClick={() => player.play()} aria-label={s.playing ? 'Pause' : 'Play'}><Icon name={s.playing ? 'pause' : 'play'} /></button>
         <button onClick={() => player.step(1)} aria-label="Next line"><Icon name="next" /></button>
-        <p className="ct-now"><b>{title}</b><span>{s.playing || s.sound === 'off' || s.sound === 'none' ? s.sound === 'on' && s.tape && !s.tape.sure ? 'Original tape, place estimated' : SOUND[s.sound] : s.tape ? 'Paused' : SOUND.none}{s.sound === 'failed' ? ', so the words go at reading pace' : ''}</span></p>
+        <p className="ct-now"><b>{title}</b><span>{s.playing || s.sound === 'off' || s.sound === 'none' ? s.sound === 'on' && s.tape && !s.tape.sure ? 'Original tape, place estimated' : SOUND[s.sound] : s.tape ? 'Paused' : SOUND.none}{s.sound === 'failed' ? <>. <button className="ct-again" onClick={() => player.retry()}>Try the tape again</button></> : ''}</span></p>
         <button onClick={() => player.setSound(!s.wantSound)} aria-pressed={s.wantSound} aria-label={s.wantSound ? 'Turn the sound off' : 'Turn the sound on'}><Icon name={s.wantSound ? 'sound' : 'mute'} /></button>
         {scene.stops.length > 0 && <button className="ct-mode" onClick={() => player.setMode(s.mode === 'full' ? 'moments' : 'full')}>{s.mode === 'full' ? 'In full' : 'Key moments'}</button>}
       </div>

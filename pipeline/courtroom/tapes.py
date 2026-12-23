@@ -190,7 +190,8 @@ class Tapes:
         if self.moved is None:
             self.moved = {r['id']: self.sitting(r) for rs in self.by.values() for r in rs}
         fixed, loose, seen = {}, {}, []
-        for r in [r for k in (s - 1, s, s + 1) for r in self.by.get(k, []) if self.moved[r['id']] == s]:
+        mine = [r for k in (s - 1, s, s + 1) for r in self.by.get(k, []) if self.moved[r['id']] == s]
+        for r in sorted(mine, key=lambda r: self.quoted(r) is None):       # of two copies, the one with a known start
             said = set(words(r.get('description') or '')[2:32])
             if any(len(said & x) >= .7 * min(len(said), len(x)) for x in seen if len(said) > 9 and len(x) > 9):
                 continue                                       # the archive has this tape twice

@@ -66,7 +66,7 @@ used before found 45; chance would find about 35. Nine tapes belong to the sessi
 title (Hulda Campagnano's testimony in session 36 is on two tapes labelled 37); `Tapes.sitting` moves them.
 
 Each tape carries nine timed places. The player lets the visitor line up the tape by hand. 116 of the 128 scenes and
-538 of the 715 moments have a tape. Without one: the plea, the "six million accusers" passage, the last word, the
+541 of the 715 moments have a tape, 146 of them one fixed by a quote. Without one: the plea, the "six million accusers" passage, the last word, the
 sentence, and eight witnesses, among them Yehiel De-Nur. For some sessions the archive has fewer hours of tape than the
 sitting lasted.
 
@@ -162,7 +162,8 @@ app/src/app/courtroom/
   (`/api/ai-assistant`) with its rules. Line numbers in the answer are links into the scene. If the assistant does not
   answer, the closest lines of the record are shown and labelled as that.
 * **Keys**: space plays and pauses, arrows step, Escape closes.
-* If a tape does not start, the words go on at reading pace and the page says so.
+* The YouTube player is made ready on the entry page and started inside the tap on Enter, because phones refuse sound
+  that starts later. If a tape does not start, the words go on at reading pace, the page says so and offers to try again.
 
 What it reads: `/api/v2/doc?session=&lang=&marks=1`, `/api/v2/ask-context`, `/api/ai-assistant`. It writes nothing to
 the database. Progress and settings stay in the browser (`courtroom.v1` in local storage).
@@ -175,11 +176,12 @@ CLOUDFLARE_API_TOKEN=... npm run deploy:courtroom
 ```
 
 This builds the site and puts it on its own worker, `eichmannai-courtroom-test`, on workers.dev, kept out of search
-engines. It is not theeichmanntrial.org and not `eichmannai-staging`. It reads the same database as the site. It serves
-the models as Cloudflare static assets, because the 19 MB figure file is too much for the embedded build.
+engines. It is not theeichmanntrial.org and not `eichmannai-staging`. It reads the same database as the site. The static
+files are packed into the worker script, as on the site, without the scanned-page OCR files (`SKIP` in
+`scripts/embed-assets.mjs`): a worker may hold 64 MiB.
 
 For written answers in **Ask** the worker needs the secret `OPENAI_API_KEY`:
 `npx wrangler secret put OPENAI_API_KEY -c wrangler.courtroom.jsonc`.
 
-**Before it goes on the real site:** production is deployed with `wrangler.embedded.jsonc`, which packs every file into
-the worker script. `people.glb` must first move out of it (static assets or R2).
+**Before it goes on the real site:** the site and the courtroom together are about 83 MiB, over the 64 MiB limit.
+`people.glb` (19 MB) and the OCR files have to move out of the worker first, to R2 or to Cloudflare static assets.

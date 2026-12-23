@@ -13,11 +13,16 @@ const TYPES = {
   '.glb': 'model/gltf-binary', '.map': 'application/json', '.f32': 'application/octet-stream',
 };
 
+// SKIP=ocr,data/old.json leaves out files or folders (a worker may hold 64 MiB)
+const SKIP = (process.env.SKIP || '').split(',').filter(Boolean);
+const skipped = (p) => SKIP.some((x) => { const r = relative(SRC, p).split('\\').join('/'); return r === x || r.startsWith(x + '/'); });
+
 rmSync(OUT, { recursive: true, force: true });
 const files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
+    if (skipped(p)) continue;
     if (statSync(p).isDirectory()) walk(p); else files.push(p);
   }
 })(SRC);

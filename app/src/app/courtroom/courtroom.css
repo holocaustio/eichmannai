@@ -49,7 +49,7 @@
 .ct-segs{display:flex;gap:3px}.ct .ct-segs button{flex:1 1 4px;min-width:4px;padding:.6rem 0}.ct-segs i{display:block;height:3px;border-radius:2px;background:rgba(231,229,228,.28);overflow:hidden;transition:height .15s}.ct-segs button:hover i,.ct-segs [aria-current] i{height:5px}
 .ct-segs em{display:block;height:100%;background:var(--brass);transform-origin:left}
 .ct-keys{display:flex;align-items:center;gap:.1rem}.ct-keys button{display:grid;place-items:center;min-width:44px;height:44px;border-radius:5px}.ct-keys button:hover{color:var(--brass)}.ct-play svg{width:28px;height:28px}
-.ct-now{flex:1;min-width:0;margin:0 .6rem;font-size:.84rem;line-height:1.35}.ct-now b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ct-now span{color:var(--soft);font-size:.78rem}
+.ct-now{flex:1;min-width:0;margin:0 .6rem;font-size:.84rem;line-height:1.35}.ct-now b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ct-now span{color:var(--soft);font-size:.78rem}.ct-keys .ct-again{all:unset;cursor:pointer;color:var(--brass);text-decoration:underline;text-underline-offset:.2em;padding:.5rem 0}.ct-keys .ct-again:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .ct .ct-mode{font-size:.84rem;padding:0 .7rem;white-space:nowrap}
 .ct-end .ct-row{margin-top:.8rem}
 .ct-tag{position:absolute;left:0;top:0;z-index:1;pointer-events:none;background:rgba(19,17,15,.88);border-radius:4px;padding:.35rem .65rem;text-align:center;white-space:nowrap;will-change:transform}.ct-tag b{display:block;font-weight:500;font-size:.86rem}.ct-tag span{font-size:.75rem;color:var(--soft)}

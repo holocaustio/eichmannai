@@ -32,9 +32,20 @@ export class Player {
   get resume() { const { scene, s, i, f } = this.store; return scene && this.script.prog.scenes.some((x) => x.id === scene) ? { scene, s, i, f } : null; }
   get seen() { return this.store.seen ?? []; }
 
+  /** gets YouTube ready before the first tap */
+  prepare() { if (this.snap.wantSound) void this.deck?.warm().catch(() => {}); }
+  /** starts about the right tape inside the tap; the words then put it in the exact place */
+  private prime(scene: Scene, mode: Mode, line?: { s: number; i: number }) {
+    if (!this.snap.wantSound || !this.deck) return; const first = line ?? (mode === 'moments' && scene.stops[0] ? scene.stops[0] : { s: scene.parts[0].s, i: scene.parts[0].en[0] });
+    const place = Script.roughly(scene, first.s, first.i); if (place) this.deck.prime(place.id, Math.max(0, place.t + (this.store.shift?.[place.id] ?? 0)));
+  }
+  /** after a tape did not start: once more, from a tap */
+  retry() { if (!this.deck) return; const { tape, cue } = this.snap; this.deck.bad.clear(); if (tape) this.deck.prime(tape.id, tape.t); this.at(cue, true); if (!this.snap.playing) this.play(true); }
+
   /** opens a scene: at its start, or at a line (English numbering unless `lang` says otherwise) */
   async open(id: string, o: { play?: boolean; line?: { s: number; i: number; f?: number; lang?: Lang }; mode?: Mode; run?: number } = {}) {
     const scene = this.script.prog.scenes.find((x) => x.id === id); if (!scene) return;
+    if (o.play ?? this.snap.playing) this.prime(scene, o.mode ?? this.snap.mode, o.line && (o.line.lang ?? 'en') === 'en' ? o.line : undefined);
     let mode = o.mode ?? this.snap.mode, runs = this.script.runs(scene, mode), run = o.run ?? 0; const { lang } = this.snap;
     const part = o.line ? Math.max(0, scene.parts.findIndex((p) => (o.line!.lang === 'he' && p.hs ? p.hs : p.s) === o.line!.s && inside(p, o.line!.i, o.line!.lang ?? 'en'))) : 0;
     if (o.line && runs.some((r) => r.stop !== null)) {
@@ -95,12 +106,12 @@ export class Player {
     if (by < 0) return run > 0 ? void this.start(run - 1) : this.at(0, true);
     this.deck?.pause(); this.set({ playing: false, ended: true });
   }
-  goRun(run: number, share = 0) { void this.start(run).then(() => { if (share > 0) this.at(Math.min(this.snap.cues.length - 1, Math.floor(share * this.snap.cues.length)), true); }); }
+  goRun(run: number, share = 0) { this.deck?.bad.clear(); void this.start(run).then(() => { if (share > 0) this.at(Math.min(this.snap.cues.length - 1, Math.floor(share * this.snap.cues.length)), true); }); }
   goCue(k: number) { this.at(k, true); }
   play(on = !this.snap.playing) {
     if (on && this.snap.ended) { this.set({ ended: false, playing: true }); this.last = performance.now(); return this.goRun(0); }
     if (on && this.snap.wantSound && this.deck) { this.deck.bad.clear(); void this.deck.warm().catch(() => {}); }
-    this.last = performance.now(); if (on) this.jump = true; else this.deck?.pause(); this.set({ playing: on, ...(on && this.snap.error ? { error: '' } : {}) }); if (on && !this.snap.cues.length) void this.start(this.snap.run);
+    this.last = performance.now(); if (on) this.jump = true; else this.deck?.pause(); this.set({ playing: on, ...(on && this.snap.error ? { error: '' } : {}) }); if (on && !this.snap.cues.length) void this.start(this.snap.run); else if (on) this.tick();
   }
   setSound(on: boolean) { this.keep({ sound: on }); this.set({ wantSound: on, sound: on ? 'finding' : 'off' }); if (!on) this.deck?.pause(); else { void this.deck?.warm().catch(() => {}); this.deck?.bad.clear(); } this.jump = true; const { cue } = this.snap; this.at(cue, true); }
   setRate(rate: number) { this.keep({ rate }); this.set({ rate }); this.deck?.rate(rate); }

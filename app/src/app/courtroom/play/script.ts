@@ -146,6 +146,16 @@ export class Script {
     return null;
   }
 
+  /** the same from an English line number alone, before the words have been loaded */
+  static roughly(sc: Scene, s: number, i: number): { id: string; t: number } | null {
+    for (const tp of sc.tapes) {
+      if (tp[2] !== s) continue; const at = tp[4], n = at.length - 1; if (i < at[0][0] || i > at[n][0]) continue;
+      let k = 0; while (k < n - 1 && i >= at[k + 1][0]) k++;
+      return { id: tp[0], t: (k / n) * tp[1] };
+    }
+    return null;
+  }
+
   /** the English line that stands at a place of the Hebrew judgment */
   private english(sc: Scene, p: Part, d: Doc, x: number) {
     for (const tp of sc.tapes) { const h = Script.heard({ ...sc, tapes: [tp] }, d, tp[2], x), e = tp[4]; if (h) return e[0][0] + (h.t / tp[1]) * (e[e.length - 1][0] - e[0][0]); }
