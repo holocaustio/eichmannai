@@ -13,6 +13,7 @@ export type Pose = {
   bow?: number;            // head down, radians
   turn?: number;           // head turn, radians (+ = to the figure's left)
   tilt?: number;
+  neck?: number;           // neck forward, radians
   jaw?: number;
   side?: number;           // torso sideways, radians (+ = towards the figure's right)
   knees?: number;          // spread
@@ -88,7 +89,8 @@ export class Rig {
     this.set('root', E(-0.16 * sit, 0));
     ['spine05', 'spine04', 'spine03', 'spine02', 'spine01'].forEach((n, i) => { const k = (i + 1) / 5; this.set(n, E(-0.16 * sit * (1 - k) + (lean + 0.10 * sit) * Math.sin((k * Math.PI) / 2), tw * k, side * k)); });
     const bow = o.bow ?? 0, turn = o.turn ?? 0, tilt = o.tilt ?? 0;
-    ['neck01', 'neck02', 'neck03', 'head'].forEach((n, i) => { const k = (i + 1) / 4; this.set(n, E(lean * (1 - k) + bow * k, tw + turn * k, side * (1 - k) + tilt * k)); });
+    const fw = o.neck ?? 0.2; // the neck slants forward, the head stays level on it
+    ['neck01', 'neck02', 'neck03', 'head'].forEach((n, i) => { const k = (i + 1) / 4; this.set(n, E(lean * (1 - k) + bow * k + fw * [0.8, 1, 0.6, 0][i], tw + turn * k, side * (1 - k) + tilt * k)); });
     this.follow('jaw'); this.set('jaw', this.q.head.clone().multiply(E(o.jaw ?? 0, 0)));
     this.set('eyeL', this.q.head.clone()); this.set('eyeR', this.q.head.clone());
     for (const s of ['L', 'R'] as const) {

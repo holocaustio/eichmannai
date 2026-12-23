@@ -201,7 +201,8 @@ export class Court {
     let c = m.clone() as THREE.MeshStandardMaterial;
     if (wool) {
       const f = new THREE.MeshPhysicalMaterial(); THREE.MeshStandardMaterial.prototype.copy.call(f, m as THREE.MeshStandardMaterial); f.defines = { STANDARD: '', PHYSICAL: '' };
-      f.roughness = 0.86; f.sheen = 0.35; f.sheenRoughness = 0.45; f.sheenColor = new THREE.Color(0.32, 0.31, 0.32); c = f;
+      // black cloth shows its folds only by what it catches of the light: gowns a little more than suits
+      const gown = m.name === 'robe'; f.roughness = gown ? 0.76 : 0.82; f.sheen = gown ? 0.7 : 0.5; f.sheenRoughness = 0.5; f.sheenColor = new THREE.Color(0.34, 0.335, 0.35); c = f;
     }
     c.onBeforeCompile = (s) => {
       if (skin) s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = dotNL * directLight.color; vec3 wrapNL = clamp( ( dot( geometryNormal, directLight.direction ) + vec3( .08, .05, .04 ) ) / ( 1.0 + vec3( .08, .05, .04 ) ), 0.0, 1.0 ); vec3 bleed = wrapNL * directLight.color; reflectedLight.directDiffuse += max( bleed - irradiance, 0.0 ) * BRDF_Lambert( material.diffuseColor ) * .6;'));
@@ -212,7 +213,7 @@ export class Court {
       if (strand) {
         // one of several thin layers over the scalp: together they read as separate hairs
         s.uniforms.uK = { value: strand.k }; s.uniforms.uLen = { value: strand.len };
-        s.vertexShader = 'uniform float uK, uLen;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += normalize( objectNormal + vec3( 0.0, -.45, -.35 ) * uK ) * uLen * uK * color.a * mix( .3, 1.0, smoothstep( -.1, .75, objectNormal.y ) );');
+        s.vertexShader = 'uniform float uK, uLen;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n float back = smoothstep( .25, -.5, objectNormal.z ); transformed += normalize( objectNormal + vec3( 0.0, mix( -.45, -1.9, back ), mix( -.35, .1, back ) ) * uK ) * uLen * uK * color.a * mix( .3, 1.0, smoothstep( -.1, .75, objectNormal.y ) );');
         s.fragmentShader = 'uniform float uK;\n' + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n vec2 hc = vMapUv * 640.0, hq = fract( hc ) - .5; float hn = fract( sin( dot( floor( hc ), vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ); if ( hn < uK * .9 || dot( hq, hq ) > .32 * ( 1.0 - .55 * uK ) || vColor.a < .3 + .4 * hn ) discard; diffuseColor.rgb *= .72 + .5 * uK;');
       }
       if (skin || wool) {
