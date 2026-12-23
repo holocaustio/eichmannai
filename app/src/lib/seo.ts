@@ -4,7 +4,7 @@
 import type { Metadata } from 'next';
 
 export const SITE_NAME = 'The Eichmann Trial';
-export const DEFAULT_COVER = { url: '/images/socialcover.png', width: 1902, height: 1090, alt: 'The Eichmann Trial, Jerusalem 1961' };
+export const DEFAULT_COVER = { url: '/images/socialcover.jpg', width: 1200, height: 630, alt: 'The Eichmann Trial, Jerusalem 1961' };
 
 type Cover = { url: string; width?: number; height?: number; alt?: string };
 
