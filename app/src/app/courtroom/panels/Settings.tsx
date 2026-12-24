@@ -26,7 +26,7 @@ export function SettingsPanel({ s, player, film, onFilm }: { s: Snap; player: Pl
         <div className="ct-set"><h3>What is real here</h3>
           <p className="ct-sum">The words are the court record, in English and in Hebrew. The sound is the court’s own recording, kept by the Israel State Archives. The witnesses are their photographs from the trial, set in the room and not animated.</p>
           <p className="ct-sum">The room, the judges, counsel, Eichmann, the staff and the public are models. Their faces were shaped to press photographs of 1961; what the camera did not see is estimated. Where the camera looks, and when, is our choice.</p>
-          <p className="ct-small">Photographs for the models: Israel Government Press Office, 1961, public domain, by way of Wikimedia Commons. Figures built with MakeHuman (CC0).</p>
+          <p className="ct-small">Photographs for the models: Israel Government Press Office, 1961, public domain, by way of Wikimedia Commons. Figures built with MakeHuman (CC0). Wood, cloth and plaster from Poly Haven scans (CC0).</p>
         </div>
       </div>
     </>

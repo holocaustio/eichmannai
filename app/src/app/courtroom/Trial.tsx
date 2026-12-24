@@ -20,6 +20,9 @@ import { SettingsPanel } from './panels/Settings';
 import { Icon } from './panels/Icon';
 import './courtroom.css';
 
+/** raise it with every new room, light or people: the files belong together, and browsers keep them for an hour */
+const MODELS = 2;
+
 type Line = { s: number; i: number; f?: number };
 export type Panel = 'order' | 'people' | 'ask' | 'review' | 'settings' | null;
 const BY = new Map(PEOPLE.map((p) => [p.id, p]));
@@ -45,7 +48,7 @@ export default function Trial() {
     let c: Court | null = null, gone = false; const base = (process.env.NEXT_PUBLIC_COURTROOM_ASSETS || '/courtroom').replace(/\/$/, '');
     (async () => {
       const [{ Court }, sizes] = await Promise.all([import('./engine/court'), fetch(`${base}/witnesses/index.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({}))]); if (gone || !host.current) return; setCuts(sizes);
-      c = new Court(host.current, (n) => `${base}/${n}`, lightmaps, {
+      c = new Court(host.current, (n) => `${base}/${n}?v=${MODELS}`, lightmaps, {
         progress: setLoad, pick: (id) => pick.current(id), hover: () => {}, hold: () => setFree(true),
         tag: (id, x, y) => { setTagged(id); if (tag.current) tag.current.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; },
       }, window.matchMedia('(pointer: coarse)').matches ? 'low' : 'high');

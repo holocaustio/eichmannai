@@ -92,6 +92,14 @@ class ExposurePass extends Pass {
 const halton = (i: number, b: number) => { let f = 1, r = 0; for (; i > 0; i = Math.floor(i / b)) { f /= b; r += f * (i % b); } return r; };
 const EXPOSURE = 56;
 
+/** small devices: the scanned materials at half size, a quarter of the memory */
+const halved = new WeakSet<object>();
+function halve(t: THREE.Texture) {
+  const im = t.source.data as ImageBitmap | null; if (!im || halved.has(t.source) || im.width < 512) return; halved.add(t.source);
+  const c = document.createElement('canvas'); c.width = im.width >> 1; c.height = im.height >> 1; const x = c.getContext('2d'); if (!x) return;
+  x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height); t.source.data = c; t.needsUpdate = true; im.close?.();
+}
+
 export class Court {
   private film: ExposurePass | null = null; private rest = 0; private holding = false; private full = 1; private seen = new Float32Array(9);
   private renderer: THREE.WebGLRenderer; private scene = new THREE.Scene(); private camera: THREE.PerspectiveCamera;
@@ -141,7 +149,9 @@ export class Court {
   private bakedMaterial(m: THREE.MeshStandardMaterial, map: THREE.Texture, k: number) {
     m.lightMap = map; m.lightMapIntensity = k * Math.PI;
     // the baked light already holds the bounce, so the probe only adds reflections here
-    m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n irradiance = vec3( 0.0 );').replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', '')); };
+    // a light map knows nothing of the grain: let the relief of the scan lean towards or away from the light bars overhead
+    const relief = `\n #ifdef USE_NORMALMAP_TANGENTSPACE\n { vec3 up = normalize( ( viewMatrix * vec4( 0.0, 0.86, 0.5, 0.0 ) ).xyz ); float a = dot( nonPerturbedNormal, up ), b = dot( normal, up ); irradiance *= clamp( 1.0 + 1.5 * ( b - a ), 0.45, 1.6 ); }\n #endif\n`;
+    m.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', '#include <lights_fragment_begin>\n irradiance = vec3( 0.0 );').replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', '') + relief); };
     m.customProgramCacheKey = () => 'baked';
   }
   private chairs: THREE.Object3D[] = []; private seat: THREE.Object3D | null = null; private hallMats = new Set<THREE.MeshStandardMaterial>();
@@ -157,11 +167,9 @@ export class Court {
     g.traverse((o) => {
       const m = o as THREE.Mesh; if (!m.isMesh) return;
       const mat = (m.material as THREE.MeshStandardMaterial); const s = under(m, 'stage'), h = under(m, 'hall');
-      if (mat.map) mat.map.anisotropy = max;
+      for (const t of [mat.map, mat.normalMap, mat.roughnessMap]) if (t) { t.anisotropy = max; if (this.quality === 'low') halve(t); }
       if (s || h) {
         const c = mat.clone(); m.material = c;
-        // the 1961 colour photographs show a deeper, browner veneer than the scanned wood
-        if (mat.name === 'wood') mat.color.multiply(new THREE.Color(0.66, 0.74, 0.86)); else if (mat.name === 'oak') mat.color.multiply(new THREE.Color(0.84, 0.86, 0.9));
         if (/lamp|light|glow/.test(mat.name) || (mat.emissive && mat.emissive.getHex())) { m.receiveShadow = false; return; }
         this.bakedMaterial(c, s ? stage : hall, s ? this.lm.stage : this.lm.hall); if (h) this.hallMats.add(c); m.receiveShadow = true; m.castShadow = s;
       } else if (/glass/.test(mat.name)) {
@@ -177,13 +185,13 @@ export class Court {
 
   private lights() {
     for (const [x, tx] of [[-5.2, -1.5], [5.2, 1.5]]) {
-      const l = new THREE.SpotLight(new THREE.Color(1, 0.92, 0.8), 900 / (4 * Math.PI), 0, 1.15 / 2, 0.8, 2);
+      const l = new THREE.SpotLight(new THREE.Color(1, 0.95, 0.88), 900 / (4 * Math.PI), 0, 1.15 / 2, 0.8, 2);
       l.position.set(x, 6.5, 6.2); l.target.position.set(tx, 0.8, -1.2); l.castShadow = true;
       const n = this.quality === 'high' ? 2048 : 1024; l.shadow.mapSize.set(n, n); l.shadow.bias = -0.0004; l.shadow.normalBias = 0.018; l.shadow.radius = 3; l.shadow.camera.near = 2; l.shadow.camera.far = 20;
       this.scene.add(l, l.target); this.spots.push(l);
     }
   }
-  private fill = new THREE.HemisphereLight(0xfff4e8, 0x4d4038, 0.95);
+  private fill = new THREE.HemisphereLight(0xfff9f2, 0x4a4340, 0.95);
   /** what the room looks like from the stage and from the hall: this lights the figures */
   private probe() {
     const pm = new THREE.PMREMGenerator(this.renderer); this.renderer.shadowMap.needsUpdate = true;
@@ -205,7 +213,7 @@ export class Court {
     if (wool) {
       const f = new THREE.MeshPhysicalMaterial(); THREE.MeshStandardMaterial.prototype.copy.call(f, m as THREE.MeshStandardMaterial); f.defines = { STANDARD: '', PHYSICAL: '' };
       // black cloth shows its folds only by what it catches of the light: gowns a little more than suits
-      const gown = m.name.startsWith('robe'); f.roughness = gown ? 0.78 : 0.86; f.sheen = gown ? 0.6 : 0.4; f.sheenRoughness = 0.5; f.sheenColor = new THREE.Color(0.34, 0.335, 0.35); c = f;
+      const gown = m.name.startsWith('robe'); if (/navy/.test(m.name)) f.normalScale.setScalar(0.6); f.roughness = gown ? 0.78 : 0.86; f.sheen = gown ? 0.6 : /navy/.test(m.name) ? 0.18 : 0.4; f.sheenRoughness = 0.5; f.sheenColor = new THREE.Color(0.34, 0.335, 0.35); c = f;
     }
     c.onBeforeCompile = (s) => {
       if (skin) s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'vec3 irradiance = dotNL * directLight.color; vec3 wrapNL = clamp( ( dot( geometryNormal, directLight.direction ) + vec3( .08, .05, .04 ) ) / ( 1.0 + vec3( .08, .05, .04 ) ), 0.0, 1.0 ); vec3 bleed = wrapNL * directLight.color; reflectedLight.directDiffuse += max( bleed - irradiance, 0.0 ) * BRDF_Lambert( material.diffuseColor ) * .6;'));

@@ -1,0 +1,8 @@
+// room glb -> small glb: textures to webp at the size they were made, geometry quantised and compressed. usage: node packroom.mjs in out
+import {NodeIO} from '@gltf-transform/core'; import {ALL_EXTENSIONS,EXTTextureWebP} from '@gltf-transform/extensions'; import {dedup,prune,weld,meshopt} from '@gltf-transform/functions'; import {MeshoptEncoder,MeshoptDecoder} from 'meshoptimizer'; import sharp from 'sharp'; import fs from 'fs';
+const [,,i,o]=process.argv; await MeshoptEncoder.ready; const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder}); const d=await io.read(i); const kind=new Map();
+for(const m of d.getRoot().listMaterials()){for(const [t,k] of [[m.getBaseColorTexture(),'c'],[m.getNormalTexture(),'n'],[m.getMetallicRoughnessTexture(),'r']])if(t)kind.set(t,k)}
+await d.transform(dedup(),prune({keepLeaves:true,keepAttributes:true}),weld()); let sum=0;
+for(const t of d.getRoot().listTextures()){const k=kind.get(t)||'c'; const b=await sharp(Buffer.from(t.getImage())).webp({quality:{c:80,n:84,r:72}[k],effort:6,smartSubsample:k!=='r'}).toBuffer(); sum+=b.length; t.setImage(b).setMimeType('image/webp')}
+d.createExtension(EXTTextureWebP).setRequired(true); await d.transform(meshopt({encoder:MeshoptEncoder,level:'medium',quantizePosition:16,quantizeTexcoord:14,quantizeNormal:10,quantizeColor:8}));
+const b=await io.writeBinary(d); fs.writeFileSync(o,b); console.log(o,(b.length/1e6).toFixed(2),'MB, textures',(sum/1e6).toFixed(2),d.getRoot().listMeshes().map(m=>m.getName()+':'+m.listPrimitives().reduce((s,p)=>s+p.getIndices().getCount()/3,0)).join(' '));

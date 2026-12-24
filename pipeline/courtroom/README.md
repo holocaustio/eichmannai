@@ -115,8 +115,8 @@ ends (Ernst Grüber's back). Never use it on a face or hands. The scene finds th
 inputs in `/work/courtroom` and some steps hand files to the next. They are kept so that a figure can be changed without
 starting over. In order:
 
-1. `build/survey.py` finds the camera and the positions from the photographs; `build/room.py` builds the room in Blender
-   and bakes its light; `lmout.py` packs the light.
+1. `build/survey.py` finds the camera and the positions from the photographs. `room/` builds the room on them, see below.
+   (`build/room.py` and `build/lmout.py` are the first, plain version.)
 2. `free/maskall.py`, `free/tsgall.py`, `free/cam.py`, `free/paintn.py`: a rough solid of each head from its photograph
    (TripoSG, MIT) and the camera that took it.
 3. `build/ph/fitp.py`, `align.py`, `skull2.py`: a clean head (MakeHuman base mesh, CC0) moved on to the photograph and
@@ -126,7 +126,42 @@ starting over. In order:
    the poses in `engine/poses.ts`.
 5. `build/gown.py`, `dtsuit.py`, `dtall.py`, `drape.py`, `settle.py`, `fine.py`, `unknot.py`: gowns, suits and uniforms
    cut as patterns and simulated in Blender, seated and standing.
-6. `castp.py` writes all figures, `pack.mjs` makes them small enough for the web.
+6. `build/tunic.py`: what makes a jacket a jacket. Collars, lapels, front edges, pockets, shoulder straps and buttons are
+   cut as thin pieces of cloth, laid on the simulated garment and tied to it, so they follow every pose. Police tunics
+   after the colour photographs, the officer's khaki shirt, and the civilian suits.
+7. `castp.py` builds and writes all figures (`write.py` only writes them, from the figures already built), `pack.mjs`
+   makes them small enough for the web.
+
+### The room, `model/room/`
+
+The first room was made of plain boxes. This one keeps every surveyed position and changes how things are
+made. Run in this order:
+
+| Script | What it does |
+|---|---|
+| `get.py` | fetches the scanned materials from Poly Haven (CC0): colour, relief and roughness |
+| `mktex.py` | tones them to the 1961 colour photographs; makes the typed pages and the relief of the emblem |
+| `parts.py` | the workshop: slabs with rounded edges, veneer in sheets, wall boards, bent plywood, turned and bent metal |
+| `room2.py` | the room. `EXPORT=1` writes the model, `BAKE=1` bakes the light in Cycles (`RES`, `SP`, `ONLY=stage,hall`) |
+| `lmout.py` | cleans the baked light with Blender's own denoiser (`dn.py`) and packs it |
+| `packroom.mjs` | writes the small `room.glb` |
+
+* **Light is baked on plain surfaces and handed on.** Every wall, desk and table exists twice: a plain body, on which the
+  light is baked, and the joinery that is shown. `take_light()` gives each corner of the joinery its place on the light
+  map of the surface behind it. The map stays small and sharp however fine the woodwork is.
+* **The grain catches the light.** A light map knows nothing of relief, so `bakedMaterial()` in `engine/court.ts` lets the
+  scanned relief lean towards or away from the light bars overhead.
+* **Any change to the plain bodies needs a new bake**, because their places on the light map move. Colours do not.
+* After a bake copy the two maps and `room.glb` to `app/public/courtroom/` and the numbers in `lm.json` to
+  `app/src/app/courtroom/engine/lightmaps.json`, and raise `MODELS` in `Trial.tsx`, so that no browser puts an old room it
+  has kept under the new light.
+* Small devices get the scanned materials at half size (`halve()` in `court.ts`): the room takes about 140 MB of graphics
+  memory at full size and a quarter of that at half.
+
+Read from the photographs: wall boards about 47 cm wide in rows a metre high; the veneer of the booth laid lengthwise, of
+the bench upright; the pale frame and panelled roof of the booth; bentwood armchairs with notched backs for counsel and
+tall leather chairs for the judges; the large microphone with a small one beside it; the receiver and headphones left on
+the defence table. **Estimated:** the colour of what only black and white photographs show, and the undersides of things.
 
 Face photographs (Wikimedia Commons): `Eichman_Trial_judges.jpg`, `Adolf_Eichmann_at_Trial1961.jpg`,
 `Robert_Servatius_1961.jpg`, `Gavriel_Bach_at_Eichman_trial.jpg`, `Yaakov_Bar-Or_at_Eichmann_trial1961.jpg`,
