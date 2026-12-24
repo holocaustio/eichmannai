@@ -10,7 +10,11 @@
     "prebuild": "node scripts/gen-bundled-data.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy:staging": "OPENAI_API_KEY=${OPENAI_API_KEY:-build-placeholder} opennextjs-cloudflare build && opennextjs-cloudflare populateCache remote -c wrangler.staging.jsonc && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.staging.jsonc",
-    "deploy:embedded": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache remote -c wrangler.embedded.jsonc && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.embedded.jsonc"
+    "deploy:embedded": "opennextjs-cloudflare build && opennextjs-cloudflare populateCache remote -c wrangler.embedded.jsonc && node scripts/embed-assets.mjs && wrangler deploy -c wrangler.embedded.jsonc",
+    "typecheck": "node scripts/ensure-generated.mjs && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm test"
   },
   "dependencies": {
     "next": "^16.4.6",
@@ -30,6 +34,8 @@
     "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4",
     "typescript": "^5",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2",
     "wrangler": "^4.166.0"
   }
 }
