@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 export const metadata: Metadata = pageMeta({
   title: 'Developers: API, MCP server and markdown pages',
-  description: 'Free, open access to the complete record of the Eichmann trial: a REST API, an MCP server for AI agents, in-page WebMCP tools and a markdown version of every page. No key, no sign-up.',
+  description: 'Free, open access to the complete record of the Eichmann trial: a REST API, an MCP server for AI agents, in-page WebMCP tools and a markdown version of every page.',
   path: '/developers',
 });
 
@@ -32,8 +32,8 @@ export default function DevelopersPage() {
           places, organisations, documents and events named in testimony, each tied to the line it comes from.
         </p>
         <p>
-          <strong>Access is free and needs no key, no account and no sign-up.</strong> Everything is read-only. There is no sandbox because there is nothing to
-          break: every call reads the same public record you see on the site, so you can try any request below as it is.
+          <strong>Access is free.</strong> The REST API needs no key. AI agents <a className="underline" href="/auth.md">sign in</a> for the MCP server and the markdown pages. Everything is read-only. There is no sandbox because there is nothing to
+          break: every call reads the same public record you see on the site, so you can try any API request below as it is.
         </p>
 
         <nav className="border border-stone-800 rounded p-4 text-sm">
@@ -53,14 +53,14 @@ export default function DevelopersPage() {
         <H2 id="quickstart">Quickstart</H2>
         <p>Search every line of the trial for a name, in both languages:</p>
         <Code>{`curl "${O}/api/v2/search?q=Anton%20Schmid"`}</Code>
-        <p>Read a testimony as markdown, ready to give to a language model:</p>
-        <Code>{`curl "${O}/witnesses/Abba%20Kovner.md"`}</Code>
+        <p>Read a testimony as markdown, ready to give to a language model (with the key of a signed-in agent):</p>
+        <Code>{`curl -H "Authorization: Bearer $AGENT_KEY" "${O}/witnesses/Abba%20Kovner.md"`}</Code>
         <p>Or connect an AI agent to the MCP server (below) and ask it about the trial.</p>
 
         <H2 id="mcp">MCP server</H2>
         <p>
-          A Model Context Protocol server at <code>{O}/mcp</code> (Streamable HTTP, stateless, no authentication). Add it to Claude, ChatGPT, Cursor or any MCP client
-          as a remote server with that URL. Its tools:
+          A Model Context Protocol server at <code>{O}/mcp</code> (Streamable HTTP, stateless). Add it to Claude, ChatGPT, Cursor or any MCP client
+          as a remote server with that URL and sign in when asked. An agent that works on its own registers once for a key: <a className="underline" href="/auth.md">/auth.md</a>. Its tools:
         </p>
         <ul className="list-disc pl-6 space-y-1">
           <li><code>search_trial</code>: search every line, English and Hebrew; each hit with its witness, session, date and a link to the line.</li>
@@ -72,6 +72,7 @@ export default function DevelopersPage() {
           <li><code>get_record</code>: what testimony says about one person, place, organisation, document or event.</li>
         </ul>
         <Code>{`curl -X POST ${O}/mcp \\
+  -H "Authorization: Bearer $AGENT_KEY" \\
   -H "content-type: application/json" -H "accept: application/json, text/event-stream" \\
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_trial","arguments":{"query":"Warsaw Ghetto"}}}'`}</Code>
         <p>
@@ -100,14 +101,13 @@ curl "${O}/api/v2/doc?session=115&lang=en"`}</Code>
 
         <H2 id="markdown">Markdown pages</H2>
         <p>
-          Every page of the site has a markdown version: add <code>.md</code> to its address, or ask for <code>Accept: text/markdown</code>. Start at{' '}
+          For signed-in agents, every page of the site has a markdown version: add <code>.md</code> to its address, or ask for <code>Accept: text/markdown</code>. Start at{' '}
           <a className="underline" href="/llms.txt">/llms.txt</a> (the map of the site), <a className="underline" href="/llms-full.txt">/llms-full.txt</a>, or{' '}
           <a className="underline" href="/agents.md">/agents.md</a> (how to read and cite the record).
         </p>
-        <Code>{`curl "${O}/s/6.md"            # the opening speech
-curl "${O}/s/115.md"          # the Judgment
-curl "${O}/explore/place-vilna.md"
-curl -H "Accept: text/markdown" "${O}/witnesses"`}</Code>
+        <Code>{`curl -H "Authorization: Bearer $AGENT_KEY" "${O}/s/6.md"     # the opening speech
+curl -H "Authorization: Bearer $AGENT_KEY" "${O}/s/115.md"   # the Judgment
+curl -H "Authorization: Bearer $AGENT_KEY" -H "Accept: text/markdown" "${O}/witnesses"`}</Code>
 
         <H2 id="webmcp">WebMCP tools</H2>
         <p>

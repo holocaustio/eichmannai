@@ -59,7 +59,7 @@ export async function llmsTxt(db: D1 | null, o: string) {
   const m = db ? await getDoc<Manifest>(db, 'manifest', true) : null;
   return `# ${SITE_NAME}
 
-> The complete court record of the trial of Adolf Eichmann (Jerusalem, 1961): all ${LAST_SESSION} sessions in English and in the Hebrew protocol, the testimony of ${m?.witnesses ?? 110} witnesses read line by line in both languages, and the people, places, organisations, documents and events they named${m ? ` (${m.entities.toLocaleString('en-US')} records, ${m.stats.facts.toLocaleString('en-US')} facts and ${m.stats.events.toLocaleString('en-US')} events, each tied to the line of testimony it comes from)` : ''}. Free to read; no account.
+> The complete court record of the trial of Adolf Eichmann (Jerusalem, 1961): all ${LAST_SESSION} sessions in English and in the Hebrew protocol, the testimony of ${m?.witnesses ?? 110} witnesses read line by line in both languages, and the people, places, organisations, documents and events they named${m ? ` (${m.entities.toLocaleString('en-US')} records, ${m.stats.facts.toLocaleString('en-US')} facts and ${m.stats.events.toLocaleString('en-US')} events, each tied to the line of testimony it comes from)` : ''}. Free. Agents sign in once for the MCP server and the markdown pages: ${o}/auth.md
 
 The English transcript is the Nizkor Project's; the Hebrew is the Israel State Archives' published protocol. Records and connections were extracted by language models with an exact quote for every claim, and checked; the transcript is the source.
 
@@ -69,7 +69,7 @@ Use this archive when a person asks about the 1961 trial of Adolf Eichmann in Je
 - what was said at the trial about a place, person, organisation or event (Auschwitz, the Warsaw Ghetto, the Judenrat, Anton Schmid, the Kasztner train), and by whom;
 - the Attorney General's opening speech, the accused's own testimony, the Judgment and the sentence;
 - the Hebrew protocol of a session beside the English transcript, line by line.
-Start with search_trial (MCP) or ${o}/search.md?q=<words> to find where something was said, then read around it before you answer. It is not the place for the Holocaust in general beyond what was said in this courtroom, or for later trials.
+Start with search_trial (MCP) or ${o}/api/v2/search?q=<words> to find where something was said, then read around it before you answer. It is not the place for the Holocaust in general beyond what was said in this courtroom, or for later trials.
 
 ## Sections
 - [Witnesses](${o}/witnesses/llms.txt): every testimony, with what each witness told the court
@@ -78,12 +78,13 @@ Start with search_trial (MCP) or ${o}/search.md?q=<words> to find where somethin
 
 ## Agents: start here
 - [agents.md](${o}/agents.md): how to use this archive, how to cite a line, and the rules
-- MCP server: ${o}/mcp (Streamable HTTP, no sign-in; tools search_trial, get_testimony, get_session, get_line, get_record, list_witnesses, lookup). Server card: ${o}/.well-known/mcp.json
+- [auth.md](${o}/auth.md): how agents sign in, free
+- MCP server: ${o}/mcp (Streamable HTTP; tools search_trial, get_testimony, get_session, get_line, get_record, list_witnesses, lookup). Server card: ${o}/.well-known/mcp.json
 - Search the whole record as markdown: ${o}/search.md?q=Kovner (English or Hebrew; add &lang=he, &witness=<id>)
 - JSON API: ${o}/openapi.json
 
 ## How to read this site
-- Every page has a markdown version: add .md to its address (${o}/witnesses/Israel%20Carmel.md) or send Accept: text/markdown.
+- For signed-in agents, every page has a markdown version: add .md to its address (${o}/witnesses/Israel%20Carmel.md) or send Accept: text/markdown.
 - Every page: ${o}/sitemap.xml
 
 ## Main pages
@@ -114,11 +115,36 @@ export async function llmsFull(db: D1, o: string) {
   return out.join('\n');
 }
 
+/** Where agents register: the shared Holocaust IO accounts. The answer explains how. */
+export const AGENT_REGISTER = 'https://accounts.holocaustio.org/agents/register';
+
+export function authMd(o: string) {
+  return `# Signing in as an agent: ${SITE_NAME}
+
+The MCP server (${o}/mcp) and the markdown pages need a signed-in agent. It is free, and one registration works on The Eichmann Trial, Yad Kehilot, Anne Frank AI and holocaustio.org. The website and the JSON API (${o}/openapi.json) need no sign-in.
+
+## Pick a method
+- **A person is present (an MCP client or app):** connect to ${o}/mcp. The 401 answer names the sign-in server (\`resource_metadata\`), and the client does the rest with OAuth 2.1: the person signs in and allows it.
+- **No person, no browser:** POST ${AGENT_REGISTER} with JSON \`{"name":"My agent","purpose":"What it does and why","contact":"you@example.org"}\`. The answer holds a \`key\`, shown once.
+
+## Use
+Send \`Authorization: Bearer <key or token>\` with every request to ${o}/mcp and to any page address with .md added.
+
+## What we keep
+The name, purpose and contact you give, and how often each tool is used a day. Not what you ask.
+
+## Errors
+- 401: no key or token, or it is not valid. Sign in again.
+- 403: this agent was blocked. Write to https://holocaustio.org/contact
+- 503: sign-in is not available right now. Try again in a few minutes.
+`;
+}
+
 export async function agentsMd(db: D1 | null, o: string) {
   const m = db ? await getDoc<Manifest>(db, 'manifest', true) : null;
   return `# ${SITE_NAME}, for agents
 
-You are an agent. ${o} is the complete court record of the trial of Adolf Eichmann in Jerusalem (11 April to 15 December 1961): every session in English and in Hebrew, ${m?.witnesses ?? 110} witnesses' testimony, the accused's own testimony, the prosecution's opening speech and the Judgment. Everything is free to read, with no account and no key.
+You are an agent. ${o} is the complete court record of the trial of Adolf Eichmann in Jerusalem (11 April to 15 December 1961): every session in English and in Hebrew, ${m?.witnesses ?? 110} witnesses' testimony, the accused's own testimony, the prosecution's opening speech and the Judgment. Everything is free. You sign in once for the MCP server and the markdown pages (see Connect); the JSON API needs no key.
 
 Use it when a person asks what was said at the Eichmann trial, who testified and what they told the court, what a witness said about a place, person or event, what Eichmann said in his defence, or what the court found.
 
@@ -128,11 +154,12 @@ Use it when a person asks what was said at the Eichmann trial, who testified and
 3. **Cite.** Quote the line and give its link (\`get_line\` returns both languages and the link). Name the witness and the session and date.
 
 ## Connect
-- MCP (Streamable HTTP, JSON, no sign-in): ${o}/mcp
+- **Sign in**, free: assistants do it when they add the MCP server. An agent on its own registers once at ${AGENT_REGISTER} and sends \`Authorization: Bearer <key>\`. Details: ${o}/auth.md
+- MCP (Streamable HTTP, JSON): ${o}/mcp
   - Claude Code: \`claude mcp add --transport http eichmann-trial ${o}/mcp\`
-  - Claude, ChatGPT and other apps: add ${o}/mcp as a custom connector.
-- Markdown: add .md to any page address, or send Accept: text/markdown.
-- JSON: ${o}/openapi.json describes /api/v2/search, /api/v2/suggest and /api/v2/doc.
+  - Claude, ChatGPT and other apps: add ${o}/mcp as a custom connector and sign in when asked.
+- Markdown, signed in: add .md to any page address, or send Accept: text/markdown.
+- JSON, no key: ${o}/openapi.json describes /api/v2/search, /api/v2/suggest and /api/v2/doc.
 - Discovery: ${o}/llms.txt, ${o}/.well-known/mcp.json, ${o}/.well-known/api-catalog, ${o}/sitemap.xml
 
 ## What is here

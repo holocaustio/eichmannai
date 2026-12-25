@@ -5,14 +5,15 @@ export function GET(req: Request) {
   const o = originOf(req);
   return new Response(`# The Eichmann Trial: for developers and agents
 
-> Free, read-only access to the complete record of the 1961 Eichmann trial. No key, no sign-up, CORS open.
+> Free, read-only access to the complete record of the 1961 Eichmann trial. The API needs no key. The MCP server and the markdown pages need a signed-in agent.
 
 ## Use
 - [Developer guide](${o}/developers.md): quickstart, MCP, API, errors, versioning
+- [How agents sign in](${o}/auth.md)
 - [How to read and cite the record](${o}/agents.md)
-- MCP server: ${o}/mcp (Streamable HTTP, no auth). Card: ${o}/mcp/server-card
+- MCP server: ${o}/mcp (Streamable HTTP, sign-in: ${o}/auth.md). Card: ${o}/mcp/server-card
 - [OpenAPI](${o}/openapi.json): GET /api/v2/search?q=, /api/v2/suggest?q=, /api/v2/doc?key=
-- Markdown: add .md to any page address
+- Markdown, signed in: add .md to any page address
 
 ## Discovery
 - ${o}/.well-known/ard.json
