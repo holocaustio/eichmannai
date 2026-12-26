@@ -2,6 +2,8 @@
 
 import React, { createContext, useContext, useState, useCallback, useRef, useEffect, ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
+import { useAccount } from '../Account/AccountProvider';
+import { cameBackToAsk } from '../Account/SignInToAsk';
 
 export type AssistantContextType = 'opening-statement' | 'testimony' | 'verdict' | 'trial' | null;
 
@@ -223,6 +225,7 @@ function isReadingPage(pathname: string): boolean {
 
 export function AIAssistantProvider({ children }: AIAssistantProviderProps) {
   const pathname = usePathname();
+  const { person, refresh } = useAccount();
   const [isOpen, setIsOpen] = useState(false);
   const [contextType, setContextType] = useState<AssistantContextType>(null);
   const [contextContent, setContextContent] = useState('');
@@ -239,6 +242,7 @@ export function AIAssistantProvider({ children }: AIAssistantProviderProps) {
   const messagesRef = useRef<Message[]>([]);
   const isLoadingRef = useRef(false);
   const hasAutoExplainedRef = useRef(false);
+  const signedInRef = useRef(false);
 
   // Keep refs in sync
   contextTypeRef.current = contextType;
@@ -247,6 +251,8 @@ export function AIAssistantProvider({ children }: AIAssistantProviderProps) {
   messagesRef.current = messages;
   isLoadingRef.current = isLoading;
   hasAutoExplainedRef.current = hasAutoExplained;
+
+  useEffect(() => { signedInRef.current = !!person; }, [person]);
 
   // Clear context when navigating to non-reading pages
   useEffect(() => {
@@ -268,7 +274,8 @@ export function AIAssistantProvider({ children }: AIAssistantProviderProps) {
     const currentContextContent = contextContentRef.current;
     const currentMessages = messagesRef.current;
     
-    if (!currentContextType || !currentContextContent || isLoadingRef.current) return;
+    // Asking needs an account; the server checks it again (lib/ask-access.ts).
+    if (!signedInRef.current || !currentContextType || !currentContextContent || isLoadingRef.current) return;
 
     const userMsg: Message = {
       id: generateId(),
@@ -298,6 +305,13 @@ export function AIAssistantProvider({ children }: AIAssistantProviderProps) {
         })
       });
 
+      if (response.status === 401) {
+        // The session ended since the page opened: take the question back and show the sign-in.
+        setMessages(prev => prev.filter(m => m.id !== userMsg.id));
+        setHasAutoExplained(currentMessages.length > 0);
+        await refresh();
+        return;
+      }
       if (!response.ok) {
         throw new Error('Failed to get response');
       }
@@ -340,11 +354,12 @@ export function AIAssistantProvider({ children }: AIAssistantProviderProps) {
     } finally {
       setIsLoading(false);
     }
-  }, [contextTitle]);
+  }, [contextTitle, refresh]);
 
   const openAssistant = useCallback(() => {
     setIsOpen(true);
-    
+    if (!signedInRef.current) return; // the panel asks them to sign in
+
     // Auto-explain on first open if we have context and haven't explained yet
     const currentContextType = contextTypeRef.current;
     const currentContextContent = contextContentRef.current;
@@ -362,6 +377,11 @@ export function AIAssistantProvider({ children }: AIAssistantProviderProps) {
       }
     }
   }, [sendMessage]);
+
+  // Back from signing in to ask: open Ask where they left it.
+  useEffect(() => {
+    if (person && contextType && contextType !== 'trial' && contextContent && cameBackToAsk()) queueMicrotask(openAssistant);
+  }, [person, contextType, contextContent, openAssistant]);
 
   const closeAssistant = useCallback(() => {
     setIsOpen(false);

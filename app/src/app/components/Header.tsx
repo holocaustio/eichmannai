@@ -5,6 +5,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
+import AccountMenu from './Account/AccountMenu';
 import TrialSearch from './TrialSearch';
 
 const navItems = [
@@ -33,7 +34,7 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-stone-950/95 backdrop-blur-sm border-b border-stone-800">
-      <div className="wrap h-16 flex items-center gap-6">
+      <div className="wrap h-16 flex items-center gap-3 sm:gap-6">
         <Link href="/" className="flex items-baseline gap-2.5 shrink-0 text-stone-100 hover:text-white">
           <span className="font-serif text-xl">The Eichmann Trial</span>
           <span className="font-hebrew text-base text-stone-500 hidden sm:inline lg:hidden xl:inline" lang="he">משפט אייכמן</span>
@@ -62,6 +63,8 @@ export default function Header() {
             <TrialSearch size="compact" />
           </div>
         )}
+
+        <AccountMenu />
 
         <button
           type="button"

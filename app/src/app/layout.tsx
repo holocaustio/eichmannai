@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import { AIAssistantProvider, AIAssistantBubble } from "./components/AIAssistant";
+import { AccountProvider } from "./components/Account/AccountProvider";
 import WebMcpTools from './components/WebMcpTools';
 import JsonLd from "./components/JsonLd";
 
@@ -126,13 +127,15 @@ export default function RootLayout({
         <JsonLd data={siteLd} />
       </head>
       <body className="antialiased bg-stone-950 text-stone-100">
-        <AIAssistantProvider>
-          <Header />
-          {children}
-          <Footer />
-          <AIAssistantBubble />
-          <WebMcpTools />
-        </AIAssistantProvider>
+        <AccountProvider>
+          <AIAssistantProvider>
+            <Header />
+            {children}
+            <Footer />
+            <AIAssistantBubble />
+            <WebMcpTools />
+          </AIAssistantProvider>
+        </AccountProvider>
       </body>
     </html>
   );

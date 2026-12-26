@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { readFileSync, existsSync, preloadFiles } from '@/lib/bundled-fs';
 import { join } from 'path';
 import OpenAI from 'openai';
+import { refuseUnlessSignedIn } from '@/lib/ask-access';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const MODEL = process.env.OPENAI_MODEL || 'gpt-4o-mini';
@@ -337,6 +338,8 @@ ${inputText}`
 // ============================================================================
 
 export async function POST(request: NextRequest) {
+  const refused = await refuseUnlessSignedIn();
+  if (refused) return refused;
   try {
     const body = await request.json();
     const { witnessName, hebrewName, raw = false } = body;
