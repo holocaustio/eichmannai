@@ -3,7 +3,7 @@ import { originOf } from '@/lib/trial';
 
 /**
  * MCP server for the trial record (Streamable HTTP, stateless, JSON responses). Read-only,
- * no sign-in, no sessions: every POST carries one JSON-RPC message (or a batch) and gets a
+ * no sessions. Agents sign in: src/lib/agent-gate.mjs checks it in front of the site. Every POST carries one JSON-RPC message (or a batch) and gets a
  * plain application/json answer. There is no server-initiated stream, so GET returns 405 as
  * the spec allows. Test with: npx @modelcontextprotocol/inspector
  */
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
 }
 
 export function GET(req: Request) {
-  return new Response(`This is the MCP server of the Eichmann trial archive (Streamable HTTP, POST, JSON responses; no sign-in). Add ${originOf(req)}/mcp to your MCP client. Guide: ${originOf(req)}/agents.md`, {
+  return new Response(`This is the MCP server of the Eichmann trial archive (Streamable HTTP, POST, JSON responses). Agents sign in, free: ${originOf(req)}/auth.md. Add ${originOf(req)}/mcp to your MCP client. Guide: ${originOf(req)}/agents.md`, {
     status: 405,
     headers: { ...CORS, allow: 'POST, OPTIONS', 'content-type': 'text/plain; charset=utf-8' },
   });

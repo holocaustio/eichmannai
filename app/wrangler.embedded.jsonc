@@ -12,6 +12,10 @@
     "OPENAI_MODEL": "gpt-5-nano-2025-08-07",
     "OPENAI_MODEL_ASSISTANT": "gpt-5.1"
   },
+  // Sign-in for AI agents (src/lib/agent-gate.mjs). Private: it has no public address.
+  "services": [
+    { "binding": "ACCOUNTS", "service": "holocaustio-auth", "entrypoint": "SiteApi", "props": { "app": "eichmann" } }
+  ],
   "main": "cf-worker.mjs",
   "rules": [
     {

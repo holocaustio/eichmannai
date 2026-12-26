@@ -1,4 +1,5 @@
 import { originOf } from '@/lib/trial';
+import { AGENT_REGISTER } from '@/lib/agent-md';
 import { TOOLS } from '@/lib/mcp';
 
 /** /.well-known/agents.json: every way an agent can read the archive, in one place. */
@@ -14,10 +15,10 @@ export function GET(req: Request) {
       'A person wants the opening speech, the accused\'s testimony, the Judgment or the sentence, in English or Hebrew.',
     ],
     whenNotToUse: 'The Holocaust in general beyond what was said in this courtroom, or other trials.',
-    howToStart: 'Call search_trial on the MCP server (or GET /search.md?q=<words>), then read around the hit with get_testimony or get_session before answering.',
+    howToStart: 'Call search_trial on the MCP server (or GET /api/v2/search?q=<words>), then read around the hit with get_testimony or get_session before answering.',
     pricing: { model: 'free' },
-    guides: { 'llms.txt': `${o}/llms.txt`, 'llms-full.txt': `${o}/llms-full.txt`, 'agents.md': `${o}/agents.md` },
-    authentication: { required: false },
+    guides: { 'llms.txt': `${o}/llms.txt`, 'llms-full.txt': `${o}/llms-full.txt`, 'agents.md': `${o}/agents.md`, 'auth.md': `${o}/auth.md` },
+    authentication: { required: true, requiredFor: ['mcp', 'markdown'], metadata: `${o}/.well-known/oauth-protected-resource`, agentRegistration: AGENT_REGISTER, guide: `${o}/auth.md` },
     mcp: { url: `${o}/mcp`, transport: 'streamable-http', card: `${o}/.well-known/mcp.json`, tools: TOOLS.map((t) => t.name) },
     api: { openapi: `${o}/openapi.json`, catalog: `${o}/.well-known/api-catalog` },
     markdown: { pattern: `${o}/<page>.md`, negotiation: 'Accept: text/markdown', examples: [`${o}/witnesses/Abba%20Kowner.md`, `${o}/s/27.md`, `${o}/explore/place-vilna.md`, `${o}/search.md?q=Kovner`] },

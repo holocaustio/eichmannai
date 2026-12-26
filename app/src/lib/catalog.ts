@@ -8,7 +8,7 @@ export function catalogEntries(o: string) {
     {
       identifier: `urn:air:${host}:trial:mcp`,
       displayName: 'The Eichmann Trial: MCP server',
-      description: 'Search and read the complete 1961 Eichmann trial record, English and Hebrew, line by line. Read-only, no sign-in.',
+      description: 'Search and read the complete 1961 Eichmann trial record, English and Hebrew, line by line. Read-only. Agents sign in, free.',
       type: 'application/mcp-server-card+json',
       url: `${o}/mcp/server-card`,
       tags: ['holocaust', 'history', 'court-transcript', 'mcp'],

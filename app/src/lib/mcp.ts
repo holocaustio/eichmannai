@@ -1,5 +1,5 @@
-// The archive's MCP server: tools over the same trial database the site reads. Read-only, no
-// sign-in. Every tool answer is markdown for the model plus structured content, and carries
+// The archive's MCP server: tools over the same trial database the site reads. Read-only, for
+// signed-in agents (agent-gate.mjs). Every tool answer is markdown for the model plus structured content, and carries
 // the link to each line it quotes, so an agent can cite exactly.
 import { trialDb, getDoc, type D1 } from '@/lib/trial-db';
 import {

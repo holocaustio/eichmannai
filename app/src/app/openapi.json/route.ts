@@ -11,7 +11,7 @@ export function GET(req: Request) {
     info: {
       title: 'The Eichmann Trial: read API',
       version: '2.0.0',
-      description: `The complete court record of the 1961 trial of Adolf Eichmann: every session in English and Hebrew, 110 testimonies aligned line by line, and the people, places, organisations, documents and events named in testimony. Free, no key. Versioning: the version is in the path (/api/v2); a breaking change gets a new path, and an old one stays at least 6 months after its successor, announced with Deprecation and Sunset headers and on ${o}/developers. For agents, the MCP server at ${o}/mcp and the markdown pages (${o}/llms.txt) are usually easier. How to cite a line: ${o}/agents.md`,
+      description: `The complete court record of the 1961 trial of Adolf Eichmann: every session in English and Hebrew, 110 testimonies aligned line by line, and the people, places, organisations, documents and events named in testimony. Free, no key. Versioning: the version is in the path (/api/v2); a breaking change gets a new path, and an old one stays at least 6 months after its successor, announced with Deprecation and Sunset headers and on ${o}/developers. For agents, the MCP server at ${o}/mcp and the markdown pages (${o}/llms.txt) are usually easier; agents sign in for those (${o}/auth.md). How to cite a line: ${o}/agents.md`,
       contact: { url: `${o}/contact` },
       'x-versioning': 'The version is in the path (/api/v2). A breaking change gets a new path; an old version is kept for at least 6 months after its successor ships, announced with Deprecation and Sunset headers and on /developers.',
     },

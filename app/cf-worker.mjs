@@ -2,6 +2,7 @@
 // and hands everything else to the OpenNext worker.
 import openNext from './.open-next/worker.js';
 import { ASSET_MAP } from './.open-next/embedded-assets.mjs';
+import { createAgentGate } from './src/lib/agent-gate.mjs';
 
 export * from './.open-next/worker.js';
 
@@ -40,9 +41,12 @@ async function handle(request, env, ctx) {
   return openNext.fetch(request, { ...env, ASSETS }, ctx);
 }
 
+// AI agents sign in for the MCP server and the Markdown copies. Web pages and /api/v2 stay open.
+const gate = createAgentGate({ name: 'The Eichmann Trial', mcp: ['/mcp'] });
+
 export default {
   async fetch(request, env, ctx) {
-    const res = await handle(request, env, ctx);
+    const res = await gate(request, env, (req, siteEnv) => handle(req, siteEnv, ctx));
     if (env.STAGING !== '1') return res;
     // staging: keep it out of search engines
     if (new URL(request.url).pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain' } });

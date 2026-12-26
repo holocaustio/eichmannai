@@ -1,11 +1,11 @@
 # The Eichmann Trial: ChatGPT plugin
 
 The package OpenAI's plugin directory takes for the archive. It is a thin listing over the
-archive's public MCP server at `https://theeichmanntrial.org/mcp` (streamable HTTP, no sign-in,
-seven read-only tools). Nothing here runs code; the server is the site itself.
+archive's public MCP server at `https://theeichmanntrial.org/mcp` (streamable HTTP, OAuth sign-in
+with a Holocaust IO account, seven read-only tools). Nothing here runs code; the server is the site itself.
 
 - `plugin.json`: listing, links, starter prompts, review test cases (5 positive, 3 negative)
-- `mcp.json`: the server URL and `auth: none`
+- `mcp.json`: the server URL and `auth: oauth`
 - `assets/`: `logo.png` (1024 px), `icon.png` (256 px), `icon.svg` (source)
 
 Build the ZIP: `./build.sh` writes `eichmann-trial-plugin.zip`.
@@ -15,7 +15,7 @@ Build the ZIP: `./build.sh` writes `eichmann-trial-plugin.zip`.
 1. In the OpenAI Platform dashboard, complete **individual identity verification** (the plugin is
    published under the verified name).
 2. At https://platform.openai.com/plugins, create the plugin, add the MCP server URL
-   `https://theeichmanntrial.org/mcp` with auth **none**.
+   `https://theeichmanntrial.org/mcp` with auth **OAuth**.
 3. **Domain verification**: copy the token from the connect drawer, then set it on the prod worker
    (plain variable, not secret) and redeploy, or ask Claude to:
    `npx wrangler deploy -c wrangler.embedded.jsonc --var OPENAI_APPS_CHALLENGE:<token>` from `app/`
