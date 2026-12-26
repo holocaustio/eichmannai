@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
+import { useAccount } from '../Account/AccountProvider';
+import SignInToAsk from '../Account/SignInToAsk';
 import { useAIAssistant } from './AIAssistantProvider';
 
 // Simple markdown parser for chat messages
@@ -167,6 +169,7 @@ export function AIAssistantChat() {
     closeAssistant
   } = useAIAssistant();
 
+  const signedOut = useAccount().person === null;
   const [input, setInput] = useState('');
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -252,7 +255,8 @@ export function AIAssistantChat() {
 
       {/* Messages */}
       <div className="flex-1 overflow-y-auto px-5 py-5 space-y-5">
-        {messages.length === 0 && !isLoading && (
+        {signedOut && <div className="py-10"><SignInToAsk /></div>}
+        {!signedOut && messages.length === 0 && !isLoading && (
           <div className="text-center py-8">
             <div className="w-12 h-12 rounded-xl border border-stone-800 bg-stone-900 flex items-center justify-center mx-auto mb-4">
               <svg className="w-6 h-6 text-brass" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -332,7 +336,7 @@ export function AIAssistantChat() {
       </div>
 
       {/* Input */}
-      <form onSubmit={handleSubmit} className="p-4 border-t border-stone-800">
+      {!signedOut && <form onSubmit={handleSubmit} className="p-4 border-t border-stone-800">
         <div className="flex items-end gap-2 rounded-xl border border-stone-700 bg-stone-950/85 p-1.5 shadow-lg shadow-black/30 focus-within:border-brass/70 transition-colors">
           <textarea
             ref={inputRef}
@@ -359,7 +363,7 @@ export function AIAssistantChat() {
         <p className="text-[11px] text-stone-600 mt-2 px-1">
           Enter to send · Shift+Enter for a new line · Answers cite the transcript as [session:line]
         </p>
-      </form>
+      </form>}
     </div>
   );
 }

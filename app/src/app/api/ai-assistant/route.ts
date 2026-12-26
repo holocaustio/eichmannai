@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import OpenAI from 'openai';
+import { refuseUnlessSignedIn } from '@/lib/ask-access';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const MODEL = process.env.OPENAI_MODEL_ASSISTANT || 'o4-mini';
@@ -8,6 +9,8 @@ const MODEL = process.env.OPENAI_MODEL_ASSISTANT || 'o4-mini';
 const MAX_CONTENT_LENGTH = 150000;
 
 export async function POST(request: NextRequest) {
+  const refused = await refuseUnlessSignedIn();
+  if (refused) return refused;
   try {
     const body = await request.json();
     const { contextType, contextContent, contextTitle, messages, systemPrompt } = body;

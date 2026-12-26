@@ -17,7 +17,8 @@
     "OPENAI_MODEL": "gpt-5-nano-2025-08-07",
     "OPENAI_MODEL_ASSISTANT": "gpt-5.1"
   },
-  // Sign-in for AI agents (src/lib/agent-gate.mjs). Private: it has no public address.
+  // Sign-in for AI agents (src/lib/agent-gate.mjs) and for people (src/lib/site-accounts.ts). Private: it has no public address.
+  // People also need the secrets ACCOUNTS_CLIENT_ID and ACCOUNTS_CLIENT_SECRET (scripts/connect-site.mjs in holocaustio/auth).
   "services": [
     { "binding": "ACCOUNTS", "service": "holocaustio-auth", "entrypoint": "SiteApi", "props": { "app": "eichmann" } }
   ],

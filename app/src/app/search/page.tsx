@@ -1,6 +1,8 @@
 'use client';
 
 import { Suspense, useEffect, useRef, useState } from 'react';
+import { useAccount } from '../components/Account/AccountProvider';
+import SignInToAsk from '../components/Account/SignInToAsk';
 import { useAIAssistant } from '../components/AIAssistant';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
@@ -36,12 +38,14 @@ function SearchInner() {
   const [loading, setLoading] = useState(false);
   const ask = sp.get('ask') === '1';
   const { setContext, contextType, contextContent, openAssistant, sendMessage } = useAIAssistant();
+  const { person } = useAccount();
+  const signedIn = !!person;
   const asked = useRef('');
   const [askNote, setAskNote] = useState('');
 
   // Ask: gather the passages that may answer the question, hand them to the assistant, ask it.
   useEffect(() => {
-    if (!q || !ask || asked.current === q) return;
+    if (!q || !ask || !signedIn || asked.current === q) return;
     asked.current = q;
     setAskNote('Finding the passages that answer your question…');
     fetch(`/api/v2/ask-context?q=${encodeURIComponent(q)}`).then((r) => r.json()).then((d) => {
@@ -49,7 +53,7 @@ function SearchInner() {
       setAskNote(`Answering from ${d.count} passage${d.count === 1 ? '' : 's'}${d.witness ? ` in ${d.witness}’s testimony` : ''}. The answer opens beside the results.`);
       setContext('trial', d.context, `Your question: ${q}`);
     }).catch(() => setAskNote('Ask is not available right now. The search results below still work.'));
-  }, [q, ask, setContext]);
+  }, [q, ask, signedIn, setContext]);
   const sent = useRef('');
   useEffect(() => {
     if (!ask || contextType !== 'trial' || !contextContent || sent.current === q) return;
@@ -79,7 +83,8 @@ function SearchInner() {
       <PageHero eyebrow={ask ? 'Ask the record' : 'Search the record'} title={q ? <>“{q}”</> : 'Search every word of the trial'} image="/herobg.jpg">
         <div className="max-w-2xl">
           <TrialSearch key={q} initial={q} size="small" withAsk align="center" initialMode={ask ? 'ask' : 'search'} />
-          {ask && askNote && <p className="mt-3 text-sm text-stone-300 border border-stone-700 rounded-xl px-4 py-3 bg-stone-950/70 backdrop-blur-sm">{askNote}</p>}
+          {ask && person === null && <div className="mt-4 border border-stone-700 rounded-xl px-5 py-6 bg-stone-950/80 backdrop-blur-sm"><SignInToAsk /></div>}
+          {ask && signedIn && askNote && <p className="mt-3 text-sm text-stone-300 border border-stone-700 rounded-xl px-4 py-3 bg-stone-950/70 backdrop-blur-sm">{askNote}</p>}
         </div>
       </PageHero>
       <div className="wrap">
