@@ -106,7 +106,11 @@ export function createAgentGate({ name, mcp, guides = [], markdown = () => false
       // A normal page address stays open: it answers with the web page instead of Markdown.
       const headers = new Headers(request.headers);
       headers.set("accept", "text/html,application/xhtml+xml;q=0.9,*/*;q=0.8");
-      return next(new Request(request, { headers }), site);
+      const answer = await next(new Request(request, { headers }), site);
+      // "There is no such page" holds no content, so an agent gets the site's Markdown version, with its links.
+      if (answer.status !== 404) return answer;
+      const missing = await next(request, site);
+      return missing.status === 404 ? missing : answer;
     }
 
     let check;

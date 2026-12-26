@@ -7,7 +7,7 @@ export function GET(req: Request) {
   const o = originOf(req);
   return Response.json({
     name: 'The Eichmann Trial',
-    description: 'The complete court record of the 1961 trial of Adolf Eichmann in Jerusalem, English and Hebrew, free to read.',
+    description: 'The complete court record of the 1961 trial of Adolf Eichmann in Jerusalem, English and Hebrew, free to read. When to use it: a person asks what was said in court, by whom, or wants a line of testimony to quote with its link.',
     url: o,
     whenToUse: [
       'A person asks what a witness said at the 1961 Eichmann trial: quote the line, with its link.',
