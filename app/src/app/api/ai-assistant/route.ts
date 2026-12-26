@@ -1,21 +1,38 @@
 import { NextRequest } from 'next/server';
 import OpenAI from 'openai';
 import { refuseUnlessSignedIn } from '@/lib/ask-access';
+import { SYSTEM_PROMPTS } from '@/lib/ask-prompts';
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 const MODEL = process.env.OPENAI_MODEL_ASSISTANT || 'o4-mini';
 
 // Maximum content length to send to the API (approximately 50k tokens worth)
 const MAX_CONTENT_LENGTH = 150000;
+const MAX_MESSAGES = 20;
+const MAX_MESSAGE_LENGTH = 8000;
+
+type Turn = { role: 'user' | 'assistant'; content: string };
+
+/** The last turns of the conversation, as questions and answers only. */
+function readTurns(value: unknown): Turn[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((m): m is Turn => (m?.role === 'user' || m?.role === 'assistant') && typeof m.content === 'string')
+    .slice(-MAX_MESSAGES)
+    .map(({ role, content }) => ({ role, content: content.slice(0, MAX_MESSAGE_LENGTH) }));
+}
 
 export async function POST(request: NextRequest) {
   const refused = await refuseUnlessSignedIn();
   if (refused) return refused;
   try {
     const body = await request.json();
-    const { contextType, contextContent, contextTitle, messages, systemPrompt } = body;
+    const { contextType, contextContent } = body;
+    const contextTitle = typeof body.contextTitle === 'string' ? body.contextTitle.slice(0, 300) : '';
+    const messages = readTurns(body.messages);
+    const systemPrompt = typeof contextType === 'string' && Object.hasOwn(SYSTEM_PROMPTS, contextType) ? SYSTEM_PROMPTS[contextType] : null;
 
-    if (!contextType || !contextContent || !messages || !systemPrompt) {
+    if (!systemPrompt || typeof contextContent !== 'string' || !contextContent || !messages.length) {
       return new Response(JSON.stringify({ error: 'Missing required fields' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
