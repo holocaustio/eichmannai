@@ -26,18 +26,28 @@ const isActive = (pathname: string, item: (typeof navItems)[number]) =>
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  // See-through at the top of the page, over its photograph; solid once it scrolls or the menu opens.
+  const solid = scrolled || mobileMenuOpen;
   const onHome = pathname === '/';
 
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-stone-950/95 backdrop-blur-sm border-b border-stone-800">
+    <header className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 ${solid ? 'bg-stone-950/95 backdrop-blur-sm border-stone-800' : 'bg-transparent border-transparent'}`}>
       <div className="wrap h-16 flex items-center gap-3 sm:gap-6">
         <Link href="/" className="flex items-baseline gap-2.5 shrink-0 text-stone-100 hover:text-white">
           <span className="font-serif text-xl">The Eichmann Trial</span>
-          <span className="font-hebrew text-base text-stone-500 hidden sm:inline lg:hidden xl:inline" lang="he">משפט אייכמן</span>
+          <span className={`font-hebrew text-base ${solid ? 'text-stone-500' : 'text-stone-400'} hidden sm:inline lg:hidden xl:inline`} lang="he">משפט אייכמן</span>
         </Link>
 
         <nav aria-label="Main" className="hidden lg:flex items-center gap-5">
@@ -48,7 +58,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={on ? 'page' : undefined}
-                className={`text-sm py-1 border-b transition-colors ${on ? 'text-stone-100 border-brass' : 'text-stone-400 border-transparent hover:text-stone-100'}`}
+                className={`text-sm py-1 border-b transition-colors ${on ? 'text-stone-100 border-brass' : `${solid ? 'text-stone-400' : 'text-stone-300'} border-transparent hover:text-stone-100`}`}
               >
                 {item.label}
               </Link>
