@@ -9,6 +9,7 @@ import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { cookies, headers } from "next/headers";
 import { cache } from "react";
+import { safeNext as sitePath } from "./next";
 import { base64url, fromBase64url, readSession, sign, unsign, type AccountSession } from "./signed";
 
 export { sign, unsign, type AccountSession } from "./signed";
@@ -17,6 +18,8 @@ export type Account = {
   id: string;
   name: string;
   email: string | null;
+  /** The person has shown that the address is theirs. Missing until the accounts service is updated. */
+  emailVerified?: boolean;
   username: string | null;
   /** A guest: a name and no way to sign in again elsewhere. Only on sites that allow guests. */
   anonymous: boolean;
@@ -37,6 +40,9 @@ export type AccountsApi = {
   createGuest(input: { name: string; ageGroup?: string; language?: string }): Promise<string>;
   hasUser(id: string): Promise<boolean>;
   resumeAnonymous(userId: string): Promise<AccountSession | null>;
+  /** Emails the person, without the site learning the address. False when they have no confirmed one. */
+  notify(userId: string, kind: "memorial-received" | "memorial-published" | "memorial-declined", about: { title: string; url: string }): Promise<boolean>;
+  notifyAdmins(kind: "memorial-waiting", about: { title: string; url: string }): Promise<boolean>;
   upgradeUrl(s: AccountSession, authorize?: string): Promise<string | null>;
 };
 
@@ -104,11 +110,7 @@ export function createAccounts({ siteUrl, cookie = "hio_session", header, errorP
   }
 
   /** A path on this site, or "/" for anything else. */
-  function safeNext(next: string | null | undefined): string {
-    if (!next?.startsWith("/") || !URL.canParse(next, origin)) return "/";
-    const url = new URL(next, origin);
-    return url.origin === origin ? `${url.pathname}${url.search}${url.hash}` : "/";
-  }
+  const safeNext = (next: string | null | undefined) => sitePath(next, origin);
 
   /** Whether the accounts service answers. Nobody who only came to read is sent there while it doesn't. */
   async function reachable(): Promise<boolean> {

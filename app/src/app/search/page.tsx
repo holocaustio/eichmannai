@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import TrialSearch from '../components/TrialSearch';
 import PageHero from '../components/PageHero';
+import { askedHere, rememberAsked } from '../components/asked';
 
 type Result = { lang: string; session: number; i: number; speaker: string | null; witness: string | null; witnessName: string | null; witnessNameHe: string | null; text: string; marks: [number, number][]; href: string };
 type Data = { q: string; mode: string; alsoAs?: string[]; total: number; page: number; pageSize: number; byLang: Record<string, number>; outsideTestimony: number; witnesses: { id: string; n: number; nameEn: string; nameHe: string }[]; results: Result[]; note?: string; error?: string };
@@ -37,6 +38,10 @@ function SearchInner() {
   const [things, setThings] = useState<Item[]>([]);
   const [loading, setLoading] = useState(false);
   const ask = sp.get('ask') === '1';
+  // Which question may be sent: the one typed in this tab, or the one whose button was pressed.
+  const [confirmed, setConfirmed] = useState<{ q: string; ok: boolean } | null>(null);
+  useEffect(() => { queueMicrotask(() => setConfirmed({ q, ok: askedHere(q) })); }, [q]);
+  const mayAsk = ask && confirmed?.q === q && confirmed.ok;
   const { setContext, contextType, contextContent, openAssistant, sendMessage } = useAIAssistant();
   const { person } = useAccount();
   const signedIn = !!person;
@@ -45,7 +50,7 @@ function SearchInner() {
 
   // Ask: gather the passages that may answer the question, hand them to the assistant, ask it.
   useEffect(() => {
-    if (!q || !ask || !signedIn || asked.current === q) return;
+    if (!q || !mayAsk || !signedIn || asked.current === q) return;
     asked.current = q;
     setAskNote('Finding the passages that answer your question…');
     fetch(`/api/v2/ask-context?q=${encodeURIComponent(q)}`).then((r) => r.json()).then((d) => {
@@ -53,14 +58,14 @@ function SearchInner() {
       setAskNote(`Answering from ${d.count} passage${d.count === 1 ? '' : 's'}${d.witness ? ` in ${d.witness}’s testimony` : ''}. The answer opens beside the results.`);
       setContext('trial', d.context, `Your question: ${q}`);
     }).catch(() => setAskNote('Ask is not available right now. The search results below still work.'));
-  }, [q, ask, signedIn, setContext]);
+  }, [q, mayAsk, signedIn, setContext]);
   const sent = useRef('');
   useEffect(() => {
-    if (!ask || contextType !== 'trial' || !contextContent || sent.current === q) return;
+    if (!mayAsk || contextType !== 'trial' || !contextContent || sent.current === q) return;
     sent.current = q;
     openAssistant();
     sendMessage(q);
-  }, [ask, q, contextType, contextContent, openAssistant, sendMessage]);
+  }, [mayAsk, q, contextType, contextContent, openAssistant, sendMessage]);
 
   useEffect(() => {
     if (!q) return;
@@ -84,7 +89,10 @@ function SearchInner() {
         <div className="max-w-2xl">
           <TrialSearch key={q} initial={q} size="small" withAsk align="center" initialMode={ask ? 'ask' : 'search'} />
           {ask && person === null && <div className="mt-4 border border-stone-700 rounded-xl px-5 py-6 bg-stone-950/80 backdrop-blur-sm"><SignInToAsk /></div>}
-          {ask && signedIn && askNote && <p className="mt-3 text-sm text-stone-300 border border-stone-700 rounded-xl px-4 py-3 bg-stone-950/70 backdrop-blur-sm">{askNote}</p>}
+          {ask && signedIn && q && confirmed?.q === q && !confirmed.ok && (
+            <button onClick={() => { rememberAsked(q); setConfirmed({ q, ok: true }); }} className="mt-3 rounded-xl border border-brass px-4 py-2 text-sm text-stone-100 hover:bg-raised">Ask this question</button>
+          )}
+          {mayAsk && signedIn && askNote && <p className="mt-3 text-sm text-stone-300 border border-stone-700 rounded-xl px-4 py-3 bg-stone-950/70 backdrop-blur-sm">{askNote}</p>}
         </div>
       </PageHero>
       <div className="wrap">
