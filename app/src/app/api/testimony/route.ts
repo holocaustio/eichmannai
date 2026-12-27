@@ -342,7 +342,8 @@ export async function POST(request: NextRequest) {
   if (refused) return refused;
   try {
     const body = await request.json();
-    const { witnessName, hebrewName, raw = false } = body;
+    const { raw = false } = body;
+    const [witnessName, hebrewName] = [body.witnessName, body.hebrewName].map((name) => (typeof name === 'string' ? name.slice(0, 200) : ''));
 
     if (!witnessName && !hebrewName) {
       return NextResponse.json(
@@ -496,7 +497,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error('Testimony extraction error:', error);
     return NextResponse.json(
-      { error: 'Failed to extract testimony', details: String(error) },
+      { error: 'Failed to extract testimony' },
       { status: 500 }
     );
   }

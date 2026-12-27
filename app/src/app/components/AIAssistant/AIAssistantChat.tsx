@@ -6,7 +6,7 @@ import SignInToAsk from '../Account/SignInToAsk';
 import { useAIAssistant } from './AIAssistantProvider';
 
 // Simple markdown parser for chat messages
-function parseMarkdown(text: string): React.ReactNode[] {
+export function parseMarkdown(text: string): React.ReactNode[] {
   const elements: React.ReactNode[] = [];
   const lines = text.split('\n');
   let inCodeBlock = false;
@@ -31,6 +31,8 @@ function parseMarkdown(text: string): React.ReactNode[] {
   };
 
   const parseInline = (text: string): React.ReactNode => {
+    // The answer is text. Only the marks below become HTML.
+    text = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     // Bold
     text = text.replace(/\*\*(.+?)\*\*/g, '<strong class="text-stone-200 font-semibold">$1</strong>');
     // Italic

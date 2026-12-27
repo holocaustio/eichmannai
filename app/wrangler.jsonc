@@ -12,6 +12,8 @@
     "OPENAI_MODEL": "gpt-5-nano-2025-08-07",
     "OPENAI_MODEL_ASSISTANT": "gpt-5.1"
   },
+  // Questions to the AI per person per minute (src/lib/ask-access.ts). Cloudflare does not charge for this counter.
+  "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "4822", "simple": { "limit": 10, "period": 60 } }],
   "main": ".open-next/worker.js",
   "assets": {
     "directory": ".open-next/assets",

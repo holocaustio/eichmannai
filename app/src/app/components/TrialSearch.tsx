@@ -3,6 +3,7 @@
 // Search the trial: autocomplete over witnesses, people, places, organisations, documents,
 // named events and sessions (any spelling, English or Hebrew); Enter searches every turn.
 import { useEffect, useRef, useState } from 'react';
+import { rememberAsked } from './asked';
 import { useRouter } from 'next/navigation';
 
 type Item = { href: string; kind: string; label: string; labelHe: string | null; sub: string | null; matched: string | null };
@@ -45,7 +46,7 @@ export default function TrialSearch({ initial = '', size = 'large', autoFocus = 
 
   const go = (href: string) => { setOpen(false); router.push(href); };
   const submit = () => {
-    if (asking) { if (q.trim().length >= 3) go(`/search?q=${encodeURIComponent(q.trim())}&ask=1`); return; }
+    if (asking) { if (q.trim().length >= 3) { rememberAsked(q.trim()); go(`/search?q=${encodeURIComponent(q.trim())}&ask=1`); } return; }
     if (active >= 0 && items[active]) return go(items[active].href);
     if (q.trim().length >= 2) go(`/search?q=${encodeURIComponent(q.trim())}`);
   };

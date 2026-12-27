@@ -22,6 +22,8 @@
   "services": [
     { "binding": "ACCOUNTS", "service": "holocaustio-auth", "entrypoint": "SiteApi", "props": { "app": "eichmann" } }
   ],
+  // Questions to the AI per person per minute (src/lib/ask-access.ts). Cloudflare does not charge for this counter.
+  "ratelimits": [{ "name": "ASK_LIMIT", "namespace_id": "4823", "simple": { "limit": 10, "period": 60 } }],
   "main": "cf-worker.mjs",
   "rules": [
     {
