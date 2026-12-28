@@ -89,7 +89,8 @@ blockquote {
   position: relative;
 }
 
-blockquote::before {
+/* (.record: words from the record carry their own quotation marks) */
+blockquote:not(.record)::before {
   content: '"';
   position: absolute;
   left: -0.5em;
