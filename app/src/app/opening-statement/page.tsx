@@ -9,7 +9,7 @@ import OpeningStatementClient from './OpeningStatementClient';
 
 export const metadata: Metadata = pageMeta({
   title: 'The opening statement',
-  description: "Attorney General Gideon Hausner's opening speech at the Eichmann trial, April 1961: “I do not stand alone. With me stand six million accusers.”",
+  description: "Attorney General Gideon Hausner's opening speech at the Eichmann trial, April 1961: “I am not standing alone. With me are six million accusers.”",
   path: '/opening-statement',
 });
 

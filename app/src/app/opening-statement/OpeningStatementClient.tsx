@@ -1,61 +1,75 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { useAIAssistant } from '../components/AIAssistant';
 import { parseEntityMarkers } from '../components/EntityLink';
 import PageHero from '../components/PageHero';
+import { parseSpeech, speechParts } from '@/lib/speech';
 
 type Language = 'en' | 'he';
 
-// Helper to render text with entity links (only for English)
-function renderTextWithEntities(text: string, isEnglish: boolean, key: string) {
-  if (!isEnglish) {
-    return text;
-  }
-  return parseEntityMarkers(text, key);
+const FILES: Record<Language, string> = { en: '/data/opening-statement-en.md', he: '/data/opening-statement.md' };
+
+// Where the English transcript has a hole: what is missing, and the Hebrew words it starts at
+const MISSING: Record<string, { note: string; from: string }> = {
+  'part 6': {
+    note: 'Two chapters are missing here from the English transcript this page uses: the extermination in Poland, and in the Soviet Union and the other areas that fell to Nazi Germany. The Hebrew record has both.',
+    from: 'ההשמדה בפולין',
+  },
+  'closing words': {
+    note: 'The English transcript this page uses stops here. In the Hebrew record the speech goes on: the charges against the Accused, the evidence to come, and the closing words to the judges.',
+    from: 'אשמתו של אדולף אייכמן היא בייזום',
+  },
+};
+
+/** The words of the speech, with entity links (English), the transcript's notes, and foreign phrases. */
+function words(text: string, he: boolean, key: string): ReactNode[] {
+  return speechParts(text, he).map((p, i) => {
+    const k = `${key}-${i}`;
+    if (p.kind === 'note') return <span key={k} className="font-sans text-sm not-italic text-stone-500"> [{parseEntityMarkers(p.text, k)}]</span>;
+    if (p.kind === 'foreign') return <bdi key={k} dir="ltr">{p.text}</bdi>;
+    return <span key={k}>{he ? p.text : parseEntityMarkers(p.text, k)}</span>;
+  });
 }
 
 export default function OpeningStatementClient() {
-  const [content, setContent] = useState<string>('');
-  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState<{ language: Language; text: string } | null>(null);
+  const [failed, setFailed] = useState(false);
   const [language, setLanguage] = useState<Language>('en');
+  const [startAt, setStartAt] = useState<string | null>(null);
   const { setContext, openAssistant } = useAIAssistant();
+  const he = language === 'he';
 
   useEffect(() => {
+    let current = true; // a slower answer for the other language must not replace this one
     async function loadContent() {
-      setLoading(true);
+      setFailed(false);
       try {
-        const file = language === 'en' ? '/data/opening-statement-en.md' : '/data/opening-statement.md';
-        const res = await fetch(file);
+        const res = await fetch(FILES[language]);
+        if (!res.ok) throw new Error(`${FILES[language]}: ${res.status}`);
         const text = await res.text();
-        setContent(text);
-        
-        // Register content with AI assistant
+        if (!current) return;
+        setLoaded({ language, text });
         setContext('opening-statement', text, 'The Opening Statement');
       } catch (error) {
         console.error('Failed to load opening statement:', error);
-      } finally {
-        setLoading(false);
+        if (current) setFailed(true);
       }
     }
     loadContent();
+    return () => { current = false; };
   }, [language, setContext]);
 
-  if (loading) {
-    return (
-      <main className="min-h-screen flex items-center justify-center">
-        <div className="text-stone-500">Loading...</div>
-      </main>
-    );
-  }
+  const ready = loaded?.language === language;
+  const blocks = useMemo(() => (loaded ? parseSpeech(loaded.text) : []), [loaded]);
+  const startIndex = startAt === null ? -1 : blocks.findIndex((b) => (b.kind === 'heading' || b.kind === 'paragraph') && b.text.startsWith(startAt));
 
-  // Parse markdown content
-  const lines = content.split('\n');
-  // Find body start - skip header metadata
-  const bodyStartIndex = language === 'en' 
-    ? lines.findIndex(l => l.startsWith('## THE ATTORNEY') || l.includes('Introduction'))
-    : lines.findIndex(l => l.startsWith('## הקדמה'));
-  const bodyLines = bodyStartIndex > 0 ? lines.slice(bodyStartIndex) : lines.slice(12);
+  // coming from a gap in the English: go on reading at the same place in the Hebrew
+  useEffect(() => {
+    if (ready && startIndex >= 0) document.getElementById(`speech-${startIndex}`)?.scrollIntoView();
+  }, [ready, startIndex]);
+
+  const choose = (l: Language, from: string | null = null) => { setStartAt(from); setLanguage(l); };
 
   return (
     <main className="min-h-screen">
@@ -66,8 +80,8 @@ export default function OpeningStatementClient() {
             Ask about the opening speech
           </button>
           <div role="group" aria-label="Language" className="flex p-1 rounded-xl bg-stone-950/70 border border-stone-800">
-            <button onClick={() => setLanguage('en')} className={`px-3.5 py-1.5 text-sm rounded-lg ${language === 'en' ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>English</button>
-            <button onClick={() => setLanguage('he')} className={`px-3.5 py-1.5 text-sm rounded-lg ${language === 'he' ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>עברית</button>
+            <button aria-pressed={!he} onClick={() => choose('en')} className={`px-3.5 py-1.5 text-sm rounded-lg ${language === 'en' ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>English</button>
+            <button lang="he" aria-pressed={he} onClick={() => choose('he')} className={`px-3.5 py-1.5 text-sm rounded-lg ${he ? 'bg-brass text-stone-950' : 'text-stone-400 hover:text-stone-100'}`}>עברית</button>
           </div>
         </div>
       </PageHero>
@@ -75,8 +89,8 @@ export default function OpeningStatementClient() {
       {/* Quote Section */}
       <section className="pt-10">
         <div className="wrap"><div className="max-w-3xl mx-auto">
-          <div className="border border-stone-700 bg-raised rounded-2xl px-8 py-8" dir={language === 'he' ? 'rtl' : 'ltr'}>
-            {language === 'he' ? (
+          <div className="border border-stone-700 bg-raised rounded-2xl px-8 py-8" dir={he ? 'rtl' : 'ltr'}>
+            {he ? (
               <p className="text-stone-100 text-xl md:text-2xl leading-relaxed font-serif" dir="rtl">
                 &ldquo;במקום זה, בו אני עומד לפניכם, שופטי ישראל, ללמד קטגוריה על אדולף אייכמן – 
                 אין אני עומד יחידי; עמדי ניצבים כאן בשעה זו שישה מיליון קטגורים.&rdquo;
@@ -97,74 +111,43 @@ export default function OpeningStatementClient() {
         <div className="wrap"><div className="max-w-3xl mx-auto">
           <div 
             className="space-y-6"
-            dir={language === 'he' ? 'rtl' : 'ltr'}
-            lang={language === 'he' ? 'he' : 'en'}
+            dir={he ? 'rtl' : 'ltr'}
+            lang={he ? 'he' : 'en'}
           >
-            {bodyLines.map((line, idx) => {
-              const trimmed = line.trim();
-              const isEnglish = language === 'en';
-              if (!trimmed) return null;
-              
-              // Section headers (## in markdown)
-              if (trimmed.startsWith('## ')) {
-                const headerText = trimmed.replace('## ', '');
+            {!ready && <p className="text-stone-500 font-sans" dir="ltr">{failed ? 'The text could not be loaded. Please reload the page.' : 'Loading...'}</p>}
+            {ready && blocks.map((b, i) => {
+              const id = `speech-${i}`;
+              if (b.kind === 'missing') {
+                const gap = MISSING[b.what];
                 return (
-                  <h2 key={idx} className="font-serif text-2xl md:text-3xl text-stone-100 mt-16 mb-6 border-b border-stone-800 pb-4 first:mt-0">
-                    {renderTextWithEntities(headerText, isEnglish, `h-${idx}`)}
+                  <aside key={i} className="border border-stone-700 bg-raised rounded-2xl px-6 py-5 text-stone-300">
+                    <p>{gap?.note ?? 'Part of the speech is missing here from the transcript this page uses.'}</p>
+                    {gap && <button onClick={() => choose('he', gap.from)} className="mt-3 text-brass underline underline-offset-4 hover:text-brass-soft">Continue in the Hebrew record</button>}
+                  </aside>
+                );
+              }
+              if (b.kind === 'heading') {
+                return (
+                  <h2 key={i} id={id} className="scroll-mt-24 font-serif text-2xl md:text-3xl text-stone-100 mt-16 mb-6 border-b border-stone-800 pb-4 first:mt-0">
+                    {words(b.text, he, id)}
                   </h2>
                 );
               }
-              
-              // Part markers (skip)
-              if (trimmed.startsWith('<!-- Part')) return null;
-              if (trimmed.startsWith('(Part ')) return null;
-              if (trimmed.startsWith('SESSION No.')) {
+              if (b.kind === 'quote') {
                 return (
-                  <p key={idx} className="text-stone-500 text-sm">
-                    {trimmed}
-                  </p>
-                );
-              }
-              
-              // Blockquotes
-              if (trimmed.startsWith('> ')) {
-                const quoteText = trimmed.replace(/^>\s*/, '').replace(/^\*/, '').replace(/\*$/, '');
-                return (
-                  <blockquote key={idx} className={`border-${language === 'he' ? 'r' : 'l'}-4 border-brass/70 ${language === 'he' ? 'pr-6' : 'pl-6'} py-2 text-stone-300 italic`}>
-                    {renderTextWithEntities(quoteText, isEnglish, `q-${idx}`)}
+                  <blockquote key={i} className="record border-s-4 border-brass/70 ps-6 py-1 space-y-4 font-serif text-stone-300 leading-relaxed text-[1.1rem]">
+                    {b.paragraphs.map((lines, p) => (
+                      <p key={p}>
+                        {lines.map((l, n) => <span key={n}>{n > 0 && <br />}{words(l, he, `${id}-${p}-${n}`)}</span>)}
+                      </p>
+                    ))}
                   </blockquote>
                 );
               }
-              
-              // Bold text (already in **)
-              if (trimmed.startsWith('**') && trimmed.endsWith('**')) {
-                const boldText = trimmed.replace(/\*\*/g, '');
-                return (
-                  <p key={idx} className="text-stone-300 font-medium">
-                    {renderTextWithEntities(boldText, isEnglish, `b-${idx}`)}
-                  </p>
-                );
-              }
-              
-              // Horizontal rules
-              if (trimmed === '---') {
-                return <hr key={idx} className="border-stone-800 my-12" />;
-              }
-              
-              // End markers
-              if (trimmed.startsWith('*סוף') || trimmed.startsWith('*End')) {
-                const endText = trimmed.replace(/^\*/, '').replace(/\*$/, '');
-                return (
-                  <p key={idx} className="text-stone-600 text-center italic mt-16">
-                    {renderTextWithEntities(endText, isEnglish, `e-${idx}`)}
-                  </p>
-                );
-              }
-              
-              // Regular paragraphs
               return (
-                <p key={idx} className="font-serif text-stone-300 leading-relaxed text-[1.2rem]">
-                  {renderTextWithEntities(trimmed, isEnglish, `p-${idx}`)}
+                <p key={i} id={id} className="scroll-mt-24 font-serif text-stone-300 leading-relaxed text-[1.2rem]">
+                  {b.speaker && <strong className="text-stone-100">{b.speaker}: </strong>}
+                  {words(b.text, he, id)}
                 </p>
               );
             })}
@@ -179,7 +162,7 @@ export default function OpeningStatementClient() {
             The opening statement was delivered over Sessions 6, 7, and 8 of the trial.
           </p>
           <p className="text-stone-600 text-xs mt-2">
-            Source: {language === 'en' ? 'Nizkor Project (Wayback Machine Archive)' : 'Official Trial Transcripts, Volume 1'}
+            Source: {he ? 'The published Hebrew protocol (Israel State Archives), volume 1, pages 55 to 99' : 'The Nizkor Project transcript. Notes in [brackets] are the transcript’s own'}
           </p>
         </div>
       </section>

@@ -1,42 +1,8 @@
-# The Opening Statement
-
-**Attorney General [[PERSON:person_776|Gideon Hausner]]**
-
-**Sessions:** 6, 7, 8  
-**Date:** April 17-18, 1961  
-**Source:** Nizkor Project (Wayback Machine Archive)
-
----
-
-> "When I stand before you here, Judges of [[LOCATION:location_38|Israel]], to lead the Prosecution of [[PERSON:person_775|Adolf Eichmann]], I am not standing alone. With me are six million accusers."
-
----
-
-<!-- Part 1 -->
-
-The Trial of [[PERSON:person_775|Adolf Eichmann]] Sessions 6-7-8
-
-(Part 1 of 10)
-
----
-
-## THE ATTORNEY GENERAL'S OPENING SPEECH
-
-SESSION No. 6, 17 April 1961 (Morning)
-
-SESSION No. 7, 17 April 1961 (Afternoon)
-
-SESSION No. 8, 18 April 1961 (Morning)
-
-The Attorney General's Opening Speech was delivered over three sessions of the Court. However, it falls into eleven chapters, and for the reader's convenience it is presented in that form here.
-
-Introduction
+## Introduction
 
 When I stand before you here, Judges of [[LOCATION:location_38|Israel]], to lead the Prosecution of [[PERSON:person_775|Adolf Eichmann]], I am not standing alone. With me are six million accusers. But they cannot rise to their feet and point an accusing finger towards him who sits in the dock and cry: "I accuse." For their ashes are piled up on the hills of [[LOCATION:location_286|Auschwitz]] and the fields of [[LOCATION:location_173|Treblinka]], and are strewn in the forests of [[LOCATION:location_5|Poland]]. Their graves are scattered throughout the length and breadth of Europe. Their blood cries out, but their voice is not heard. Therefore I will be their spokesman and in their name I will unfold the awesome indictment.
 
-The history of the Jewish people is steeped in suffering and tears. "In thy blood, live!"*{*Ezekiel 16:6} is the imperative that has confronted this nation ever since it made its first appearance on the stage of history. Pharaoh in Egypt decided to "afflict them with their burdens" and to cast their sons into the river; Haman's decree was "to destroy, to slay, and to cause them to perish"; Chmielnicki slaughtered them in multitudes; they were butchered in Petlura's pogroms.
-
-Yet never, down in the entire blood-stained road travelled by this people, never since the first days of its nationhood, has any man arisen who succeeded in dealing it such grievous blows as did Hitler's iniquitous regime, and [[PERSON:person_775|Adolf Eichmann]] as its executive arm for the extermination of the Jewish people. In all human history there is no other example of a man against whom it would be possible to draw up such a bill of indictment as has been read here. The most terrible crimes of those fearful figures of barbarism and blood-lust, Genghis Khan, Attila, or Ivan the Terrible, the telling of which curdles our blood and makes our hair stand on end with horror, deeds, that have become "a proverb and a taunt"{Jeremiah 24:9} and an "everlasting abhorrence"{Daniel 12:2} to the nations - these almost seem to pale into insignificance when contrasted with the abominations, the murderous horrors, which will be presented to you in this trial.
+The history of the Jewish people is steeped in suffering and tears. "In thy blood, live!"{Ezekiel 16:6} is the imperative that has confronted this nation ever since it made its first appearance on the stage of history. Pharaoh in Egypt decided to "afflict them with their burdens" and to cast their sons into the river; Haman's decree was "to destroy, to slay, and to cause them to perish"; Chmielnicki slaughtered them in multitudes; they were butchered in Petlura's pogroms. Yet never, down in the entire blood-stained road travelled by this people, never since the first days of its nationhood, has any man arisen who succeeded in dealing it such grievous blows as did Hitler's iniquitous regime, and [[PERSON:person_775|Adolf Eichmann]] as its executive arm for the extermination of the Jewish people. In all human history there is no other example of a man against whom it would be possible to draw up such a bill of indictment as has been read here. The most terrible crimes of those fearful figures of barbarism and blood-lust, Genghis Khan, Attila, or Ivan the Terrible, the telling of which curdles our blood and makes our hair stand on end with horror, deeds, that have become "a proverb and a taunt"{Jeremiah 24:9} and an "everlasting abhorrence"{Daniel 12:2} to the nations - these almost seem to pale into insignificance when contrasted with the abominations, the murderous horrors, which will be presented to you in this trial.
 
 At the dawn of history, there were examples of wars of extermination, when one nation assaulted another with intent to destroy, when, in the storm of passion and battle, peoples were slaughtered, massacred or exiled. But only in our generation has a nation attacked an entire defenceless and peaceful population, men and women, grey-beards, children and infants, incarcerated them behind electrified fences, imprisoned them in concentration camps, and resolved to destroy them utterly.
 
@@ -60,77 +26,25 @@ Men still ask themselves, and they will certainly continue to ask in days to com
 
 Hitler, his regime and crimes, were no accidental or transient phenomenon. He did not come to power as a result merely of a unique combination of circumstances. It may be doubted whether, in general, there are accidents in human history, for historical processes are usually the product of many developments, like many streams flowing each in its own channel until they unite into a mighty river. They will come together only if their flow is in the same general direction.
 
-No doubt various events contributed to the rise of Nazism: the defeat of [[LOCATION:location_2|Germany]] in World War I; the subsequent economic difficulties; lack of leadership and futile party divisions; fratricidal strife and disunion - all these impelled the German people, discriminated and groping, to turn its eyes towards the false prophet. But Hitler would not have been able to remain in power, and to consolidate in his support all the strata of the German people, including most of the intelligentsia - to get the support of so many university professors and professional men, the civil service and the whole army - if the road to his leadership had not already been paved. Not even the oppressive regime of the concentration camps, and the atmosphere created by the terror so rapidly activated against all opposition by the hooligans of the SS and the SA, are adequate alone to explain the enthusiastic and devoted support he received from the majority of the nation, unless it had been preceded by an extensive spiritual preparation.
+No doubt various events contributed to the rise of Nazism: the defeat of [[LOCATION:location_2|Germany]] in World War I; the subsequent economic difficulties; lack of leadership and futile party divisions; fratricidal strife and disunion - all these impelled the German people, discriminated and groping, to turn its eyes towards the false prophet. But Hitler would not have been able to remain in power, and to consolidate in his support all the strata of the German people, including most of the intelligentsia - to get the support of so many university professors and professional men, the civil service and the whole army - if the road to his leadership had not already been paved. Not even the oppressive regime of the concentration camps, and the atmosphere created by the terror so rapidly activated against all opposition by the hooligans of the SS and the SA, are adequate alone to explain the enthusiastic and devoted support he received from the majority of the nation, unless it had been preceded by an extensive spiritual preparation. When we read today the declarations of the scientists, authors and journalists - including many who had not been among his adherents before - who chanted his praise and willingly gave him their support and backing, how they willingly and joyfully accepted his yoke, we must reach the conclusion, however reluctantly, that the people were ready and prepared to crown him as their leader. Professor Wilhelm Roepke of the University of [[LOCATION:location_36|Marburg]], stated this clearly at the end of World War II:
 
-When we read today the declarations of the scientists, authors and journalists - including many who had not been among his adherents before - who chanted his praise and willingly gave him their support and backing, how they willingly and joyfully accepted his yoke, we must reach the conclusion, however reluctantly, that the people were ready and prepared to crown him as their leader. Professor Wilhelm Roepke of the University of [[LOCATION:location_36|Marburg]], stated this clearly at the end of
+> "There have been Hitlers everywhere and at all times, but it is [[LOCATION:location_2|Germany]]'s shame that so miserable a figure could become her leader. In order to germinate, the seed of Nazism had to find a favourable soil: it found it in the German Reich and the Germans, such as they had become in their political, spiritual economic and social history."){The German Question, (1946), p. 96.}
 
-> World War II:
-> 
->      "There have been Hitlers everywhere and at all times,
->      but it is [[LOCATION:location_2|Germany]]'s shame that so miserable a figure
->      could become her leader. In order to germinate, the
->      seed of Nazism had to find a favourable soil: it found
->      it in the German Reich and the Germans, such as they
->      had become in their political, spiritual economic and
->      social history."){The German Question, (1946), p. 96.}
+In Goethe's "Dichtung und Wahrheit{Poetry and Truth, Part 4, Book 20}, we read his prophetic description of a demonic personality like that of Hitler:
 
-In Goethe's "Dichtung und Wahrheit{2Poetry and Truth,Part 4, Book 20}, we read his prophetic description of a demonic personality like that of Hitler:
-
-> "Against him, no union of moral forces can make a
->      successful stand. In vain will men of enlightenment
->      seek to scorn him or unmask his true character as a
->      cheat and  deceiver. The masses are drawn after him..."
+> "Against him, no union of moral forces can make a successful stand. In vain will men of enlightenment seek to scorn him or unmask his true character as a cheat and deceiver. The masses are drawn after him..."
 
 Yet it is doubtful whether in this instance the majority of "enlightened" ones tried to make such a stand. As Professor Julius Ebinghaus wrote after the War:
 
-> "The universities of [[LOCATION:location_2|Germany]] did not come forth, when
->      it was still possible to do so, to oppose openly and
->      with all their might the destruction of science and the
->      democratic state."
+> "The universities of [[LOCATION:location_2|Germany]] did not come forth, when it was still possible to do so, to oppose openly and with all their might the destruction of science and the democratic state."
 
 And here is an example. In 1937, the author and art-critic who used the pseudonym of Wolfgang Bruegge wrote in an article entitled "When I hear that Voice!" dealing with Hitler's speeches, those hysterically ranting manifestations of self-exaltation, hate, and thirst for vengeance:
 
-> "During all these last years, I have always had the
->      same experience when I heard that voice...It has always
->      seemed to me that the voice was speaking directly to
->      me. It was to me, the anonymous one among millions of
->      auditors, that it spoke. It wanted me to be better, to
->      show me the way, to make me a German. And that voice
->      insinuated itself mysteriously into the core of my
->      being. It removed the bonds behind which my ultimate
->      faith had been imprisoned. It broke through the
->      innermost doors, dissolved with its fervency all my
->      doubts, suppressed in me the faint-hearted dog and
->      awakened the hero into action."
+> "During all these last years, I have always had the same experience when I heard that voice...It has always seemed to me that the voice was speaking directly to me. It was to me, the anonymous one among millions of auditors, that it spoke. It wanted me to be better, to show me the way, to make me a German. And that voice insinuated itself mysteriously into the core of my being. It removed the bonds behind which my ultimate faith had been imprisoned. It broke through the innermost doors, dissolved with its fervency all my doubts, suppressed in me the faint-hearted dog and awakened the hero into action."
 
 What was it that voice was saying to its enthusiastic and ardent listener? It spoke of the cult of hatred and power, of [[LOCATION:location_2|Germany]]'s mission to rule peoples and nations. It spoke of battle in the spirit of Treitschke, who had preached war as a necessity for the survival of the state. It spoke of the supremacy of the Aryan race - that master race whose destiny it was to rule over all inferiors, and to institute the "New Order" in the world. So he wrote in his programmatic book Mein Kampf (page 295):
 
-> "All the human culture, all the results of art,
->      science, and technology that we see before us today,
->      are almost exclusively the creative product of the
->      Aryan. This very fact admits of the not unfounded
->      inference that he alone was the founder of all higher
->      humanity, therefore representing the prototype of all
->      that we understand by the word "man." He is the
->      Prometheus of humanity, from whose bright forehead the
->      divine spark of genius has sprung at all times, forever
->      kindling anew that fire of knowledge which illumined
->      the night of silent mysteries and thus caused man to
->      climb the path to mastery over the other beings of this
->      earth...Hence it is no accident that the first cultures
->      arose in places where the Aryan, in his encounters with
->      lower peoples, subjugated them and bent them to his
->      will...As long as he ruthlessly upheld the master
->      attitude, not only did he really remain master, but
->      also the preserver and increaser of culture...As soon
->      as the subjected people began to raise themselves up
->      and probably approached the conqueror in language, the
->      sharp dividing wall between master and servant fell.
->      The Aryan gave up the purity of his blood and,
->      therefore, lost his sojourn in the paradise which he
->      had made for himself. He became submerged in the racial
->      mixture, and gradually, more and more, lost his
->      cultural capacity..."
+> "All the human culture, all the results of art, science, and technology that we see before us today, are almost exclusively the creative product of the Aryan. This very fact admits of the not unfounded inference that he alone was the founder of all higher humanity, therefore representing the prototype of all that we understand by the word "man." He is the Prometheus of humanity, from whose bright forehead the divine spark of genius has sprung at all times, forever kindling anew that fire of knowledge which illumined the night of silent mysteries and thus caused man to climb the path to mastery over the other beings of this earth...Hence it is no accident that the first cultures arose in places where the Aryan, in his encounters with lower peoples, subjugated them and bent them to his will...As long as he ruthlessly upheld the master attitude, not only did he really remain master, but also the preserver and increaser of culture...As soon as the subjected people began to raise themselves up and probably approached the conqueror in language, the sharp dividing wall between master and servant fell. The Aryan gave up the purity of his blood and, therefore, lost his sojourn in the paradise which he had made for himself. He became submerged in the racial mixture, and gradually, more and more, lost his cultural capacity..."
 
 Hitler denied the existence of a common basis for all humanity. According to his doctrines, there is no mutual responsibility between men. In place of the injunction "And thou shalt love thy neighbour as thyself," we find "Crush him that is unlike thyself!" Instead of the ideal of human brotherhood, we have the principle of race superiority.
 
@@ -138,50 +52,11 @@ Distinguishing characteristics were assigned to the sons of the master race: the
 
 Only those whose blood was Aryan were worthy of citizenship. This was established by the [[EVENT:event_388|Nuremberg laws]]. The preface to the "Law for the Preservation of the German Blood and the German Honour" began as follows:
 
-> "Imbued with the consciousness that the purity of
->      German blood is essential to the continued existence of
->      the German people, and animated by the inflexible
->      resolve to secure the security of the German Nation for
->      all time, the Reichstag  has unanimously adopted the
->      following law..."
+> "Imbued with the consciousness that the purity of German blood is essential to the continued existence of the German people, and animated by the inflexible resolve to secure the security of the German Nation for all time, the Reichstag has unanimously adopted the following law..."
 
 Then began the campaign of fraud. It was proved that Jesus was an Aryan, in whose veins no drop of Jewish blood flowed. The scientists undertook to formulate the bases of an Aryan science. Professor Philip Lenard, Nobel Prize-winning physicist, undertook to establish a German physics "in opposition to the Jewish science represented by Einstein." According to such theoreticians of racial doctrine as Hermann Gauch and others, non-Nordic man is closer to the animals than to the human race. The believers in the racial doctrine created the concept of the "sub-man" (Untermensch) to describe those who were not Aryans. Only the Nordic peoples have the aptitudes for leadership - such was the teaching of Professor Valentin Mueller.
 
 Institutes were established in [[LOCATION:location_2|Germany]], devoted to racial research and the determination of the hierarchical pyramid of racial superiority. The Jews found themselves at the bottom of the list, followed only by the Gypsies and the Negroes.
-
----
-
-[ Previous | Index | Next ]
-
-domain: toplevel: using: footer-default.html
-
-Home · Site Map · What's New? ·
-
-Search Nizkor
-
-empty
-
-empty
-
-empty
-
-©
-
-This site is intended for educational purposes to teach about the [[EVENT:event_386|Holocaust]] and to combat hatred. Any statements or excerpts found on this site are for educational purposes only.
-
-As part of these educational purposes, Nizkor may include on this website materials, such as excerpts from the writings of racists and antisemites. Far from approving these writings, Nizkor condemns them and provides them so that its readers can learn the nature and extent of hate and antisemitic discourse. Nizkor urges the readers of these pages to condemn racist and hate speech in all of its forms and manifestations.
-
----
-
-<!-- Part 2 -->
-
-The Trial of [[PERSON:person_775|Adolf Eichmann]] Sessions 6-7-8
-
-(Part 2 of 10)
-
----
-
-Eichmann trial, [[PERSON:person_775|Adolf Eichmann]] - [[EVENT:event_386|Holocaust]] link to [[LOCATION:location_39|Nuremberg]] trial
 
 Hatred of the Jews, now called "anti-Semitism," was not invented by Hitler. It had existed for many generations. Its roots are in the disastrous dispersion of the Jews, in ignorance and prejudice, superstition and envy. Stupid people have always hated those who differ from them, those who are exceptional. But the Nazis converted anti-Semitism into a doctrine of hatred which started with hostility and culminated in murder. It was a spontaneous and irresistible development. He that gave free reign to hatred for the Jews had taken the steep path that plunged down to the "Day of Boycott" against the Jews on 1 April 1933; to the "[[EVENT:event_390|Kristallnacht]]" of 9-10 November 1938; to the "physical extermination" decision of 31 July 1941. This was the logic of events, each of which evolved from the one before, and led inevitably to its successors. The way of anti-Semitism led to [[LOCATION:location_286|Auschwitz]].
 
@@ -191,53 +66,23 @@ This object was the Jew. Hitler had other hates: the Marxists and Communists wer
 
 Anyone who reads the speeches, writings and reported conversations of Hitler is shocked at his ignorance, at his ability to describe fantasies as if they really existed, and above all at his power to persuade others of the truth of the most enormous lies. Otto Strasser, one of his supporters, who became an opponent, wrote of him:
 
-> "I have been asked many times what is the secret of
->      Hitler's extraordinary power as a speaker. I can only
->      attribute it to his uncanny intuition, which infallibly
->      diagnoses the ill from which his audience is suffering.
->      If he tries to bolster up his argument with theories or
->      quotations from books he has only imperfectly
->      understood, he scarcely rises above a very poor
->      mediocrity. But let him throw away his crutches and
->      step out boldly, speaking as the spirit moves him, and
->      he is promptly transformed into one of the greatest
->      speakers of the century..."
-> 
-> 
-> "Adolf Hitler enters a hall. He sniffs the air. For a moment
-> he gropes, feels his way, senses the atmosphere. Suddenly he
-> bursts forth...
-> 
-> 
-> 
-> "His words go like an arrow to their target, he touches
->      each private wound on the raw, liberating the mass
->      unconscious, expressing its innermost aspirations,
->      telling it what it most wants to hear."{Hitler and I,
->      pp. 74-7}
+> "I have been asked many times what is the secret of Hitler's extraordinary power as a speaker. I can only attribute it to his uncanny intuition, which infallibly diagnoses the ill from which his audience is suffering. If he tries to bolster up his argument with theories or quotations from books he has only imperfectly understood, he scarcely rises above a very poor mediocrity. But let him throw away his crutches and step out boldly, speaking as the spirit moves him, and he is promptly transformed into one of the greatest speakers of the century..."
 
-And Hitler did in fact liberate the hatred of the Jew which was in the hearts of large sections of the German people, intensify it and stimulate it into greater activity. The germ of anti-Semitism was already there; he fed it with appropriate conditions and transformed it into the source of an epidemic. For the purposes of Nazi [[LOCATION:location_2|Germany]]'s internal policy the Jew was a convenient object of hatred; he was weak and defenceless. The world outside remained silent when he was persecuted, and contented itself with verbal reactions that did little harm. The Jew was pilloried as a supporter of Communism - and therefore an enemy of the German people. In the same breath he was accused of being a capitalist - and therefore an enemy of the workers. National- Socialism had found an object of hostility appropriate to both halves of its name, and it set him up as a target for both national enemy and class hatred. The Jew was also a ready target through which the attention of the public could be diverted from other problems. This too was an age-old weapon which had been used by many anti-Semites down the ages. On this point we shall find the Accused saying:
+"Adolf Hitler enters a hall. He sniffs the air. For a moment he gropes, feels his way, senses the atmosphere. Suddenly he bursts forth...
 
-> "The Jewish Question was a welcome tactic to divert
->      attention from other reverses...Whenever any
->      difficulties of another sort arose, they took flight,
->      at least at this time, to the Jewish Question, and
->      immediately the diversion was created. This was done
->      not only by Hitler himself, not only by the Gauleiters;
->      this was the practice of every one among the so-called
->      high leadership."
+> "His words go like an arrow to their target, he touches each private wound on the raw, liberating the mass unconscious, expressing its innermost aspirations, telling it what it most wants to hear."{Hitler and I, pp. 74-7}
+
+And Hitler did in fact liberate the hatred of the Jew which was in the hearts of large sections of the German people, intensify it and stimulate it into greater activity. The germ of anti-Semitism was already there; he fed it with appropriate conditions and transformed it into the source of an epidemic. For the purposes of Nazi [[LOCATION:location_2|Germany]]'s internal policy the Jew was a convenient object of hatred; he was weak and defenceless. The world outside remained silent when he was persecuted, and contented itself with verbal reactions that did little harm. The Jew was pilloried as a supporter of Communism - and therefore an enemy of the German people. In the same breath he was accused of being a capitalist - and therefore an enemy of the workers. National-Socialism had found an object of hostility appropriate to both halves of its name, and it set him up as a target for both national enemy and class hatred. The Jew was also a ready target through which the attention of the public could be diverted from other problems. This too was an age-old weapon which had been used by many anti-Semites down the ages. On this point we shall find the Accused saying:
+
+> "The Jewish Question was a welcome tactic to divert attention from other reverses...Whenever any difficulties of another sort arose, they took flight, at least at this time, to the Jewish Question, and immediately the diversion was created. This was done not only by Hitler himself, not only by the Gauleiters; this was the practice of every one among the so-called high leadership."
 
 A confused and blinded world was not alarmed by this campaign of hatred and the denial of human rights. It did not understand that the persecution of the Jews was only the beginning of an onslaught on the entire world. The man whose henchmen howled the infamous words, "When Jewish blood spurts from the knife Then all goes doubly well!" (Wenn das Judenblut vom Messer spritzt - Dann geht's nochmal so gut!). The same man would soon, by a natural development and led by the same master-feeling of hate, proclaim that all the cities of [[LOCATION:location_43|England]] would be subjected to the same fate as bombed Coventry.
 
-In order to complete the picture, we should point out that there were in [[LOCATION:location_2|Germany]] tens of thousands of scientists and ecclesiastics, statesmen and authors and ordinary people, who dared to help the Jews, to raise their heads in opposition to the iniquitous regime, and even to rebel against it, and among them were men whose names were famous in German science and culture. Thousands of opponents of the bloody regime were imprisoned and were later destined to suffer greatly in concentration camps before the Nazi monster was beheaded. Thousands of these died without seeing the day of victory. Hundreds of ecclesiastics were arrested and imprisoned.
-
-There were also examples of personal bravery - like that of the priest who was sent by Eichmann to a concentration camp for intervening openly on behalf of the Jews. There were Germans who concealed Jews and shared their rations with them and who at the risk of their lives helped them to hide or obtain "Aryan" papers, and there were others who maintained an anti-Hitler underground. During the War there were Germans who protested to Hitler at the disgrace the [[ORGANIZATION:org_344|Gestapo]] was bringing on the German people by acting like beasts of prey, as they described the extermination of the Jews. There were also soldiers who tried to frustrate the killings by direct intervention.
+In order to complete the picture, we should point out that there were in [[LOCATION:location_2|Germany]] tens of thousands of scientists and ecclesiastics, statesmen and authors and ordinary people, who dared to help the Jews, to raise their heads in opposition to the iniquitous regime, and even to rebel against it, and among them were men whose names were famous in German science and culture. Thousands of opponents of the bloody regime were imprisoned and were later destined to suffer greatly in concentration camps before the Nazi monster was beheaded. Thousands of these died without seeing the day of victory. Hundreds of ecclesiastics were arrested and imprisoned. There were also examples of personal bravery - like that of the priest who was sent by Eichmann to a concentration camp for intervening openly on behalf of the Jews. There were Germans who concealed Jews and shared their rations with them and who at the risk of their lives helped them to hide or obtain "Aryan" papers, and there were others who maintained an anti-Hitler underground. During the War there were Germans who protested to Hitler at the disgrace the [[ORGANIZATION:org_344|Gestapo]] was bringing on the German people by acting like beasts of prey, as they described the extermination of the Jews. There were also soldiers who tried to frustrate the killings by direct intervention.
 
 But after all is said and done, these were a small minority. The decisive majority of the German people made peace with the new regime and were phlegmatic witnesses of the most terrible crime ever perpetrated in human history. And when Goebbels, the Nazi Propaganda Minister, made a public bonfire of the creations of men of the spirit, Jewish and non-Jewish - the works of such men as Heinrich Heine, Thomas Mann, Wassermann, Einstein, Freud, Upton Sinclair, H.G. Wells, Zola, Havelock Ellis, and scores of others, because they were "in opposition to the German spirit," he proclaimed:
 
-> "Now the soul of the German people can again express
->      itself. These flames not only illuminate the final end
->      of an old era; they also light up the new."
+> "Now the soul of the German people can again express itself. These flames not only illuminate the final end of an old era; they also light up the new."
 
 The majority of German intellectuals were ready to warm themselves at those bonfires, and to accept as their spiritual guide the false glitter of these flames.
 
@@ -251,17 +96,7 @@ Even the loathsome "blood libel," long banned by popes and kings, was revived. I
 
 Himmler proposed to Kaltenbrunner the setting up of a special radio station for the spread of anti-Semitism, beamed towards [[LOCATION:location_43|England]] and the [[LOCATION:location_68|United States]], over which material from the Stuermer would be broadcast.
 
-> "In addition," he wrote, "personnel should immediately
->      be allocated to follow up notices published by the
->      police and courts in [[LOCATION:location_43|England]] so that we may be able
->      through our transmitter to broadcast notices to the
->      effect that, in such and such a place, a child is
->      missing, who was murdered of course by the Jews, for
->      ritual purposes." "In my opinion," he added, "we can,
->      in general, make immeasurable progress in setting in
->      motion powerful anti-Semitic propaganda in the English
->      language, and perhaps also in Russian, by using the
->      accusation of ritual murder."
+> "In addition," he wrote, "personnel should immediately be allocated to follow up notices published by the police and courts in [[LOCATION:location_43|England]] so that we may be able through our transmitter to broadcast notices to the effect that, in such and such a place, a child is missing, who was murdered of course by the Jews, for ritual purposes." "In my opinion," he added, "we can, in general, make immeasurable progress in setting in motion powerful anti-Semitic propaganda in the English language, and perhaps also in Russian, by using the accusation of ritual murder."
 
 But let us not anticipate events. On 30 January 1933, Hindenburg gave the rule of [[LOCATION:location_2|Germany]] over into Hitler's hands. Did the old man know what he was doing to his people and the world? After swearing in the members of the new government he said to them: "And now, gentlemen: Forward, with the help of God!" [[LOCATION:location_2|Germany]] did indeed stride forward - towards war, horror and shame.
 
@@ -273,7 +108,7 @@ After the Nazis had succeeded in using anti-Semitism as an important instrument 
 
 Wherever the Nazi conqueror set foot, there awaited him a prepared group of adventurers, traitors to their country, underworld characters - sometimes plain assassins, who cast lustful eyes on Jewish property and lent their unclean hands to the destructive work. Wherever the German legions trod, they introduced the suppression of human freedom and whipped up Jew-hatred.
 
-Anti-Semitism became an excellent article of "export," to be sown everywhere and cultivated by German ambassadors and representatives abroad. We shall see during this trial how the Nazis used the deliberate fanning of anti-Jewish hostility and agitation in order to form Fascist parties in various countries, to facilitate their work of undermining the independence of peoples and states, and to prepare the Fifth Column which was at their disposal in all the countries they conquered. This Fifth Column was always anti- Semitic and it was organized and developed by exploiting hatred of the Jew. Acceptance of Nazi doctrine and a deliberate, carefully fostered anti-Semitism came to be one and the same thing throughout the entire range of movements developed by the Reich: the Nasjonal Samling, Quisling's party in [[LOCATION:location_29|Norway]]; Mussert's NSB in Holland; the Croix de Feux in [[LOCATION:location_30|France]]; the Degrelle movement in [[LOCATION:location_21|Belgium]]; Hlinka's party in [[LOCATION:location_84|Slovakia]]; Pavelic's Ustasa in [[LOCATION:location_85|Croatia]]; the [[ORGANIZATION:org_360|Iron Guard]] in Rumania; Szalasi's Arrow-Cross in [[LOCATION:location_24|Hungary]]; the Ukrainska Povstanskaja Armyia in the [[LOCATION:location_12|Ukraine]]; the Perkonkrust in [[LOCATION:location_8|Latvia]]; theDNAS in [[LOCATION:location_11|Belorussia]]; and others. All were fascist, all totalitarian, all anti-Semitic.
+Anti-Semitism became an excellent article of "export," to be sown everywhere and cultivated by German ambassadors and representatives abroad. We shall see during this trial how the Nazis used the deliberate fanning of anti-Jewish hostility and agitation in order to form Fascist parties in various countries, to facilitate their work of undermining the independence of peoples and states, and to prepare the Fifth Column which was at their disposal in all the countries they conquered. This Fifth Column was always anti-Semitic and it was organized and developed by exploiting hatred of the Jew. Acceptance of Nazi doctrine and a deliberate, carefully fostered anti-Semitism came to be one and the same thing throughout the entire range of movements developed by the Reich: the Nasjonal Samling, Quisling's party in [[LOCATION:location_29|Norway]]; Mussert's NSB in Holland; the Croix de Feux in [[LOCATION:location_30|France]]; the Degrelle movement in [[LOCATION:location_21|Belgium]]; Hlinka's party in [[LOCATION:location_84|Slovakia]]; Pavelic's Ustasa in [[LOCATION:location_85|Croatia]]; the [[ORGANIZATION:org_360|Iron Guard]] in Rumania; Szalasi's Arrow-Cross in [[LOCATION:location_24|Hungary]]; the Ukrainska Povstanskaja Armyia in the [[LOCATION:location_12|Ukraine]]; the Perkonkrust in [[LOCATION:location_8|Latvia]]; the DNAS in [[LOCATION:location_11|Belorussia]]; and others. All were fascist, all totalitarian, all anti-Semitic.
 
 Ribbentrop, the Minister for Foreign Affairs, laboured to set up an anti-Semitic International as a vanguard of corruption among all the nations, to pave the way for the armies of conquest. Anti-Semitism in the hands of the Nazis was a weapon no less efficient and deadly than their cannon, bombers, submarines and the rest of the death-dealing weapons which they brought into operation against peoples and lands.
 
@@ -281,64 +116,23 @@ In the end, the military pride of [[LOCATION:location_2|Germany]] was defeated, 
 
 Even on the verge of defeat in World War II, when the balance of the scales was moving towards the side of the Allies, when the Red Army had forced the retreat of the Germans from most of the conquests in the East, when the forces of the West had brought about the surrender of [[LOCATION:location_19|Italy]], when the greatest expeditionary force in history was preparing in the British Isles for a mighty invasion in the fateful summer of 1944, when the cities of [[LOCATION:location_2|Germany]] itself had been in part reduced to ruins - in April of that same year, the German Foreign Ministry convened a meeting of diplomats in the European capitals for a consultation on ways and means of strengthening Jew-hatred in the world. At this meeting, Ambassador Schleier gave an account of the progress of anti-Semitism in [[LOCATION:location_43|England]] and the [[LOCATION:location_68|United States]]; suggested lines of action for the future; emphasized that the spread of anti-Semitism was one of Nazi [[LOCATION:location_2|Germany]]'s military aims; and declared that the extermination of the Jews in the East had already deprived Jewry of her biological reserves - though Judaism still existed in the [[LOCATION:location_6|Soviet Union]], [[LOCATION:location_43|England]] and the [[LOCATION:location_68|United States]]. In his conclusion he said:
 
-> "Not only in [[LOCATION:location_2|Germany]] but also throughout the world, the
->      problem of the Jews must find its solution."
+> "Not only in [[LOCATION:location_2|Germany]] but also throughout the world, the problem of the Jews must find its solution."
 
-The assembled diplomats then went on to a detailed discussion of the next steps to be taken to disseminate Jew- hatred, by means of literature, caricatures, films and the Press. The activities for each country were planned in accordance with its special circumstances. The Slovakians must be told that the Jews were identical with Bolshevik [[LOCATION:location_10|Russia]], and they should be offered, in place of the Pan-Slavic idea, the ideal of Pan-anti-Semitism. In [[LOCATION:location_48|Turkey]], The Protocols of the Elders of Zion would be distributed. As for [[LOCATION:location_43|England]] and the [[LOCATION:location_68|United States]], the ether waves should be flooded with improved radio propaganda. In [[LOCATION:location_30|France]], the activities of the Anti-Jewish Institute and the exhibitions should be expanded. Propaganda pamphlets should be sent to [[LOCATION:location_53|Switzerland]]; the Italians told that the Jews deal on the black market, and the Swedes sent postcards with anti-Jewish jokes. Thus the Nazis tried to accomplish through anti- Semitism what they could not achieve by force of arms.
+The assembled diplomats then went on to a detailed discussion of the next steps to be taken to disseminate Jew-hatred, by means of literature, caricatures, films and the Press. The activities for each country were planned in accordance with its special circumstances. The Slovakians must be told that the Jews were identical with Bolshevik [[LOCATION:location_10|Russia]], and they should be offered, in place of the Pan-Slavic idea, the ideal of Pan-anti-Semitism. In [[LOCATION:location_48|Turkey]], The Protocols of the Elders of Zion would be distributed. As for [[LOCATION:location_43|England]] and the [[LOCATION:location_68|United States]], the ether waves should be flooded with improved radio propaganda. In [[LOCATION:location_30|France]], the activities of the Anti-Jewish Institute and the exhibitions should be expanded. Propaganda pamphlets should be sent to [[LOCATION:location_53|Switzerland]]; the Italians told that the Jews deal on the black market, and the Swedes sent postcards with anti-Jewish jokes. Thus the Nazis tried to accomplish through anti-Semitism what they could not achieve by force of arms.
 
 There is a Hebrew saying: "The wicked, even at the gate of Hell, do not repent." In April, 1945, at the moment of his death agonies, when the Soviet cannon were thundering in the streets of [[LOCATION:location_1|Berlin]], when Hitler sat imprisoned in the cellar of the Reichskanzlei, his entire world in ruins and his country stricken, over the corpses of six million Jews - at that moment, the Fuerer wrote his political last will and testament. He bequeathed to his people the injunction of eternal hatred for the Jews, and he concluded: "Above all, I enjoin the leaders of the government and the people to uphold the racial laws to the limit and to resist mercilessly the poisoner of all nations, international Jewry."
 
 Even from beyond the grave, Hitler was still trying to sow the seeds of hatred and destruction for the Jewish people.
 
----
-
-[ Previous | Index | Next ]
-
-domain: toplevel: using: footer-default.html
-
-Home · Site Map · What's New? ·
-
-Search Nizkor
-
-empty
-
-empty
-
-empty
-
-©
-
-This site is intended for educational purposes to teach about the [[EVENT:event_386|Holocaust]] and to combat hatred. Any statements or excerpts found on this site are for educational purposes only.
-
-As part of these educational purposes, Nizkor may include on this website materials, such as excerpts from the writings of racists and antisemites. Far from approving these writings, Nizkor condemns them and provides them so that its readers can learn the nature and extent of hate and antisemitic discourse. Nizkor urges the readers of these pages to condemn racist and hate speech in all of its forms and manifestations.
-
----
-
-<!-- Part 3 -->
-
-The Trial of [[PERSON:person_775|Adolf Eichmann]] Sessions 6-7-8
-
-(Part 3 of 10)
-
----
-
-Eichmann trial, [[PERSON:person_775|Adolf Eichmann]] - [[EVENT:event_386|Holocaust]] link to [[LOCATION:location_39|Nuremberg]] trial
-
-The SS, the SD and the [[ORGANIZATION:org_344|Gestapo]]
+## The SS, the SD and the [[ORGANIZATION:org_344|Gestapo]]
 
 The persecution of the Jews in [[LOCATION:location_2|Germany]], in the occupied and satellite countries was part of the official policy of the Nazi State and Party. The official institutions of the Reich, including the Foreign Ministry, the Propaganda Ministry and even the Army, were utilized for the purpose. But the chief tools created by the Nazi Party to dominate [[LOCATION:location_2|Germany]] and to impose a reign of terror on the occupied territories were three criminal organizations: the SS, the SD and the [[ORGANIZATION:org_344|Gestapo]], to all three of which Eichmann belonged.
 
 At its inception in 1921, the National-Socialist Party set up the Storm Troopers, the Sturmabteilung (SA), which was the executive arm of the propaganda machine. It was these who spread the idea of Lebensraum - living space; these who supplied the ruffians who instigated street brawls and quarrels in saloons. When the Nazis took over the government they were also used to suppress opponents and imprison them in concentration camps.
 
-The SS (Schutzstaffel) was set up in 1925 as the elite of the SA. Its initial aim, at least formally, was to serve as a personal guard for Hitler and other leaders; but very quickly the SS was transformed into an instrument for complete domination over the Party - later over the Reich, and finally over the whole of conquered Europe. The SS was an "order" set up for a special purpose. Its chief, [[PERSON:person_478|Heinrich Himmler]], organized it with deliberate care, so that it might be a powerful fist to strike and subjugate every opponent or rebel. Hence, only picked men were accepted for service in the organization; they were the choicest elite.
+The SS (Schutzstaffel) was set up in 1925 as the elite of the SA. Its initial aim, at least formally, was to serve as a personal guard for Hitler and other leaders; but very quickly the SS was transformed into an instrument for complete domination over the Party - later over the Reich, and finally over the whole of conquered Europe. The SS was an "order" set up for a special purpose. Its chief, [[PERSON:person_478|Heinrich Himmler]], organized it with deliberate care, so that it might be a powerful fist to strike and subjugate every opponent or rebel. Hence, only picked men were accepted for service in the organization; they were the choicest elite. When Himmler was appointed Reichsfuehrer SS, that is, the director of the organization, it had only 280 members. At the outbreak of the War, it numbered about a quarter of a million, who received military training and were organized in para-military units. Later, Himmler set up the Armed SS ([[ORGANIZATION:org_307|Waffen]] SS), which were select military units to serve as counterweight against the ordinary German Army, in case the latter ever showed signs of faltering in its loyalty to the Fuehrer. Thus Himmler created a powerful organization, having its own army, with its own stores of weapons and ammunition, an independent economy, and even separate laws and its own judicial processes. These were the most faithful of the faithful whose duty it was to fortify the rule of the idol Hitler, and of Himmler, his high priest.
 
-When Himmler was appointed Reichsfuehrer SS, that is, the director of the organization, it had only 280 members. At the outbreak of the War, it numbered about a quarter of a million, who received military training and were organized in para- military units. Later, Himmler set up the Armed SS ([[ORGANIZATION:org_307|Waffen]] SS), which were select military units to serve as counterweight against the ordinary German Army, in case the latter ever showed signs of faltering in its loyalty to the Fuehrer. Thus Himmler created a powerful organization, having its own army, with its own stores of weapons and ammunition, an independent economy, and even separate laws and its own judicial processes. These were the most faithful of the faithful whose duty it was to fortify the rule of the idol Hitler, and of Himmler, his high priest.
-
-That satanic force which was Nazism constructed its own instruments of rule with great thoroughness and fiendish cunning. It also set up an internal Party organization (Sicherheitsdienst des Reichsfuehrers SS), known as the SD. For external consumption, it was described as "the brain of the Party of the State." But very soon it became an internal espionage and detective organization which did not balk at any means for achieving its purposes. Heydrich, who organized and commanded that service, always contended: "One must know as much as possible about people." For that purpose a Party intelligence network was set up which included confidential agents (V-Leute), ordinary agents (A-Leute), informers (Z-Leute), casual employees (H-Leute), and doubtful informants (U-Leute). They were happy to receive any information whatsoever about economic developments, social life, politics and, especially, about the private lives of Party members.
-
-Heydrich wanted to know every possible detail about the members of the Party and their opponents, everything related to their character and weaknesses; their hobbies and habits; scandals in which they had been involved; their personal desires and love life; the places they frequented; the expenditures and income of industrial firms, the movements of bank deposits - in brief, every item that might possibly be exploited, in one way or another, against a man or an institution, especially if it might be used as a threat for purposes of blackmail. All this was patiently and thoroughly recorded in an enormous personal filing system that used about 100,000 regularly employed agents, detectives and informers.
-
-Nothing in the most intimate lives of all the leaders of the Reich, and afterwards of the leaders and administrators of the whole of Europe, escaped the vigilance of the SD. Clearly, such an instrument soon became a weapon of great strength.
+That satanic force which was Nazism constructed its own instruments of rule with great thoroughness and fiendish cunning. It also set up an internal Party organization (Sicherheitsdienst des Reichsfuehrers SS), known as the SD. For external consumption, it was described as "the brain of the Party of the State." But very soon it became an internal espionage and detective organization which did not balk at any means for achieving its purposes. Heydrich, who organized and commanded that service, always contended: "One must know as much as possible about people." For that purpose a Party intelligence network was set up which included confidential agents (V-Leute), ordinary agents (A-Leute), informers (Z-Leute), casual employees (H-Leute), and doubtful informants (U-Leute). They were happy to receive any information whatsoever about economic developments, social life, politics and, especially, about the private lives of Party members. Heydrich wanted to know every possible detail about the members of the Party and their opponents, everything related to their character and weaknesses; their hobbies and habits; scandals in which they had been involved; their personal desires and love life; the places they frequented; the expenditures and income of industrial firms, the movements of bank deposits - in brief, every item that might possibly be exploited, in one way or another, against a man or an institution, especially if it might be used as a threat for purposes of blackmail. All this was patiently and thoroughly recorded in an enormous personal filing system that used about 100,000 regularly employed agents, detectives and informers. Nothing in the most intimate lives of all the leaders of the Reich, and afterwards of the leaders and administrators of the whole of Europe, escaped the vigilance of the SD. Clearly, such an instrument soon became a weapon of great strength.
 
 When the Nazis came to power, a clash between the SS and the SA was inevitable. Once Hitler had proclaimed that the two pillars of his regime were the State and the Party, it was clear that only one of the two Party organs could be the central core of the Party pillar. Himmler had no difficulty in defeating the SA, and the notorious purge of 1934 took place, in which its leaders were assassinated. Himmler's mastery over the Party was now absolute.
 
@@ -352,112 +146,21 @@ The SS expanded and developed into a distinct and independent body which dominat
 
 The International Military Tribunal at [[LOCATION:location_39|Nuremberg]], whose decision in this matter is binding upon us according to our Law, stated the following in its judgment:
 
-> "The creation of the RSHA represented the
->      formalization, at the top level, of the relationship
->      under which the SD served as the intelligence agency
->      for the Security Police. A similar coordination existed
->      in the local offices. Within [[LOCATION:location_2|Germany]] and the areas that
->      were incorporated in the Reich for the purpose of civil
->      administration, the local offices of the [[ORGANIZATION:org_344|Gestapo]],
->      [[ORGANIZATION:org_338|Criminal Police]], and SD were formally separate. They
->      were subject to coordination by inspectors of the
->      [[ORGANIZATION:org_327|Security Police and SD]] on the staffs of the local
->      Higher SS and Police leaders, however, and one of the
->      principal functions of the local SD units was to serve
->      as the intelligence agency for the local [[ORGANIZATION:org_344|Gestapo]] units.
->      In the occupied territories the formal relationship
->      between local units of the [[ORGANIZATION:org_344|Gestapo]], [[ORGANIZATION:org_338|Criminal Police]] and
->      SD was slightly closer. They were organized into local
->      units of the [[ORGANIZATION:org_327|Security Police and SD]] and were under the
->      control of both the RSHA and of the Higher SS and
->      Police Leader who was appointed by Himmler to serve on
->      the staff of the occupying authority. Originally, one
->      of the primary functions of the [[ORGANIZATION:org_344|Gestapo]] was the
->      prevention of any political opposition to the Nazi
->      regime, a function which it performed with the
->      assistance of the SD. The [[ORGANIZATION:org_344|Gestapo]] and the SD also dealt
->      with charges of treason and with questions related to
->      the press, the Churches, and the Jews. As the Nazi
->      programme of anti-Semitic persecution increased in
->      intensity, the role played by these groups became
->      increasingly important...
->      
-> 
-> "The [[ORGANIZATION:org_344|Gestapo]] and the SD were used for purposes which
->      were criminal under the Charter, involving the
->      persecution and extermination of the Jews, brutalities
->      and killings in concentration camps, excesses in the
->      administration of occupied territories, the
->      administration of the slave labour programme and the
->      mistreatment and murder of prisoners of war. In dealing
->      with the [[ORGANIZATION:org_344|Gestapo]] the Tribunal includes all executive
->      and administrative officials of Amt IV of the RSHA...
-> 
-> 
-> 
-> "The Tribunal declares to be criminal within the
->      meaning of the Charter the group composed of those
->      members of the [[ORGANIZATION:org_344|Gestapo]] and SD holding the positions
->      enumerated in the preceding paragraph who became or
->      remained members of the organization with knowledge
->      that it was being used for the commission of acts
->      declared criminal by Article 6 of the Charter, or who
->      were personally implicated as members of the
->      organization in the commission of such crimes."{Trial
->      of the Major War Criminals before the International
->      Military Tribunal, [[LOCATION:location_39|Nuremberg]], 14 Nov. 1945-1 Oct. 1946,
->      Vol. I, pp. 263, 267-268; and see Section 3 of the
->      Nazis and Nazi Collaborators (Punishment) Law, 5710-
->      1950 - Editor.}
+> "The creation of the RSHA represented the formalization, at the top level, of the relationship under which the SD served as the intelligence agency for the Security Police. A similar coordination existed in the local offices. Within [[LOCATION:location_2|Germany]] and the areas that were incorporated in the Reich for the purpose of civil administration, the local offices of the [[ORGANIZATION:org_344|Gestapo]], [[ORGANIZATION:org_338|Criminal Police]], and SD were formally separate. They were subject to coordination by inspectors of the [[ORGANIZATION:org_327|Security Police and SD]] on the staffs of the local Higher SS and Police leaders, however, and one of the principal functions of the local SD units was to serve as the intelligence agency for the local [[ORGANIZATION:org_344|Gestapo]] units. In the occupied territories the formal relationship between local units of the [[ORGANIZATION:org_344|Gestapo]], [[ORGANIZATION:org_338|Criminal Police]] and SD was slightly closer. They were organized into local units of the [[ORGANIZATION:org_327|Security Police and SD]] and were under the control of both the RSHA and of the Higher SS and Police Leader who was appointed by Himmler to serve on the staff of the occupying authority. Originally, one of the primary functions of the [[ORGANIZATION:org_344|Gestapo]] was the prevention of any political opposition to the Nazi regime, a function which it performed with the assistance of the SD. The [[ORGANIZATION:org_344|Gestapo]] and the SD also dealt with charges of treason and with questions related to the press, the Churches, and the Jews. As the Nazi programme of anti-Semitic persecution increased in intensity, the role played by these groups became increasingly important...
+>
+> "The [[ORGANIZATION:org_344|Gestapo]] and the SD were used for purposes which were criminal under the Charter, involving the persecution and extermination of the Jews, brutalities and killings in concentration camps, excesses in the administration of occupied territories, the administration of the slave labour programme and the mistreatment and murder of prisoners of war. In dealing with the [[ORGANIZATION:org_344|Gestapo]] the Tribunal includes all executive and administrative officials of Amt IV of the RSHA...
+>
+> "The Tribunal declares to be criminal within the meaning of the Charter the group composed of those members of the [[ORGANIZATION:org_344|Gestapo]] and SD holding the positions enumerated in the preceding paragraph who became or remained members of the organization with knowledge that it was being used for the commission of acts declared criminal by Article 6 of the Charter, or who were personally implicated as members of the organization in the commission of such crimes."{Trial of the Major War Criminals before the International Military Tribunal, [[LOCATION:location_39|Nuremberg]], 14 Nov. 1945-1 Oct. 1946, Vol. I, pp. 263, 267-268; and see Section 3 of the Nazis and Nazi Collaborators (Punishment) Law, 5710-1950 - Editor.}
 
 And this is what the International Military Tribunal said about the SS:
 
-> "The SS was even a more general participant in the
->      commission of war crimes and crimes against humanity...
->      
-> 
-> "The SS played a particularly significant role in the
->      persecution of the Jews...
-> 
-> 
-> 
-> "It is impossible to single out any one portion of the
->      SS which was not involved in these criminal activities.
->      The Allgemeine SS was an active participant in the
->      persecution of the Jews and was used as a source of
->      concentration camp guards. Units of the [[ORGANIZATION:org_307|Waffen]] SS were
->      directly involved in the killing of prisoners of war
->      and the atrocities in occupied countries. It supplied
->      personnel for the Einsatzgruppen (Special Operational
->      Units) and had command over the concentration camp
->      guards after its absorption of the Totenkopf SS, which
->      originally controlled the system. Various SS Police
->      units were also widely used in the atrocities in
->      occupied countries and the extermination of the Jews
->      there. The SS central organization supervised the
->      activities of these various formations and was
->      responsible for such special projects as the human
->      experiments and "[[EVENT:event_389|final solution]]" of the Jewish
->      question.
-> 
-> 
-> 
-> "In dealing with the SS the Tribunal includes all
->      persons who had been officially accepted as members of
->      the SS, including the members of the Allgemeine SS,
->      members of the [[ORGANIZATION:org_307|Waffen]] SS, members of the SS-
->      Totenkopfverbaende and the members of any of the
->      different police forces who were members of the SS.
->      "The Tribunal declares to be criminal within the
->      meaning of the Charter the group composed of those
->      persons who had been officially accepted as members of
->      the SS as enumerated in the preceding paragraph, who
->      became or remained members of the organization with
->      knowledge that it was being used for the commission of
->      acts declared criminal by Article 6 of the Charter or
->      who were personally implicated as members of the
->      organization in the commission of such crimes."{Ibid.,
->      pp. 270, 271, 273.}
+> "The SS was even a more general participant in the commission of war crimes and crimes against humanity...
+>
+> "The SS played a particularly significant role in the persecution of the Jews...
+>
+> "It is impossible to single out any one portion of the SS which was not involved in these criminal activities. The Allgemeine SS was an active participant in the persecution of the Jews and was used as a source of concentration camp guards. Units of the [[ORGANIZATION:org_307|Waffen]] SS were directly involved in the killing of prisoners of war and the atrocities in occupied countries. It supplied personnel for the Einsatzgruppen (Special Operational Units) and had command over the concentration camp guards after its absorption of the Totenkopf SS, which originally controlled the system. Various SS Police units were also widely used in the atrocities in occupied countries and the extermination of the Jews there. The SS central organization supervised the activities of these various formations and was responsible for such special projects as the human experiments and "[[EVENT:event_389|final solution]]" of the Jewish question.
+>
+> "In dealing with the SS the Tribunal includes all persons who had been officially accepted as members of the SS, including the members of the Allgemeine SS, members of the [[ORGANIZATION:org_307|Waffen]] SS, members of the SS-Totenkopfverbaende and the members of any of the different police forces who were members of the SS. "The Tribunal declares to be criminal within the meaning of the Charter the group composed of those persons who had been officially accepted as members of the SS as enumerated in the preceding paragraph, who became or remained members of the organization with knowledge that it was being used for the commission of acts declared criminal by Article 6 of the Charter or who were personally implicated as members of the organization in the commission of such crimes."{Ibid., pp. 270, 271, 273.}
 
 The SS set up all the concentration camps, work camps and extermination centres. This organization which was branded at the [[LOCATION:location_39|Nuremberg]] trials, was in fact an enormous conspiracy for the execution of crime and horror without precedent.
 
@@ -469,28 +172,19 @@ After the outbreak of war with the [[LOCATION:location_6|Soviet Union]], the SS 
 
 A directive issued by Rosenberg, Minister for the eastern occupation zones, was later found. It read:
 
-> "In the light of a certain incident, I hereby forbid
->      all civilian authorities in the eastern zone to take
->      any active part in executions of any kind. The carrying
->      out of executions, especially in connection with the
->      extermination of the Jews, is the function of the
->      Security Police and of the SD."
+> "In the light of a certain incident, I hereby forbid all civilian authorities in the eastern zone to take any active part in executions of any kind. The carrying out of executions, especially in connection with the extermination of the Jews, is the function of the Security Police and of the SD."
 
-The first and principal means of repression used by the SS was the concentration camps, in which were developed and perfected systems of terror employing all the resources available to modern technology. The Nazi, that romantic mystic, the family man, who on the surface seemed to be a loving husband to his wife and a merciful father to his children, the lover of nature and living things, was revealed in the concentration camps as a monster of insane brutality, who did not hesitate to trample on human beings, without blinking an eyelash, as if they were insects.
-
-One of the shocking chapters in the story of [[PERSON:person_405|Rudolf Hoess]], the Commandant of [[LOCATION:location_286|Auschwitz]], is the part where he describes his own tranquil family life at home: the education he gave his sons, the affectionate regard for his wife - all this going on just on the other side of the high-tension barbed-wire fence of the terrible extermination camp, in which each and every day, between five and ten thousand people were being put to death, and sometimes even more.
+The first and principal means of repression used by the SS was the concentration camps, in which were developed and perfected systems of terror employing all the resources available to modern technology. The Nazi, that romantic mystic, the family man, who on the surface seemed to be a loving husband to his wife and a merciful father to his children, the lover of nature and living things, was revealed in the concentration camps as a monster of insane brutality, who did not hesitate to trample on human beings, without blinking an eyelash, as if they were insects. One of the shocking chapters in the story of [[PERSON:person_405|Rudolf Hoess]], the Commandant of [[LOCATION:location_286|Auschwitz]], is the part where he describes his own tranquil family life at home: the education he gave his sons, the affectionate regard for his wife - all this going on just on the other side of the high-tension barbed-wire fence of the terrible extermination camp, in which each and every day, between five and ten thousand people were being put to death, and sometimes even more.
 
 The mere imprisonment of a man without a trial in which he can try to prove his innocence, and without any indication of when he may be released - that is terrible enough. But if we add to this a regime of humiliation, forced labour, beating, whippings, torture and hangings, we may understand the terrible repressive power exercised by the Nazi concentration camp.
 
 The [[ORGANIZATION:org_344|Gestapo]] had also learned well how to exploit all the human frailties of their victims. They knew that starvation and torture can break even strong men, that by means of brutality and humiliation it is possible to efface the divine image, leaving a man insensitive, inert, an obedient robot who will do all he is told, even when he is ordered to dig his own grave.
 
-The Aryan opponent of the regime could repent and accept the yoke of National Socialism. He could hope to be set free, to be allowed to live, to regain his position in society. And many did so, overwhelmed by the hypnotic force of Hitler and his ever-growing power - for success has its own power of persuasion. Only the Jew had no road to deliverance, for every measure was carefully taken to break down his opposition and bring him to a point where he no longer believed in his very right to exist. On him too the hypnotic supremacy of the victorious "Master Race" had its effect. In addition, every means of humiliation was deliberately employed to destroy his faith in himself.
-
-When a man is whipped across his face, and he cannot react; when he is deprived of food until he writhes with the pangs of hunger; when men and women, boys and girls are given orders to perform their excretory functions in full sight of one another, like beasts; when women are made to run naked before the guards; when morning and night executions by shooting and hanging prove that the lives of Jews are absolutely worthless; when killing and butchery take place before your eyes for no reason at all, out of mere caprice or for sport; when a score of times per day you are shown that you are abandoned and defenceless, that your very life depends on the mood of any one of the SS men that day - under such circumstances it was not difficult to create a condition in which most of these unfortunates, oppressed and down-trodden were stripped of all faith and feeling, bereft for the most part of any desire to go on living, their supreme desire a speedy and painless death.
+The Aryan opponent of the regime could repent and accept the yoke of National Socialism. He could hope to be set free, to be allowed to live, to regain his position in society. And many did so, overwhelmed by the hypnotic force of Hitler and his ever-growing power - for success has its own power of persuasion. Only the Jew had no road to deliverance, for every measure was carefully taken to break down his opposition and bring him to a point where he no longer believed in his very right to exist. On him too the hypnotic supremacy of the victorious "Master Race" had its effect. In addition, every means of humiliation was deliberately employed to destroy his faith in himself. When a man is whipped across his face, and he cannot react; when he is deprived of food until he writhes with the pangs of hunger; when men and women, boys and girls are given orders to perform their excretory functions in full sight of one another, like beasts; when women are made to run naked before the guards; when morning and night executions by shooting and hanging prove that the lives of Jews are absolutely worthless; when killing and butchery take place before your eyes for no reason at all, out of mere caprice or for sport; when a score of times per day you are shown that you are abandoned and defenceless, that your very life depends on the mood of any one of the SS men that day - under such circumstances it was not difficult to create a condition in which most of these unfortunates, oppressed and down-trodden were stripped of all faith and feeling, bereft for the most part of any desire to go on living, their supreme desire a speedy and painless death.
 
 The prisoner in the concentration camp was finally brought almost to the point where he could hardly distinguish any longer between good and evil. He was reduced to a beast-like state, almost entirely lacking in such human feelings as sympathy, grief, or capacity to respond to misfortune. During his labours in a slave camp, while working in the concentration camp sewing-shop on a pile of plundered clothing he had been ordered to clean and repair, a prisoner might come across the clothes of his dead wife or children. He would be shocked for a moment, but he would quickly quench the glow in his eyes and carry on. He would not shout, not go mad, not raise his fist against those who had enslaved him, but would go on with his work, patching the bullet-holes and removing the yellow badges of shame, so that the clothing might be used, after repair, by the murderers themselves.
 
-The men of the [[ORGANIZATION:org_344|Gestapo]] knew a great deal about the conquered peoples and tried to fan the flames of hatred for the Jew wherever they went, but they also understood very well where and in what circles their work would reap its best reward. The incitement to anti-Jewish pogroms was carried out generally in the occupied zones of Eastern Europe and the Baltic countries, where they could rely on the crude anti_Semitism that prevailed in various circles to give them a "scientific basis" and official support for acts of murder and pillage. Here the hardened hooligans could rest assured that the authorities were on their side. We shall submit to the Court the reports of the Einsatzgruppen, which tell of their success in inciting some of the local population to pogroms, but add that, since the riots had not yet liquidated the Jews it would be necessary to go over to methods of direct extermination.
+The men of the [[ORGANIZATION:org_344|Gestapo]] knew a great deal about the conquered peoples and tried to fan the flames of hatred for the Jew wherever they went, but they also understood very well where and in what circles their work would reap its best reward. The incitement to anti-Jewish pogroms was carried out generally in the occupied zones of Eastern Europe and the Baltic countries, where they could rely on the crude anti-Semitism that prevailed in various circles to give them a "scientific basis" and official support for acts of murder and pillage. Here the hardened hooligans could rest assured that the authorities were on their side. We shall submit to the Court the reports of the Einsatzgruppen, which tell of their success in inciting some of the local population to pogroms, but add that, since the riots had not yet liquidated the Jews it would be necessary to go over to methods of direct extermination.
 
 The [[ORGANIZATION:org_344|Gestapo]] also knew that the will to survive is a primordiaal instinct, and they pressed it, too, into their service. Having broken the spirits of all their victims, they would select a few for special duties, or grant them what seemed like authority. The overall extermination programme was kept secret; as a result, it was possible to suggest to a number of individuals privately, whether expressly or by hints, that they would suffer no harm if they obeyed orders or acted as informers, that if they did what they were told, they might save their lives and those of their families. In general, the method of using the victim's own people against him was accepted. We shall submit to you [[ORGANIZATION:org_344|Gestapo]] orders to the effect that the execution of hanging in concentration camps should be entrusted to other prisoners of the same nationality as those to be hanged, and that the executioners should be given three cigarettes as wages.
 
@@ -500,56 +194,13 @@ We shall find Jews among those carrying out Nazi orders, in the [[ORGANIZATION:o
 
 It is extraordinary that even in the midst of this inferno there were many Jews who succeeded in preserving the divine image, and were not broken. There were also others. In this trial will shall not deal with the Jews who carried out orders, either the "kapos" or the members of the [[ORGANIZATION:org_326|Councils of Elders]]. This is not the trial of the victims, but the trial of the destroyer.
 
-Nor shall we enter into the problems of the course a Jewish leader or public worker should have followed within the jaws of the tiger: whether it should have been the way of Edelstein who tried to organize the [[LOCATION:location_293|Theresienstadt Ghetto]]; or that of Rumkowski, who hoped to save the Jews of [[LOCATION:location_81|Lodz]] by obeying German orders and when he learned that he had been deceived went of his own free will to [[LOCATION:location_286|Auschwitz]]; or the methods of Kasztner, who tried to negotiate, and found a tiny avenue of escape for a few people; or the course adopted by Czerniakow, who poisoned himself when he saw that the Nazis were demanding that he give them the Jews of [[LOCATION:location_93|Warsaw]] to be sent to their death.
+Nor shall we enter into the problems of the course a Jewish leader or public worker should have followed within the jaws of the tiger: whether it should have been the way of Edelstein who tried to organize the [[LOCATION:location_293|Theresienstadt Ghetto]]; or that of Rumkowski, who hoped to save the Jews of [[LOCATION:location_81|Lodz]] by obeying German orders and when he learned that he had been deceived went of his own free will to [[LOCATION:location_286|Auschwitz]]; or the methods of Kasztner, who tried to negotiate, and found a tiny avenue of escape for a few people; or the course adopted by Czerniakow, who poisoned himself when he saw that the Nazis were demanding that he give them the Jews of [[LOCATION:location_93|Warsaw]] to be sent to their death. This controversy has no place in the present trial. I do not think that today we can establish a book of rules for the proper behaviour of a victim in his relations with the beast of prey, that we can say how this or that leader in [[LOCATION:location_93|Warsaw]], [[LOCATION:location_31|Budapest]], [[LOCATION:location_4|Prague]] or [[LOCATION:location_3|Vienna]] should have behaved - whether he should have tried to save what he could, or to incite rebellion, or to cling to every straw of hope for deliverance even when these hopes had no foundation. We are all, of course, proud of the [[LOCATION:location_93|Warsaw]] Ghetto, of the various instances of resistance and rebellion, of the partisans and fighters who struck out at the evil regime. But this trial is not a tribunal at which this problem can be clarified, and we shall leave it to the historian of the [[EVENT:event_386|Holocaust]]. Here [[PERSON:person_775|Adolf Eichmann]] is on trial.
 
-This controversy has no place in the present trial. I do not think that today we can establish a book of rules for the proper behaviour of a victim in his relations with the beast of prey, that we can say how this or that leader in [[LOCATION:location_93|Warsaw]], [[LOCATION:location_31|Budapest]], [[LOCATION:location_4|Prague]] or [[LOCATION:location_3|Vienna]] should have behaved - whether he should have tried to save what he could, or to incite rebellion, or to cling to every straw of hope for deliverance even when these hopes had no foundation. We are all, of course, proud of the [[LOCATION:location_93|Warsaw]] Ghetto, of the various instances of resistance and rebellion, of the partisans and fighters who struck out at the evil regime. But this trial is not a tribunal at which this problem can be clarified, and we shall leave it to the historian of the [[EVENT:event_386|Holocaust]]. Here [[PERSON:person_775|Adolf Eichmann]] is on trial.
+## The Accused
 
----
+Now for a few personal details concerning the Accused. He was born on 19 March 1906, in Solingen, and as a child moved with his parents to [[LOCATION:location_72|Linz]], [[LOCATION:location_14|Austria]]. After graduating from primary school, he studied in a secondary school and a technical college. As early as 1927, we find him marching in the ranks of the German-Austrian Front Fighters, and in 1932 he became a member of the Nazi Party and the SS. He was introduced into the Party by his boyhood friend, later his chief, the bloodstained [[PERSON:person_438|Ernst Kaltenbrunner]], whom the International Military Tribunal later stigmatized as the effective supervisor and commander over all the criminal activities of the RSHA. Of course, Eichmann joined the SS and remained in the organization of his own free will. Like his master, Hitler, he left [[LOCATION:location_14|Austria]] and settled in the Reich. Hitler did so in order to evade military service in the Austrian army; Eichmann because he was attracted by the rising power of National Socialism in [[LOCATION:location_2|Germany]]. In 1933 we find him receiving his military training in the SS camp at Lachfeld, and later at Passau. In 1934 we meet him, with the rank of Unterscharfuehrer, in the concentration camp at [[LOCATION:location_32|Dachau]], which served as a school for all promising SS men. The first commander of this camp, Theodor Eicke, laid down at the outset this principle:
 
-[ Previous | Index | Next ]
-
-domain: toplevel: using: footer-default.html
-
-Home · Site Map · What's New? ·
-
-Search Nizkor
-
-empty
-
-empty
-
-empty
-
-©
-
-This site is intended for educational purposes to teach about the [[EVENT:event_386|Holocaust]] and to combat hatred. Any statements or excerpts found on this site are for educational purposes only.
-
-As part of these educational purposes, Nizkor may include on this website materials, such as excerpts from the writings of racists and antisemites. Far from approving these writings, Nizkor condemns them and provides them so that its readers can learn the nature and extent of hate and antisemitic discourse. Nizkor urges the readers of these pages to condemn racist and hate speech in all of its forms and manifestations.
-
----
-
-<!-- Part 4 -->
-
-The Trial of [[PERSON:person_775|Adolf Eichmann]] Sessions 6-7-8
-
-(Part 4 of 10)
-
----
-
-Eichmann trial, [[PERSON:person_775|Adolf Eichmann]] - [[EVENT:event_386|Holocaust]] link to [[LOCATION:location_39|Nuremberg]] trial
-
-The Accused
-
-Now for a few personal details concerning the Accused. He was born on 19 March 1906, in Solingen, and as a child moved with his parents to [[LOCATION:location_72|Linz]], [[LOCATION:location_14|Austria]]. After graduating from primary school, he studied in a secondary school and a technical college. As early as 1927, we find him marching in the ranks of the German-Austrian Front Fighters, and in 1932 he became a member of the Nazi Party and the SS. He was introduced into the Party by his boyhood friend, later his chief, the bloodstained [[PERSON:person_438|Ernst Kaltenbrunner]], whom the International Military Tribunal later stigmatized as the effective supervisor and commander over all the criminal activities of the RSHA. Of course, Eichmann joined the SS and remained in the organization of his own free will.
-
-Like his master, Hitler, he left [[LOCATION:location_14|Austria]] and settled in the Reich. Hitler did so in order to evade military service in the Austrian army; Eichmann because he was attracted by the rising power of National Socialism in [[LOCATION:location_2|Germany]]. In 1933 we find him receiving his military training in the SS camp at Lachfeld, and later at Passau. In 1934 we meet him, with the rank of Unterscharfuehrer, in the concentration camp at [[LOCATION:location_32|Dachau]], which served as a school for all promising SS men. The first commander of this camp, Theodor Eicke, laid down at the outset this principle:
-
-> "Tolerance means weakness. Knowing this, one must act
->      without mercy when the interests of the homeland appear
->      to demand it. As for political agitators and
->      intellectuals, of whatever complexion, they must be
->      told: Beware...or you will be grabbed by the throats
->      and...silenced."
+> "Tolerance means weakness. Knowing this, one must act without mercy when the interests of the homeland appear to demand it. As for political agitators and intellectuals, of whatever complexion, they must be told: Beware...or you will be grabbed by the throats and...silenced."
 
 [[LOCATION:location_32|Dachau]] was the refining crucible, the school of violence and horrors, through which future Nazi leaders had to pass; it was there that they were taught the doctrine of hate, were compelled to beat prisoners and put them to death.
 
@@ -561,9 +212,7 @@ Eichmann continued to rise in the ranks of the SD, and was commissioned in 1937.
 
 Streicher and his subordinates befriended Eichmann and brought him to the congress of the [[ORGANIZATION:org_368|National Socialist Party]] in [[LOCATION:location_39|Nuremberg]] in 1937. There he met all those from abroad who were anxious for Nazi victory, and there he made contact with the leaders of the anti-Semitic agitation.
 
-With the conquest of [[LOCATION:location_14|Austria]] in March 1938, Eichmann was sent back to the country of his childhood. By this time he was already known as an expert with practical experience in Jewish affairs. [[LOCATION:location_3|Vienna]] was his training-ground for independent work, where he first began to assume responsibility as an organizer. At that time Nazi policy concentrated on compelling Jews to emigrate, and Eichmann devoted himself to furthering this policy with great zeal, so that after a short while his work was brought to the notice of the Ministers of the Reich as the model to follow in the liquidation of the Jews. In [[LOCATION:location_3|Vienna]] the process was organized on the assembly-line principle: a man came into the office still a citizen, with a status in society, a job, a home and property.
-
-After being thoroughly processed, he came out an emigrant, his property gone - in part confiscated and in part invested by government order in frozen currency of little value - his apartment registered for confiscation, no longer employed, his children no longer pupils in school, the only thing in his posSession a travel certificate marked Jude , which granted him permission to leave [[LOCATION:location_14|Austria]] by a certain date, never to return.
+With the conquest of [[LOCATION:location_14|Austria]] in March 1938, Eichmann was sent back to the country of his childhood. By this time he was already known as an expert with practical experience in Jewish affairs. [[LOCATION:location_3|Vienna]] was his training-ground for independent work, where he first began to assume responsibility as an organizer. At that time Nazi policy concentrated on compelling Jews to emigrate, and Eichmann devoted himself to furthering this policy with great zeal, so that after a short while his work was brought to the notice of the Ministers of the Reich as the model to follow in the liquidation of the Jews. In [[LOCATION:location_3|Vienna]] the process was organized on the assembly-line principle: a man came into the office still a citizen, with a status in society, a job, a home and property. After being thoroughly processed, he came out an emigrant, his property gone - in part confiscated and in part invested by government order in frozen currency of little value - his apartment registered for confiscation, no longer employed, his children no longer pupils in school, the only thing in his possession a travel certificate marked Jude , which granted him permission to leave [[LOCATION:location_14|Austria]] by a certain date, never to return.
 
 The pressure for Jewish emigration continued by all possible means. Foreign and stateless Jews were ordered to leave the country within twenty-four hours. Jews from the provinces were brought to [[LOCATION:location_3|Vienna]] destitute and the Jews of the capital were ordered to house and look after them until their emigration. Those who refused were arrested. In the meantime, Jewish hospitals, schools and convalescent homes were taken over.
 
@@ -581,7 +230,7 @@ At the end of 1939 we meet Eichmann in [[LOCATION:location_1|Berlin]]. Now he su
 
 In March 1941, we meet Eichmann as head of Section IVB4 of the [[ORGANIZATION:org_344|Gestapo]], concerned with Jewish affairs and the expulsion of populations. This was the office he continued to hold until the tragic end of European Jewry. But he was also Heydrich's special plenipotentiary for the final "solution of the Jewish question." As a consequence of this combination of functions, to which we shall return, Eichmann was the official executor of the extermination programme, with enormous authority in the Reich, which now included [[LOCATION:location_14|Austria]] and the Protectorate, and all the occupied countries. In the Reich itself, he did his work by means of the local police headquarters - Stapoleitstellen and Stapostellen - in each of which there was an officer for Jewish affairs taking his orders direct from Eichmann.
 
-In the occupied countries - [[LOCATION:location_30|France]], [[LOCATION:location_29|Norway]], [[LOCATION:location_21|Belgium]], [[LOCATION:location_19|Italy]], Holland and [[LOCATION:location_27|Luxembourg]]- he had special envoys under his orders attached to police headquarters who had the authority to deal with Jewish matters. In the satellite countries such as Rumania, [[LOCATION:location_20|Bulgaria]] and [[LOCATION:location_84|Slovakia]], he worked through special representatives attached to the German legations who procured the deportation of Jews with the aid of the local authorities, usually misleading them as to the destination of the convoys.
+In the occupied countries - [[LOCATION:location_30|France]], [[LOCATION:location_29|Norway]], [[LOCATION:location_21|Belgium]], [[LOCATION:location_19|Italy]], Holland and [[LOCATION:location_27|Luxembourg]] - he had special envoys under his orders attached to police headquarters who had the authority to deal with Jewish matters. In the satellite countries such as Rumania, [[LOCATION:location_20|Bulgaria]] and [[LOCATION:location_84|Slovakia]], he worked through special representatives attached to the German legations who procured the deportation of Jews with the aid of the local authorities, usually misleading them as to the destination of the convoys.
 
 In [[LOCATION:location_109|Serbia]], Eichmann used special envoys; in [[LOCATION:location_85|Croatia]], through his representatives in the German embassy; to occupied [[LOCATION:location_26|Greece]] and [[LOCATION:location_22|Denmark]] he sent special units for the deportation of Jews to the extermination centres. In the area of the [[LOCATION:location_152|Generalgouvernement]] of [[LOCATION:location_5|Poland]] his tools were officers of the Security Police; and in the eastern occupied territories he also used the Einsatzgruppen.
 
@@ -593,126 +242,47 @@ He lorded it over the ghettoes and extermination centres; his position in the RS
 
 It need not surprise us, therefore, that on Jewish matters he gave orders to men of higher rank than his own. As early as 1940 he took part in a meeting to which the Minister Seyss-Inquart was also invited. His authority and power steadily increased, despite his inconspicuous nominal rank, as his assistant Wisliceny bore witness:
 
-> "Goering's order laid it down that the authority in
->      Jewish matters passed to the chiefs of the RSHA and the
->      SD and as a result Eichmann's power increased
->      immeasurably. On the basis of that order, which as I
->      recall was issued in the summer of 1941, he could annul
->      or overrule measures taken by all the ministries and
->      institutions of the government."
+> "Goering's order laid it down that the authority in Jewish matters passed to the chiefs of the RSHA and the SD and as a result Eichmann's power increased immeasurably. On the basis of that order, which as I recall was issued in the summer of 1941, he could annul or overrule measures taken by all the ministries and institutions of the government."
 
-We shall see him preparing and organizing the well-known [[EVENT:event_387|Wannsee conference]], and being appointed to carry out its decision on the "[[EVENT:event_389|final solution]]"; we shall find him acting in Himmler's name and giving instructions concerning executions in the concentration camps. Where Jews were concerned, Eichmann even gave orders to the German Army.
+We shall see him preparing and organizing the well-known [[EVENT:event_387|Wannsee conference]] , and being appointed to carry out its decision on the "[[EVENT:event_389|final solution]]"; we shall find him acting in Himmler's name and giving instructions concerning executions in the concentration camps. Where Jews were concerned, Eichmann even gave orders to the German Army.
 
 His powers grew and were solidly entrenched after the death of Heydrich; for half a year, until the appointment of Kaltenbrunner, the RSHA had no commander-in-chief, and during this period the power of department heads increased. And when the new chief turned out to be Kaltenbrunner, his boyhood friend, Eichmann came to enjoy a privileged position of great power.
 
 When I develop further the history of the [[EVENT:event_386|Holocaust]], I shall present to the Court more details of the part Eichmann played in the work of extermination. At present, I shall only mention that in October 1941 the head of the personnel section of the SS recommended that he be promoted to the rank of Lieutenant-Colonel (Obersturmbannfuehrer) in these words:
 
-> "I am proposing this promotion on the ground of the
->      exceptionally fine services rendered by Eichmann, who
->      has already achieved excellent results in the
->      dejudaization of [[LOCATION:location_14|Austria]], in his capacity as head of
->      the central authority for Jewish emigration. Through
->      Eichmann's work, enormous properties were secured for
->      the German Reich. His work in the Protectorate, which
->      was carried out with commendable initiative and the
->      necessary firmness, was likewise distinguished. It
->      should be added that Eichmann is an exemplary SS
->      officer who was active for many years in [[LOCATION:location_14|Austria]] for
->      the benefit of the National Socialist movement, losing
->      his post there because of his political activities. At
->      this time, Eichmann is working on important problems of
->      the evacuation and transfer of populations. In view of
->      the importance of his work, I also regard Eichmann's
->      promotion as desirable in the interest of the service."
+> "I am proposing this promotion on the ground of the exceptionally fine services rendered by Eichmann, who has already achieved excellent results in the dejudaization of [[LOCATION:location_14|Austria]], in his capacity as head of the central authority for Jewish emigration. Through Eichmann's work, enormous properties were secured for the German Reich. His work in the Protectorate, which was carried out with commendable initiative and the necessary firmness, was likewise distinguished. It should be added that Eichmann is an exemplary SS officer who was active for many years in [[LOCATION:location_14|Austria]] for the benefit of the National Socialist movement, losing his post there because of his political activities. At this time, Eichmann is working on important problems of the evacuation and transfer of populations. In view of the importance of his work, I also regard Eichmann's promotion as desirable in the interest of the service."
 
 It need hardly be added that this recommendation was accepted and Eichmann became an Obersturmbannfuehrer. He received for his work a number of medals for distinguished service in the SS. In December 1944 he became head of Section IVA4, which dealt with the Jews and with political problems relating to the Christian churches.
 
 [[PERSON:person_775|Adolf Eichmann]] will tell you that he carried out the orders of his superiors. But the conscience of the world, speaking with the voice of the International Military Tribunal, has declared that orders contrary to the principles of conscience and morality, orders that violate the essential imperatives on which human society is based and negate the basic rules without which men cannot live together - such orders constitute no defence, legal or moral. Therefore, in the light of this ruling, our own law in [[LOCATION:location_38|Israel]] has denied the Accused the right to submit such a defence.
 
-But that is by no means all. We shall prove to the Court that he went far beyond his actual orders, that he took the initiative in extermination operations for which he had been given no orders whatsoever, and carried them out only because of his devotion to his task in which he saw his life's mission. When, in the summer of 1944, Horthy in [[LOCATION:location_24|Hungary]] did not want to cooperate with the exterminators, Eichmann managed by stealth to push through another death-train from [[LOCATION:location_262|Kistarcsa]] to [[LOCATION:location_286|Auschwitz]]. He even used the cunning stratagem of convening a meeting of the leaders of [[LOCATION:location_31|Budapest]] Jewry at his headquarters so that they should be unable, at the last moment, to plead with Horthy for the frustration of Eichmann's designs.
-
-And when Himmler issued a final order to discontinue the extermination in October 1944, Eichmann still managed to organize the transportation of the Jews, on foot, from [[LOCATION:location_24|Hungary]] to [[LOCATION:location_14|Austria]], by methods that made it certain that the journey would be a death-march. Later, he planned to poison the survivors in [[LOCATION:location_124|Theresienstadt]], and sought to kill Jews wherever he could lay his hands on them.
+But that is by no means all. We shall prove to the Court that he went far beyond his actual orders, that he took the initiative in extermination operations for which he had been given no orders whatsoever, and carried them out only because of his devotion to his task in which he saw his life's mission. When, in the summer of 1944, Horthy in [[LOCATION:location_24|Hungary]] did not want to cooperate with the exterminators, Eichmann managed by stealth to push through another death-train from [[LOCATION:location_262|Kistarcsa]] to [[LOCATION:location_286|Auschwitz]]. He even used the cunning stratagem of convening a meeting of the leaders of [[LOCATION:location_31|Budapest]] Jewry at his headquarters so that they should be unable, at the last moment, to plead with Horthy for the frustration of Eichmann's designs. And when Himmler issued a final order to discontinue the extermination in October 1944, Eichmann still managed to organize the transportation of the Jews, on foot, from [[LOCATION:location_24|Hungary]] to [[LOCATION:location_14|Austria]], by methods that made it certain that the journey would be a death-march. Later, he planned to poison the survivors in [[LOCATION:location_124|Theresienstadt]], and sought to kill Jews wherever he could lay his hands on them.
 
 His independent initiative, his burning devotion to the utter destruction of Jewry, also shown by his ardour in frustrating every attempt at escape or flight by any individual Jew, when even his own authorities were prepared to allow these unfortunates to break trough the man-hunt network - and we shall present evidence of such instances by the score. He did not rest or relax his efforts until he had driven into the gas chamber every Jewish group and individual - including such as, in full obedience to his orders, he might have allowed to survive.
 
 After the War, a number of people who collaborated with Eichmann were to provide general descriptions of the man and his work. Two of these had already been sentenced to death when they wrote: [[PERSON:person_436|Dieter Wisliceny]], in prison in [[LOCATION:location_73|Bratislava]], who had been Eichmann's superior and later became his subordinate and loyal assistant; and [[PERSON:person_405|Rudolf Hoess]], Commandant of [[LOCATION:location_286|Auschwitz]] who wrote his diary in Cracow Prison on the eve of his execution. Each wrote with complete independence of the other. Both were criminals. Both might have erred in details, but it would seem that their words provide a true picture of the man. This is what Hoess wrote:
 
-> "Eichmann was absolutely devoted to his mission, and
->      was certain that the extermination was necessary in
->      order to save the German people in the future from the
->      destructive intentions of the Jews. That was how he
->      understood his mission and he devoted all his energies
->      to carry out the extermination plans of the
->      Reichsfuehrer. Eichmann was sharply opposed to every
->      suggestion to sift out the Jews capable of work from
->      those deported. He regarded this as a constant danger
->      to his plans for the '[[EVENT:event_389|final solution]],' in view of the
->      possibility of mass-escapes or some other event that
->      might permit the Jews to remain alive."
+> "Eichmann was absolutely devoted to his mission, and was certain that the extermination was necessary in order to save the German people in the future from the destructive intentions of the Jews. That was how he understood his mission and he devoted all his energies to carry out the extermination plans of the Reichsfuehrer. Eichmann was sharply opposed to every suggestion to sift out the Jews capable of work from those deported. He regarded this as a constant danger to his plans for the '[[EVENT:event_389|final solution]],' in view of the possibility of mass-escapes or some other event that might permit the Jews to remain alive."
 
 Wisliceny gave a detailed description of Eichmann's career, his intimate affairs, his methods of dealing with superiors and subordinates. Among other things he wrote:
 
-> "In 1942, he was opposed to any relaxation, even the
->      very slightest. He endeavoured to get Himmler's
->      consent, but at the same time he went to great pains to
->      carry out the deportations in such a way as to
->      frustrate every possibility of settlement."
+> "In 1942, he was opposed to any relaxation, even the very slightest. He endeavoured to get Himmler's consent, but at the same time he went to great pains to carry out the deportations in such a way as to frustrate every possibility of settlement."
 
 And in another statement, also in the death-cell of the [[LOCATION:location_73|Bratislava]] Prison, Wisliceny wrote:
 
-> "On the basis of my personal experience, I reaffirm
->      that, though Eichmann was covered by orders from Hitler
->      and Himmler, his personal share in this act, the
->      decimation of European Jewry, was decisive, and he must
->      be regarded as fully responsible for it, as there were
->      other possible ways of circumventing Hitler's order."
+> "On the basis of my personal experience, I reaffirm that, though Eichmann was covered by orders from Hitler and Himmler, his personal share in this act, the decimation of European Jewry, was decisive, and he must be regarded as fully responsible for it, as there were other possible ways of circumventing Hitler's order."
 
 Another man, [[PERSON:person_573|Kurt Becher]], who had been appointed by Himmler to carry out the attempt at extortion from Hungarian Jewry in the well-known "Blood Against Merchandise" deal, and who worked a long while in personal contact with Eichmann, summed up his role in the extermination as follows:
 
-> "Eichmann was not the spiritual father of the
->      programme, but he was its zealous executor."
+> "Eichmann was not the spiritual father of the programme, but he was its zealous executor."
 
 Eichmann engaged in the work of slaughter not in apathy but with a clear mind, was fully conscious and aware of what he was doing, and believing that it was the right and proper thing to do; that was why he acted with all his heart and soul. We shall prove that even after the downfall of the Nazi monster, when the entire world had expressed its shock and horror at what had happened, when a number of the Nazi leaders themselves had begun, in panic-stricken haste and ostensible penitence, to expose and accuse one another - even then he, [[PERSON:person_775|Adolf Eichmann]], remained faithful to his ideas and principles. He did not repent. He still believes that he did what was right and proper in destroying millions.
 
-He knows that today it is regarded as a crime, and he will therefore be ready to give verbal and insincere expression to this view; at times he may even clothe it with a mantle of grandiloquent phrases. But we have every reason to believe, that if the swastika flag were again to be raised with shouts of "Sieg Heil!," if there were again to resound the hysterical screams of a Fuerer, if again the high- tension barbed wires of extermination centres were set up - [[PERSON:person_775|Adolf Eichmann]] would rise, salute, and go back to his work of oppression and butchery.
+He knows that today it is regarded as a crime, and he will therefore be ready to give verbal and insincere expression to this view; at times he may even clothe it with a mantle of grandiloquent phrases. But we have every reason to believe, that if the swastika flag were again to be raised with shouts of "Sieg Heil!," if there were again to resound the hysterical screams of a Fuerer, if again the high-tension barbed wires of extermination centres were set up - [[PERSON:person_775|Adolf Eichmann]] would rise, salute, and go back to his work of oppression and butchery.
 
 And now let us examine in detail the murderous project to which the Nazis gave the name of "the [[EVENT:event_389|final solution]] of the Jewish problem."
 
----
-
-[ Previous | Index | Next ]
-
-domain: toplevel: using: footer-default.html
-
-Home · Site Map · What's New? ·
-
-Search Nizkor
-
-empty
-
-empty
-
-empty
-
-©
-
-This site is intended for educational purposes to teach about the [[EVENT:event_386|Holocaust]] and to combat hatred. Any statements or excerpts found on this site are for educational purposes only.
-
-As part of these educational purposes, Nizkor may include on this website materials, such as excerpts from the writings of racists and antisemites. Far from approving these writings, Nizkor condemns them and provides them so that its readers can learn the nature and extent of hate and antisemitic discourse. Nizkor urges the readers of these pages to condemn racist and hate speech in all of its forms and manifestations.
-
----
-
-<!-- Part 5 -->
-
-The Trial of [[PERSON:person_775|Adolf Eichmann]] Sessions 6-7-8
-
-(Part 5 of 10)
-
----
-
-Eichmann trial, [[PERSON:person_775|Adolf Eichmann]] - [[EVENT:event_386|Holocaust]] link to [[LOCATION:location_39|Nuremberg]] trial
-
-The [[EVENT:event_389|Final Solution]] of the Jewish Problem
+## The [[EVENT:event_389|Final Solution]] of the Jewish Problem
 
 The Nazi programmes and the methods used to put them into effect varied according to circumstances, and various phases of planning and execution may be distinguished. It was so on the political front: after the German armies had successfully reoccupied the Rhineland they began to look in the direction of [[LOCATION:location_14|Austria]]; when they had taken that, they demanded the [[LOCATION:location_74|Sudetenland]]; when this was conceded, they went on to conquer the whole of [[LOCATION:location_15|Czechoslovakia]] and invaded Memel. From then onwards, their preparations for war matured rapidly.
 
@@ -734,10 +304,7 @@ The Polish border guard, unprepared for this sudden invasion, were helpless. The
 
 Among those unfortunates was a Jewish cobbler, Mendel Grynszpan. He too was expelled, in a state of utter destitution with his wife and children. In bitter despair the family wrote a postcard from [[LOCATION:location_5|Poland]] to their son, Herschel, who was then in [[LOCATION:location_61|Paris]]. This young lad of seventeen decided that he would not keep silent in the face of injustice. Though the entire world seemed indifferent to these crimes in broad daylight, he, [[PERSON:person_423|Herschel Grynszpan]] would not be still; he would at least try to avenge the injustice to his parents and family. On the morning of November 7, he bought a pistol, and that very day showed up at the German embassy in [[LOCATION:location_61|Paris]]. He had determined to kill the ambassador, but he was sent to the Counsellor of the Legation, Ernst vom Rath, who asked him what he wanted. The young man's revolver barked twice, and vom Rath fell, severely wounded. To the [[LOCATION:location_61|Paris]] police, [[PERSON:person_423|Herschel Grynszpan]] declared:
 
-> "I resolved to kill a member of the German embassy as a
->      sign of protest. I had to avenge the Jews, to draw the
->      attention of the world to what is happening in
->      [[LOCATION:location_2|Germany]]."
+> "I resolved to kill a member of the German embassy as a sign of protest. I had to avenge the Jews, to draw the attention of the world to what is happening in [[LOCATION:location_2|Germany]]."
 
 Grynszpan did not know then that his sacrifice would be in vain. Not even the despairing act of this young Jew could shock the world. He himself was imprisoned in [[LOCATION:location_61|Paris]], and after the invasion fell into German hands. He was sent to [[LOCATION:location_1|Berlin]] for special investigation by the Accused. He was investigated. No further traces of him have been found.
 
@@ -745,18 +312,11 @@ Vom Rath died of his wounds after two days. Immediately Heydrich issued emergenc
 
 Thus Nazi [[LOCATION:location_2|Germany]] revived in Europe the burning of the synagogues which, until then had been known only in the darkest days of the Middle Ages.
 
-That night of terror, between November 9 and 10, came to be known as the [[EVENT:event_390|Kristallnacht]]. The Nazi hooligans broke into Jewish homes, pillaged, destroyed and plundered. Thousands were imprisoned in concentration camps, in order to "protect them from the wrath of the people." This was the first time Nazis arrested Jews in large numbers at one time and put them in concentration camps. One hundred and one synagogues were burned and seventy-six destroyed; seven thousand and five hundred places of business were plundered. These figures are taken from an official report submitted by Heydrich to Goering at a meeting of Ministers devoted to Jewish affairs two days later, the minutes of which will be submitted to the Court.
-
-The damage to shop windows alone came to six million marks, and what most bothered the participants in the meeting was the problem of the compensation for damages that the insurance companies would normally have to pay the Jews. It was thereupon decided quite simply that these companies would make their payments to the German Treasury, and the Jews would be obligated to repair the damage at their own expense. Goering complained that a great deal of property had been destroyed; and when Heydrich also reported the deaths of thirty-five Jews, Goering said:"It would have been better if you had killed two hundred and not destroyed so much property."
+That night of terror, between November 9 and 10, came to be known as the [[EVENT:event_390|Kristallnacht]]. The Nazi hooligans broke into Jewish homes, pillaged, destroyed and plundered. Thousands were imprisoned in concentration camps, in order to "protect them from the wrath of the people." This was the first time Nazis arrested Jews in large numbers at one time and put them in concentration camps. One hundred and one synagogues were burned and seventy-six destroyed; seven thousand and five hundred places of business were plundered. These figures are taken from an official report submitted by Heydrich to Goering at a meeting of Ministers devoted to Jewish affairs two days later, the minutes of which will be submitted to the Court. The damage to shop windows alone came to six million marks, and what most bothered the participants in the meeting was the problem of the compensation for damages that the insurance companies would normally have to pay the Jews. It was thereupon decided quite simply that these companies would make their payments to the German Treasury, and the Jews would be obligated to repair the damage at their own expense. Goering complained that a great deal of property had been destroyed; and when Heydrich also reported the deaths of thirty-five Jews, Goering said:"It would have been better if you had killed two hundred and not destroyed so much property."
 
 There was a further exchange of opinion about the compelling of Jews to wear a distinctive badge. Towards the end of the meeting, Goering said:
 
-> "I shall find an appropriate formula to obligate the
->      Jews as a whole to pay a fine of a billion marks for
->      their base criminal acts, etc., etc. That will hit them
->      where it hurts. The swine won't carry out another
->      murder so quickly. And in general, I repeat: I wouldn't
->      like to be a Jew in [[LOCATION:location_2|Germany]]."
+> "I shall find an appropriate formula to obligate the Jews as a whole to pay a fine of a billion marks for their base criminal acts, etc., etc. That will hit them where it hurts. The swine won't carry out another murder so quickly. And in general, I repeat: I wouldn't like to be a Jew in [[LOCATION:location_2|Germany]]."
 
 The fine was imposed and brutal legislation went into effect to deprive the Jews of all sources of livelihood.
 
@@ -772,15 +332,13 @@ In this way, Goering overcame those doubts to which he had given open expression
 
 Trading at the expense of Jewish freedom was thenceforth the official policy of the Reich. Ribbentrop gave notice, in a Foreign Ministry circular dated 25 January 1939, that the ultimate goal of [[LOCATION:location_2|Germany]]'s policy was the emigration of all the Jews, and that the problem would not be solved until the last of them had left her soil. Funk, the Minister of Economics, was able to report that, out of the seven billion marks which were estimated as the value of German-Jewish property, two billion had already been transferred to the State, and there were grounds for the hope that [[LOCATION:location_2|Germany]] would get the balance in the near future.
 
-These two aims - the physical liquidation of the Jews by expulsion or killing, and the pillage of their property - were thereafter fixed pillars in German policy. First expulsion and robbery, then murder and robbery - these were to remain closely associated, accompanying one another through all the phases of the [[EVENT:event_386|Holocaust]], soon becoming so indistinguishable that one is at a loss to say which was the more important, which was being put into the service of the other. Henceforth, they are both part of "the [[EVENT:event_389|final solution]]": to kill and to take posSession were the two fundamental principles of the evil German plan. At all stages of the [[EVENT:event_386|Holocaust]], in official reports filled with shocking details of cruel killings by strangulation, burning, hanging and unimaginable tortures, there will always be found a twin section telling of the plunder of Jewish property.
+These two aims - the physical liquidation of the Jews by expulsion or killing, and the pillage of their property - were thereafter fixed pillars in German policy. First expulsion and robbery, then murder and robbery - these were to remain closely associated, accompanying one another through all the phases of the [[EVENT:event_386|Holocaust]], soon becoming so indistinguishable that one is at a loss to say which was the more important, which was being put into the service of the other. Henceforth, they are both part of "the [[EVENT:event_389|final solution]]": to kill and to take possession were the two fundamental principles of the evil German plan. At all stages of the [[EVENT:event_386|Holocaust]], in official reports filled with shocking details of cruel killings by strangulation, burning, hanging and unimaginable tortures, there will always be found a twin section telling of the plunder of Jewish property.
 
 The pressure on Jews to emigrate was not discontinued after the outbreak of war; the line changed, as has been said, only when new decisions were reached relating to the physical fate of the Jews.
 
 At first it was not clear what was to be done to the Jews. It was decided that they were to be got rid of, but not completely; to be expelled, but a certain number had best be left to serve as a sort of hostage so that the threat of their destruction might bring pressure on the world's rulers to submit to the German will. Hitler gave expression to this idea in one of his conversations with Rauschning, President of the [[LOCATION:location_113|Danzig]] Senate, and on 30 January 1939, he delivered his famous speech in the Reichstag predicting that if the Jews controlling international world capital would again bring the nations to a world war, the result would not be the spread of Bolshevism and the subsequent victory of Judaism, but rather the annihilation of European Jewry.
 
-Again Hitler had fused the Jews with his two mortal enemies: the capitalistic West and the communistic East. In both, according to him, the Jews ruled by means of an unholy alliance: the capitalist circles desired the victory of the Communists, in order to use them as a means by which the Jews could rise to power. The foolish absurdity of this contention is so glaring that there is no sense in even analysing it. What is important from our point of view is the fact that the destruction of the Jews was serving Hitler as one of his bargaining and blackmail points in his relations with the outside world: "Give in to my demands or
-
-- woe to your Jews."
+Again Hitler had fused the Jews with his two mortal enemies: the capitalistic West and the communistic East. In both, according to him, the Jews ruled by means of an unholy alliance: the capitalist circles desired the victory of the Communists, in order to use them as a means by which the Jews could rise to power. The foolish absurdity of this contention is so glaring that there is no sense in even analysing it. What is important from our point of view is the fact that the destruction of the Jews was serving Hitler as one of his bargaining and blackmail points in his relations with the outside world: "Give in to my demands or - woe to your Jews."
 
 All the prophesies of that evil man proved baseless. The Reich that was to have lasted a thousand years, collapsed like a house of cards. The "New Order" that was to have served as the basis for human civilization has become a historical byword for atrocity. The Aryan Master Race was thoroughly defeated by the "degenerate plutocrats" and the "inferior" Slavs. Not only was [[LOCATION:location_2|Germany]] driven out of the Ukrainian wheat granaries she had invaded, which the Fuehrer had promised her as an eternal heritage, but she herself is now divided, and Bismarck's work of unification has been set at naught.
 
@@ -798,52 +356,27 @@ On the other hand, an attempt was made at a territorial concentration of Jews wi
 
 Eichmann personally dealt with the Nisko expulsions, even spending a number of days in the Nisko area. The project was finally abandoned because of the opposition of the governor of [[LOCATION:location_5|Poland]], [[PERSON:person_492|Hans Frank]], who persuaded Goering that the project was upsetting the German war effort. The Nisko refugees later met their deaths in the [[LOCATION:location_154|Belzec]] extermination camp.
 
-The attack on the [[LOCATION:location_6|Soviet Union]] on 22 June 1941, and America's entry into the War on the side of the Allies some months later, in December of the same year - these were the turning-points in the development of the plans for extermination. True, the idea had already been explicitly mentioned. We shall present to the Court the minutes of a meeting called by Heydrich on 21 September 1939, in which Eichmann took part alongside other high SS officers, in which ways of dealing with Jews in the area of conquered [[LOCATION:location_5|Poland]] were summarized.
-
-That very day, Heydrich issued instructions to all the Einsatzgruppen that went along with the Army and constituted units for special security missions. Their function was designated by Heydrich. After a warning that all his instructions were "top secret," Heydrich went on to distinguish between the long-range solution of the Jewish Question - meaning by this, without any doubt, their actual extermination - and immediate steps to be taken against them: the Jews were to be expelled from the countryside and concentrated in the cities near railway junction points; and [[ORGANIZATION:org_326|Councils of Elders]] were to be set up who would be made responsible for marshalling the Jews. As a pretext for these measures, Heydrich suggested it should be claimed that the Jews had taken part in irregular activities and in robberies. The severest punishment was to be inflicted for violation of the order to move into the concentration centres.
+The attack on the [[LOCATION:location_6|Soviet Union]] on 22 June 1941, and America's entry into the War on the side of the Allies some months later, in December of the same year - these were the turning-points in the development of the plans for extermination. True, the idea had already been explicitly mentioned. We shall present to the Court the minutes of a meeting called by Heydrich on 21 September 1939, in which Eichmann took part alongside other high SS officers, in which ways of dealing with Jews in the area of conquered [[LOCATION:location_5|Poland]] were summarized. That very day, Heydrich issued instructions to all the Einsatzgruppen that went along with the Army and constituted units for special security missions. Their function was designated by Heydrich. After a warning that all his instructions were "top secret," Heydrich went on to distinguish between the long-range solution of the Jewish Question - meaning by this, without any doubt, their actual extermination - and immediate steps to be taken against them: the Jews were to be expelled from the countryside and concentrated in the cities near railway junction points; and [[ORGANIZATION:org_326|Councils of Elders]] were to be set up who would be made responsible for marshalling the Jews. As a pretext for these measures, Heydrich suggested it should be claimed that the Jews had taken part in irregular activities and in robberies. The severest punishment was to be inflicted for violation of the order to move into the concentration centres.
 
 According to the minutes of that meeting, Heydrich issued instructions that every judgment against violators in the zone of conquest that was not a death sentence should be reported to him personally. Orders were given to seize Jewish enterprises, to forbid Jews to change their places of residence, and to impose a curfew.
 
 Heydrich demanded regular reports on the operations carried out according to his instructions, concluding with these words:
 
-> "Towards the achievement of the goals indicated, I
->      order the immediate mobilizing of all the forces of the
->      Security Police and Security Services. The chiefs of
->      the Einsatzgruppen active in the same neighbourhood
->      will keep in close touch with one another, so that all
->      the possible areas will be completely and immediately
->      covered by the network."
+> "Towards the achievement of the goals indicated, I order the immediate mobilizing of all the forces of the Security Police and Security Services. The chiefs of the Einsatzgruppen active in the same neighbourhood will keep in close touch with one another, so that all the possible areas will be completely and immediately covered by the network."
 
 We shall see later when we deal with the tragedy of European Jewry, how the conquerors interpreted these instructions - the brutality, murder and pillage that came in their wake.
 
 But it was only as the invasion of the [[LOCATION:location_6|Soviet Union]] drew near that the Germans went over to "the [[EVENT:event_389|final solution]]" in the new sense, that is, utter physical extermination. On 31 July 1941, Goering instructed Heydrich as follows:
 
-> "In order to complete the mission imposed on you in the
->      order of 24 January 1939, to solve the problem of the
->      Jews by means of emigration or evacuation in the most
->      suitable way in the circumstances leading to a possible
->      solution, I am herewith instructing you to make all the
->      necessary organizational, practical and material
->      preparations for a comprehensive solution of the Jewish
->      question within the German area of influence in Europe.
->      
-> 
-> "Insofar as the other central authorities are
->      concerned, they are to cooperate.
-> 
-> 
-> 
-> "I hereby instruct you further to submit to me soon a
->      general plan (Gesamtentwurf) with respect to
->      organizational, practical and material means necessary
->      for the execution of the desired [[EVENT:event_389|final solution]]
->      (Endloesung) of the Jewish question."
+> "In order to complete the mission imposed on you in the order of 24 January 1939, to solve the problem of the Jews by means of emigration or evacuation in the most suitable way in the circumstances leading to a possible solution, I am herewith instructing you to make all the necessary organizational, practical and material preparations for a comprehensive solution of the Jewish question within the German area of influence in Europe.
+>
+> "Insofar as the other central authorities are concerned, they are to cooperate.
+>
+> "I hereby instruct you further to submit to me soon a general plan (Gesamtentwurf) with respect to organizational, practical and material means necessary for the execution of the desired [[EVENT:event_389|final solution]] (Endloesung) of the Jewish question."
 
 Thus the official signal was given. Heydrich was appointed to plan the extermination, and he on his part appointed for the planning and execution a cruel and fanatical man, implacable in his enmity, this evil Eichmann.
 
-As a preparation for the [[EVENT:event_389|final solution]], fresh occupation units had already begun mass murders of Jews in zones from which the Red Army had retreated in the summer and autumn of 1941. We shall go into these actions in a later section. Partial and mass expulsions towards the East had already been carried out earlier from within [[LOCATION:location_2|Germany]] proper, but at that time the work of general "planning" was being done in [[LOCATION:location_1|Berlin]]. In August 1941, Eichmann wrote to his Foreign Ministry that it would be advisable to prevent further emigration "in the light of preparations for the [[EVENT:event_389|final solution]] of the problem of European Jewry. These preparations of his were completed before November of that year, since already then he wrote in the same connection about "the imminent [[EVENT:event_389|final solution]]." That summer we shall find Eichmann in [[LOCATION:location_286|Auschwitz]] arranging with [[PERSON:person_405|Rudolf Hoess]] the various technical details, and choosing the spot for the erection of the extermination apparatus.
-
-In the autumn of that year, Eichmann flew to [[LOCATION:location_13|Kiev]] to report to Himmler. Himmler seems to have received a suitably satisfactory report, since on 27 October 1941, he issued a decree forbidding any emigration of Jews from the areas of German rule. Two days earlier, on 25 October 1941, Wetzel, an official of the Ministry for the Occupied Territories, wrote that an agreement had been reached with Eichmann to use gas chambers for the solution of the Jewish problem.
+As a preparation for the [[EVENT:event_389|final solution]], fresh occupation units had already begun mass murders of Jews in zones from which the Red Army had retreated in the summer and autumn of 1941. We shall go into these actions in a later section. Partial and mass expulsions towards the East had already been carried out earlier from within [[LOCATION:location_2|Germany]] proper, but at that time the work of general "planning" was being done in [[LOCATION:location_1|Berlin]]. In August 1941, Eichmann wrote to his Foreign Ministry that it would be advisable to prevent further emigration "in the light of preparations for the [[EVENT:event_389|final solution]] of the problem of European Jewry. These preparations of his were completed before November of that year, since already then he wrote in the same connection about "the imminent [[EVENT:event_389|final solution]]." That summer we shall find Eichmann in [[LOCATION:location_286|Auschwitz]] arranging with [[PERSON:person_405|Rudolf Hoess]] the various technical details, and choosing the spot for the erection of the extermination apparatus. In the autumn of that year, Eichmann flew to [[LOCATION:location_13|Kiev]] to report to Himmler. Himmler seems to have received a suitably satisfactory report, since on 27 October 1941, he issued a decree forbidding any emigration of Jews from the areas of German rule. Two days earlier, on 25 October 1941, Wetzel, an official of the Ministry for the Occupied Territories, wrote that an agreement had been reached with Eichmann to use gas chambers for the solution of the Jewish problem.
 
 Thus we see: the plan had been formulated, the means had been determined. Instead of the Jews emigrating, they would be murdered.
 
@@ -851,41 +384,15 @@ From then onwards, it was the job of the head of the Jewish Section of the [[ORG
 
 But there were also problems. Rosenberg, Minister for the Occupied Territories, issued a series of directives for the occupation authorities in the areas under his jurisdiction, which included the Baltic countries, East [[LOCATION:location_5|Poland]], and parts of the [[LOCATION:location_6|Soviet Union]]. These instructions were called "Die Braune Mappe" (The Brown Folder), and included the chapter relating to the Jews containing severe repressive provisions - but not extermination. "The problem of the Jews," Die Braune Mappe said, "will find a solution in the whole of Europe at the end of the War." When a draft of "The Brown Folder" came to Heyrdich's attention, he reacted with a highly significant letter dated 10 January 1942. He did not agree with Rosenberg's proposals. He insisted that the special instructions, already issued - which included complete extermination, as we know - be taken into account.
 
-> "In view of the fundamental lines of policy for dealing
->      with the Jewish Question as formulated by the Reich
->      Central Security Office (in charge: SS Sturmbannfuerer
->      Eichmann) I must ask you to reprint your instructions."
+> "In view of the fundamental lines of policy for dealing with the Jewish Question as formulated by the Reich Central Security Office (in charge: SS Sturmbannfuerer Eichmann) I must ask you to reprint your instructions."
 
 In the same month, Heydrich sent on to Rosenberg the revisions suggested by Eichmann. Because of the importance of this document, I shall quote from it at length.
 
-> "All measures in connection with the Jewish question in
->      the occupied territories in the East are to be
->      considered from the point of view that the Jewish
->      question must be generally solved for the whole of
->      Europe. Hence, such measures in the occupied
->      territories in the East as contribute to the final
->      solution of the Jewish question and thereby the
->      liquidation of Jewry must in no way be hindered. In the
->      occupied territories in the East in particular, efforts
->      are to be made to bring about a most immediate solution
->      of the Jewish question...any measures of the local
->      population against the Jews are therefore not to be
->      hindered...So long as measures that will contribute to
->      the liquidation of Jewry have not yet been taken, the
->      local Jews are to be strictly separated from the rest
->      of the population. ..Free movement is to be immediately
->      stopped for all Jews. A transfer to ghettoes is to be
->      carried out...The watching of the boundaries between
->      the ghetto and the outside world is the affair of the
->      Police...The measures that contribute to the
->      liquidation of Jewry are to be carried out without any
->      consideration for economic needs...All Jewish property
->      is to be registered. Transfers of property by Jews are
->      to be prevented..."
+> "All measures in connection with the Jewish question in the occupied territories in the East are to be considered from the point of view that the Jewish question must be generally solved for the whole of Europe. Hence, such measures in the occupied territories in the East as contribute to the final solution of the Jewish question and thereby the liquidation of Jewry must in no way be hindered. In the occupied territories in the East in particular, efforts are to be made to bring about a most immediate solution of the Jewish question...any measures of the local population against the Jews are therefore not to be hindered...So long as measures that will contribute to the liquidation of Jewry have not yet been taken, the local Jews are to be strictly separated from the rest of the population. ..Free movement is to be immediately stopped for all Jews. A transfer to ghettoes is to be carried out...The watching of the boundaries between the ghetto and the outside world is the affair of the Police...The measures that contribute to the liquidation of Jewry are to be carried out without any consideration for economic needs...All Jewish property is to be registered. Transfers of property by Jews are to be prevented..."
 
 But the matters were not arranged by a mere exchange of letters. Frank, the Governor General of Occupied [[LOCATION:location_5|Poland]], tried to deal with Jewish affairs in his own way, and to take the matter out of the [[ORGANIZATION:org_344|Gestapo]]'s hands. In other areas, too, difficulties arose. Eichmann therefore proposed that a meeting be called of the senior officials who might be considered suitable to carry out the plan of slaughter, and Heydrich agreed. It was Eichmann who made all the preparations for this conference, from the preparation of all the factual material to the drafting of the invitations; and those invited were asked to take time off from other duties, "in view of the exceptional importance of the problems, and of the need to arrive at a unified point of view."
 
-The conference took place on 20 January 1942, in the suburb of [[LOCATION:location_76|Wannsee]], near [[LOCATION:location_1|Berlin]]. The participants were the leading personalities with the rank of Director General of the Ministries for the Occupied Territories in the East, the Interior, Law, Foreign Affairs, Economics, Race and Settlement; representatives of the Party, the RSHA and the Reichskanzlei, and, of course, Eichmann. Heydrich delivered the central speech, according to the data supplied by the Accused. He recalled Goering's order and recalled at the outset, in order to prevent any doubts, that it was his Ministry that was centrally responsible for the execution of the "[[EVENT:event_389|final solution]]" everywhere, without any geographical limitations. He mentioned the "practical experiments" that had been carried out in the East, the lessons from which were of the utmost importance for the [[EVENT:event_389|final solution]]. After having briefly outlined the steps taken thus far "in the battle against this enemy" for the purpose of forcing the Jews out of the areas in which the German people lived and which constituted its Lebensraum, he stated that a halt had been called to this emigration at the order of Himmler, and that now would begin, according to the Fuehrer's orders, the evacuation of the Jews to the East with the goal of arriving at the "[[EVENT:event_389|final solution]]."
+The conference took place on 20 January 1942, in the suburb of [[LOCATION:location_76|Wannsee]] , near [[LOCATION:location_1|Berlin]]. The participants were the leading personalities with the rank of Director General of the Ministries for the Occupied Territories in the East, the Interior, Law, Foreign Affairs, Economics, Race and Settlement; representatives of the Party, the RSHA and the Reichskanzlei, and, of course, Eichmann. Heydrich delivered the central speech, according to the data supplied by the Accused. He recalled Goering's order and recalled at the outset, in order to prevent any doubts, that it was his Ministry that was centrally responsible for the execution of the "[[EVENT:event_389|final solution]]" everywhere, without any geographical limitations. He mentioned the "practical experiments" that had been carried out in the East, the lessons from which were of the utmost importance for the [[EVENT:event_389|final solution]]. After having briefly outlined the steps taken thus far "in the battle against this enemy" for the purpose of forcing the Jews out of the areas in which the German people lived and which constituted its Lebensraum, he stated that a halt had been called to this emigration at the order of Himmler, and that now would begin, according to the Fuehrer's orders, the evacuation of the Jews to the East with the goal of arriving at the "[[EVENT:event_389|final solution]]."
 
 We shall prove to the Court that, in the Nazi system of camouflage, the phrase "Endloesung" ("[[EVENT:event_389|final solution]]") in this context and henceforth had the sole meaning of the actual killing of the Jews. This was also the meaning of these other terms: "Ausscheidung" ("liquidation"), "Gesamtloesung" ("total solution"), and many others.
 
@@ -893,26 +400,9 @@ Heydrich listed the countries to be considered for the "[[EVENT:event_389|final 
 
 And this is how the problem would be solved:
 
-> "Under suitable management, the Jews will be brought,
->      in the course of the [[EVENT:event_389|final solution]], in a convenient
->      way to labour units in the East. Jews capable of
->      working will be transported in long labour columns, men
->      and women separate, to build roads in that region; as a
->      result of which, no doubt, a large part of them will
->      fall out through natural losses. Those who will
->      ultimately remain, who will surely be those who will
->      have great power of resistance, must be given special
->      handling (Sonderbehandlung), because they will
->      constitute a nucleus for the building of a new Jewry
->      (as history has proved).
->      
->      For the practical execution of the [[EVENT:event_389|final solution]]
->      Europe will be combed from West to East. In the
->      occupied territories and the countries within our
->      sphere of influence in Europe, the officer designated
->      by the Security Police will operate in coordination
->      with the appropriate representative of the Foreign
->      Ministry."
+> "Under suitable management, the Jews will be brought, in the course of the [[EVENT:event_389|final solution]], in a convenient way to labour units in the East. Jews capable of working will be transported in long labour columns, men and women separate, to build roads in that region; as a result of which, no doubt, a large part of them will fall out through natural losses. Those who will ultimately remain, who will surely be those who will have great power of resistance, must be given special handling (Sonderbehandlung), because they will constitute a nucleus for the building of a new Jewry (as history has proved).
+>
+> For the practical execution of the [[EVENT:event_389|final solution]] Europe will be combed from West to East. In the occupied territories and the countries within our sphere of influence in Europe, the officer designated by the Security Police will operate in coordination with the appropriate representative of the Foreign Ministry."
 
 We shall prove that this designee of the RSHA was [[PERSON:person_775|Adolf Eichmann]], and we shall also prove that the meaning of "special handling" was - murder.
 
@@ -928,16 +418,7 @@ Later, opinions were exchanged on the various means connected with the possibili
 
 This was afterwards given the seal of legal authority. Thierack, the German Minister of Justice, stated that in order to free the body of the German people of certain elements including the Jews, he was therewith transferring the punitive authority over them to the Reichsfehrer SS, Himmler, and he added:
 
-> "I am proceeding on the assumption that the judicial
->      processes can contribute but little to the
->      extermination of these elements of foreign origin. It
->      is true that severe verdicts are now being rendered
->      against these people, but this is not enough to bring
->      about the aforementioned result. There is also no sense
->      in keeping them in prison or internment centers...on
->      the other hand, the delivery of these people to the
->      police, which will be unfettered by the criminal
->      statutes, will get much better results."
+> "I am proceeding on the assumption that the judicial processes can contribute but little to the extermination of these elements of foreign origin. It is true that severe verdicts are now being rendered against these people, but this is not enough to bring about the aforementioned result. There is also no sense in keeping them in prison or internment centers...on the other hand, the delivery of these people to the police, which will be unfettered by the criminal statutes, will get much better results."
 
 This was the final victory of anarchy over justice. Here National Socialism arrived at the ultimate stage of degeneration; in order to destroy the Jews it openly surrendered the very existence of the law, an act of which there is no precedent in juridical annals.
 
@@ -947,11 +428,9 @@ I have already said that as early as 1941, Heydrich had appointed Eichmann to pl
 
 The programme thus went into its practical phase. At this stage Eichmann is already the only one in charge. We shall see him now more frequently than heretofore, together with his band of confederates, combing Europe from the Pyrenees to the Urals in order to assemble the Jews together and dispatch them to death. With the help of his deputies in all the countries of Europe, he held the Jewish people in his grip like an octopus strangling its pray. Henceforth, Eichmann is not only active as one of the directors of a department in the RSHA, he is the personal representative of Heydrich, regarded by the Reich authorities as the commissar for the solution of the Jewish problem. The Court should note the unusual form taken by this appointment. Goering, the second man in the Reich, acting in this matter no doubt with the authority and in the name of Hitler, goes over the head of the Reichsfuehrer SS Himmler, directly to Heydrich, and makes him responsible for the solution of the Jewish problem. Heydrich in turn goes over the head of the chief of Bureau 4, Mueller, and appoints Eichmann directly as his representative. This appointment granted Eichmann immeasurable power, supported by the order of the Fuehrer himself.
 
-There is evidence that Eichmann had in his posSession a written document containing Hitler's order for the extermination of the Jews. This order is not in our possession. But it is beyond any doubt that the unusual character of his appointment raised [[PERSON:person_775|Adolf Eichmann]] to a unique position invested with tremendous authority, enabling him to contact heads of governments and ministers, to issue orders and instructions in all matters relating to the destruction of the Jewish people.
+There is evidence that Eichmann had in his possession a written document containing Hitler's order for the extermination of the Jews. This order is not in our possession. But it is beyond any doubt that the unusual character of his appointment raised [[PERSON:person_775|Adolf Eichmann]] to a unique position invested with tremendous authority, enabling him to contact heads of governments and ministers, to issue orders and instructions in all matters relating to the destruction of the Jewish people.
 
-We shall see him issuing detailed directives for the implementation of the deportations to [[LOCATION:location_286|Auschwitz]]. We shall trace the activities of his men concerned with the supply of gas for killing Jews; we shall find him negotiating with the representatives of the puppet governments in order to persuade, to stimulate, to spur and to work. Everywhere, he was the official authority for murder and plunder and all reports had to be sent to him. We shall look for his name in vain among the speechmakers at the central conference, possibly because his superiors, Himmler and Heydrich who had chosen him with care and deliberation to do the work of butchery, did not want to have him speak in the company of the professors and university graduates who took part in those consultations. It may be that he himself took no great interest in talk, having devoted himself with unlimited fanaticism and zeal to action.
-
-Towards that goal, he would not hesitate to come into conflict with, and sometimes even to mislead, men in positions higher than his own in the Nazi hierarchy, but this did not bother him at all, since he was sheltered in the shadow of the omnipotent Himmler. He treated with open contempt the ministers and envoys of occupied states. By means of persuasion, threats or compulsion, he got from them what he wanted: the enactment of laws depriving the Jews of human and civil rights; rounding up of Jews and their concentration in ghettoes; their deportation to the extermination centers. Everywhere he adapted himself to the needs and circumstances of the moment, but his persistent and cruel pressure was successful.
+We shall see him issuing detailed directives for the implementation of the deportations to [[LOCATION:location_286|Auschwitz]]. We shall trace the activities of his men concerned with the supply of gas for killing Jews; we shall find him negotiating with the representatives of the puppet governments in order to persuade, to stimulate, to spur and to work. Everywhere, he was the official authority for murder and plunder and all reports had to be sent to him. We shall look for his name in vain among the speechmakers at the central conference, possibly because his superiors, Himmler and Heydrich who had chosen him with care and deliberation to do the work of butchery, did not want to have him speak in the company of the professors and university graduates who took part in those consultations. It may be that he himself took no great interest in talk, having devoted himself with unlimited fanaticism and zeal to action. Towards that goal, he would not hesitate to come into conflict with, and sometimes even to mislead, men in positions higher than his own in the Nazi hierarchy, but this did not bother him at all, since he was sheltered in the shadow of the omnipotent Himmler. He treated with open contempt the ministers and envoys of occupied states. By means of persuasion, threats or compulsion, he got from them what he wanted: the enactment of laws depriving the Jews of human and civil rights; rounding up of Jews and their concentration in ghettoes; their deportation to the extermination centers. Everywhere he adapted himself to the needs and circumstances of the moment, but his persistent and cruel pressure was successful.
 
 Everything relating to the extermination and the preparations for it was his concern. We shall see him visiting and inspecting the [[LOCATION:location_93|Warsaw]] and [[LOCATION:location_81|Lodz]] Ghettos. We shall follow him as he travels in the autumn of 1941 to Globocnik, chief of the SS and the Police of the [[LOCATION:location_35|Lublin]] region, in order to transmit to him personally the secret command for the physical extermination of the Jews. Then he was also in [[LOCATION:location_173|Treblinka]] and in [[LOCATION:location_168|Chelmno]], where gases were used for the extermination. He witnessed in [[LOCATION:location_168|Chelmno]] the parade of the naked Jews who had been stripped of their clothing and were waiting their turn for death by asphyxiation with gas. He looked on as gold teeth were extracted from the mouths of his dead victims. He inspected the system of extermination by means of cars expelling gas from their exhausts, in that early phase of the mass killings. He was sent to examine the extermination activities by shooting, used by the Einsatzgruppen. He saw the murderers in [[LOCATION:location_18|Minsk]] shooting their victims in the back so that they fell into ready graves. He saw these groups murdering women and children. He saw those units operating against the Jews in the vicinity of [[LOCATION:location_99|Lvov]], where the blood spurted from the grave "as from a spring," to use his words.
 
@@ -965,11 +444,7 @@ We shall submit to the Court proofs of the requirement to send reports about exp
 
 We shall prove that Eichmann and his Section became the central authority for all the Reich Ministries in regard to Jewish affairs. All apply to him and his fiat is decisive. The Foreign Ministry asks Eichmann to keep alive thirty thousand Jews with foreign citizenship, so that they may be exchanged with Germans living in their countries. When it seems to him that Rumania is permitting the exit of Jews with means, he warns the Foreign Ministry that very soon none but impoverished Jews will remain in that country, adding:
 
-> "In order to implement the [[EVENT:event_389|final solution]] of the Jewish
->      Question without any impediments and according to plan,
->      I herewith request that this development be restrained
->      by suitable means, and likewise that I be kept notified
->      of the state of affairs."
+> "In order to implement the [[EVENT:event_389|final solution]] of the Jewish Question without any impediments and according to plan, I herewith request that this development be restrained by suitable means, and likewise that I be kept notified of the state of affairs."
 
 The intention is clear. There is a danger that in Rumania murder will be done without plunder - and of course "the [[EVENT:event_389|final solution]]" was not planned that way. When even the [[ORGANIZATION:org_325|Slovakian government]], which ruled by grace of the Nazis, expressed shock at the rumours of what happened to the Jews of that country, who had been deported nominally to work in the East, and asked permission for one of its representatives to visit the labour camps - Eichmann turned down the request and suggested to the Foreign Ministry that it explain to the [[ORGANIZATION:org_325|Slovakian government]] that all was well with the deportees. And proofs were given in the form of postcards received from them, and articles on the subject published in the press, which Wisliceny, the Advisor for Jewish Affairs in [[LOCATION:location_73|Bratislava]], would be glad to supply. But the German Ambassador in [[LOCATION:location_73|Bratislava]] received another request for permission to visit the camps, and Tuka, head of the [[ORGANIZATION:org_325|Slovakian government]], intervened. The Foreign Ministry again approached Eichmann with a request to permit the visit, but Eichmann refused. His refusal is understandable: the Jews they wanted to visit were no longer alive.
 
@@ -997,10 +472,7 @@ This was the man and this was his power.
 
 On one occasion, the Foreign Ministry was not satisfied with the negative reply of Eichmann's deputy Guenther, and applied to him personally in the case of Andreas Michaelis, who was married to a Swiss citizen. The Foreign Ministry stated that, for urgent political reasons, the request to save this Jew should be granted, in view of the importance attached in his district to the woman's father because of his favourable attitude to [[LOCATION:location_2|Germany]]. Eichmann's personal answer was:
 
-> "After re-examining the matter, I regretfully find
->      that, because of considerations of principle, I am
->      unable to permit the stateless Jew Michaelis to leave
->      for [[LOCATION:location_53|Switzerland]]."
+> "After re-examining the matter, I regretfully find that, because of considerations of principle, I am unable to permit the stateless Jew Michaelis to leave for [[LOCATION:location_53|Switzerland]]."
 
 We shall present to the Court many such examples. We shall prove that he dealt with both the community and the individual, with every concentration of Jews and every individual Jew with whom he came to be concerned - and always with one goal: death.
 
@@ -1008,10 +480,7 @@ When the Germans sought a man to serve as French Commissar for Jewish Affairs in
 
 The Swedish Foreign Ministry sought to save thirty Norwegian Jews born in [[LOCATION:location_144|Sweden]], by granting them Swedish citizenship. "They too are human, those unfortunates," the representative of the Swedish Embassy in [[LOCATION:location_219|Oslo]] explained to the [[ORGANIZATION:org_344|Gestapo]]. Eichmann's answer was:
 
-> "These efforts should be frustrated, and I intend to
->      intern those Jews as soon as possible and without
->      taking into consideration the framework of general
->      Jewish activities."
+> "These efforts should be frustrated, and I intend to intern those Jews as soon as possible and without taking into consideration the framework of general Jewish activities."
 
 When he learned that a Swiss priest had published a book containing accounts of the fate of Jews in the French deportation camps, he issued instructions that priests should henceforth be kept away from them.
 
@@ -1045,26 +514,13 @@ It is no wonder that the German Foreign Ministry passed on for Eichmann's inform
 
 Is it any wonder, then, that one of those days he said to a close assistant that he would be ready to commit suicide, and that he would gladly leap into his grave, after he had succeeded in exterminating five million Jews? In this too, he maybe followed in the footsteps of his master, Hitler, who also said that he would die happy with the knowledge of [[LOCATION:location_2|Germany]]'s great achievements and her contribution to history.
 
-Many millions of non-Jews also perished in the Great War. We shall not attempt to decide here, at this trial, which of the acts of hostility were "permissible" and which were "forbidden" by the rules of war laid down by international law. But we shall say, with all the emphasis in our command, that the extermination of the Jewish people was not connected with any military action. It cannot be compared with the bombing of cities, submarine warfare or the like. These were acts of war, and whether they were legitimate or not - a question which we shall not attempt to decide here - they were carried out in connection with, and in the process of waging war.
-
-The extermination of the Jews had no connection with the war effort of [[LOCATION:location_2|Germany]] and her allies. The extermination was carried out at the time of the War, when the battle smoke to some extent covered and concealed the atrocities; but it was not done in pursuit of war, nor was it impelled by war needs.
+Many millions of non-Jews also perished in the Great War. We shall not attempt to decide here, at this trial, which of the acts of hostility were "permissible" and which were "forbidden" by the rules of war laid down by international law. But we shall say, with all the emphasis in our command, that the extermination of the Jewish people was not connected with any military action. It cannot be compared with the bombing of cities, submarine warfare or the like. These were acts of war, and whether they were legitimate or not - a question which we shall not attempt to decide here - they were carried out in connection with, and in the process of waging war. The extermination of the Jews had no connection with the war effort of [[LOCATION:location_2|Germany]] and her allies. The extermination was carried out at the time of the War, when the battle smoke to some extent covered and concealed the atrocities; but it was not done in pursuit of war, nor was it impelled by war needs.
 
 This was a separate and special action in itself, which could be implemented more easily - more conveniently, with less intervention from internal or external elements - during the War since it was then possible to camouflage what was done behind the cover of war effort.
 
 And indeed, even in the Nazi documents dealing with the extermination of the Jews and explaining the decision to take this action, we shall nowhere find it stated that the thing was being done in order to advance military operations. Quite the contrary: if there was some Nazi leader or their henchmen who wanted to postpone "the [[EVENT:event_389|final solution]]" for a while, they did so on the ground of the need to exploit Jewish labour power in wartime. We shall present proofs of this contention, and at this stage I shall mention one piece of evidence: when the German Army invaded the [[LOCATION:location_6|Soviet Union]], instructions were given for the immediate destruction of the Jews by the Special Operational Groups. We shall see later, in the sequel, how these orders were carried out. In Report No. 81 of the Einsatzgruppen dated 12 September 1941, we read the following:
 
-> "One should note, as an exceptional phenomenon, the
->      discovery of Jewish kolkhozes (collective farms).
->      Between Krivoi Rog and [[LOCATION:location_205|Dnepropetrovsk]] there are Jewish
->      kolkhozes in which not only the directors but also all
->      the labour power, is Jewish. These are, as far as we
->      can see, not very intelligent Jews, who have therefore
->      been transferred by the political leadership to farm
->      labour. Einsatzkommando 6 has decided, in this case,
->      not to shoot these Jews, in order to enable them to
->      continue working; and they contented themselves with
->      liquidating the Jewish management and replacing it with
->      Ukrainian ones."
+> "One should note, as an exceptional phenomenon, the discovery of Jewish kolkhozes (collective farms). Between Krivoi Rog and [[LOCATION:location_205|Dnepropetrovsk]] there are Jewish kolkhozes in which not only the directors but also all the labour power, is Jewish. These are, as far as we can see, not very intelligent Jews, who have therefore been transferred by the political leadership to farm labour. Einsatzkommando 6 has decided, in this case, not to shoot these Jews, in order to enable them to continue working; and they contented themselves with liquidating the Jewish management and replacing it with Ukrainian ones."
 
 We see that for the sake of the war effort the Special Operational Groups departed from their orders and left the Jews alive.
 
@@ -1078,58 +534,15 @@ But the secret, of course, could not be kept inviolate very long, especially aft
 
 In a long speech of encouragement and praise delivered by Himmler to SS officers in [[LOCATION:location_105|Poznan]] on 4 October 1943, while expressing approval and commendation for the courage, strength of character and other precious attributes of his men, he said:
 
-> "Here I shall speak...with complete frankness about an
->      especially difficult chapter. Among ourselves let us
->      for once be quite frank, but in public we shall never
->      speak of it...I mean the evacuation of the Jews the
->      extermination of the Jewish people...Most of you will
->      know what it means to have a hundred corpses lying
->      together, five hundred corpses lying together or a
->      thousand corpses lying together. To live through all
->      this and at the same time...remain decent, that made us
->      hard. That is a noteworthy page in our history, which
->      has never been written, and which will never be
->      written."
+> "Here I shall speak...with complete frankness about an especially difficult chapter. Among ourselves let us for once be quite frank, but in public we shall never speak of it...I mean the evacuation of the Jews the extermination of the Jewish people...Most of you will know what it means to have a hundred corpses lying together, five hundred corpses lying together or a thousand corpses lying together. To live through all this and at the same time...remain decent, that made us hard. That is a noteworthy page in our history, which has never been written, and which will never be written."
 
 It was in such episodes as these that a German leader saw the greatness of his people; yet it was something to be kept hidden and secret. Since then the matter has been revealed. What those villains then regarded with pride is now their badge of eternal shame; and what they did in concealment, in the hope that the greatest murder in history would remain strictly secret - all this will be told here openly, will be revealed and branded in the light of day.
 
 And now let us trace the bloody work of [[PERSON:person_775|Adolf Eichmann]] in the various countries through which the Nazi rule passed like a rod of wrath.
 
----
+<!-- missing: part 6 -->
 
-[ Previous | Index | Next ]
-
-domain: toplevel: using: footer-default.html
-
-Home · Site Map · What's New? ·
-
-Search Nizkor
-
-empty
-
-empty
-
-empty
-
-©
-
-This site is intended for educational purposes to teach about the [[EVENT:event_386|Holocaust]] and to combat hatred. Any statements or excerpts found on this site are for educational purposes only.
-
-As part of these educational purposes, Nizkor may include on this website materials, such as excerpts from the writings of racists and antisemites. Far from approving these writings, Nizkor condemns them and provides them so that its readers can learn the nature and extent of hate and antisemitic discourse. Nizkor urges the readers of these pages to condemn racist and hate speech in all of its forms and manifestations.
-
----
-
-<!-- Part 7 -->
-
-The Trial of [[PERSON:person_775|Adolf Eichmann]] Sessions 6-7-8
-
-(Part 7 of 10)
-
----
-
-Eichmann trial, [[PERSON:person_775|Adolf Eichmann]] - [[EVENT:event_386|Holocaust]] link to [[LOCATION:location_39|Nuremberg]] trial
-
-The Extermination in Northern, Western, and Southern Europe.
+## The Extermination in Northern, Western, and Southern Europe
 
 I now turn to Western Europe.
 
@@ -1167,12 +580,7 @@ Now already roofless, homeless and destitute, the Jews were crowded into camps t
 
 The problem of the property of foreign nationals had to be solved. Eichmann wrote to the Foreign Ministry asking for a decision on the property of Jews who were not Dutch nationals and also of Jews of foreign domicile living in [[LOCATION:location_2|Germany]]. He suggested a meeting on the question to be attended by representatives of all the Ministries concerned. The principle was laid down, thenceforth to apply to all the satellite countries, that [[LOCATION:location_2|Germany]] "surrendered" her right to receive from foreign countries the property of the German Jews resident in those countries when they were sent to extermination camps, and on the other hand decided not to transfer to foreign countries the property of their Jewish citizens who had been resident in [[LOCATION:location_2|Germany]] and would be deported therefrom. This rule was established for all the occupied countries in the following terms:
 
-> "In order to facilitate the operation already begun, and in
-> order not to endanger the solution of the Jewish Question in
-> Europe, which is being implemented, it is hereby laid down
-> that the negotiations with foreign governments relating
-> thereto shall be conducted on the basis of the territorial
-> principle."
+"In order to facilitate the operation already begun, and in order not to endanger the solution of the Jewish Question in Europe, which is being implemented, it is hereby laid down that the negotiations with foreign governments relating thereto shall be conducted on the basis of the territorial principle."
 
 In other words: the property of Jews sent to be exterminated would remain in the country from which they had been dispatched, without regard to their citizenship.
 
@@ -1204,9 +612,7 @@ Let us begin with the North. In [[LOCATION:location_29|Norway]], there were a ha
 
 The treatment of the Jews was in the hands of the Commander of the Security Police (BdS), about whom Eichmann said: "This was my office." He did all he could to frustrate the [[ORGANIZATION:org_346|Swedish Government]]'s efforts to rescue the Jews of [[LOCATION:location_29|Norway]]. His Office wrote to the German Foreign Ministry:
 
-> "The [[ORGANIZATION:org_346|Swedish Government]], in relation to these Jews, is
-> conducting a transparent naturalization stratagem...which
-> should not be agreed to."
+"The [[ORGANIZATION:org_346|Swedish Government]], in relation to these Jews, is conducting a transparent naturalization stratagem...which should not be agreed to."
 
 In another document, Eichmann complained that the [[ORGANIZATION:org_346|Swedish Government]] "is attempting to frustrate the efforts adopted against the Jews."
 
@@ -1226,18 +632,7 @@ In [[LOCATION:location_21|Belgium]], the picture was entirely different. Here, w
 
 In the [[LOCATION:location_21|Belgium]] Government's official report on the extermination, this phase was called "la phase preparatoire" (the preparatory phase). This was followed by what the report called "la phase d'extermination" (the extermination phase). Here again, we witness the looting of property and the deportations, first to selection and concentration camps and then - eastwards. The following is an extract from an official Belgian report on the deportations to the collection camps at Malines:
 
-> "When they arrived at Malines and the doors were
->      opened, a terrible sight was revealed. When they opened
->      the doors of each tragic truck, thick fumes and a
->      disgusting odour escaped, and out of the doors, forced
->      open by the pressure from within there poured out -
->      like fish spilling out of a fishing boat, one of whose
->      sides had been removed - a horrible conglomeration of
->      bloated, reddened and bluish bodies, their eyes
->      protruding from their sockets and clothes soaked in
->      sweat and excrement. Nine corpses were removed from the
->      trucks; eighty unconscious people were transferred to
->      the infirmary."
+> "When they arrived at Malines and the doors were opened, a terrible sight was revealed. When they opened the doors of each tragic truck, thick fumes and a disgusting odour escaped, and out of the doors, forced open by the pressure from within there poured out - like fish spilling out of a fishing boat, one of whose sides had been removed - a horrible conglomeration of bloated, reddened and bluish bodies, their eyes protruding from their sockets and clothes soaked in sweat and excrement. Nine corpses were removed from the trucks; eighty unconscious people were transferred to the infirmary."
 
 The mass arrests began in July 1942. In August the deportations to [[LOCATION:location_286|Auschwitz]] commenced.
 
@@ -1251,67 +646,21 @@ In [[LOCATION:location_30|France]] we shall see the same path of suffering: the 
 
 You will hear a description of these dreadful scenes. At the end, no more than 4,000 children between the ages of two and fourteen were left. On 21 July 1942, Dannecker recorded the substance of Eichmann's orders with respect to the children in these words:
 
-> "He [Eichmann] decided that once it would be possible
->      to renew the transports to the [[LOCATION:location_152|Generalgouvernement]],
->      children's transports can get under way."
+> "He [Eichmann] decided that once it would be possible to renew the transports to the [[LOCATION:location_152|Generalgouvernement]], children's transports can get under way."
 
 And indeed, as early as 14 August 1942, Roethke reported to the Accused and informed the [[LOCATION:location_286|Auschwitz]] Camp Command that the deportation of the children had been started. Listen to a description of how these children arrived at [[LOCATION:location_207|Drancy]]:
 
-> "The children would arrive at the [[LOCATION:location_207|Drancy]] Camp packed in
->      buses guarded by policemen; they would be put down in
->      the courtyard surrounded by barbed wire guarded by a
->      platoon of French gendarmes. The police and the
->      gendarmes, hard people, not easily given to emotion,
->      could not hide their feelings and their abhorrence of
->      the task they were compelled to carry out. On the
->      arrival of the buses, they would begin to remove the
->      children and lead them in groups to the halls, the
->      older ones holding the hands of the smaller children or
->      carrying them in their arms. They did not weep, the
->      children; they walked terrified, disciplined,
->      miserable, and complied with the orders like a flock of
->      sheep, one helping the other."
+> "The children would arrive at the [[LOCATION:location_207|Drancy]] Camp packed in buses guarded by policemen; they would be put down in the courtyard surrounded by barbed wire guarded by a platoon of French gendarmes. The police and the gendarmes, hard people, not easily given to emotion, could not hide their feelings and their abhorrence of the task they were compelled to carry out. On the arrival of the buses, they would begin to remove the children and lead them in groups to the halls, the older ones holding the hands of the smaller children or carrying them in their arms. They did not weep, the children; they walked terrified, disciplined, miserable, and complied with the orders like a flock of sheep, one helping the other."
 
 Listen how these children were deported from [[LOCATION:location_207|Drancy]]:
 
-> "On the day of deportation, they would be wakened at 5
->      o'clock in the morning. Irritable, half-asleep, most of
->      the children would refuse to get up and go down to the
->      courtyard. The volunteer women would have to urge them,
->      gently, patiently and so tragically, so as to convince
->      the older children that they must obey orders and
->      vacate the halls. On a number of occasions the
->      entreaties did not help; the children cried and refused
->      to leave their mattresses. The gendarmes would then
->      enter the halls, take up the children in their arms as
->      they screamed with fear, struggling and grasping at
->      each other. The halls were like a madhouse; the scene
->      was too terrible for even the hardest of men to bear.
->      
-> 
-> "In the courtyard, they would call out the names of the
->      children one by one, mark them off in the register, and
->      direct them to the buses. When a bus filled up it would
->      leave the camp with its cargo. Since many children
->      remained unidentified and others would not answer to
->      their correct or assumed names, they would include them
->      in the convoy to make up the number.
-> 
-> 
-> 
-> "Each convoy consisted of 500 children and 500 adults
->      chosen from the camp prisoners. Within a period of
->      about three weeks, during the second half of August and
->      the first part of September 1943, 4,000 children, thus
->      made into orphans, were transported in this fashion,
->      intermixed with adult strangers.
-> 
-> 
-> 
-> "Hauptsturmfuehrer Roethke was present at these
->      transports and would inspect personally the parading of
->      the children, the roll-call and the loading into the
->      buses."
+> "On the day of deportation, they would be wakened at 5 o'clock in the morning. Irritable, half-asleep, most of the children would refuse to get up and go down to the courtyard. The volunteer women would have to urge them, gently, patiently and so tragically, so as to convince the older children that they must obey orders and vacate the halls. On a number of occasions the entreaties did not help; the children cried and refused to leave their mattresses. The gendarmes would then enter the halls, take up the children in their arms as they screamed with fear, struggling and grasping at each other. The halls were like a madhouse; the scene was too terrible for even the hardest of men to bear.
+>
+> "In the courtyard, they would call out the names of the children one by one, mark them off in the register, and direct them to the buses. When a bus filled up it would leave the camp with its cargo. Since many children remained unidentified and others would not answer to their correct or assumed names, they would include them in the convoy to make up the number.
+>
+> "Each convoy consisted of 500 children and 500 adults chosen from the camp prisoners. Within a period of about three weeks, during the second half of August and the first part of September 1943, 4,000 children, thus made into orphans, were transported in this fashion, intermixed with adult strangers.
+>
+> "Hauptsturmfuehrer Roethke was present at these transports and would inspect personally the parading of the children, the roll-call and the loading into the buses."
 
 Eichmann thought that [[LOCATION:location_30|France]] was backward in carrying out the deportations, and a ramified correspondence ensued. In April 1944, Department IVB4 issued an order to arrest all Jews irrespective of nationality. Eichmann ordered that informer money, to be drawn from their property, be paid for information leading to the apprehension of Jews in hiding.
 
@@ -1319,23 +668,11 @@ Southern [[LOCATION:location_30|France]] fell to the Italians. Mussolini was pre
 
 As a general rule the Italians adopted delaying tactics, and succeeded in saving thousands of Jews from certain death. When the Italians left [[LOCATION:location_28|Monaco]], Eichmann asserted that 15,000 Jews were living within the territory of the Principality, and demanded their incorporation in the scope of the general operation. The German Consulate in [[LOCATION:location_28|Monaco]] stated that the number of Jews was no more than a thousand, but Eichmann persisted, claiming that he knew, as a result of a personal visit, that the number specified by him was the correct one. Ultimately, even he had to admit that the number of Jews in question was only between 1,000 and 1,500, and his office requested that appropriate steps be taken against them. Apparently, the operation was successfully carried through, for in July 1944 the German Consul in [[LOCATION:location_28|Monaco]] was able to announce that there were no more than forty to fifty Jews left in the Principality.
 
-The same energy, the same care to seal up every rescue loophole, are to be seen in other areas as well. An Einsatzkommando operated in [[LOCATION:location_27|Luxembourg]], and looked after legislation, the looting of property, the introduction of the Jewish badge, territorial concentration, at Fuenfbrunnen and the deportation of the Jews. Eichmann's henchmen, Bosshammer and Dannecker, operated in that part of [[LOCATION:location_19|Italy]] occupied by the Germans, after the fall of Mussolini and Badoglio's surrender. On 16 October 1943, an extensive round up of Jews in [[LOCATION:location_51|Rome]] took place and from there the wave of arrests spread to the Italian North. Thanks to the assistance of the Italians who hid many Jews at the risk of their own lives, the hunt proved unsuccessful. The Italian clergy rescued Jews and hid them in monasteries. The Pope himself intervened on behalf of the arrested Roman Jews. Confronted with this attitude on the part of the Italians, the anger of the Germans grew more intense. After the re- establishment by Mussolini of the Fascist Republic in Northern [[LOCATION:location_19|Italy]], the Duce continued to maintain an Embassy in [[LOCATION:location_1|Berlin]]. On one occasion this Embassy asked the German Foreign Ministry for information on the fate of a certain Jew, Bernardo Taubert, an Italian national and resident of [[LOCATION:location_99|Lvov]]. Guenther, Eichmann's deputy, replied to his Foreign Ministry in the following terms:
+The same energy, the same care to seal up every rescue loophole, are to be seen in other areas as well. An Einsatzkommando operated in [[LOCATION:location_27|Luxembourg]], and looked after legislation, the looting of property, the introduction of the Jewish badge, territorial concentration, at Fuenfbrunnen and the deportation of the Jews. Eichmann's henchmen, Bosshammer and Dannecker, operated in that part of [[LOCATION:location_19|Italy]] occupied by the Germans, after the fall of Mussolini and Badoglio's surrender. On 16 October 1943, an extensive round up of Jews in [[LOCATION:location_51|Rome]] took place and from there the wave of arrests spread to the Italian North. Thanks to the assistance of the Italians who hid many Jews at the risk of their own lives, the hunt proved unsuccessful. The Italian clergy rescued Jews and hid them in monasteries. The Pope himself intervened on behalf of the arrested Roman Jews. Confronted with this attitude on the part of the Italians, the anger of the Germans grew more intense. After the re-establishment by Mussolini of the Fascist Republic in Northern [[LOCATION:location_19|Italy]], the Duce continued to maintain an Embassy in [[LOCATION:location_1|Berlin]]. On one occasion this Embassy asked the German Foreign Ministry for information on the fate of a certain Jew, Bernardo Taubert, an Italian national and resident of [[LOCATION:location_99|Lvov]]. Guenther, Eichmann's deputy, replied to his Foreign Ministry in the following terms:
 
-> "We are refraining from fulfilling the request of the
->      [[ORGANIZATION:org_340|Italian Embassy]] regarding the holding of an
->      investigation to obtain requested information regarding
->      the domicile of the above-mentioned Jew. It would be
->      advisable to recommend to the [[ORGANIZATION:org_340|Italian Embassy]] that it
->      desist from making such superfluous requests so as to
->      facilitate all necessary concentration on our
->      intensified and general operation. In the fifth year of
->      the War, the German authorities have other and more
->      important duties to carry out than to investigate the
->      fate of a deported Jew. It is to be regretted that the
->      Embassy of the Italian Fascist Republic persists in its
->      former habit of enquiring into Jewish matters."
+> "We are refraining from fulfilling the request of the [[ORGANIZATION:org_340|Italian Embassy]] regarding the holding of an investigation to obtain requested information regarding the domicile of the above-mentioned Jew. It would be advisable to recommend to the [[ORGANIZATION:org_340|Italian Embassy]] that it desist from making such superfluous requests so as to facilitate all necessary concentration on our intensified and general operation. In the fifth year of the War, the German authorities have other and more important duties to carry out than to investigate the fate of a deported Jew. It is to be regretted that the Embassy of the Italian Fascist Republic persists in its former habit of enquiring into Jewish matters."
 
-In the various regions of [[LOCATION:location_25|Yugoslavia]], we shall also come across the activities of the Accused and his men, which follow the pattern already familiar from other places. Here we find additional manifestations, such as the burning down of synagogues and the extortion of heavy collective fines. The Serbian and Croatian Jews were concentrated in camps, including [[LOCATION:location_249|Jasenovac]], where 20,000 Jews were executed. The women and children were concentrated in Stara Gradis@62ka and Djakovo, and many died either from disease or through direct extermination. Jews from [[LOCATION:location_2|Germany]], [[LOCATION:location_15|Czechoslovakia]] and [[LOCATION:location_14|Austria]], en route to [[LOCATION:location_57|Palestine]], were captured in [[LOCATION:location_25|Yugoslavia]] on the [[LOCATION:location_110|Danube]]. These people, 1,107 in all, were taken by the Germans to the [[LOCATION:location_246|Sabac]] camp and there exterminated. The Serbian Jews were thus done to death, mostly on Serbian soil, in accordance with Eichmann's personal suggestion to which I have already referred: "Eichmann recommends shooting."
+In the various regions of [[LOCATION:location_25|Yugoslavia]], we shall also come across the activities of the Accused and his men, which follow the pattern already familiar from other places. Here we find additional manifestations, such as the burning down of synagogues and the extortion of heavy collective fines. The Serbian and Croatian Jews were concentrated in camps, including [[LOCATION:location_249|Jasenovac]], where 20,000 Jews were executed. The women and children were concentrated in Stara Gradiska and Djakovo, and many died either from disease or through direct extermination. Jews from [[LOCATION:location_2|Germany]], [[LOCATION:location_15|Czechoslovakia]] and [[LOCATION:location_14|Austria]], en route to [[LOCATION:location_57|Palestine]], were captured in [[LOCATION:location_25|Yugoslavia]] on the [[LOCATION:location_110|Danube]]. These people, 1,107 in all, were taken by the Germans to the [[LOCATION:location_246|Sabac]] camp and there exterminated. The Serbian Jews were thus done to death, mostly on Serbian soil, in accordance with Eichmann's personal suggestion to which I have already referred: "Eichmann recommends shooting."
 
 The surviving victims were rescued as a result of a partisan operation in which the Jews took part.
 
@@ -1355,37 +692,23 @@ The driving force of the rescue organization in this region was [[PERSON:person_
 
 Operating in Rumania on Eichmann's behalf was Hauptsturmfuehrer [[PERSON:person_417|Richter]]. Under his influence and persuasion, anti-Jewish laws were enacted and the looting of property began. [[LOCATION:location_2|Germany]] relinquished her rights to the property of her Jewish nationals residing in that country. As early as 1941, the Germans began deporting Jews across the Bug to the territory of the [[LOCATION:location_152|Generalgouvernement]], but the Germans were not yet ready to "absorb" them. As you will see from an official letter to the Accused, the 28,000 Jews who were removed to the [[LOCATION:location_152|Generalgouvernement]] were exterminated in keeping with Eichmann's threat. With regard to the remaining Jews however, the authorities on both sides agreed that they would be temporarily held in concentration camps in Rumania until it would be possible to remove them to the East. I have no doubt that Eichmann later bitterly regretted this agreement, since, when he finally prepared the deportation of the remaining Jews to the extermination camps in the summer of 1942, the Jews had meanwhile succeeded in exerting influence on the Government to prevent their deportation.
 
-The deportation was to have begun on 10 September 1942. All the plans were ready in Eichmann's Office. The German railway administration had made all necessary arrangements, and the Accused made direct representations to the Rumanian Government and obtained the consent of the Deputy Prime Minister for a general deportation. On 26 July 1942, Eichmann reported to Himmler that the Rumanian Jews would be deported to [[LOCATION:location_35|Lublin]]. Those capable of work would be employed and the rest would be handed over for "special treatment." On the same day, the Accused wrote to the Foreign Ministry that 5only those capable of work would be deported from Rumania. When it became apparent that Eichmann was even leading the German authorities astray and that he was going over the head of the [[LOCATION:location_71|Bucharest]] Embassy in order to bring about the extermination of the Jews, the German Ambassador in [[LOCATION:location_71|Bucharest]], von Killinger, wrote in an official letter:
+The deportation was to have begun on 10 September 1942. All the plans were ready in Eichmann's Office. The German railway administration had made all necessary arrangements, and the Accused made direct representations to the Rumanian Government and obtained the consent of the Deputy Prime Minister for a general deportation. On 26 July 1942, Eichmann reported to Himmler that the Rumanian Jews would be deported to [[LOCATION:location_35|Lublin]]. Those capable of work would be employed and the rest would be handed over for "special treatment." On the same day, the Accused wrote to the Foreign Ministry that only those capable of work would be deported from Rumania. When it became apparent that Eichmann was even leading the German authorities astray and that he was going over the head of the [[LOCATION:location_71|Bucharest]] Embassy in order to bring about the extermination of the Jews, the German Ambassador in [[LOCATION:location_71|Bucharest]], von Killinger, wrote in an official letter:
 
-> "I wish to point out that all our letters to
->      SS-Obersturmfuehrer Eichmann passed through the Foreign
->      Ministry so that this Ministry knew what had occurred.
->      It in no way surprises me that Herr Eichmann,
->      naturally, did not deem it necessary to maintain
->      contact on this matter with the Foreign Ministry
->      because the operational methods of the gentlemen of the
->      SS are only too well known to me."
+> "I wish to point out that all our letters to SS-Obersturmfuehrer Eichmann passed through the Foreign Ministry so that this Ministry knew what had occurred. It in no way surprises me that Herr Eichmann, naturally, did not deem it necessary to maintain contact on this matter with the Foreign Ministry because the operational methods of the gentlemen of the SS are only too well known to me."
 
-But in the meantime, it became apparent that the Rumanians had changed their minds. [[PERSON:person_417|Richter]] tried every means of pressure, recruited the assistance of the Commissar for Jewish Affairs, Lecca, instigated the publication of inflammatory articles in the Press on the "Jewish Slaves in [[LOCATION:location_71|Bucharest]]," contacted the authorities, threatened, but all to no effect. The Rumanians concentrated the Jews in camps, in [[LOCATION:location_256|Transnistria]], where tens of thousands of Jews were killed and died. But the deportations to the extermination camps were circumvented. In the meantime, in 1943, the counter- attack of the Soviet Army began and German pressure was no longer so effective.
+But in the meantime, it became apparent that the Rumanians had changed their minds. [[PERSON:person_417|Richter]] tried every means of pressure, recruited the assistance of the Commissar for Jewish Affairs, Lecca, instigated the publication of inflammatory articles in the Press on the "Jewish Slaves in [[LOCATION:location_71|Bucharest]]," contacted the authorities, threatened, but all to no effect. The Rumanians concentrated the Jews in camps, in [[LOCATION:location_256|Transnistria]], where tens of thousands of Jews were killed and died. But the deportations to the extermination camps were circumvented. In the meantime, in 1943, the counter-attack of the Soviet Army began and German pressure was no longer so effective.
 
 Depite all this, Rumanian Jewry was bereaved of tens of thousands of its sons. We shall prove the stubborn efforts made by the Accused to exterminate this community utterly and to foil all attempts to save a part of them through emigration to [[LOCATION:location_57|Palestine]]. Eichmann suspected the French Commercial Attache in [[LOCATION:location_71|Bucharest]] of assisting Jews, and accordingly complained to the Foreign Ministry. He was annoyed by the obituary on a Jewish journalist which had appeared in a Rumanian newspaper, and [[PERSON:person_417|Richter]], the representative, wrote to the Rumanians in 1942, that the publication of a eulogy on a Jew in 1942 "testifies to a lack of an appropriate attitude."
 
 The son of Dr. Filderman, a leader of Rumanian Jewry, was living in [[LOCATION:location_30|France]] and maintained contact with his father and with people assisting Jews to escape to other countries. Filderman Jr. was arrested by Eichmann's men and brought to [[LOCATION:location_1|Berlin]] for interrogation. The Rumanian Government intervened and requested his release. In answer to this request, Eichmann's Department stated that they were not prepared to reveal the whereabouts of Fildreman Jr. to the Rumanians, and suggested to the Foreign Ministry to hoodwink them by informing them that he had already been released and was now in [[LOCATION:location_30|France]].
 
-The machinery in [[LOCATION:location_20|Bulgaria]] operated on the lines of the prepared formula: the enactment of anti-Jewish legislation on the part of the Bulgarian ally, the looting of property, the compulsory wearing of the Jewish badge and similar measures. Here Eichmann worked through his agent, [[PERSON:person_482|Theodor Dannecker]], who had already gained experience in the extermination of French Jewry. Various sections of the Bulgarian public, including King Boris himself, opposed the extermination. It was thus no mean achievement on Dannecker's part to induce the Bulgarian Commissar for Jewish Affairs, Aleksander Belev, to sign an agreement with him on 22 February 1943, to deport 20,000 Jews to German- occupied territory in the East. This "agreement" represents [[LOCATION:location_20|Bulgaria]]'s contribution to the tale of atrocity. It was agreed in writing that 20,000 Jews would be deported, irrespective of age or sex, and that the Germans would provide the means of transport, to be paid by the Bulgarians. Agreement was reached on dates, locations from which the deportations would be made and the number of trains and deportees to be included in each operation. The [[ORGANIZATION:org_356|Bulgarian Government]] undertook to refrain from making further requests for the return of the deported Jews.
+The machinery in [[LOCATION:location_20|Bulgaria]] operated on the lines of the prepared formula: the enactment of anti-Jewish legislation on the part of the Bulgarian ally, the looting of property, the compulsory wearing of the Jewish badge and similar measures. Here Eichmann worked through his agent, [[PERSON:person_482|Theodor Dannecker]], who had already gained experience in the extermination of French Jewry. Various sections of the Bulgarian public, including King Boris himself, opposed the extermination. It was thus no mean achievement on Dannecker's part to induce the Bulgarian Commissar for Jewish Affairs, Aleksander Belev, to sign an agreement with him on 22 February 1943, to deport 20,000 Jews to German-occupied territory in the East. This "agreement" represents [[LOCATION:location_20|Bulgaria]]'s contribution to the tale of atrocity. It was agreed in writing that 20,000 Jews would be deported, irrespective of age or sex, and that the Germans would provide the means of transport, to be paid by the Bulgarians. Agreement was reached on dates, locations from which the deportations would be made and the number of trains and deportees to be included in each operation. The [[ORGANIZATION:org_356|Bulgarian Government]] undertook to refrain from making further requests for the return of the deported Jews.
 
 At first the agreement stated that these measures were to be applied only to [[LOCATION:location_254|Thrace]] and [[LOCATION:location_255|Macedonia]], which had been annexed to [[LOCATION:location_20|Bulgaria]] from [[LOCATION:location_26|Greece]] and [[LOCATION:location_25|Yugoslavia]]. However, as you will see from the document itself, this line was crossed out, though in such a manner as to leave the text legible. The significance of the erasure is explained in Dannecker's report to Eichmann. [[LOCATION:location_20|Bulgaria]] did not want to throw its Jews to the wolves; it was easier to induce the Bulgarians to hand over "foreign Jews" from the recently annexed territories than the Jews of [[LOCATION:location_20|Bulgaria]] proper. Consequently, in accordance with an official decision, it was originally written into the agreement that the deportations would only affect the newly acquired areas. However, as reported by Dannecker, both sides were aware of the fact that 20,000 Jews were not to be found in these areas and that about 6,000 would still be lacking from the quota, and Commissar Belev undertook to supply these from [[LOCATION:location_20|Bulgaria]] proper. At least half would come from [[LOCATION:location_86|Sofia]], wrote Dannecker, and those to be taken would be "influential Jews...that is to say those whose economic position is sound or who have contacts with official Bulgarian circles."
 
 In answer to Belev's question whether he could prepare additional deportations, Dannecker replied in the affirmative. An attempt to deport Jews from Old [[LOCATION:location_20|Bulgaria]] was frustrated in the last moment as a result of intercession in [[LOCATION:location_86|Sofia]]. Consequently, according to the German report, the deportation embraced "only" 11,343 Jews, who were transported for extermination to [[LOCATION:location_5|Poland]]. After the Jews of [[LOCATION:location_254|Thrace]] and [[LOCATION:location_255|Macedonia]] had been handed over for extermination, an attempt was made to avoid deporting the others. The Jews were removed to scores of forced labour camps, but the Bulgarian authorities opposed their deportation to [[LOCATION:location_2|Germany]]. Naturally, from the point of view of the [[ORGANIZATION:org_344|Gestapo]] this territorial concentration was the normal preparatory phase leading to the final extermination. This was why it was stated in the official report:
 
-> "After having expelled the Jews from [[LOCATION:location_86|Sofia]], we shall,
->      certainly, according to our knowledge of the situation
->      on the spot, be confronted with new problems until we
->      succeed in removing them to the eastern regions. In the
->      meantime, however, the Jewish Question has
->      substantially moved forward  in the direction of the
->      transportation to the east. Things are on the move.
->      There is no longer a way back."
+> "After having expelled the Jews from [[LOCATION:location_86|Sofia]], we shall, certainly, according to our knowledge of the situation on the spot, be confronted with new problems until we succeed in removing them to the eastern regions. In the meantime, however, the Jewish Question has substantially moved forward in the direction of the transportation to the east. Things are on the move. There is no longer a way back."
 
 But the Bulgarians nevertheless refused to deport additional Jews. Eichmann then contended that the deportation of the Jews to the work camps was nothing but "an excuse to avoid deporting the Jews to the East, which, for [[LOCATION:location_2|Germany]], is the desired solution." In spite of the pressure, the Jews were left in the forced labour camps. Conditions were harsh and difficult, and many broke under the strain, but they were not handed over to the Germans. By this time, things were moving at the front, and [[LOCATION:location_20|Bulgaria]] sought a way to extricate herself from the ties with the Axis countries. The Jews who remained were saved.
 
@@ -1395,10 +718,7 @@ At the beginning of June 1943, the "transport of intellectuals" was deported fro
 
 Eichmann also sought to lay his hands on the handful of Jews in the Italian-occupied areas and especially in [[LOCATION:location_87|Athens]], but the Italians did not cooperate. Wisliceny went to [[LOCATION:location_87|Athens]] to hunt down the Jews and even succeeded in arresting the Saul family, the head of which was the legal adviser to the Italian Legation in [[LOCATION:location_26|Greece]]. The Italians threatened to arrest Wisliceny on their territory and Eichmann reacted posthaste; threatening to report to Himmler that the Italians had taken it into their heads to arrest a German police officer in the pursuance of his duties. The German Foreign Ministry eventually explained Wisliceny's journey as being occasioned by "special reasons which have no connection with police operations." Eichmann naturally received a report of this explanation, but continued to complain bitterly at the lack of cooperation on the part of the Italians.
 
-> "We shall only be satisfied if the Italians adopt in their
-> territories the same measures as we are accustomed to adopt
-> in our occupied territories, namely the removal of all Jews
-> to the East."
+"We shall only be satisfied if the Italians adopt in their territories the same measures as we are accustomed to adopt in our occupied territories, namely the removal of all Jews to the East."
 
 The [[EVENT:event_386|Holocaust]] also swept over other communties in [[LOCATION:location_26|Greece]]. The Jews of Rhodes, some of whom were removed to [[LOCATION:location_286|Auschwitz]] and some drowned; the Jews of Corfu, Thessaly, Epirus, the Peloponnese and the Greek islands.
 
@@ -1408,13 +728,7 @@ According to the minutes, Eichmann suggested that five thousand Jews be deported
 
 A substantial part of the remaining Jews were removed to the [[LOCATION:location_293|Theresienstadt Ghetto]] set up by Eichmann and which was under his direct command. Tens of thousands of Jews were concentrated in this camp, which was intended to serve a number of purposes: firstly, to pacify the Jews themselves in a way, since the [[LOCATION:location_124|Theresienstadt]] deportees were ostensibly to be granted life by the evil regime. The Jew who sought some consolation was allowed to deceive himself into believing that if he were deported to [[LOCATION:location_124|Theresienstadt]] he would not be killed. Secondly, here was a kind of an official window-front to satisfy all those who claimed that all the Nazis were capable of doing was to kill. Red Cross representatives and journalists could be brought to [[LOCATION:location_124|Theresienstadt]], as could Heads of States in the countries from which Jews had been expelled, who feared for their fate. In [[LOCATION:location_124|Theresienstadt]] they could put on a show; it would be a place in which the Jews supposedly lived and worked under their own administration and - most important of all - alive. All this was only a means of deception and camouflage since, from the very outset, this camp was meant to be nothing more than a pretence. In the internal decision on its establishment, it was stated that:
 
-> "...the best thing would be the transfer of the
-> Theresienstadt Camp to the authority of the Central
-> Authority for Jewish Migration. After the deportation from
-> this temporary collection camp (where the Jews will soon be
-> severely decimated) it would be possible to deport the whole
-> crew to territories in the East and to transform the place
-> into a model German settlement."
+"...the best thing would be the transfer of the Theresienstadt Camp to the authority of the Central Authority for Jewish Migration. After the deportation from this temporary collection camp (where the Jews will soon be severely decimated) it would be possible to deport the whole crew to territories in the East and to transform the place into a model German settlement."
 
 It was decided on the spot that [[LOCATION:location_124|Theresienstadt]] would have no cemetery, only crematoria to burn the bodies. It was also stated that in the event of a shortage of living quarters for the Jews, they should dig holes and tunnels for themselves in the ground.
 
@@ -1438,43 +752,9 @@ We shall submit to you the detailed instructions for the deportations to the ext
 
 On 30 May 1942, Eichmann informed the representatives of the communities of [[LOCATION:location_3|Vienna]], [[LOCATION:location_4|Prague]] and [[LOCATION:location_1|Berlin]] that the Reich, [[LOCATION:location_14|Austria]] and the Protectorate were to be "cleansed" of Jews. In [[LOCATION:location_1|Berlin]], roll calls, known as "Eichmann Roll Calls" (Eichmann Appelle) - took place at which the deportation selections were made.
 
-Once again, we shall see the direct hand of [[PERSON:person_775|Adolf Eichmann]], planning, executing and tackling all matters,both small and large, relating to the "[[EVENT:event_389|final solution]]."
+Once again, we shall see the direct hand of [[PERSON:person_775|Adolf Eichmann]], planning, executing and tackling all matters, both small and large, relating to the "[[EVENT:event_389|final solution]]."
 
----
-
-[ Previous | Index | Next ]
-
-domain: toplevel: using: footer-default.html
-
-Home · Site Map · What's New? ·
-
-Search Nizkor
-
-empty
-
-empty
-
-empty
-
-©
-
-This site is intended for educational purposes to teach about the [[EVENT:event_386|Holocaust]] and to combat hatred. Any statements or excerpts found on this site are for educational purposes only.
-
-As part of these educational purposes, Nizkor may include on this website materials, such as excerpts from the writings of racists and antisemites. Far from approving these writings, Nizkor condemns them and provides them so that its readers can learn the nature and extent of hate and antisemitic discourse. Nizkor urges the readers of these pages to condemn racist and hate speech in all of its forms and manifestations.
-
----
-
-<!-- Part 8 -->
-
-The Trial of [[PERSON:person_775|Adolf Eichmann]] Sessions 6-7-8
-
-(Part 8 of 10)
-
----
-
-Eichmann trial, [[PERSON:person_775|Adolf Eichmann]] - [[EVENT:event_386|Holocaust]] link to [[LOCATION:location_39|Nuremberg]] trial
-
-The Extermination of Hungarian Jewry
+## The Extermination of Hungarian Jewry
 
 Finally, in 1944, [[LOCATION:location_24|Hungary]] was the only country within the sphere of influence of the Reich left with a considerable Jewish population. After the annexation of Southern [[LOCATION:location_84|Slovakia]], Northern [[LOCATION:location_108|Transylvania]] and [[LOCATION:location_270|Carpatho-Russia]], there were about eight hundred-thousand Jews living in [[LOCATION:location_24|Hungary]].
 
@@ -1486,21 +766,13 @@ Naturally, the Accused received a German Foreign Ministry report on this develop
 
 Eichmann was already looking forward to the extermination of Hungarian Jewry. When the German Foreign Ministry proposed action against Jews who had taken refuge in [[LOCATION:location_24|Hungary]], Eichmann stated that he objected to partial operations. On 25 September 1942, he wrote:
 
-> "In my view it would be necessary for this purpose to set in
-> motion the whole deportation machine...without thereby
-> bringing us closer to the solution of the Jewish question in
-> Hungary...It would be better to wait until [[LOCATION:location_24|Hungary]] is ready
-> to include her own Jews in the scope of this operation."
+"In my view it would be necessary for this purpose to set in motion the whole deportation machine...without thereby bringing us closer to the solution of the Jewish question in Hungary...It would be better to wait until [[LOCATION:location_24|Hungary]] is ready to include her own Jews in the scope of this operation."
 
 So he waited for his quarry and he knew that it would not escape him.
 
 In the meantime, German anger grew, and in April 1943, Horthy, Regent of [[LOCATION:location_24|Hungary]], was summoned to a meeting at the Klessheim Palace with Hitler and his Foreign Minister Ribbentrop. According to a minute of this conversation, Ribbentrop declared that there were only two alternatives: to imprison the Jews in concentration camps, or to exterminate them. Hitler said that the Jews should "be treated like tuberculosis bacilli" and showed his knowledge of history in the following statement:
 
-> "Peoples who have not been protected themselves against
->      the Jews are doomed to extinction. One of the most
->      famous examples is the decline of such a great and
->      proud people as the Persians, who now lead a miserable
->      existence as Armenians."
+> "Peoples who have not been protected themselves against the Jews are doomed to extinction. One of the most famous examples is the decline of such a great and proud people as the Persians, who now lead a miserable existence as Armenians."
 
 Horthy was not convinced.
 
@@ -1508,9 +780,7 @@ At the end of 1943, Veesenmayer, who was later to be German Ambassador in [[LOCA
 
 This was done. When Horthy was invited a second time to meet Hitler on 7 March 1944, an ultimatum was presented to him, and while he was still debating what to do, the German Army crossed the border and took control of the whole country without resistance. With the entry of the Germans, Eichmann and his special units moved in. The fate of Hungarian Jewry had been sealed.
 
-Eichmann brought into [[LOCATION:location_24|Hungary]] his whole group of accomplices, the entire gang of murderers, who together with him had carried out the extermination programme in the various concerned lands: Krumey, Wisliceny, Dannecker, Abromeit, Hunsche, Novak, Burger, [[PERSON:person_461|Alois Brunner]] and others, all those who had already sent millions of Jews to the slaughter, who had gained experience throughout Europe in methods of persuading and inciting the local population. All of these, who had already proved their efficiency and talent, now swooped down upon Hungarian Jewry. Here they could not wait. The Soviet Army had already reoccupied the [[LOCATION:location_12|Ukraine]] and advanced into the Carpathian mountains. There was serious ground for the fear that if the destroyers did not carry out their evil work quickly, they would never be able to do so.
-
-The top echelons of IVB4 were therefore assembled here after being released from their duties in other countries where the extermination programme had been completed or was continuing without them. Here then was an apparent sense of urgency in all their activities, a desire to finish the job at all costs, a need to concentrate all stages of the preparatory work, at times to skip some of them, to shorten procedures with the sole purpose of achieving results as quickly as possible.
+Eichmann brought into [[LOCATION:location_24|Hungary]] his whole group of accomplices, the entire gang of murderers, who together with him had carried out the extermination programme in the various concerned lands: Krumey, Wisliceny, Dannecker, Abromeit, Hunsche, Novak, Burger, [[PERSON:person_461|Alois Brunner]] and others, all those who had already sent millions of Jews to the slaughter, who had gained experience throughout Europe in methods of persuading and inciting the local population. All of these, who had already proved their efficiency and talent, now swooped down upon Hungarian Jewry. Here they could not wait. The Soviet Army had already reoccupied the [[LOCATION:location_12|Ukraine]] and advanced into the Carpathian mountains. There was serious ground for the fear that if the destroyers did not carry out their evil work quickly, they would never be able to do so. The top echelons of IVB4 were therefore assembled here after being released from their duties in other countries where the extermination programme had been completed or was continuing without them. Here then was an apparent sense of urgency in all their activities, a desire to finish the job at all costs, a need to concentrate all stages of the preparatory work, at times to skip some of them, to shorten procedures with the sole purpose of achieving results as quickly as possible.
 
 The gang had at their disposal all the power of the German Army as well as the Hungarian civil service, when Sztojay, a puppet of the Germans, was appointed Prime Minister. It is doubtful whether the Nazis any longer believed at that time that they would win the War, but they wanted at least to complete the destruction of the Jews. On this front, come what may, they wanted to guarantee themselves a victory.
 
@@ -1534,21 +804,15 @@ To carry out the round up in [[LOCATION:location_31|Budapest]] in one sweep was 
 
 Here too, Hungarians and Jews were informed that the Jews were only wanted for work. The [[ORGANIZATION:org_329|Hungarian Government]] agreed to put fifty thousand Jews at the disposal of the Reich for "work in [[LOCATION:location_2|Germany]]." But the official German correspondence, all in the name of the Accused, clearly indicates the true objective - [[LOCATION:location_286|Auschwitz]].
 
-The mass deportations began in the middle of May, 1944. Reports exist on the different stages of the operation, the details of which were worked out by Eichmann. While negotiations marked by extortions and promises of rescue, were in progress, a daily average of twelve thousand were being deported. Wisliceny contacted Pinhas Freudiger, a leader of the Orthodox community whose grandfather had been the recipient of an Austrian title of nobility and who was consequently addressed as Baron Freudiger. In return for two million dollars Wisliceny offered to rescue Jews and even received a substantial payment on account.
+The mass deportations began in the middle of May, 1944. Reports exist on the different stages of the operation, the details of which were worked out by Eichmann. While negotiations marked by extortions and promises of rescue, were in progress, a daily average of twelve thousand were being deported. Wisliceny contacted Pinhas Freudiger, a leader of the Orthodox community whose grandfather had been the recipient of an Austrian title of nobility and who was consequently addressed as Baron Freudiger. In return for two million dollars Wisliceny offered to rescue Jews and even received a substantial payment on account. Parallel negotiations interspersed with threats of extermination and promises of rescue were in progress between Eichmann, Kasztner and [[PERSON:person_663|Joel Brand]]. Kasztner was the representative of the Jewish Rescue Committee and it was Brand who was chosen as the emissary to bring [[LOCATION:location_2|Germany]]'s fantastic offer - "Blood for Goods" - to the Western World. Jews were to be saved in return for trucks, coffee, tea and soap. The Jews were told that the trucks would not be used on the Western Front. Brand accompanied by Bandi Gross, on Eichmann's orders was instructed to travel to neutral [[LOCATION:location_48|Turkey]] to submit the offer to Jewish bodies.
 
-Parallel negotiations interspersed with threats of extermination and promises of rescue were in progress between Eichmann, Kasztner and [[PERSON:person_663|Joel Brand]]. Kasztner was the representative of the Jewish Rescue Committee and it was Brand who was chosen as the emissary to bring [[LOCATION:location_2|Germany]]'s fantastic offer - "Blood for Goods" - to the Western World. Jews were to be saved in return for trucks, coffee, tea and soap. The Jews were told that the trucks would not be used on the Western Front. Brand accompanied by Bandi Gross, on Eichmann's orders was instructed to travel to neutral [[LOCATION:location_48|Turkey]] to submit the offer to Jewish bodies.
+Another motive on the part of the Germans was revealed in an official report sent by Ambassador Veesenmayer to Ribbentrop, the German Foreign Minister. Ribbentrop on hearing of the suggested deal over the [[LOCATION:location_67|London]] radio, requested his Ambassador to forward full details immediately. The latter reported that because of the shortage of certain commodities, Brand had been dispatched with an offer that in return for these goods "a number of Jews would be allowed to leave for [[LOCATION:location_48|Turkey]]." According to Ribbentrop's testimony at the [[LOCATION:location_39|Nuremberg]] Trial, the Foreign Minister promptly intervened to cancel the deal, since it would be beneath German dignity to receive payment in return for stopping the extermination. [[PERSON:person_573|Kurt Becher]], a high-ranking SS officer, was delegated by Himmler to conduct these negotiations and his aim was to extort as much as possible from the Hungarian Jewish community. Himmler told Becher that he could promise what he liked: "What we shall carry out, however, is a different matter." In order to facilitate the negotiations, however, Becher obtained Himmler's consent to allow one train containing 1,684 people, to leave. The train was directed to [[LOCATION:location_212|Bergen-Belsen]] and from there, on two separate occasions, those released were permitted to travel to [[LOCATION:location_53|Switzerland]]. The Nazis extorted one thousand dollars from every person travelling on the train.
 
-Another motive on the part of the Germans was revealed in an official report sent by Ambassador Veesenmayer to Ribbentrop, the German Foreign Minister. Ribbentrop on hearing of the suggested deal over the [[LOCATION:location_67|London]] radio, requested his Ambassador to forward full details immediately. The latter reported that because of the shortage of certain commodities, Brand had been dispatched with an offer that in return for these goods "a number of Jews would be allowed to leave for [[LOCATION:location_48|Turkey]]."
-
-According to Ribbentrop's testimony at the [[LOCATION:location_39|Nuremberg]] Trial, the Foreign Minister promptly intervened to cancel the deal, since it would be beneath German dignity to receive payment in return for stopping the extermination. [[PERSON:person_573|Kurt Becher]], a high-ranking SS officer, was delegated by Himmler to conduct these negotiations and his aim was to extort as much as possible from the Hungarian Jewish community. Himmler told Becher that he could promise what he liked: "What we shall carry out, however, is a different matter." In order to facilitate the negotiations, however, Becher obtained Himmler's consent to allow one train containing 1,684 people, to leave. The train was directed to [[LOCATION:location_212|Bergen-Belsen]] and from there, on two separate occasions, those released were permitted to travel to [[LOCATION:location_53|Switzerland]]. The Nazis extorted one thousand dollars from every person travelling on the train.
-
-When explaining the release of the second batch from [[LOCATION:location_212|Bergen]]- [[LOCATION:location_212|Belsen]] for [[LOCATION:location_53|Switzerland]], Schellenberg, a high-ranking SS officer explained that Himmler had something else entirely in mind in allowing these people to be rescued. Himmler, he said, wanted to earn himself a good name in the Western press, to assume the role of a terminator of the murders, the redeeming angel with whom it would be proper to establish contact with a view to a cease-fire and armistice. It is known that Himmler did have some such scheme in mind, having already despaired of the possibility of victory on the battlefield and believing that Hitler would be unacceptable to the Western Powers as a party to the negotiations. Consequently, Himmler wanted to groom himself for such talks. A few months later, he repeated the attempt and was on the verge of establishing contacts with the West. The premature publication of the matter over the [[LOCATION:location_67|London]] radio however, naturally thwarted the whole attempt, which was, among other things, preconceived as a means to split the Western Allies and the [[LOCATION:location_6|Soviet Union]]. Becher was interested in extortion, Himmler in a "good name."
+When explaining the release of the second batch from [[LOCATION:location_212|Bergen]]-[[LOCATION:location_212|Belsen]] for [[LOCATION:location_53|Switzerland]], Schellenberg, a high-ranking SS officer explained that Himmler had something else entirely in mind in allowing these people to be rescued. Himmler, he said, wanted to earn himself a good name in the Western press, to assume the role of a terminator of the murders, the redeeming angel with whom it would be proper to establish contact with a view to a cease-fire and armistice. It is known that Himmler did have some such scheme in mind, having already despaired of the possibility of victory on the battlefield and believing that Hitler would be unacceptable to the Western Powers as a party to the negotiations. Consequently, Himmler wanted to groom himself for such talks. A few months later, he repeated the attempt and was on the verge of establishing contacts with the West. The premature publication of the matter over the [[LOCATION:location_67|London]] radio however, naturally thwarted the whole attempt, which was, among other things, preconceived as a means to split the Western Allies and the [[LOCATION:location_6|Soviet Union]]. Becher was interested in extortion, Himmler in a "good name."
 
 But there was one man who disapproved of the whole deal, who carried out Himmler's instructions to send Brand to [[LOCATION:location_139|Istanbul]] with notable distaste, who strove with all his might to sustain the extermination and murder operations. This man was [[PERSON:person_775|Adolf Eichmann]]. He started mass deportations immediately after [[PERSON:person_663|Joel Brand]] had departed. He announced that if an immediate affirmative reply was not received from Brand, "I shall let the [[LOCATION:location_286|Auschwitz]] mills work," and while making pretence that the survivors would be saved if the deal succeeded, he persisted in his satanic extermination operations.
 
-The looting of Jewish property continued as did the arrests. Naturally the Jews tried to escape, particularly to [[LOCATION:location_57|Palestine]]. Eichmann knew of this and insisted on energetic steps to seal all outlets. "It should be explained to the Hungarian authorities in an unequivocable and clear-cut fashion," he wrote on 24 July 1944 that "migration to [[LOCATION:location_57|Palestine]] within the scope of this operation will not be approved." He complained about the Swedish and Swiss Embassies issuing the Jews papers which enabled them to emigrate from [[LOCATION:location_24|Hungary]].
-
-The main target of his venom was a young Swedish diplomat, [[PERSON:person_656|Raoul Wallenberg]], an architect by profession and a man of sterling qualities who had made the rescue of Jews his life's vocation. Wallenberg gathered around him a whole team of workers, issued passports granting the holders right of residence in [[LOCATION:location_144|Sweden]] and, at the risk of his diplomatic status and even his life, instituted rescue operations. He rented and acquired buildings, in which he housed Jews under the protection of the Swedish flag, and assembled, at one period, as many as forty-thousand Jews. When the "Death March," of which I shall speak later, began, Wallenberg escorted the marchers with trucks laden with food, medical supplies and clothing. He also tried to remove from the March anyone to whom Swedish papers of protection could feasibly be issued.
+The looting of Jewish property continued as did the arrests. Naturally the Jews tried to escape, particularly to [[LOCATION:location_57|Palestine]]. Eichmann knew of this and insisted on energetic steps to seal all outlets. "It should be explained to the Hungarian authorities in an unequivocable and clear-cut fashion," he wrote on 24 July 1944 that "migration to [[LOCATION:location_57|Palestine]] within the scope of this operation will not be approved." He complained about the Swedish and Swiss Embassies issuing the Jews papers which enabled them to emigrate from [[LOCATION:location_24|Hungary]]. The main target of his venom was a young Swedish diplomat, [[PERSON:person_656|Raoul Wallenberg]], an architect by profession and a man of sterling qualities who had made the rescue of Jews his life's vocation. Wallenberg gathered around him a whole team of workers, issued passports granting the holders right of residence in [[LOCATION:location_144|Sweden]] and, at the risk of his diplomatic status and even his life, instituted rescue operations. He rented and acquired buildings, in which he housed Jews under the protection of the Swedish flag, and assembled, at one period, as many as forty-thousand Jews. When the "Death March," of which I shall speak later, began, Wallenberg escorted the marchers with trucks laden with food, medical supplies and clothing. He also tried to remove from the March anyone to whom Swedish papers of protection could feasibly be issued.
 
 Wallenberg, to whose credit can be counted tens of thousands of survivors, also enrolled the support of other diplomats as well as the Red Cross.
 
@@ -1556,9 +820,7 @@ All this was the work of one courageous man, who had the strength to act accordi
 
 It is not surprising that Eichmann released a flood of anger against this liberator. The Swedish Embassy in [[LOCATION:location_1|Berlin]] lodged a complaint that Eichmann had told the Red Cross in [[LOCATION:location_31|Budapest]] he had it in mind to shoot "the Jewish dog" Wallenberg. The Foreign Ministry apologized to the Ambassador, stating that no doubt the words were not seriously meant. In the written exchange it was explained that Eichmann's reaction had to be understood against the background of Wallenberg's "illegal" activities to rescue Hungarian Jewry, and were meant to restrain him from persisting in his efforts.
 
-The deportations were carried out in secret. Nothing was mentioned about them in the newspapers and the Germans took special measures to avoid publicity, lest the Jews of [[LOCATION:location_31|Budapest]] should be alarmed. The deportees, on arrival at [[LOCATION:location_286|Auschwitz]] were ordered to send soothing postcards to their relatives. The text of the postcards was dictated by the [[LOCATION:location_286|Auschwitz]] butchers, who instructed that an Austrian resort, "Waldsee," be designated as the place of despatch. The postcards stated that those transported for work were all well; they usually arrived after their senders had been consumed in the [[LOCATION:location_286|Auschwitz]] furnaces.
-
-In response to a Red Cross request that a representative accompany the transport, Eichmann did not object to one being present during the despatch though only after the transport had been prepared by Eichmann, but "the accompaniment of the transport by a representative must on no account be allowed."
+The deportations were carried out in secret. Nothing was mentioned about them in the newspapers and the Germans took special measures to avoid publicity, lest the Jews of [[LOCATION:location_31|Budapest]] should be alarmed. The deportees, on arrival at [[LOCATION:location_286|Auschwitz]] were ordered to send soothing postcards to their relatives. The text of the postcards was dictated by the [[LOCATION:location_286|Auschwitz]] butchers, who instructed that an Austrian resort, "Waldsee," be designated as the place of despatch. The postcards stated that those transported for work were all well; they usually arrived after their senders had been consumed in the [[LOCATION:location_286|Auschwitz]] furnaces. In response to a Red Cross request that a representative accompany the transport, Eichmann did not object to one being present during the despatch though only after the transport had been prepared by Eichmann, but "the accompaniment of the transport by a representative must on no account be allowed."
 
 Meanwhile the German position at the front deteriorated; the Soviet Army advance continued. Pressure was put on Horthy from different quarters to put an end to the deportations and at the beginning of July he mustered up courage and ordered that they should cease. According to an official report of their Foreign Ministry, the Germans had succeeded up to the end of June in sending 437,402 Jews for extermination. Horthy's instruction frustrated the plans prepared for the middle of July 1944, to deport all the Jews of [[LOCATION:location_31|Budapest]] on one day by mobilizing all available manpower, including even municipal workers and postmen. The details of the plan were drawn up together with Eichmann. The Germans looked for a convenient excuse for this lightning operation, and the Director of the Foreign Ministry Press Office suggested that explosives "be discovered" in synagogues. Veesenmayer rejected the suggestion on the grounds that the synagogues for a long time had been under the strict supervision of the police and therefore the excuse would not hold water.
 
@@ -1566,20 +828,13 @@ In spite of Horthy's order, Eichmann tried to continue the deportations. At the 
 
 When Wisliceny afterwards met Freudiger he told him: "Did you really think that Eichmann would allow this old fool Horthy to frustrate his wishes?" This operation too proves Eichmann's satanic initiative. No one at that time demanded that he act; Horthy did not agree to the continuation of the deportations. No one could have pointed an accusing finger at Eichmann had he refrained from action and awaited the results of the diplomatic and military pressures applied by the Germans to [[LOCATION:location_24|Hungary]] to renew the extermination. But when the issue at stake was the extermination of the Jews, Eichmann acted over and above any instructions. Two letters and a postcard from Jakob Reich, who was in the two Kistarsca transports have been preserved. He wrote a letter from the Camp on toilet paper after having been miraculously saved in the first transport. On being deported a second time, he wrote a postcard, which it seems he threw from the train and on which was scribbled: "Blessed be the hand that sends this postcard." Such a hand was found, and the postcard was delivered to his wife in [[LOCATION:location_31|Budapest]]. This is what it said:
 
-> "It is Wednesday afternoon...They have packed us in and we
-> are travelling. God be with you, my dear family. God be with
-> you. I embrace you and many kisses. Father."
+"It is Wednesday afternoon...They have packed us in and we are travelling. God be with you, my dear family. God be with you. I embrace you and many kisses. Father."
 
 Reich was not privileged to see his family again. His widow will submit to you his letter and postcard.
 
 The German pressure to renew the deportations did not cease. Hitler himself intervened and ordered his Foreign Minister to warn Horthy that [[LOCATION:location_2|Germany]] would not suffer any delay in measures against the Jews, and that Horthy's attitude would bring a catastrophe on the Hungarian people. To frustrate any possibility of the Jews leaving [[LOCATION:location_24|Hungary]] for neutral countries, Eichmann took steps, reported by Veesenmayer in the following terms to the Foreign Ministry on July 25, 1944:
 
-> "...It has been agreed with Eichmann that when the
->      renewal of the deportations of the [[LOCATION:location_31|Budapest]]
->      Jews...become possible, these should be carried out
->      quickly and with the utmost dispatch so that the Jews
->      who come into question for migration be deported before
->      they have time for any formalities."
+> "...It has been agreed with Eichmann that when the renewal of the deportations of the [[LOCATION:location_31|Budapest]] Jews...become possible, these should be carried out quickly and with the utmost dispatch so that the Jews who come into question for migration be deported before they have time for any formalities."
 
 [[LOCATION:location_14|Austria]] at that time was in urgent need of workers for fortification work. The German war plan expected heavy defensive battles to be fought in this region. At the beginning of June, 1944, Blaschke, the Mayor of [[LOCATION:location_3|Vienna]], approached his friend, the head of the RSHA, Kaltenbrunner with the request to consign a number of deportation transports to carry out the fortification work. Kaltenbrunner replied that instructions had been given to move about 12,000 deportees to [[LOCATION:location_3|Vienna]] and that they were to be kept in closed camps. The women, children and those incapable of work would be taken for "special operations," i.e. extermination.
 
@@ -1593,55 +848,17 @@ The march began in November in rain, snow and cold, along a 200-kilometer route.
 
 And then an astonishing thing occurred. Himmler himself reprimanded Eichmann for organizing this operation, and only then did the dreadful march end. The Soviet Army had by this time surrounded [[LOCATION:location_31|Budapest]], and the remnants of the Jewish community in the capital were saved.
 
----
+## The Camps
 
-[ Previous | Index | Next ]
+I have already spoken of the character and quality of the Nazi concentration camp as a medium to consolidate the dictatorship and to terrorize the opponent, so as to break him or to bring him round. There were hundreds of concentration, collection and transit camps in [[LOCATION:location_2|Germany]] and the occupied territories. Insofar as the Jews were concerned, all of them had a single aim: their utter destruction. And even if the Nazis had not introduced direct extermination methods, it would not have taken long for the ghetto and labour camp inmates to die of starvation, exhaustion and disease. But the "[[EVENT:event_389|Final Solution]]" was not to be kept waiting and extermination camps were therefore erected. In the other camps, such as Mauthausen, [[LOCATION:location_212|Bergen-Belsen]] and [[LOCATION:location_32|Dachau]], thousands and tens of thousands also perished as a result of the planned maintenance of a way of life which was bound to kill. In these camps too - as in [[LOCATION:location_212|Bergen-Belsen]] - Eichmann had control over all matters pertaining to Jews, and we shall submit evidence to prove it. In these opening remarks, however, I wish only to dwell on those special camps known as extermination camps, which were, from the very start, constructed to implement the "[[EVENT:event_389|Final Solution]]," and in which millions of Jews met their deaths.
 
-domain: toplevel: using: footer-default.html
-
-Home · Site Map · What's New? ·
-
-Search Nizkor
-
-empty
-
-empty
-
-empty
-
-©
-
-This site is intended for educational purposes to teach about the [[EVENT:event_386|Holocaust]] and to combat hatred. Any statements or excerpts found on this site are for educational purposes only.
-
-As part of these educational purposes, Nizkor may include on this website materials, such as excerpts from the writings of racists and antisemites. Far from approving these writings, Nizkor condemns them and provides them so that its readers can learn the nature and extent of hate and antisemitic discourse. Nizkor urges the readers of these pages to condemn racist and hate speech in all of its forms and manifestations.
-
----
-
-<!-- Part 9 -->
-
-The Trial of [[PERSON:person_775|Adolf Eichmann]] Sessions 6-7-8
-
-(Part 9 of 10)
-
----
-
-Eichmann trial, [[PERSON:person_775|Adolf Eichmann]] - [[EVENT:event_386|Holocaust]] link to [[LOCATION:location_39|Nuremberg]] trial
-
-The Camps
-
-I have already spoken of the character and quality of the Nazi concentration camp as a medium to consolidate the dictatorship and to terrorize the opponent, so as to break him or to bring him round. There were hundreds of concentration, collection and transit camps in [[LOCATION:location_2|Germany]] and the occupied territories. Insofar as the Jews were concerned, all of them had a single aim: their utter destruction. And even if the Nazis had not introduced direct extermination methods, it would not have taken long for the ghetto and labour camp inmates to die of starvation, exhaustion and disease.
-
-But the "[[EVENT:event_389|Final Solution]]" was not to be kept waiting and extermination camps were therefore erected. In the other camps, such as Mauthausen, [[LOCATION:location_212|Bergen-Belsen]] and [[LOCATION:location_32|Dachau]], thousands and tens of thousands also perished as a result of the planned maintenance of a way of life which was bound to kill. In these camps too - as in [[LOCATION:location_212|Bergen-Belsen]] - Eichmann had control over all matters pertaining to Jews, and we shall submit evidence to prove it. In these opening remarks, however, I wish only to dwell on those special camps known as extermination camps, which were, from the very start, constructed to implement the "[[EVENT:event_389|Final Solution]]," and in which millions of Jews met their deaths.
-
-In Hitler's book Mein Kampf the idea of exterminating Jews by poison gas is already mentioned. He wrote that if twelve to fifteen thousand Jews had been poisoned during the [[EVENT:event_384|First World War]], a million Germans would have been saved. After the Einsatzgruppen murder operations by shooting had proved unsatisfactory, the idea was mooted, as I have already mentioned, to use gases against the Jews. The first experiments were made by Globocnik in [[LOCATION:location_5|Poland]], and Eichmann, who realized the effectiveness, adopted this process for the implementation of the "[[EVENT:event_389|Final Solution]]." This he confirmed to Dr. Wetzel of the Ministry for Occupied Territories, who presented a written report on this matter.
-
-Eichmann travelled personally to Globocnik, to inform him that his experiments would be adopted for use on a general scale in the area under his authority, as well as in other places, and sent him a man called Giinther, together with a poison gas expert. Eichmann made a tour with Rudolf H6ss to select a suitable site for the erection of gas installations at [[LOCATION:location_286|Auschwitz]], and also visited the [[LOCATION:location_173|Treblinka]], and [[LOCATION:location_168|Chelmno]] extermination camps to examine their effectiveness. He was satisfied with the system which he considered preferable to shooting. He and his Section dealt with the obtaining of Blausaure gas, termed Zyklon B, composed of hydrogen cyanide. This gas was employed in a number of extermination camps. As late as the beginning of 1945, on the threshold of the end of War, Eichmann was still planning to wipe out all the Jews still alive at [[LOCATION:location_124|Theresienstadt]] in gas installations to be erected there on his initiative, as the others had then ceased to function.
+In Hitler's book Mein Kampf the idea of exterminating Jews by poison gas is already mentioned. He wrote that if twelve to fifteen thousand Jews had been poisoned during the [[EVENT:event_384|First World War]], a million Germans would have been saved. After the Einsatzgruppen murder operations by shooting had proved unsatisfactory, the idea was mooted, as I have already mentioned, to use gases against the Jews. The first experiments were made by Globocnik in [[LOCATION:location_5|Poland]], and Eichmann, who realized the effectiveness, adopted this process for the implementation of the "[[EVENT:event_389|Final Solution]]." This he confirmed to Dr. Wetzel of the Ministry for Occupied Territories, who presented a written report on this matter. Eichmann travelled personally to Globocnik, to inform him that his experiments would be adopted for use on a general scale in the area under his authority, as well as in other places, and sent him a man called Günther, together with a poison gas expert. Eichmann made a tour with Rudolf Höss to select a suitable site for the erection of gas installations at [[LOCATION:location_286|Auschwitz]], and also visited the [[LOCATION:location_173|Treblinka]], and [[LOCATION:location_168|Chelmno]] extermination camps to examine their effectiveness. He was satisfied with the system which he considered preferable to shooting. He and his Section dealt with the obtaining of Blausaure gas, termed Zyklon B, composed of hydrogen cyanide. This gas was employed in a number of extermination camps. As late as the beginning of 1945, on the threshold of the end of War, Eichmann was still planning to wipe out all the Jews still alive at [[LOCATION:location_124|Theresienstadt]] in gas installations to be erected there on his initiative, as the others had then ceased to function.
 
 On Eichmann rests the direct responsibility for the operations of these fearful camps set up for the implementation of the "[[EVENT:event_389|Final Solution]]." In a few of them a last effort was made to extort a work and labour force from the Jews before sending them to their destruction.
 
 The Court will permit me to describe briefly what occurred in these places, all of which were set up by the SS, while the exterminations were conducted by the RSHA.
 
-THE [[LOCATION:location_281|MAJDANEK]] CAMP, near [[LOCATION:location_35|Lublin]], was established in 1941. At first, prisoners of war were detained here, but later Jews began to arrive from [[LOCATION:location_15|Czechoslovakia]], [[LOCATION:location_30|France]] and [[LOCATION:location_26|Greece]], and the camp grew. It contained separate units, called "fields." In the spring of 1942, gas extermination installations were constructed, as well as two ovens to bum the bodies. In the summer of the same year, Polish Jews began to arrive in large numbers.
+THE [[LOCATION:location_281|MAJDANEK]] CAMP, near [[LOCATION:location_35|Lublin]], was established in 1941. At first, prisoners of war were detained here, but later Jews began to arrive from [[LOCATION:location_15|Czechoslovakia]], [[LOCATION:location_30|France]] and [[LOCATION:location_26|Greece]], and the camp grew. It contained separate units, called "fields." In the spring of 1942, gas extermination installations were constructed, as well as two ovens to burn the bodies. In the summer of the same year, Polish Jews began to arrive in large numbers.
 
 In the spring of 1943, the Jewish deportees from [[LOCATION:location_93|Warsaw]] arrived at [[LOCATION:location_281|Majdanek]] and immediately the killings were speeded up, reaching a climax in November when, in one day, 18,000 Jews were shot.
 
@@ -1651,9 +868,9 @@ No wonder the garments and mattresses of the prisoners were perpetually teeming 
 
 The sick people would undergo selection: Anyone capable of running before the selection committee was spared for the time being. Those who stumbled were removed for immediate killing.
 
-On rainy and stormy days the prisoners were deliberately ordered to cat in the open. During parades, the sick and the dying were instructed to lie in the mud and snow.
+On rainy and stormy days the prisoners were deliberately ordered to eat in the open. During parades, the sick and the dying were instructed to lie in the mud and snow.
 
-Jewish prisoners were brought in their tens of thousands to the gas chambers without even undergoing registration or selection. The women's hair was shom; gold teeth extracted. Evidence was later found confirming that nine crates of gold and valuables were dispatched to the Reich from [[LOCATION:location_281|Majdanek]]. The death rate in the camp was frightful - some 180 people a day. Children died like flies.
+Jewish prisoners were brought in their tens of thousands to the gas chambers without even undergoing registration or selection. The women's hair was shorn; gold teeth extracted. Evidence was later found confirming that nine crates of gold and valuables were dispatched to the Reich from [[LOCATION:location_281|Majdanek]]. The death rate in the camp was frightful - some 180 people a day. Children died like flies.
 
 The selection procedure at the [[LOCATION:location_281|Majdanek]] camp was as follows: males to the right; females to the left; children and old folk to the centre. Mothers who clung to their children were separated by the lash. You will hear the evidence of a woman who obstinately refused to let go of her baby. An SS man approached her, smashed the child's head on the ground, and handed the woman the blood-soaked body with the words: "Now take your child." There were cases when babies were torn apart by the bare hands before the very eyes of the mothers, who went out of their minds in horror.
 
@@ -1667,7 +884,7 @@ THE [[LOCATION:location_173|TREBLINKA]] CAMP was set up in the [[LOCATION:locati
 
 Here camouflage devices were employed on the threshold of the camp. A sham railway station was built with signboards indicating an imaginary restaurant, transit points to other stations, a waiting room, signals and the like. It was all so arranged that, from the outside, the illusion would be preserved that [[LOCATION:location_173|Treblinka]] was just another normal camp. But it was difficult to cling to this illusion for any length of time. Waiting at the station stood SS men and Ukrainian police, who would lash out at the arrivals with whips to get them to alight from the coaches. Dawdlers were shot on the spot.
 
-In the camp itself, a further attempt at camouflage was made. Sick people, invalids, old folk and children would be transferred to a hut adorned with the Red Cross and the sign "Lazarett" (Lazerette - hospital). Inside was a -waiting room" furnished with upholstered couches, with an exit to another place. Here a SS man stood, and as the person entered, would shoot him in the back of the neck and throw him into the pit. All these "arrangements" were made so that entering the gas chambers could proceed without undue interruption and without any interference from the "slower" victims. The bodies of those who had died en route in the wagons or had been killed on arrival, were all thrown into the Lazarette.
+In the camp itself, a further attempt at camouflage was made. Sick people, invalids, old folk and children would be transferred to a hut adorned with the Red Cross and the sign "Lazarett" (Lazerette - hospital). Inside was a "waiting room" furnished with upholstered couches, with an exit to another place. Here a SS man stood, and as the person entered, would shoot him in the back of the neck and throw him into the pit. All these "arrangements" were made so that entering the gas chambers could proceed without undue interruption and without any interference from the "slower" victims. The bodies of those who had died en route in the wagons or had been killed on arrival, were all thrown into the Lazarette.
 
 At the station the new arrivals were ordered to hand over all the money and valuables in their possession. The victims' effects were sorted, repaired and sent to [[LOCATION:location_2|Germany]]. We know of 203 waggon-loads of clothing alone which were sent in this way.
 
@@ -1685,13 +902,13 @@ This incident marked the beginning of the dissolution of the camp, and in Novemb
 
 [[LOCATION:location_168|CHELMNO]], in German [[LOCATION:location_290|Kulmhof]], in the vicinity [[LOCATION:location_81|Lodz]], was erected from the very outset solely as an extermination camp. At this place, people were not employed in any way or utilized for labour - they were slaughtered immediately. The SS commander would tell the new arrivals that they were being taken to work and that before their departure they would have to wash and hand over their garments for disinfection. They would be escorted to a building in which they undressed. On the walls were prominently placed signs reading: "To The Doctor," "To The Wash Room." The Jews would then be ordered to go out naked, or with nothing but a shirt on their bodies and enter grey vehicles marked "Sonderwagen," each one of which held eighty to hundred people. These, they were told, would take them to the "washplace." When the doors were closed, the engine was switched on and the victims killed by exhaust fumes. Once the screams had died down the vehicle moved off to the nearby forest where Jewish forced labourers, Waldkommando, would remove the bodies. After the teeth had been extracted and the rings removed, they would throw the bodies into prepaired pits. The Waldkommando worked with their legs in chains. They were put to death from time to time, and new forced labourers chosen from the transports.
 
-The exterminations at [[LOCATION:location_168|Chelmno]] began at the end of 1941. Here too, within a few months, furnaces were built to bum the bodies. The ashes were removed and after the bones had been ground down, they were buried in pits or thrown into the river.
+The exterminations at [[LOCATION:location_168|Chelmno]] began at the end of 1941. Here too, within a few months, furnaces were built to burn the bodies. The ashes were removed and after the bones had been ground down, they were buried in pits or thrown into the river.
 
 In April 1943, the extermination camp ceased operating and the furnaces were demolished. But in 1944 it became apparent that the work was not yet completed; the camp was re-established and new furnaces installed. Once again they operated in accordance with the well-worn procedure: death gas and the burning of the bodies. A number of months later, the business of slaughter was completed. The killers dismantled the camp, obliterated the evidence of their murders and set about executing the forced labourers, now called "Sonderkommando" who had been engaged in burning the bodies. A few of them resisted and two succeeded in escaping two of the only four survivors of this camp who were left alive to tell the world of its horrors.
 
 According to a conservative estimate, some 340,000 Jews were exterminated at [[LOCATION:location_168|Chelmno]]. These were mainly from the [[LOCATION:location_81|Lodz]] area, Posen and [[LOCATION:location_93|Warsaw]], in addition to Jews from [[LOCATION:location_2|Germany]], [[LOCATION:location_14|Austria]], [[LOCATION:location_30|France]], [[LOCATION:location_27|Luxembourg]] and Holland who had passed through the [[LOCATION:location_81|Lodz]] Ghetto.
 
-Here, too, the effects and clothing were looted. On 9 January 1943, the "German People's Winter Aid Campaign" wrote to the German administration of the [[LOCATION:location_81|Lodz]] Ghetto complaining that a part of the clothing sent from [[LOCATION:location_168|Chelmno]] had not been adequately cleaned, and that the "Jewish Badge" had not been removed from one of the coats. Since the garments were intended for German settlers, so the communication stated, such neglect was not to be tolerated, as it brought discredit to the "Winter Aid Campaign": "das Winterhiffiswerk damit in Miskredit komml."
+Here, too, the effects and clothing were looted. On 9 January 1943, the "German People's Winter Aid Campaign" wrote to the German administration of the [[LOCATION:location_81|Lodz]] Ghetto complaining that a part of the clothing sent from [[LOCATION:location_168|Chelmno]] had not been adequately cleaned, and that the "Jewish Badge" had not been removed from one of the coats. Since the garments were intended for German settlers, so the communication stated, such neglect was not to be tolerated, as it brought discredit to the "Winter Aid Campaign": "das Winterhilfswerk damit in Miskredit kommt."
 
 SOBIBOR was another extermination camp set up at the beginning of 1942 in the [[LOCATION:location_142|Lublin district]]. Here, as elsewhere, Polish investigators after the liberation uncovered mounds of ashes, bones and human fat. Here too, there were gas chambers and installations for burning the bodies. You will hear evidence of how the barbarians brutally treated their victims. People who begged for a drink of water were taken to the public lavatories and smeared with faeces. Here, too, you will hear of dogs set on people to tear them to pieces, of punitive parades when the unfortunate victims were ordered to pass between rows of whip-wielding SS men and Ukrainians.
 
@@ -1699,87 +916,21 @@ Sobibor was a terminal for large transports and, according to the estimate of th
 
 The men and women were stripped naked and led in single file in long rows to the gas chambers. As in other places, the old people and children were shot separately, so as not to get in the way of those marching to the gas chambers. Sobibor was the grave of Jews from [[LOCATION:location_5|Poland]], Holland, [[LOCATION:location_15|Czechoslovakia]], [[LOCATION:location_14|Austria]] and [[LOCATION:location_30|France]]. Here, too, the familiar process of plundering the belongings, extracting the teeth and clipping the hair was repeated.
 
-Sobibor was also the scene of an uprising. In October 1943, a few hundred prisoners escaped to the forests after a number of Jewish workers employed in the camp mutinied, succeeded in getting hold of arms and killed some of the SS men. Following the uprising, the camp was dismantled and the Germans planted a wood over the graves oftheir victims.
+Sobibor was also the scene of an uprising. In October 1943, a few hundred prisoners escaped to the forests after a number of Jewish workers employed in the camp mutinied, succeeded in getting hold of arms and killed some of the SS men. Following the uprising, the camp was dismantled and the Germans planted a wood over the graves of their victims.
 
 The extermination camp [[LOCATION:location_154|BELZEC]], on the road between [[LOCATION:location_35|Lublin]] and [[LOCATION:location_99|Lvov]], was set up in the winter of 1941. By the end of February 1942, the huts and installations were ready for operation. The Jews transported to this camp came from [[LOCATION:location_35|Lublin]] and district and from Eastern and Western [[LOCATION:location_5|Poland]]. It was here that Galician Jewry was done to death, in addition to many Jews from other countries.
 
 When the trains arrived at [[LOCATION:location_154|Belzec]], as at other camps, many of the deportees had died en route from thirst and exhaustion. Each transport comprised 10-60 railway carriages. I should like to quote a description of one such transport from [[LOCATION:location_99|Lvov]], consisting of 6,700 people. The SS men and the Ukrainian assistants are already waiting at the station:
 
-> "The waggon doors open and the people, to the lashings of whips, are
->      ordered to get out. The instructions are relayed over loudspeakers;
->      everyone is ordered to hand over clothes and belongings, crutches and
->      spectacles as well ... All valuables and money are handed over at the
->      window marked "Valuables."...The women and girls then go up to a
->      barber who, with two cuts of the scissors, shears off their hair,
->      which is placed in potato sacks... 
-> 
-> After this the march begins. To the
->      right and left there are barbed wire fences, and at the rear scores of
->      Ukrainians with rifles ... men, women, girls, children, babies,
->      one-legged people, all of them naked as the day they were bom, march
->      together. At the comer, before the entrance to the building, stands a
->      smiling SS man who declares in an ingratiating voice: 'No harm will
->      befall you. All you have to do,'he says, 'is to breathe in deeply.
->      This strengthens the lungs; inhaling is necessary as a means of
->      disinfection.' He is asked what will happen to the women and replies
->      that the men will, of course, have to work at road and housing
->      constructions. The women, he says, will not have to work. They may, if
->      they want, help in the kitchen or do housework ...
-> 
-> 
-> 
-> For a number of men
->      there still flickers a lingering hope, sufficient to make them march
->      without resistance to the death charnbers. The majority know with
->      certainty what is to be their fate. The horrible smell that pervades
->      everywhere reveals the truth. Then they climb some small steps and
->      behold the reality. Silent mothers hold babies to their breasts,
->      naked; there are many children of all ages, naked. They hesitate, but
->      nevertheless proceed towards the death chambers, most of them without
->      a word, pushed by those behind, chased by the whips of the SS men. A
->      woman of about 40 curses the chief of the murderers, exclaiming that
->      the blood of her children will be on his head. Wirth, an SS officer,
->      himself strikes her in the face with five lashes of the whip and she
->      disappears into the gas chamber. Many pray ... The SS men squeeze
->      people into the chambers. 'Fill them up well,' orders Wirth. The naked
->      people stand on each others' toes. About seven to eight hundred people
->      in an area of some 2 5 square metres. The doors close. The remainder
->      of the transport stands waiting, naked ...
-> 
-> 
-> 
-> In the winter, too, they
->      stand waiting naked. The diesel engine is not functioning ... 50
->      minutes pass by; 70 minutes. The people in the death chambers remain
->      standing. Their weeping is heard. Professor Dr. Pfannenstiel, SS
->      Sturmbannffihrer, lecturer on hygiene at [[LOCATION:location_36|Marburg]] University, remarks:
->      'Like in a synagogue'...Only after two hours and forty minutes does
->      the diesel finally begin to work. 25 minutes pass by. Many have
->      already died as can be seen through the small window. Twenty-eight
->      minutes later a few are still alive. After 32 minutes all of them are
->      dead ... Jewish workers open the doors on the other side ...
-> 
-> 
-> 
-> The dead,
->      having nowhere to fall, stand like pillars of basalt. Even in death,
->      families may be seen standing pressed together, clutching hands. It is
->      only with difficulty that the bodies are separated in order to clear
->      the place for the next load. The blue corpses, covered with sweat and
->      urine ... babies and bodies of children, are thrown out. But there is
->      no time! Two dozen workers occupy themselves with the mouths of the
->      dead, opening them with iron pegs: 'With gold to the left - without
->      gold to the right.' Others search in the private parts of the bodies
->      for gold and diamonds ... Wirth displays a full preserves tin and
->      exclaims, 'Lift it up, and see how much gold there is'..."
+> "The waggon doors open and the people, to the lashings of whips, are ordered to get out. The instructions are relayed over loudspeakers; everyone is ordered to hand over clothes and belongings, crutches and spectacles as well ... All valuables and money are handed over at the window marked "Valuables."...The women and girls then go up to a barber who, with two cuts of the scissors, shears off their hair, which is placed in potato sacks... After this the march begins. To the right and left there are barbed wire fences, and at the rear scores of Ukrainians with rifles ... men, women, girls, children, babies, one-legged people, all of them naked as the day they were born, march together. At the corner, before the entrance to the building, stands a smiling SS man who declares in an ingratiating voice: 'No harm will befall you. All you have to do,' he says, 'is to breathe in deeply. This strengthens the lungs; inhaling is necessary as a means of disinfection.' He is asked what will happen to the women and replies that the men will, of course, have to work at road and housing constructions. The women, he says, will not have to work. They may, if they want, help in the kitchen or do housework ... For a number of men there still flickers a lingering hope, sufficient to make them march without resistance to the death chambers. The majority know with certainty what is to be their fate. The horrible smell that pervades everywhere reveals the truth. Then they climb some small steps and behold the reality. Silent mothers hold babies to their breasts, naked; there are many children of all ages, naked. They hesitate, but nevertheless proceed towards the death chambers, most of them without a word, pushed by those behind, chased by the whips of the SS men. A woman of about 40 curses the chief of the murderers, exclaiming that the blood of her children will be on his head. Wirth, an SS officer, himself strikes her in the face with five lashes of the whip and she disappears into the gas chamber. Many pray ... The SS men squeeze people into the chambers. 'Fill them up well,' orders Wirth. The naked people stand on each others' toes. About seven to eight hundred people in an area of some 25 square metres. The doors close. The remainder of the transport stands waiting, naked ... In the winter, too, they stand waiting naked. The diesel engine is not functioning ... 50 minutes pass by; 70 minutes. The people in the death chambers remain standing. Their weeping is heard. Professor Dr. Pfannenstiel, SS Sturmbannführer, lecturer on hygiene at [[LOCATION:location_36|Marburg]] University, remarks: 'Like in a synagogue'...Only after two hours and forty minutes does the diesel finally begin to work. 25 minutes pass by. Many have already died as can be seen through the small window. Twenty-eight minutes later a few are still alive. After 32 minutes all of them are dead ... Jewish workers open the doors on the other side ... The dead, having nowhere to fall, stand like pillars of basalt. Even in death, families may be seen standing pressed together, clutching hands. It is only with difficulty that the bodies are separated in order to clear the place for the next load. The blue corpses, covered with sweat and urine ... babies and bodies of children, are thrown out. But there is no time! Two dozen workers occupy themselves with the mouths of the dead, opening them with iron pegs: 'With gold to the left - without gold to the right.' Others search in the private parts of the bodies for gold and diamonds ... Wirth displays a full preserves tin and exclaims, 'Lift it up, and see how much gold there is'..."
 
 This is how it was done in [[LOCATION:location_154|Belzec]] and in other places. At the entrance to the gas chambers were inscribed the words: 'Washing And Inhalation Equipment.'
 
-In 1943 the Germans stopped operations at [[LOCATION:location_154|Belzec]] and here again they began to cover the tracks of their crime. The bodies were first exhumed and burnt on bonfires. The Jewish survivors of the workers' teams employed in covering the tracks were sent to Sobibor for extermination. The SS staff was sent to [[LOCATION:location_25|Yugoslavia]] to fight the partisans. At Beliec, the Nazi Moloch consumed more than 600,000 Jewish victims.
+In 1943 the Germans stopped operations at [[LOCATION:location_154|Belzec]] and here again they began to cover the tracks of their crime. The bodies were first exhumed and burnt on bonfires. The Jewish survivors of the workers' teams employed in covering the tracks were sent to Sobibor for extermination. The SS staff was sent to [[LOCATION:location_25|Yugoslavia]] to fight the partisans. At Belzec, the Nazi Moloch consumed more than 600,000 Jewish victims.
 
 And now to the largest and most terrible of the extermination camps - [[LOCATION:location_286|AUSCHWITZ]], the death factory for millions which will always be remembered in the annals of humanity as the symbol of horror and infamy.
 
-[[LOCATION:location_286|Auschwitz]], in Polish Owiccim, is a small townlet to the west of Cracow. It is a small place, impoverished by nature, an area of swamps and sand dunes, mist and dampness, fever and putrid water. It was here that this camp was established, with the sure knowledge that it was to be a slaughter house. The SS guards were told that they must not even rinse their mouths with unboiled water. This enormous concentration camp contained 39 branches, including auxiliary camps, (Nebenlager), exterior camps (Aussenlager), work camps (Arbeitslager) and branch camps (Zweiglager). At the end of 1941, [[LOCATION:location_286|Auschwitz]] had a capacity of 18,000 persons; in 1943, there was room for 30,000. According to the confession of the first commander of the camp, [[PERSON:person_405|Rudolf Hoess]], about two and a half million people were exterminated and a further half million died of disease, hunger and torture. Not only Jews were brought here. There were many others whom the evil regime had resolved to afflict with forced labour and put to death. There were, for example, some thousands of Soviet prisoners of war, gypsies or opponents of the regime from other countries, amounting in all to some tens of thousands. But the Jews were brought here in their millions.
+[[LOCATION:location_286|Auschwitz]], in Polish Oświęcim, is a small townlet to the west of Cracow. It is a small place, impoverished by nature, an area of swamps and sand dunes, mist and dampness, fever and putrid water. It was here that this camp was established, with the sure knowledge that it was to be a slaughter house. The SS guards were told that they must not even rinse their mouths with unboiled water. This enormous concentration camp contained 39 branches, including auxiliary camps, (Nebenlager), exterior camps (Aussenlager), work camps (Arbeitslager) and branch camps (Zweiglager). At the end of 1941, [[LOCATION:location_286|Auschwitz]] had a capacity of 18,000 persons; in 1943, there was room for 30,000. According to the confession of the first commander of the camp, [[PERSON:person_405|Rudolf Hoess]], about two and a half million people were exterminated and a further half million died of disease, hunger and torture. Not only Jews were brought here. There were many others whom the evil regime had resolved to afflict with forced labour and put to death. There were, for example, some thousands of Soviet prisoners of war, gypsies or opponents of the regime from other countries, amounting in all to some tens of thousands. But the Jews were brought here in their millions.
 
 The camp and its branch, [[LOCATION:location_286|Birkenau]], were surrounded by a high-tension electrified fence, four metres high. Anyone who touched it died. All along the fence were watchtowers containing SS men armed with machine guns. At night searchlights illuminated the camp interior.
 
@@ -1787,11 +938,11 @@ The transports were of various kinds. Sometimes the Jews were taken directly to 
 
 In the registration cards of the Jewish prisoners which have been discovered, it was recorded who sent them to [[LOCATION:location_286|Auschwitz]]: Section IVB4 of the RSHA. And we shall yet hear evidence that with respect to the Jews in this camp Eichmann had complete control. The gas was delivered by a number of German firms. A few accounts have survived and we shall present them to the Court. In appearance such an account looks like a normal bill of merchandise. Place of delivery: [[LOCATION:location_286|Auschwitz]]. Goods: 13 boxes of Zyklon B, containing 195 kilograms of cyanide gas. Cost: 975 marks. Six kilograms of this material were sufficient to exterminate 1,500 people. Every bill of this kind meant, therefore, a means of killing 42,500 persons.
 
-Eichmann was in [[LOCATION:location_286|Auschwitz]] and saw what was being done there. He directed the operations and gave instructions which transports were to be sent to immediate extermination and which were to be kept for extermination later on; this was generally after the victims had written "soothing" postcards to [[LOCATION:location_124|Theresienstadt]] and other places. He also dealt with the tremendous pillage which continued right up to the gates of this hell. The plunder attained fantastic proportions. The looted diamonds were sold in [[LOCATION:location_53|Switzerland]] and, in Eichmann's words, influenced the whole of the Swiss market for precious stones. According to one witness, the looted valuables alone were valued at a milliard marks. The giant warehouses containing the effects of those sentenced to death, were given the name "[[LOCATION:location_55|Canada]]," perhaps a corruption of the words "keiner da" (no one here). Hundreds were employed in them. We shall submit to you a report on the delivery of these effects to [[LOCATION:location_2|Germany]]. During 47 days between 1December 1944 and 1January 1945, 99,922 sets of children's clothing, 192,652 sets of women's clothing and 22,269 sets of men's clothing were dispatched. After [[LOCATION:location_286|Auschwitz]] fell to the Red Army, there were still hundreds of thousands of sets of clothing, tens of thousands of pairs of shoes, enormous piles of shaving brushes, artificial limbs and spectacles.
+Eichmann was in [[LOCATION:location_286|Auschwitz]] and saw what was being done there. He directed the operations and gave instructions which transports were to be sent to immediate extermination and which were to be kept for extermination later on; this was generally after the victims had written "soothing" postcards to [[LOCATION:location_124|Theresienstadt]] and other places. He also dealt with the tremendous pillage which continued right up to the gates of this hell. The plunder attained fantastic proportions. The looted diamonds were sold in [[LOCATION:location_53|Switzerland]] and, in Eichmann's words, influenced the whole of the Swiss market for precious stones. According to one witness, the looted valuables alone were valued at a milliard marks. The giant warehouses containing the effects of those sentenced to death, were given the name "[[LOCATION:location_55|Canada]]," perhaps a corruption of the words "keiner da" (no one here). Hundreds were employed in them. We shall submit to you a report on the delivery of these effects to [[LOCATION:location_2|Germany]]. During 47 days between 1 December 1944 and 1 January 1945, 99,922 sets of children's clothing, 192,652 sets of women's clothing and 22,269 sets of men's clothing were dispatched. After [[LOCATION:location_286|Auschwitz]] fell to the Red Army, there were still hundreds of thousands of sets of clothing, tens of thousands of pairs of shoes, enormous piles of shaving brushes, artificial limbs and spectacles.
 
-The killings in [[LOCATION:location_286|Auschwitz]] were carried out by every method: shooting, hanging and beating, but mainly in the massive gas chambers. Here, once again, we are confronted with the sign-boards: " Wasch-und Desinfektionsraum" (Washing and Disinfection Room). The "shower" was a flow of poison gas which the SS introduced with their own hands. The death factory operated unceasingly. The extermination of 2,000 people lasted twenty-ive minutes, after which the bodies were taken to one of the five giant furnaces. When there was no room in the furnaces the bodies were burned in the open.
+The killings in [[LOCATION:location_286|Auschwitz]] were carried out by every method: shooting, hanging and beating, but mainly in the massive gas chambers. Here, once again, we are confronted with the sign-boards: "Wasch-und Desinfektionsraum" (Washing and Disinfection Room). The "shower" was a flow of poison gas which the SS introduced with their own hands. The death factory operated unceasingly. The extermination of 2,000 people lasted twenty-five minutes, after which the bodies were taken to one of the five giant furnaces. When there was no room in the furnaces the bodies were burned in the open.
 
-Here, too, hair was shorn, teeth extracted and rings removed. About forty people were employed to handle the teeth alone, and day by day kilograms of gold were melted down, at times as much as 12 kilograms a day. At first the victims'ashes were buried in pits, but later they were thrown into the [[LOCATION:location_162|Vistula]].
+Here, too, hair was shorn, teeth extracted and rings removed. About forty people were employed to handle the teeth alone, and day by day kilograms of gold were melted down, at times as much as 12 kilograms a day. At first the victims' ashes were buried in pits, but later they were thrown into the [[LOCATION:location_162|Vistula]].
 
 At [[LOCATION:location_286|Auschwitz]], medical experiments were made on human beings as if they were guinea pigs. Parts of female sex organs were cut out, or limbs were subjected to X-rays until the unfortunate creatures writhed in pain prior to their death. Men were castrated; experiments were made on the influence of paraffin and petrol injections on human skin, and the effects of chemical substances on mental resistance. Associated with [[LOCATION:location_286|Auschwitz]] is a collection of skeletons found in [[LOCATION:location_289|Strasbourg]] by soldiers of the Allied Forces when they entered the city in 1944. We shall prove that in response to Eichmann's order 150 [[LOCATION:location_286|Auschwitz]] prisoners were "supplied" for death in the Natzweiler Camp in [[LOCATION:location_2|Germany]], so that their skeletons might be sent for anthropological research at the SS Institute of Race Research (Ahnenerbe), which had requested skulls of "Jewish Communist Commissars." The letters have been preserved and we shall submit them to the Court.
 
@@ -1803,51 +954,13 @@ The methods of punishment at [[LOCATION:location_286|Auschwitz]] would not have 
 
 Hunger reigned supreme in [[LOCATION:location_286|Auschwitz]]. The prisoners received only a third of their minimum food requirements; even after the War hundreds of survivors died from exhaustion and undernourishment.
 
-The Germans tried to cover up their tracks, to wipe out the memory of the hell they had created. The burning of the bodies in crematoria began in 1942 under an order transmitted by Eichmann to the [[LOCATION:location_286|Auschwitz]] commander through Standartenfdhrer Blobel. Afterwards, as a prelude to the dismantling of the camp, they changed the names of the places, turned crematoria into air raid shelters, demolished furnaces, transformed execution sheds into sham clinics, burned documents and books. In the confusion of the demolition, in early 1945, a hut was burned down, together with all the sick prisoners in it. Some of the insta1lations were blown up. Other prisoners were evacuated in a dreadful route march to the West.
+The Germans tried to cover up their tracks, to wipe out the memory of the hell they had created. The burning of the bodies in crematoria began in 1942 under an order transmitted by Eichmann to the [[LOCATION:location_286|Auschwitz]] commander through Standartenführer Blobel. Afterwards, as a prelude to the dismantling of the camp, they changed the names of the places, turned crematoria into air raid shelters, demolished furnaces, transformed execution sheds into sham clinics, burned documents and books. In the confusion of the demolition, in early 1945, a hut was burned down, together with all the sick prisoners in it. Some of the installations were blown up. Other prisoners were evacuated in a dreadful route march to the West.
 
 The Nazis believed that their crimes would not be revealed, that their secret would remain intact. But the secret of these atrocities has been laid bare, and we must fulfil the dying injunction of an anonymous poetess who wrote, before being put to death in [[LOCATION:location_286|Auschwitz]]:
 
-> "There is no more hope in the white skull Among the barbed wire, under the
-> ruins, And our dust is scattered in the dust Out of the broken jars. Our
-> army will go forth, skullbones and jawbones, And bone to bone, a merciless
-> line, We, the hunted, the hunters, will cry out to you: The murdered demand
-> justice at your hands!"
+"There is no more hope in the white skull Among the barbed wire, under the ruins, And our dust is scattered in the dust Out of the broken jars. Our army will go forth, skullbones and jawbones, And bone to bone, a merciless line, We, the hunted, the hunters, will cry out to you: The murdered demand justice at your hands!"
 
----
-
-[ Previous | Index | Next ]
-
-domain: toplevel: using: footer-default.html
-
-Home · Site Map · What's New? ·
-
-Search Nizkor
-
-empty
-
-empty
-
-empty
-
-©
-
-This site is intended for educational purposes to teach about the [[EVENT:event_386|Holocaust]] and to combat hatred. Any statements or excerpts found on this site are for educational purposes only.
-
-As part of these educational purposes, Nizkor may include on this website materials, such as excerpts from the writings of racists and antisemites. Far from approving these writings, Nizkor condemns them and provides them so that its readers can learn the nature and extent of hate and antisemitic discourse. Nizkor urges the readers of these pages to condemn racist and hate speech in all of its forms and manifestations.
-
----
-
-<!-- Part 10 -->
-
-The Trial of [[PERSON:person_775|Adolf Eichmann]] Sessions 6-7-8
-
-(Part 10 of 10)
-
----
-
-Eichmann trial, [[PERSON:person_775|Adolf Eichmann]] - [[EVENT:event_386|Holocaust]] link to [[LOCATION:location_39|Nuremberg]] trial
-
-A World That Has Vanished
+## A World That Has Vanished
 
 On whose head did this venomous wrath of extermination and murder fall?
 
@@ -1855,41 +968,28 @@ We shall prove that the Jewish people were bereaved of many millions, certainly 
 
 From the point of view of Europe, a national community was exterminated which had resided there from the second century BCE as an integral part of its human landscape, a nationality of which H.A.L. Fisher, the historian, wrote in the introduction to his History of Europe:
 
-> "As the sunshine of religious toleration spread through Central and
->      Western Europe, the Jews were admitted to civic rights. The
->      hospitality of the Christian state was amply repaid in noble
->      contributions to art, science and literature."
+> "As the sunshine of religious toleration spread through Central and Western Europe, the Jews were admitted to civic rights. The hospitality of the Christian state was amply repaid in noble contributions to art, science and literature."
 
 Of the 257 Nobel Prize winners during the first fifty years of this century, thirty-four were Jews, twelve of whom were expelled by the Nazis. I shall not list here all the outstanding Jews stemming from those countries which had suffered the hand of Hitler. It will suffice if we mention just a few of the many hundreds, to pin but a partial idea of the Jewish People's contribution to European culture and life - great geniuses like [[PERSON:person_426|Albert Einstein]] and Sigmund Freud; Fritz Haber, the chemist; Henri Bergson, the philosopher; Paul Ehrlich and Elie Metchnikoff, biologists; Niels Bohr, physicist; Otto Warburg and Ernst Boris Chain, physiologists; thinkers like Martin Buber, writers like Emil Ludwig, Stefan Zweig, Franz Kafka, Franz Werfel, Jakob Wassermann, Max Brod and Lion Feuchtwanger, sculptors and painters like Antokolsky, Chagall, Modigliani and Max Liebermann; Max Reinhardt, the producer; musicians like Huberman, Rubinstein, Kreisler and Richard Tauber.
 
-The associations between Jewry and [[LOCATION:location_2|Germany]] comprise a tragic chapter in human annals. Anyone who peruses Bernfeld's Book of Tears*{*Sefer Ha-Demaot, vols. (1923-26)},which is an account of the persecutions that have befallen the Jewish People, will readily see that [[LOCATION:location_2|Germany]] was the country where Jews suffered more than in any other place. And yet, the Jewish people bestowed great love and devotion on [[LOCATION:location_2|Germany]]. Its folk-language, Yiddish was created on the pattern of German; it carried this tongue with it to every country of the dispersion, to [[LOCATION:location_5|Poland]], [[LOCATION:location_10|Russia]] and across the seas. It was in German that Herzl wrote his classics of Zionism, that the proceedings of the Zionist Congresses were held, that standard works on Jewish history and philosophy were written.
-
-In other European countries Jews also settled down and attained positions of honour, but nowhere in recent generations did they display the same devotion and enthusiasm as in [[LOCATION:location_2|Germany]]. Karl Marx and Ferdinand Lassalle created German Socialism, which spread throughout the world, and it was their pupil, Eduard Bernstein, who founded reformed socialism.
+The associations between Jewry and [[LOCATION:location_2|Germany]] comprise a tragic chapter in human annals. Anyone who peruses Bernfeld's Book of Tears{Sefer Ha-Demaot, vols. (1923-26)}, which is an account of the persecutions that have befallen the Jewish People, will readily see that [[LOCATION:location_2|Germany]] was the country where Jews suffered more than in any other place. And yet, the Jewish people bestowed great love and devotion on [[LOCATION:location_2|Germany]]. Its folk-language, Yiddish was created on the pattern of German; it carried this tongue with it to every country of the dispersion, to [[LOCATION:location_5|Poland]], [[LOCATION:location_10|Russia]] and across the seas. It was in German that Herzl wrote his classics of Zionism, that the proceedings of the Zionist Congresses were held, that standard works on Jewish history and philosophy were written. In other European countries Jews also settled down and attained positions of honour, but nowhere in recent generations did they display the same devotion and enthusiasm as in [[LOCATION:location_2|Germany]]. Karl Marx and Ferdinand Lassalle created German Socialism, which spread throughout the world, and it was their pupil, Eduard Bernstein, who founded reformed socialism.
 
 When World War I broke out, the German Jewish community flocked to the ranks of the German army with patriotic zeal; the aged philosopher, Hermann Cohen, stepped down from his university rostrum and called for a supreme effort on behalf of [[LOCATION:location_2|Germany]]. Fritz Haber devoted himself tirelessly to the scientific effort and invented the synthesized ammonia which was of much assistance to the German war effort. The German Jewish community was proud of every soldier and officer awarded a medal. After the capitulation, the Jews devoted themselves to the reconstruction of the country. Walter Rathenau, first as Minister of Economic Affairs and later as Foreign Secretary, achieved much on behalf of [[LOCATION:location_2|Germany]]. Hugo Preuss, the Jewish Minister of the Interior, prepared the draft of the [[LOCATION:location_230|Weimar]] Constitution, one of the most progressive constitutions in Europe.
 
 But all this only served to fire the anger of the Nazis. Rathenau was assassinated by nationalist plotters. The Jewish contribution to [[LOCATION:location_2|Germany]] was represented by the Nazis as a foreign growth which had to be uprooted - and this became an accepted aim in their campaign of incitement.
 
-In terms of the Jewish People, European Jewry on the eve of the [[EVENT:event_386|Holocaust]] was the heart of the whole nation, the source of its vitality. The great majority of its spiritual guides and leaders either dwelt there or were of European origin. Here were to be found the great religious scholars, the inheritors of the great Rabbi Elijah of [[LOCATION:location_171|Vilna]], in the renowned Volozhin Yeshiva. It was here, in a suburb of [[LOCATION:location_17|Kovno]], that the Slobodka Yeshiva was situated, in which the Lithuanian tradition of study was maintained. It was from Europe, that Rabbi Kook and the Hafetz Haim came; that the visionaries of the State, the architects of Jewish nationalism, it leaders, thinkers and writers, emerged.
-
-This was the Jewry which, in the last generation, gave to the nation HerzI and Nordau, Ahad-Ha'am and Pinsker, Bialik, Tchernichowsky and Schneour, Weizmann, Ben-Gurion and Jabotinsky. It was from here that the daring pioneers set forth in the quest for the Promised Land, the members of the first and second waves of immigration, who laid the foundations on which the State was ultimately built. From here came the dreamers and the fighters, the moulders of the new Jew's way of life, thought and character, men like A.D. Gordon, Berl Katznelson, [[PERSON:person_458|Kurt Blumenfeld]], Shmaryahu Levin and many others, whom I will not list here.
+In terms of the Jewish People, European Jewry on the eve of the [[EVENT:event_386|Holocaust]] was the heart of the whole nation, the source of its vitality. The great majority of its spiritual guides and leaders either dwelt there or were of European origin. Here were to be found the great religious scholars, the inheritors of the great Rabbi Elijah of [[LOCATION:location_171|Vilna]], in the renowned Volozhin Yeshiva. It was here, in a suburb of [[LOCATION:location_17|Kovno]], that the Slobodka Yeshiva was situated, in which the Lithuanian tradition of study was maintained. It was from Europe, that Rabbi Kook and the Hafetz Haim came; that the visionaries of the State, the architects of Jewish nationalism, it leaders, thinkers and writers, emerged. This was the Jewry which, in the last generation, gave to the nation Herzl and Nordau, Ahad-Ha'am and Pinsker, Bialik, Tchernichowsky and Schneour, Weizmann, Ben-Gurion and Jabotinsky. It was from here that the daring pioneers set forth in the quest for the Promised Land, the members of the first and second waves of immigration, who laid the foundations on which the State was ultimately built. From here came the dreamers and the fighters, the moulders of the new Jew's way of life, thought and character, men like A.D. Gordon, Berl Katznelson, [[PERSON:person_458|Kurt Blumenfeld]], Shmaryahu Levin and many others, whom I will not list here.
 
 These millions who were destroyed waited for their State, but were not privileged to see it. It was in these communities which were destroyed that the wonderful youth movements, imbued with national and social ideals, sprang up in the years between the wars - their members burning with faith, pure of body and heart for whom Zion was their life-breath.
 
 Ancient communities were destroyed of which I shall mention only a few. There was the illustrious Jewry of [[LOCATION:location_60|Amsterdam]], shelter of the Spanish Marranos, where Menashe ben [[LOCATION:location_38|Israel]] dwelt, where Baruch Spinoza lived and wrote. Gone is the Jewry of [[LOCATION:location_4|Prague]] with its magnificent synagogues which had been in existence since the tenth century, the city of the "Maharal" and the "Noda Biyehuda." The Jewish community of [[LOCATION:location_1|Berlin]] - the home of Moses Mendelssohn and Ezriel Hildesheimer - was exterminated.
 
-Doom descended on the Jewry of [[LOCATION:location_3|Vienna]] with a history going back more than a thousand years, where Theodor HerzI wrote and worked. Gone forever are the glorious Jewish centres of [[LOCATION:location_5|Poland]], headed by the illustrious [[LOCATION:location_93|Warsaw]] com munity, the city of Nahum Sokolow and David Frischmann, the centre of Polish Jewry, steeped in Jewish culture. [[LOCATION:location_99|Lvov]] Jewry has vanished, a great centre of Jewish religious scholarship and enlightment, a focus of Jewish education, cradle of leaders and guides, the city of the "Turei Hazahav" and the "Shir." Even its ancient cemetery, itself a glorious record of Jewish history, was destroyed and is no more.
-
-The Jewry of [[LOCATION:location_99|Lvov]], city of industry and trade, of Jewish craftsmanship linked with a rich Hebrew culture, was wiped out. Jewish [[LOCATION:location_171|Vilna]] is no more the [[LOCATION:location_44|Jerusalem]] of [[LOCATION:location_7|Lithuania]], the home of the [[LOCATION:location_171|Vilna]] Gaon, a city full of teaching, wisdom and study, which its Jewish poet described as "a city of spirituality and simplicity, a city immersed in contemplation." It was from here that the famous edition of the Talmud was distributed to all Jewish communities throughout the world.
-
-The Jewry of Cracow has gone, city of enlightenment and scholarship, bearer of a wonderful tradition and culture, the city of Jews who combined East and West, the city of the "Rama." The [[LOCATION:location_17|Kovno]] community is no more; it was here that Rabbi [[LOCATION:location_38|Israel]] Salant lived and worked.
-
-The Odessa Jewish community was exterminated, the cultural cradle of Bialik, Mendele Mokher Seforim and Ahad Ha-'am. Gone is the [[LOCATION:location_13|Kiev]] Jewish community which once so proudly confronted the blood libel in the Beilis trial. Gone is the ancient community of [[LOCATION:location_101|Salonika]], where Jews had lived for some two thousand years, the city which gave shelter to the refugees from [[LOCATION:location_92|Spain]] and [[LOCATION:location_217|Portugal]] and in which Jewish scholars and great religious luminaries grew up side by side with Jews strong of muscle and healthy of body, the city of Rabbi Moshe Almosnino.
-
-Gone forever is the Jewry of [[LOCATION:location_73|Bratislava]] or Pressburg, the zealous guardian of the Law and the commandments, the city of the "Hatarn Sofer." Vanished is the community of [[LOCATION:location_31|Budapest]], where Jews probably lived even before the arrival of the Magyars, a city of renown in Jewish life, mother of some of Jewry's greatest luminaries.
+Doom descended on the Jewry of [[LOCATION:location_3|Vienna]] with a history going back more than a thousand years, where Theodor Herzl wrote and worked. Gone forever are the glorious Jewish centres of [[LOCATION:location_5|Poland]], headed by the illustrious [[LOCATION:location_93|Warsaw]] community, the city of Nahum Sokolow and David Frischmann, the centre of Polish Jewry, steeped in Jewish culture. [[LOCATION:location_99|Lvov]] Jewry has vanished, a great centre of Jewish religious scholarship and enlightment, a focus of Jewish education, cradle of leaders and guides, the city of the "Turei Hazahav" and the "Shir." Even its ancient cemetery, itself a glorious record of Jewish history, was destroyed and is no more. The Jewry of [[LOCATION:location_99|Lvov]], city of industry and trade, of Jewish craftsmanship linked with a rich Hebrew culture, was wiped out. Jewish [[LOCATION:location_171|Vilna]] is no more the [[LOCATION:location_44|Jerusalem]] of [[LOCATION:location_7|Lithuania]], the home of the [[LOCATION:location_171|Vilna]] Gaon, a city full of teaching, wisdom and study, which its Jewish poet described as "a city of spirituality and simplicity, a city immersed in contemplation." It was from here that the famous edition of the Talmud was distributed to all Jewish communities throughout the world. The Jewry of Cracow has gone, city of enlightenment and scholarship, bearer of a wonderful tradition and culture, the city of Jews who combined East and West, the city of the "Rama." The [[LOCATION:location_17|Kovno]] community is no more; it was here that Rabbi [[LOCATION:location_38|Israel]] Salant lived and worked. The Odessa Jewish community was exterminated, the cultural cradle of Bialik, Mendele Mokher Seforim and Ahad Ha-'am. Gone is the [[LOCATION:location_13|Kiev]] Jewish community which once so proudly confronted the blood libel in the Beilis trial. Gone is the ancient community of [[LOCATION:location_101|Salonika]], where Jews had lived for some two thousand years, the city which gave shelter to the refugees from [[LOCATION:location_92|Spain]] and [[LOCATION:location_217|Portugal]] and in which Jewish scholars and great religious luminaries grew up side by side with Jews strong of muscle and healthy of body, the city of Rabbi Moshe Almosnino. Gone forever is the Jewry of [[LOCATION:location_73|Bratislava]] or Pressburg, the zealous guardian of the Law and the commandments, the city of the "Hatam Sofer." Vanished is the community of [[LOCATION:location_31|Budapest]], where Jews probably lived even before the arrival of the Magyars, a city of renown in Jewish life, mother of some of Jewry's greatest luminaries.
 
 The Jewish townlet in eastern and southern Europe is destroyed; the shtel, the abode of tens of thousands of Jews, each with its study center and lodging house a reservoir of scholarship and of love for [[LOCATION:location_38|Israel]], where the Jewish spirit was nurtured until the last generation, where the tradition of Jewish family life was preserved in the typical small Jewish houses, which all the winds in the world could not shake, stronghold of Torah and tradition, of yearning for the coming of the Messiah - this too is no more. An entire civilization, with a characteristic way of life, an atmosphere and faith, has been destroyed.
 
 Landmarks of Jewish history have been obliterated. The heart of the Jewish people has been wounded. [[PERSON:person_775|Adolf Eichmann]] knew what he was about: If he should succeed in destroying this Jewry, he would destroy the whole of Jewry. The others, he hoped, would perish, or be assimilated.
 
 By the mercy of Providence, which preserved a saving remnant, [[PERSON:person_775|Adolf Eichmann]]'s design was frustrated, and the intention that he cherished was not implemented to the end.
+
+<!-- missing: closing words -->
