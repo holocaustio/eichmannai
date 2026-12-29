@@ -196,7 +196,7 @@ def logical(items):
         if latin:
             # A phrase broken over two printed lines keeps its bracket or hyphen on the Latin side
             after = (ch(end + 1) if end + 1 < n and not items[end + 1][1] else "")
-            if after and after in "“”‘’" or after == "(" and end + 1 == n - 1:
+            if after and after in "“”‘’" or after == "(" and end + 1 == n - 1 and not (i and ch(i - 1) == ")"):
                 end += 1
         lead = " " if items[i][1] else ""
         run = ""

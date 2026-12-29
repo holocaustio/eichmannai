@@ -42,6 +42,11 @@ describe('the opening speech, Hebrew', () => {
     expect(he).not.toContain('ישיבות מס׳');
   });
 
+  it('closes every bracket it opens, once', () => {
+    const wrong = he.split('\n').filter((p) => /[()]/.test(p.replace(/\([^()]*\)/g, '')));
+    expect(wrong).toEqual([]);
+  });
+
   it('puts vowel points on their letter', () => {
     expect(he).not.toMatch(/(^|[\s"״(])[\u05b0-\u05bc]/m);
     expect(he).toContain('בִּכְיֵנוּ'.normalize('NFC'));
