@@ -423,7 +423,7 @@ export default function ExploreClient() {
                   return (
                     <Link
                       key={`${entity.id}-${idx}`}
-                      href={href}
+                      href={href} prefetch={false}
                       className="group flex flex-col rounded-2xl border border-stone-800 bg-stone-900 hover:border-brass/60 transition-colors p-5"
                     >
                       <div className="flex items-center gap-2 mb-3">

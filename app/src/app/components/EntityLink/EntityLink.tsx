@@ -88,7 +88,7 @@ export default function EntityLink({ entityId, entityType, children }: EntityLin
     >
       {/* Highlighted text with dotted underline */}
       <Link
-        href={`/explore/${encodeURIComponent(entityId)}`}
+        href={`/explore/${encodeURIComponent(entityId)}`} prefetch={false}
         className="cursor-pointer transition-colors duration-150"
         style={{
           textDecoration: 'underline',

@@ -267,7 +267,7 @@ export default function EntityDetailClient() {
                     {entities.map((e) => (
                       <Link
                         key={e.id}
-                        href={`/explore/${encodeURIComponent(e.id)}`}
+                        href={`/explore/${encodeURIComponent(e.id)}`} prefetch={false}
                         className="rounded-lg px-4 py-2 border border-stone-700 bg-stone-800/50 text-stone-300 hover:border-stone-600 hover:bg-stone-800 transition-colors"
                       >
                         {e.name}

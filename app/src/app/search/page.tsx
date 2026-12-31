@@ -102,7 +102,7 @@ function SearchInner() {
               {things.length > 0 && (
                 <div className="mb-8 flex flex-wrap gap-2">
                   {things.map((t) => (
-                    <Link key={t.href} href={t.href} className="rounded-xl border border-stone-700 hover:border-brass px-3 py-2 text-sm">
+                    <Link key={t.href} href={t.href} prefetch={false} className="rounded-xl border border-stone-700 hover:border-brass px-3 py-2 text-sm">
                       <span className="text-[10px] uppercase tracking-widest text-stone-500 mr-2">{t.kind}</span>{t.label}
                       {t.labelHe && <span className="text-stone-500 ml-2" dir="rtl">{t.labelHe}</span>}
                     </Link>
