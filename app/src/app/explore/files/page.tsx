@@ -130,7 +130,7 @@ export default function FilesPage() {
               {mainVolumes.map((file) => (
                 <Link
                   key={file.name}
-                  href={`/explore/files/${encodeURIComponent(file.name)}`}
+                  href={`/explore/files/${encodeURIComponent(file.name)}`} prefetch={false}
                   className="rounded-2xl block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-6"
                 >
                   <div className="flex items-start justify-between mb-3">
@@ -184,7 +184,7 @@ export default function FilesPage() {
               {otherDocs.map((file) => (
                 <Link
                   key={file.name}
-                  href={`/explore/files/${encodeURIComponent(file.name)}`}
+                  href={`/explore/files/${encodeURIComponent(file.name)}`} prefetch={false}
                   className="rounded-2xl block border border-stone-800 hover:border-stone-700 bg-stone-900/30 hover:bg-stone-900/50 transition-all p-4"
                 >
                   <div className="flex items-start justify-between mb-2">

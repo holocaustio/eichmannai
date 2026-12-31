@@ -125,7 +125,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
                 <h3 className="font-serif text-2xl mb-6">What the testimony says</h3>
                 <ul className="space-y-5">
                   {r.facts.slice(0, 60).map((f, n) => {
-                    const other = f.other ? <Link className="text-stone-200 hover:text-brass-soft" href={`/explore/${f.other}`}>{f.otherName || f.other}</Link> : <span className="text-stone-200">{f.literal}</span>;
+                    const other = f.other ? <Link className="text-stone-200 hover:text-brass-soft" href={`/explore/${f.other}`} prefetch={false}>{f.otherName || f.other}</Link> : <span className="text-stone-200">{f.literal}</span>;
                     return (
                       <li key={n} className="border-l-2 border-stone-700 pl-4">
                         <p>
@@ -220,7 +220,7 @@ export default function EntityView({ id, fallback }: { id: string; fallback?: Re
                   </div>
                   <div className="flex flex-wrap gap-3">
                     {list.map((x) => (
-                      <Link key={x.id} href={`/explore/${encodeURIComponent(x.id)}`} className="rounded-full px-4 py-1.5 text-sm border border-stone-700 bg-stone-900/60 text-stone-200 hover:border-brass/60 hover:text-brass-soft transition-colors">
+                      <Link key={x.id} href={`/explore/${encodeURIComponent(x.id)}`} prefetch={false} className="rounded-full px-4 py-1.5 text-sm border border-stone-700 bg-stone-900/60 text-stone-200 hover:border-brass/60 hover:text-brass-soft transition-colors">
                         {x.nameEn}
                       </Link>
                     ))}

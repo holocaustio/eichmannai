@@ -635,7 +635,7 @@ export default function WitnessDetailClient() {
                             {ofType.slice(0, 4).map(entity => (
                               <Link
                                 key={entity.id}
-                                href={`/explore/${encodeURIComponent(entity.id)}`}
+                                href={`/explore/${encodeURIComponent(entity.id)}`} prefetch={false}
                                 className="rounded-full px-2 py-0.5 bg-stone-800/50 border border-stone-700 text-stone-400 text-xs 
                                   hover:bg-stone-700 hover:text-stone-200 transition-colors"
                               >

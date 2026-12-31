@@ -98,7 +98,7 @@ export default function FileViewerPage() {
         <div className="text-center">
           <h1 className="text-2xl mb-4">File Not Found</h1>
           <p className="text-stone-500 mb-6">Could not find file: {fileName}</p>
-          <Link href="/explore/files" className="text-stone-400 hover:text-stone-200">
+          <Link href="/explore/files" prefetch={false} className="text-stone-400 hover:text-stone-200">
             ← Back to files
           </Link>
         </div>
@@ -111,7 +111,7 @@ export default function FileViewerPage() {
       {/* Header */}
       <section className="py-8 border-b border-stone-900">
         <div className="wrap">
-          <Link href="/explore/files" className="text-stone-500 hover:text-stone-300 text-sm mb-4 inline-block">
+          <Link href="/explore/files" prefetch={false} className="text-stone-500 hover:text-stone-300 text-sm mb-4 inline-block">
             ← Back to Files
           </Link>
           
@@ -218,7 +218,7 @@ export default function FileViewerPage() {
       {/* Footer */}
       <footer className="py-8 border-t border-stone-900">
         <div className="wrap flex justify-between items-center">
-          <Link href="/explore/files" className="text-stone-500 hover:text-stone-300 text-sm">
+          <Link href="/explore/files" prefetch={false} className="text-stone-500 hover:text-stone-300 text-sm">
             ← Back to all files
           </Link>
           <button
